@@ -127,6 +127,18 @@ function open(id){
 function close(){const b=document.getElementById('aiBox');if(b)b.classList.remove('open');document.body.classList.remove('ai-on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const fab=document.createElement('button');fab.className='ai-fab';fab.setAttribute('aria-label','Assistant IA PronoClub');fab.innerHTML='🤖<small>IA</small>';
-fab.addEventListener('click',e=>{e.stopPropagation();open('')});document.body.appendChild(fab);
+document.body.appendChild(fab);
+// Bulle déplaçable (la position revient en bas à droite à chaque ouverture de l'appli)
+let drag=null,moved=false;
+const clamp=(x,y)=>{const w=fab.offsetWidth,h=fab.offsetHeight;return[Math.max(6,Math.min(innerWidth-w-6,x)),Math.max(6,Math.min(innerHeight-h-6,y))]};
+fab.addEventListener('pointerdown',e=>{const r=fab.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};moved=false;try{fab.setPointerCapture(e.pointerId)}catch(_){}});
+fab.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;
+  moved=true;fab.classList.add('drag');const[x,y]=clamp(e.clientX-drag.dx,e.clientY-drag.dy);
+  fab.style.left=x+'px';fab.style.top=y+'px';fab.style.right='auto';fab.style.bottom='auto';e.preventDefault()});
+const end=()=>{if(!drag)return;drag=null;fab.classList.remove('drag');if(moved)fab.dataset.moved='1'};
+fab.addEventListener('pointerup',end);fab.addEventListener('pointercancel',end);
+fab.addEventListener('click',e=>{e.stopPropagation();if(moved){moved=false;return}open('')});
+addEventListener('resize',()=>{if(!fab.dataset.moved)return;const r=fab.getBoundingClientRect(),[x,y]=clamp(r.left,r.top);fab.style.left=x+'px';fab.style.top=y+'px'});
 window.aiOpen=open;window.aiMatchCtx=matchCtx;
 })();
