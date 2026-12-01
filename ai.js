@@ -126,5 +126,7 @@ function open(id){
 }
 function close(){const b=document.getElementById('aiBox');if(b)b.classList.remove('open');document.body.classList.remove('ai-on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const fab=document.createElement('button');fab.className='ai-fab';fab.setAttribute('aria-label','Assistant IA PronoClub');fab.innerHTML='🤖<small>IA</small>';
+fab.addEventListener('click',e=>{e.stopPropagation();open('')});document.body.appendChild(fab);
 window.aiOpen=open;window.aiMatchCtx=matchCtx;
 })();
