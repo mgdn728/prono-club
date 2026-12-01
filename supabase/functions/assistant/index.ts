@@ -1,6 +1,6 @@
 // PronoClub — Assistant IA (fonction Supabase « assistant »)
-// Secret à ajouter dans Supabase : MISTRAL_API_KEY (gratuit, plan « Experiment ») OU ANTHROPIC_API_KEY (payant).
-// Si les deux existent, Mistral (gratuit) est utilisé. Option : ASSISTANT_MODEL.
+// Secret à ajouter dans Supabase : GEMINI_API_KEY (gratuit, Google AI Studio), ou MISTRAL_API_KEY, ou ANTHROPIC_API_KEY.
+// Ordre utilisé : Gemini, puis Mistral, puis Anthropic. Option : ASSISTANT_MODEL.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -36,8 +36,8 @@ Deno.serve(async (req) => {
     token = String(body.token || "");
     const messages = Array.isArray(body.messages) ? body.messages : [];
     if (!/^[0-9a-f-]{36}$/i.test(token) || !messages.length) return json({ error: "Connecte-toi pour utiliser l'assistant." }, 401);
-    const mkey = Deno.env.get("MISTRAL_API_KEY"), akey = Deno.env.get("ANTHROPIC_API_KEY");
-    if (!mkey && !akey) return json({ error: "L'assistant n'est pas encore activé." }, 503);
+    const gkey = Deno.env.get("GEMINI_API_KEY"), mkey = Deno.env.get("MISTRAL_API_KEY"), akey = Deno.env.get("ANTHROPIC_API_KEY");
+    if (!gkey && !mkey && !akey) return json({ error: "L'assistant n'est pas encore activé." }, 503);
 
     const { data: q, error: qe } = await db.rpc("assistant_compter", { p_token: token });
     if (qe) return json({ error: "Connecte-toi pour utiliser l'assistant." }, 401);
@@ -54,7 +54,25 @@ Deno.serve(async (req) => {
     const system = `${SYSTEM}\n\nDate et heure actuelles (Paris) : ${now}.\n\nDONNÉES (fournies par PronoClub) :\n${String(body.ctx || "Aucun match sélectionné.").slice(0, 16000)}`;
 
     let text = "", ok = false, info = "";
-    if (mkey) {
+    if (gkey) {
+      // Google Gemini (offre gratuite) — on réessaie une fois si c'est occupé
+      const model = Deno.env.get("ASSISTANT_MODEL") || "gemini-flash-latest";
+      const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "x-goog-api-key": gkey, "content-type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 4096, temperature: 0.4 },
+        }),
+      });
+      let r = await call();
+      if (r.status === 429 || r.status === 503) { await new Promise((res) => setTimeout(res, 2000)); r = await call(); }
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok; info = r.status + " " + JSON.stringify(j).slice(0, 300);
+      const parts = j?.candidates?.[0]?.content?.parts || [];
+      text = parts.filter((x: { text?: string; thought?: boolean }) => x.text && !x.thought).map((x: { text: string }) => x.text).join("").trim();
+    } else if (mkey) {
       // Mistral (gratuit) — 1 requête par seconde max : on réessaie une fois si c'est occupé
       const call = () => fetch("https://api.mistral.ai/v1/chat/completions", {
         method: "POST",
