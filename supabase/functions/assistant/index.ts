@@ -55,23 +55,27 @@ Deno.serve(async (req) => {
 
     let text = "", ok = false, info = "";
     if (gkey) {
-      // Google Gemini (offre gratuite) — on réessaie une fois si c'est occupé
-      const model = Deno.env.get("ASSISTANT_MODEL") || "gemini-flash-latest";
-      const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "x-goog-api-key": gkey, "content-type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 4096, temperature: 0.4 },
-        }),
+      // Google Gemini (offre gratuite) — si un modèle est surchargé, on essaie le suivant
+      const env = Deno.env.get("ASSISTANT_MODEL");
+      const models = [...(env ? [env] : []), "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+      const body = JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: { maxOutputTokens: 4096, temperature: 0.4 },
       });
-      let r = await call();
-      if (r.status === 429 || r.status === 503) { await new Promise((res) => setTimeout(res, 2000)); r = await call(); }
-      const j = await r.json().catch(() => ({}));
-      ok = r.ok; info = r.status + " " + JSON.stringify(j).slice(0, 300);
-      const parts = j?.candidates?.[0]?.content?.parts || [];
-      text = parts.filter((x: { text?: string; thought?: boolean }) => x.text && !x.thought).map((x: { text: string }) => x.text).join("").trim();
+      for (let i = 0; i < models.length && !ok; i++) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
+          method: "POST", headers: { "x-goog-api-key": gkey, "content-type": "application/json" }, body,
+        });
+        const j = await r.json().catch(() => ({}));
+        info += ` [${models[i]}] ${r.status} ${JSON.stringify(j).slice(0, 200)}`;
+        if (r.ok) {
+          const parts = j?.candidates?.[0]?.content?.parts || [];
+          text = parts.filter((x: { text?: string; thought?: boolean }) => x.text && !x.thought).map((x: { text: string }) => x.text).join("").trim();
+          ok = !!text;
+        } else if (r.status === 401 || r.status === 403) break; // clé refusée : inutile d'essayer les autres
+        else if (r.status === 429 || r.status >= 500) await new Promise((res) => setTimeout(res, 600));
+      }
     } else if (mkey) {
       // Mistral (gratuit) — 1 requête par seconde max : on réessaie une fois si c'est occupé
       const call = () => fetch("https://api.mistral.ai/v1/chat/completions", {
