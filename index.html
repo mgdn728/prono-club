@@ -1966,6 +1966,39 @@ header .pill.dia{cursor:pointer}
 /* en-tête : le profil reste toujours visible */
 .hbar{min-width:0}.bal{min-width:0;flex-wrap:nowrap}#userBtn{flex:none!important}header .pill{min-width:0;overflow:hidden}
 
+
+/* Assistant IA */
+.ai-btn{display:block;width:calc(100% - 24px);margin:6px 12px 10px;border:1px solid rgba(217,164,65,.45);border-radius:14px;padding:11px 12px;font-weight:800;font-size:14px;color:#F5F5F5;background:linear-gradient(120deg,rgba(217,164,65,.18),rgba(217,164,65,.04));text-align:left;cursor:pointer}
+.ai-btn small{display:block;font-weight:600;font-size:11.5px;color:#D9A441;margin-top:2px}
+.ai-glob{width:100%;box-sizing:border-box;margin:0 0 12px}
+#aiBox{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#aiBox.open{display:flex}
+body.ai-on{overflow:hidden}
+.ai-pan{width:100%;max-width:560px;height:min(88vh,760px);background:#0E1118;border:1px solid rgba(217,164,65,.35);border-radius:18px 18px 0 0;display:flex;flex-direction:column;color:#F5F5F5;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+@media(min-width:700px){#aiBox{align-items:center}.ai-pan{border-radius:18px}}
+.ai-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ai-hd b{color:#D9A441;font-size:15px;flex:1}
+.ai-rest{font-size:11.5px;color:#9aa3b2}
+.ai-x{background:none;border:0;color:#F5F5F5;font-size:18px;cursor:pointer;padding:2px 6px}
+.ai-m{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:13px;font-weight:700;background:rgba(255,255,255,.03)}
+.ai-m span{flex:1;min-width:0}.ai-m small{color:#9aa3b2;font-weight:600}
+.ai-clr{background:none;border:1px solid rgba(255,255,255,.18);color:#F5F5F5;border-radius:10px;padding:4px 8px;font-size:11.5px;cursor:pointer}
+.ai-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ai-b{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;word-wrap:break-word}
+.ai-b.u{align-self:flex-end;background:#D9A441;color:#080A0F;font-weight:600;border-bottom-right-radius:4px}
+.ai-b.a{align-self:flex-start;background:#171B25;border:1px solid rgba(255,255,255,.07);border-bottom-left-radius:4px}
+.ai-b.err{border-color:rgba(229,72,77,.5);color:#ffb3b5}.ai-b.u.err{opacity:.6}
+.ai-b b{color:#D9A441}.ai-b.u b{color:#080A0F}
+.ai-dots{display:flex;gap:4px}.ai-dots i{width:7px;height:7px;border-radius:50%;background:#D9A441;animation:aid 1s infinite}
+.ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aid{0%,100%{opacity:.25}50%{opacity:1}}
+.ai-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+.ai-chips button{flex:none;background:#171B25;border:1px solid rgba(217,164,65,.35);color:#F5F5F5;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.ai-f{display:flex;gap:8px;padding:8px 12px 4px}
+.ai-in{flex:1;min-width:0;background:#080A0F;border:1px solid rgba(255,255,255,.15);color:#F5F5F5;border-radius:12px;padding:11px 12px;font-size:16px}
+.ai-go{background:#D9A441;color:#080A0F;border:0;border-radius:12px;padding:0 16px;font-size:17px;font-weight:900;cursor:pointer}
+.ai-go:disabled{opacity:.5}
+.ai-leg{margin:0;padding:4px 12px calc(10px + env(safe-area-inset-bottom));font-size:11px;color:#9aa3b2;text-align:center}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
 </head>
@@ -3652,7 +3685,7 @@ function matchCard(m){
     '<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris ▼')+'</button>';
   if(ui.open===m.id){
     html+='<div class="fav-row"><span>Suivre</span>'+[m.home,m.away].map(n=>'<button class="fav'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'❤️':'🤍')+' '+esc(n)+'</button>').join('')+'</div>';
-    html+=statsHtml(m);if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
+    html+=statsHtml(m);html+='<button class="ai-btn" data-ai="'+m.id+'">🤖 Demander à l\'assistant IA <small>stats · score exact · buteur · BTTS…</small></button>';if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
     if(st==='avenir')html+='<p class="mm-tip">🧩 Ajoute plusieurs paris de ce match au coupon, puis choisis <b>Combiné</b> : tu obtiens un <b>combiné même match</b>.</p>';
     if(st==='avenir'&&session)html+='<button class="du-btn" data-duel="'+m.id+'">⚔️ Défier un ami sur ce match</button>';
     html+='<div class="markets">'+mks.slice(1).map(k=>{const btns=k.opts(m).map(o=>oddBtn(m,k.key,o,closed,res)).join('');return btns?'<div class="mk"><h4>'+esc(mkTitle(k,m))+'</h4><div class="opts'+(k.cs?' cs':'')+'">'+btns+'</div></div>':''}).join('')+'</div>';
@@ -3713,7 +3746,7 @@ function renderMatches(){
   const favs=Array.isArray(state.favs)&&state.favs.length?vis.filter(m=>(isFav(m.home)||isFav(m.away))&&status(m)!=='annule'&&!(m.s&&Date.now()>m.ko+3*3600e3)).sort((a,b)=>a.ko-b.ko).slice(0,6):[];
   const favH=favs.length?'<h3 class="day fav-h">❤️ Mes équipes</h3>'+favs.map(matchCard).join(''):'';
   setTimeout(grPotAnim,30);
-  return installBanner()+guestBanner()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+dailyRow()+dashHtml()+boostCard()+comboCard()+invBanner()+defiCard()+favH+tabs+
+  return installBanner()+guestBanner()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+'<button class="ai-btn ai-glob" data-ai="">🤖 Assistant IA PronoClub <small>Pose tes questions sur les matchs et les pronos</small></button>'+dailyRow()+dashHtml()+boostCard()+comboCard()+invBanner()+defiCard()+favH+tabs+
    (ui.comp==='all'&&ui.sport==='foot'?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
@@ -5335,6 +5368,7 @@ document.addEventListener('click',e=>{
   if(d.defi){const[id,mk,opt]=d.defi.split('|'),m=findMatch(id);if(!m||status(m)!=='avenir'||defiToday())return;
     state.defis=(state.defis||[]).concat([{day:today(),matchId:id,mk,opt,status:'pending'}]).slice(-20);save();renderView();toast('🎯 Réponse enregistrée ! Résultat après le match.');return}
   if(d.sel){const[id,mk,opt]=d.sel.split('|');toggleSel(id,mk,opt);return}
+  if(d.ai!==undefined){if(window.aiOpen)aiOpen(d.ai);return}
   if(d.open){ui.open=ui.open===d.open?null:d.open;renderView();return}
   if(d.go){ui.tab='matchs';ui.sport=d.go;ui.comp='all';renderHeader();renderView();toTop();return}
   if(d.social){ui.social=d.social;if(d.social==='board')loadBoard();if(d.social==='ligues'){ui.ligue=null;loadLigues()}if(d.social==='amis')loadAmis();renderView();if(d.social==='chat')chatSoon();return}
@@ -5402,6 +5436,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=7"></script><script src="club-match.js?v=16"></script>
+<script src="club.js?v=7"></script><script src="ai.js?v=1"></script><script src="club-match.js?v=16"></script>
 </body>
 </html>
