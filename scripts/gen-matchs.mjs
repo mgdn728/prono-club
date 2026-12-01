@@ -62,7 +62,7 @@ ${extra}</head>
 `;
 const foot = `</main>
 <footer>
-<a href="/">Accueil</a><a href="/pronostics-du-jour.html">Pronos du jour</a><a href="/guides.html">Guides</a><a href="/a-propos.html">À propos</a><a href="/confidentialite.html">Confidentialité</a><a href="/mentions-legales.html">Mentions légales</a><a href="/contact.html">Contact</a>
+<a href="/">Accueil</a><a href="/pronostics-du-jour.html">Pronos du jour</a><a href="/guides.html">Guides</a><a href="/bilan-pronostics.html">Bilan des pronos</a><a href="/a-propos.html">À propos</a><a href="/confidentialite.html">Confidentialité</a><a href="/mentions-legales.html">Mentions légales</a><a href="/contact.html">Contact</a>
 <p>PronoClub · jeu gratuit, sans argent réel. Les pronostics de cette page sont donnés à titre indicatif.</p>
 </footer>
 </body>
@@ -181,13 +181,47 @@ function updateComp(cp, all) {
   return writeIf(f, s);
 }
 
+/* ---------- pages de match : non indexées (contenu automatique) ---------- */
+const ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>';
+const NOIDX = '<meta name="robots" content="noindex, follow">';
+const noidx = h => h.includes(NOIDX) ? h : h.replace(ADS, NOIDX);
+
+/* ---------- bilan des pronostics (historique conservé dans data/bilan.json) ---------- */
+function bilan(all) {
+  const f = path.join(ROOT, 'data', 'bilan.json');let B = {};try { B = JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { }
+  for (const m of all) if (Array.isArray(m.s) && m.o && m.o.length >= 2) { const a = analyse(m); B[m.id] = { d: m.day, C: m.C, H: m.H, A: m.A, s: m.s, p: a.prono.t, dc: a.prono.k.length > 1, ok: a.ok, c: a.prono.k.length > 1 ? null : m.o[a.prono.k[0]] } }
+  const lim = shift(-180);for (const k of Object.keys(B)) if (B[k].d < lim) delete B[k];
+  fs.mkdirSync(path.dirname(f), { recursive: true });writeIf(f, JSON.stringify(B));
+  const L = Object.values(B).sort((a, b) => b.d.localeCompare(a.d)), N = L.length, ok = L.filter(x => x.ok).length, pc = x => N ? Math.round(x * 100) : 0;
+  const grp = {};for (const x of L) { const k = x.C || 'Autres';(grp[k] = grp[k] || [0, 0])[0]++;if (x.ok) grp[k][1]++ }
+  const comps = Object.entries(grp).filter(e => e[1][0] >= 3).sort((a, b) => b[1][0] - a[1][0]).slice(0, 15);
+  const sec = L.filter(x => !x.dc), dcs = L.filter(x => x.dc), r = a => a.length ? Math.round(a.filter(x => x.ok).length / a.length * 100) + ' %' : '–';
+  const winC = sec.filter(x => x.ok && x.c), avgC = winC.length ? (winC.reduce((a, b) => a + b.c, 0) / winC.length) : 0;
+  const d30 = shift(-30), L30 = L.filter(x => x.d >= d30), r30 = r(L30);
+  const t = 'Bilan de nos pronostics : taux de réussite mis à jour chaque jour — PronoClub';
+  let h = head(t, `Le bilan honnête des pronostics PronoClub : ${N} matchs analysés, ${N ? pc(ok / N) : 0} % de réussite, détail par compétition. Mis à jour automatiquement.`, `${SITE}/bilan-pronostics.html`);
+  h += `<h1>Bilan de nos pronostics</h1>\n<p class="maj">🔄 Mis à jour automatiquement le ${esc(fJourAn(today + 'T12:00:00+01:00'))} · ${N} matchs terminés sur les 6 derniers mois</p>\n`;
+  h += `<p>Sur chaque page de match, PronoClub donne un pronostic indicatif. Plutôt que de ne montrer que les réussites, cette page publie <b>tous</b> les résultats, bons comme mauvais, pour que chacun puisse juger de la fiabilité de la méthode.</p>\n`;
+  if (!N) h += `<div class="box">Le bilan démarre : les premiers matchs terminés apparaîtront ici dans les prochaines heures.</div>\n`;
+  else {
+    h += `<div class="box"><b>${N}</b> pronostics · <b>${ok}</b> réussis · taux de réussite <b>${pc(ok / N)} %</b><br>Sur les 30 derniers jours : <b>${r30}</b> (${L30.length} matchs)</div>\n`;
+    h += `<h2>Par type de pronostic</h2>\n<table><tr><th>Type</th><th>Matchs</th><th>Réussite</th></tr><tr><td>Victoire sèche (favori net)</td><td>${sec.length}</td><td>${r(sec)}</td></tr><tr><td>Double chance (match plus serré)</td><td>${dcs.length}</td><td>${r(dcs)}</td></tr></table>\n`;
+    if (avgC) h += `<p>Quand un pronostic « victoire sèche » est réussi, la cote moyenne était de <b>${nf(avgC)}</b>. Pour qu'une série de paris sur des favoris soit rentable sur le long terme, il faudrait réussir plus de ${Math.round(100 / avgC)} % de ces paris : c'est la limite que fixe la cote (voir le guide <a href="/guide-cotes.html">comment lire une cote</a>).</p>\n`;
+    if (comps.length) h += `<h2>Par compétition</h2>\n<table><tr><th>Compétition</th><th>Matchs</th><th>Réussite</th></tr>${comps.map(e => `<tr><td>${esc(e[0])}</td><td>${e[1][0]}</td><td>${Math.round(e[1][1] / e[1][0] * 100)} %</td></tr>`).join('')}</table>\n`;
+    h += `<h2>Les 30 derniers matchs</h2>\n<ul>${L.slice(0, 30).map(x => `<li>${esc(fDayLabel(x.d))} · ${esc(x.H)} – ${esc(x.A)} <b>${x.s[0]}-${x.s[1]}</b> · prono : ${esc(x.p)} ${x.ok ? '✅' : '❌'} <span class="maj">${esc(x.C)}</span></li>`).join('')}</ul>\n`;
+  }
+  h += `<h2>Comment ces pronostics sont-ils calculés ?</h2>\n<p>La méthode est volontairement simple et transparente. Les cotes du marché sont transformées en probabilités (1 ÷ cote), puis corrigées pour retirer la marge du bookmaker. Si une équipe a au moins 55 % de chances, le pronostic est sa victoire. Sinon, le match est jugé serré et le pronostic devient « favori ou match nul » (double chance). La forme récente, le classement et les face-à-face sont affichés sur chaque page de match pour aider à se faire sa propre opinion.</p>\n`;
+  h += `<p>Un taux de réussite élevé ne veut pas dire qu'on gagnerait de l'argent : les favoris rapportent peu. C'est justement pour cela que PronoClub se joue <b>uniquement avec des pièces gratuites</b>, sans argent réel. Pour comprendre pourquoi, lisez notre guide <a href="/guide-jeu-responsable.html">paris sportifs : les vrais risques</a>.</p>\n<p><a class="btn" href="/">⚽ Faire mes propres pronos gratuitement</a></p>\n`;
+  return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + foot);
+}
+
 /* ---------- sitemap ---------- */
 function sitemap() {
   const statics = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['index.html', '404.html'].includes(f));
   const dir = path.join(ROOT, 'prono'), pr = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html')) : [];
   const lm = f => dayOf(fs.statSync(f).mtime);
   const urls = [[`${SITE}/`, today, '1.0'], ...statics.map(f => [`${SITE}/${f}`, f === 'pronostics-du-jour.html' ? today : lm(path.join(ROOT, f)), f === 'pronostics-du-jour.html' ? '0.9' : '0.6']),
-    ...pr.sort().reverse().map(f => [`${SITE}/prono/${f}`, lm(path.join(dir, f)), '0.7'])];
+];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -211,8 +245,10 @@ for (const d of DAYS) {
     .slice(0, MAXJ).sort((a, b) => a.t.localeCompare(b.t));
   L.forEach(m => { m.file = `${d}-${slug(m.H)}-${slug(m.A)}.html`; m.others = L });
   byDay[d] = L;
-  for (const m of L) if (writeIf(path.join(ROOT, 'prono', m.file), matchPage(m))) n++;
+  for (const m of L) if (writeIf(path.join(ROOT, 'prono', m.file), noidx(matchPage(m)))) n++;
 }
+{const dir = path.join(ROOT, 'prono');if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith('.html')) { const fp = path.join(dir, f);writeIf(fp, noidx(fs.readFileSync(fp, 'utf8'))) }}
+try { bilan(ALL) } catch (e) { console.log('bilan:', e.message) }
 const hub = writeIf(path.join(ROOT, 'pronostics-du-jour.html'), hubPage(byDay));
 let nc = 0;for (const cp of COMP) if (updateComp(cp, ALL)) nc++;
 writeIf(path.join(ROOT, 'sitemap.xml'), sitemap());
