@@ -1973,6 +1973,9 @@ header .pill.dia{cursor:pointer}
 body.tab-boutique .shopbtn,.shopbtn.on{background:var(--gold);color:#080A0F}
 @media (min-width:901px){.shopbtn{flex-direction:row;gap:6px;font-size:13px;height:38px;padding:0 14px}.shopbtn svg{width:17px;height:17px}}
 @media (max-width:440px){header .pill.coin small,header .pill.dia small{display:none}.bal{gap:6px!important}header .brand{font-size:0!important;gap:0!important}header .brand span{display:none!important}header .brand i{font-size:20px}}
+
+/* en-tête : le profil reste toujours visible */
+.hbar{min-width:0}.bal{min-width:0;flex-wrap:nowrap}#userBtn{flex:none!important}header .pill{min-width:0;overflow:hidden}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
 </head>
@@ -3609,7 +3612,8 @@ function offerShare(){const b=state.bets.find(x=>x.id===winOffer);winOffer=null;
 
 /* ---------- Rendu ---------- */
 function renderHeader(){
-  $('#coins').textContent=nf(state.coins);$('#dias').textContent=nf(state.diamonds);
+  {const sm=innerWidth<=600,cp=v=>{v=Math.floor(v||0);if(!sm||v<100000)return nf(v);const u=v>=1e9?[1e9,' Md']:v>=1e6?[1e6,' M']:[1e3,' k'];const x=v/u[0];return (x>=100?Math.floor(x):Math.floor(x*10)/10).toString().replace('.',',')+u[1]};
+   $('#coins').textContent=cp(state.coins);$('#dias').textContent=cp(state.diamonds);$('#coins').parentNode.title=nf(state.coins)+' pièces';$('#dias').parentNode.title=nf(state.diamonds)+' diamants'}
   $('#titleChip').innerHTML=state.title?'<span class="title-chip">'+esc(state.title)+'</span>':'';
   document.body.className=state.theme||'';
   $('#userBtn').innerHTML=session?pav(session.pseudo,myDeco())+(state.lv?'<i class="lvb">'+state.lv+'</i>':'')+'<span class="un">'+esc(session.pseudo)+'</span>':'👤 <span class="un">Connexion</span>';
