@@ -2025,6 +2025,26 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .hs-a{display:none}
 @media (min-width:901px){.hs-a{display:flex;position:absolute;top:calc(50% - 25px);z-index:3;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;border:1px solid rgba(217,164,65,.5);background:#0E1118;color:#D9A441;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}.hs-a.l{left:-14px}.hs-a.r{right:-14px}}
 .ai-fab{touch-action:none;user-select:none;-webkit-user-select:none}.ai-fab.drag{transition:none;transform:scale(1.08);cursor:grabbing}
+
+/* Réputation */
+.rep-info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:12.5px;color:#aab2c0;display:flex;flex-direction:column;gap:3px}
+.rep-info b{color:#F5F5F5;font-size:13px}
+.rep-div{display:inline-block;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:800;color:#080A0F;background:var(--dv);vertical-align:1px}
+.rep-sc{color:#D9A441!important}.rep-sc i{font-style:normal;font-size:11px;color:#9aa3b2;font-weight:700}
+.rep-card{margin:14px 14px 4px;border-radius:18px;padding:14px;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--dv) 18%,transparent),transparent 60%),var(--card,#11141b);border:1px solid color-mix(in srgb,var(--dv) 45%,transparent)}
+.rep-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rep-t{display:block;font-size:18px;color:#F5F5F5}
+.rep-top small{color:var(--dv);font-weight:700;font-size:12.5px}
+.rep-ring{--p:0;width:62px;height:62px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#0E1118 78%,transparent 80%),conic-gradient(var(--dv) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.rep-ring b{font-size:19px;line-height:1;color:#F5F5F5}.rep-ring small{font-size:10px;color:#9aa3b2}
+.rep-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rep-k div{background:rgba(255,255,255,.04);border-radius:12px;padding:9px 6px;text-align:center}
+.rep-k b{display:block;font-size:17px;color:#F5F5F5}.rep-k small{font-size:11px;color:#9aa3b2}
+.rep-det{margin-top:10px}.rep-det summary{cursor:pointer;font-size:12.5px;color:#D9A441;font-weight:700}
+.rep-bar{display:grid;grid-template-columns:118px 1fr 28px;align-items:center;gap:8px;font-size:12px;margin-top:7px;color:#d5dae2}
+.rep-bar span i{font-style:normal;color:#7d8696;font-size:10.5px}
+.rep-bar em{height:7px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.rep-bar em i{display:block;height:100%;background:var(--dv);border-radius:5px}
+.rep-bar b{text-align:right;color:#F5F5F5}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
 </head>
@@ -2591,7 +2611,7 @@ function status(m){
 /* ---------- État & sauvegarde ---------- */
 function fresh(){return{v:2,updated:0,day:today(),coins:DAILY,diamonds:0,bets:[],inv:{boost:0,shield:0},owned:[],title:null,theme:null,nameFx:null,frame:null,stats:{won:0,lost:0,earned:0,best:0},streak:{n:0,last:null},week:{id:weekId(),earned:0},defis:[]}}
 let state=fresh();
-const ui={tab:'matchs',sport:'foot',comp:'all',open:null,slip:[],mode:'simple',stakes:{},combi:100,boost:false,shield:false,betFilter:'pending',authMode:'login',board:null,boards:{week:null,all:null},boardMode:'week',social:'chat',chatDraft:'',ligues:null,ligue:null,ligueBoard:null,filleuls:0};
+const ui={tab:'matchs',sport:'foot',comp:'all',open:null,slip:[],mode:'simple',stakes:{},combi:100,boost:false,shield:false,betFilter:'pending',authMode:'login',board:null,boards:{week:null,all:null},boardMode:'rep',social:'chat',chatDraft:'',ligues:null,ligue:null,ligueBoard:null,filleuls:0};
 const LS_SESSION='pronoclub_session';
 let session=null,writing=false,pending=false,saveTimer=null,synced=false;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -2694,6 +2714,7 @@ async function claimWeek(){
   weekClaiming=false;claimMore()}
 async function loadBoard(){
   const mode=ui.boardMode;if(mode==='week'&&ui.podium===undefined){ui.podium=null;loadPodium()}
+  if(mode==='rep'){try{ui.boards.rep=await rpc('classement_reputation',{})||[]}catch(e){ui.boards.rep=isMissingFn(e)?'off':'err'}if(ui.tab==='chat'&&ui.social==='board')renderView();return}
   if(mode==='season'){try{ui.boards.season=await rpc('classement_saison',{})||[]}catch(e){ui.boards.season=isMissingFn(e)?'off':'err'}if(ui.tab==='chat'&&ui.social==='board')renderView();return}
   try{ui.boards[mode]=await rpc('classement',{p_semaine:mode==='week'})}
   catch(e){try{const r=await rpc('classement',{});ui.boards.all=r;ui.boards.week='old'}catch(e2){ui.boards[mode]='err'}}
@@ -4641,6 +4662,7 @@ async function openProfil(p){
   V.scrollTop=0;
   let r;
   const etatP=session&&p.toLowerCase()!==session.pseudo.toLowerCase()?rpc('ami_etat',{p_token:session.token,p_pseudo:p}).catch(e=>/function|PGRST2|schema cache/i.test(e.message||'')?'off':'err'):Promise.resolve(session?'moi':'invite');
+  const repP=rpc('reputation_de',{p_pseudo:p}).catch(()=>null);
   try{r=await rpc('profil',{p_pseudo:p})}
   catch(e){if(seq!==profSeq)return;const off=/function|PGRST2|schema cache/i.test(e.message||'');
     B.innerHTML=profHero(p,null,'')+'<div class="pf-state"><b>'+(off?'🛠️':'📡')+'</b>'+(off?'Les profils ne sont pas encore disponibles.':'Impossible de charger ce profil pour le moment.<br>Vérifiez votre connexion et réessayez.')+'</div>'+pfMenu(p);return}
@@ -4664,7 +4686,8 @@ async function openProfil(p){
   const dern=dn&&dn.length?'<div class="pf-sec"><h4>Derniers paris</h4><div class="pf-bets">'+dn.map(b=>{const st=b.status,cl=st==='won'?'w':st==='lost'?'l':st==='pending'?'p':'v';
     return '<div class="pf-bet"><b>'+esc(b.match||b.type||'Pari')+'</b><em class="'+cl+'">'+(st==='won'?'+'+nf(b.payout||0)+' '+bcur(b):st==='lost'?'Perdu':st==='pending'?'⏳ En attente':'Annulé')+'</em><small>'+[b.type&&b.type!==b.match?esc(b.type):'',b.odds?'cote '+fo(Number(b.odds)):'',b.stake?'mise '+nf(b.stake)+' 💎':'',st==='pending'&&b.stake&&b.odds?'gain possible '+nf(b.stake*b.odds)+' 💎':''].filter(Boolean).join(' · ')+'</small>'+(b.pick?'<span class="pk">Pronostic : '+esc(b.pick)+(st==='pending'&&b.ko&&+b.ko>Date.now()?' · '+new Date(+b.ko).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' '+hhmm(+b.ko):'')+'</span>':'')+'</div>'}).join('')+'</div></div>':'';
   ui.amiEtat=await etatP;if(seq!==profSeq)return;
-  B.innerHTML=profHero(r.pseudo,deco,tags)+key+(me?pfMine():'')+lvBadgesHtml(me?lvInfo(state.xp).L:(deco&&deco.l),me?state.badges:(deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+forme+serie+dern+pfMenu(r.pseudo);
+  const rpv=await repP;if(seq!==profSeq)return;
+  B.innerHTML=profHero(r.pseudo,deco,tags)+key+repCard(rpv)+(me?pfMine():'')+lvBadgesHtml(me?lvInfo(state.xp).L:(deco&&deco.l),me?state.badges:(deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+forme+serie+dern+pfMenu(r.pseudo);
 }
 window.addEventListener('popstate',()=>ovCloseTop());
 
@@ -5091,7 +5114,22 @@ document.addEventListener('submit',async e=>{
   mp.sending=false;inp.focus();
 });
 
-function boardSeg(season){const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(ui.boardMode===k?'on':'')+'">'+l+'</button>';return '<div class="seg mini">'+B('week','📅 Semaine')+(season?B('season','🗓️ Saison'):'')+B('all','⭐ Depuis le début')+'</div>'}
+function boardSeg(season){const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(ui.boardMode===k?'on':'')+'">'+l+'</button>';return '<div class="seg mini">'+(season?B('rep','🏅 Réputation'):'')+B('week','📅 Semaine')+(season?B('season','🗓️ Saison'):'')+B('all','⭐ Depuis le début')+'</div>'}
+const REP_DIV={Bronze:'#CD8A4B',Argent:'#C3CAD6',Or:'#D9A441',Platine:'#6FD3CB',Diamant:'#8DB8FF'};
+function repBadge(rp){return '<span class="rep-div" style="--dv:'+(REP_DIV[rp.division]||'#D9A441')+'">'+esc(rp.division||'')+'</span>'}
+function repRows(b){
+  if(b==null)return '<div class="empty">Chargement du classement…</div>';
+  if(b==='err'||!Array.isArray(b))return '<div class="empty">Impossible de charger le classement pour le moment.</div>';
+  if(!b.length)return '<div class="empty">Personne n\'a encore de pronostic terminé.</div>';
+  return '<div class="board">'+b.map((r,i)=>{const rp=r.rep||{},A=r.deco&&r.deco.adm,me=session&&r.pseudo.toLowerCase()===session.pseudo.toLowerCase();
+    return '<div class="brow r'+(A?'x':i+1)+(me?' me':'')+'" data-prof="'+esc(r.pseudo)+'" role="button" tabindex="0" title="Voir le profil"><span class="rk">'+(A?'🛡️':i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="who">'+pav(r.pseudo,r.deco)+'<span class="wn"><span class="nm">'+pname(r.pseudo,r.deco,me?' <small>(vous)</small>':'')+'</span><small>'+esc(rp.titre||'')+' · Niv. '+(rp.niveau||1)+' · '+repBadge(rp)+'</small></span></span><span class="val"><b class="rep-sc">'+(rp.score||0)+'<i>/100</i></b><small>'+String(rp.taux??0).replace('.',',')+' % · '+nf(rp.nb||0)+' pronos</small></span></div>'}).join('')+'</div>';
+}
+function repCard(rp){if(!rp||rp.nb==null)return '';
+  const c=rp.c||{},bar=(k,l,w)=>'<div class="rep-bar"><span>'+l+' <i>'+w+'</i></span><em><i style="width:'+(c[k]||0)+'%"></i></em><b>'+(c[k]||0)+'</b></div>';
+  return '<div class="rep-card" style="--dv:'+(REP_DIV[rp.division]||'#D9A441')+'"><div class="rep-top"><div><b class="rep-t">'+esc(rp.titre||'')+'</b><small>Niveau '+(rp.niveau||1)+' · Division '+esc(rp.division||'')+'</small></div><div class="rep-ring" style="--p:'+(rp.score||0)+'"><b>'+(rp.score||0)+'</b><small>/100</small></div></div>'+
+    '<div class="rep-k"><div><b>'+String(rp.taux??0).replace('.',',')+' %</b><small>Réussite</small></div><div><b>'+nf(rp.nb||0)+'</b><small>Pronostics</small></div><div><b>'+(rp.score||0)+'/100</b><small>Réputation</small></div></div>'+
+    '<details class="rep-det"><summary>Détail de la note</summary>'+bar('reussite','Réussite','30 %')+bar('difficulte','Difficulté','20 %')+bar('forme','Forme 30 jours','20 %')+bar('regularite','Régularité','15 %')+bar('volume','Nombre de pronos','15 %')+
+    '<p class="pf-note">Cote moyenne des pronos réussis : '+String(rp.cote_moy||'–').replace('.',',')+(rp.n30?' · 30 derniers jours : '+rp.n30+' pronos, '+String(rp.taux30??0).replace('.',',')+' % réussis':' · Aucun prono terminé ces 30 derniers jours')+'</p></details></div>'}
 const WEEK_PRIZE=[200000,100000,60000];
 function boardRows(b,mode,emptyMsg,prizes){
   if(b==null)return '<div class="empty">Chargement du classement…</div>';
@@ -5104,6 +5142,9 @@ function boardRows(b,mode,emptyMsg,prizes){
 }
 function renderBoard(){
   let mode=ui.boardMode,b=ui.boards[mode];
+  if(mode==='rep')return pageHero('ph-board','🏅','Réputation','Le vrai niveau des pronostiqueurs : pas les pièces, la qualité des pronos.')+boardSeg(true)+
+    '<div class="rep-info"><b>Comment est calculée la réputation ?</b><span>Note sur 100, mise à jour automatiquement : réussite (30 %), difficulté des pronos réussis (20 %), forme des 30 derniers jours (20 %), régularité semaine après semaine (15 %) et nombre de pronostics (15 %).</span></div>'+
+    (b==='off'?'<div class="empty">Le classement de réputation arrive bientôt.</div>':repRows(b));
   if(mode==='week'&&b==='old'){mode='all';b=ui.boards.all}
   if(mode==='season'){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);
     return pageHero('ph-board','🏆','Classement','Semaine, saison du mois ou depuis le début : à toi de grimper !')+boardSeg(true)+
@@ -5133,7 +5174,7 @@ function renderLigues(){
   if(ui.ligue){
     const lg=(Array.isArray(L)?L:[]).find(x=>x.code===ui.ligue)||{code:ui.ligue,nom:'Ma ligue',membres:0};
     return '<button class="back" data-ligue="">← Mes ligues</button><div class="phero ph-league" data-ic="🏆"><b>'+esc(lg.nom)+'</b><span>Code <b class="code">'+lg.code+'</b>'+(lg.membres?' · '+lg.membres+' membre'+(lg.membres>1?'s':''):'')+'</span><div class="pop-btns" style="margin-top:12px;justify-content:flex-start"><button class="pbtn light" data-ligue-share="'+lg.code+'" data-nom="'+esc(lg.nom)+'">📤 Inviter des amis</button></div></div>'+
-      boardSeg()+boardRows(ui.ligueBoard,ui.boardMode==='season'?'week':ui.boardMode,ui.boardMode==='week'?'Personne n\'a encore gagné de diamants cette semaine.':'')+
+      boardSeg()+boardRows(ui.ligueBoard,ui.boardMode==='season'||ui.boardMode==='rep'?'week':ui.boardMode,ui.boardMode==='week'?'Personne n\'a encore gagné de diamants cette semaine.':'')+
       '<button class="leave" data-ligue-leave="'+lg.code+'">Quitter la ligue</button>';
   }
   const list=L==null?'<div class="empty">Chargement…</div>':L==='err'?'<div class="empty">Impossible de charger vos ligues.</div>':!L.length?'<div class="empty">Vous n\'êtes dans aucune ligue. Créez-en une et invitez vos amis !</div>':
