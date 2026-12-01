@@ -25,3 +25,5 @@ td,th{border-bottom:1px solid #2a2c4d;padding:8px 6px;text-align:left;vertical-a
 th{color:var(--gold)}
 header nav{margin-left:auto}
 header nav a{font-size:16px;font-weight:700;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px}
+.lx-nav{display:flex;flex-wrap:wrap;gap:6px}.lx-nav a{display:inline-block;min-width:32px;text-align:center;padding:4px 8px;border-radius:8px;background:#26284a;text-decoration:none;font-weight:800}
+.lx dt{font-weight:800;color:#fff;margin-top:12px}.lx dd{margin:2px 0 0;color:#e4e4ee}
