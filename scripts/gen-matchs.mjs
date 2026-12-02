@@ -212,7 +212,9 @@ function bilan(all) {
   }
   h += `<h2>Comment ces pronostics sont-ils calculés ?</h2>\n<p>La méthode est volontairement simple et transparente. Les cotes du marché sont transformées en probabilités (1 ÷ cote), puis corrigées pour retirer la marge du bookmaker. Si une équipe a au moins 55 % de chances, le pronostic est sa victoire. Sinon, le match est jugé serré et le pronostic devient « favori ou match nul » (double chance). La forme récente, le classement et les face-à-face sont affichés sur chaque page de match pour aider à se faire sa propre opinion.</p>\n`;
   h += `<p>Un taux de réussite élevé ne veut pas dire qu'on gagnerait de l'argent : les favoris rapportent peu. C'est justement pour cela que PronoClub se joue <b>uniquement avec des pièces gratuites</b>, sans argent réel. Pour comprendre pourquoi, lisez notre guide <a href="/guide-jeu-responsable.html">paris sportifs : les vrais risques</a>.</p>\n<p><a class="btn" href="/">⚽ Faire mes propres pronos gratuitement</a></p>\n`;
-  return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + foot);
+  // Publicités Adsterra (lignes <!--AT-->)
+  h = h.replace('</head>', `<style>.at-slot{display:block;text-align:center;margin:10px auto;max-width:100%;overflow:hidden}.at-slot.at-on::before{content:"Publicité";display:block;font-size:10px;letter-spacing:.5px;color:#8a92a0;margin-bottom:3px}</style><!--AT-->\n</head>`).replace('<main>\n', `<main>\n<div class="at-slot" data-at="b"></div><!--AT-->\n`);
+  return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + `<div class="at-slot" data-at="n"></div><!--AT-->\n` + foot.replace('</body>', `<script src="/at.js?v=1" defer></script><!--AT-->\n</body>`));
 }
 
 /* ---------- sitemap ---------- */
