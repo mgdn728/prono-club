@@ -1,5 +1,5 @@
 // PronoClub — service worker : l'appli s'ouvre même sans réseau (dernière version connue)
-const CACHE = 'pronoclub-v113';
+const CACHE = 'pronoclub-v114';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=8','./ai.js?v=3','./club-match.js?v=16','./ui.css?v=2','./ui.js?v=2','./match.js?v=1'];
 
 self.addEventListener('install', e => {

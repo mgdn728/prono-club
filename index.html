@@ -2681,7 +2681,7 @@ async function startSession(res){
   lsSet(LS_SESSION,JSON.stringify(session));
   state=res.etat?Object.assign(fresh(),res.etat):fresh();
   synced=true;
-  closeAuth();tick(true);loadFixtures();setTimeout(notifResync,3000);
+  closeAuth();tick(true);loadFixtures();setTimeout(notifResync,3000);setTimeout(notifAsk,6000);
   toast('👋 Bienvenue '+session.pseudo+' !');
   afterLogin();
 }
@@ -3585,6 +3585,15 @@ async function notifResync(){
   }catch(e){}
 }
 setTimeout(()=>{if(session)notifResync()},5000);
+function notifAsk(){
+  // Une seule fois par joueur et par téléphone : proposer d'activer les notifications
+  try{
+    if(!session||!notifSupport()||Notification.permission!=='default')return;
+    const k='pc_nask1_'+session.pseudo.toLowerCase();if(lsGet(k))return;lsSet(k,'1');
+    popup('<div class="pop-ic big">🔔</div><h3>Active les notifications</h3><p>Sois prévenu quand <b>tes paris sont gagnés</b>, quand le <b>défi du jour</b> est disponible et quand ton équipe joue, même appli fermée.</p><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Plus tard</button><button class="pbtn" id="notifAskBtn">🔔 Activer</button></div>');
+  }catch(e){}
+}
+setTimeout(notifAsk,7000);
 async function notifSave(){
   const N=ui.notif;if(!N||!N.sub)return;
   lsSet('pc_nprefs',JSON.stringify(N.prefs));
@@ -5450,6 +5459,7 @@ document.addEventListener('click',e=>{
   if(d.notifs){openNotifs();return}
   if(t.id==='notifOnBtn'){notifActiver();return}
   if(t.id==='notifOff'){notifDesactiver();return}
+  if(t.id==='notifAskBtn'){const def={};NPREFS.forEach(x=>def[x[0]]=true);ui.notif={prefs:def};notifActiver();return}
   if(t.id==='notifTest'){t.disabled=true;rpc('notif_test',{p_token:session.token}).then(r=>{
     if(r&&r.ok)toast('📨 Test envoyé par le serveur : il arrive en moins d\'une minute. Tu peux fermer l\'appli pour vérifier.',6000);
     else if(r&&r.raison==='trop_vite')toast('Attends 30 secondes avant un nouveau test');
