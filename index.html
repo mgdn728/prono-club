@@ -2048,7 +2048,7 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .card .cf{background:linear-gradient(160deg,#fff,#f1f1f4)!important;color:#15171c!important}.card.red .cf{color:#d0102b!important}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="ui.css?v=1">
+<link rel="stylesheet" href="ui.css?v=2">
 <style>.at-slot{display:block;text-align:center;margin:10px auto;max-width:100%;overflow:hidden}.at-slot.at-on::before{content:"Publicité";display:block;font-size:10px;letter-spacing:.5px;color:#8a92a0;margin-bottom:3px}</style><!--AT-->
 </head>
 <body>
@@ -2392,7 +2392,7 @@ function build(day,arr){
   FIX[day]=arr.map(r=>{
     const sp=SPORTS[r.sp]?r.sp:'foot';
     const prev=old.find(m=>m.id===day+'_'+r.id);
-    const m={id:day+'_'+r.id,day,sp,comp:frc(r.c)||SPORTS[sp].name,flag:r.f||SPORTS[sp].ic,home:frn(r.h),away:frn(r.a),rh:r.h,ra:r.a,ko:new Date(r.t).getTime(),o:r.o,bo:r.bo||3,tl:r.tl,bt:Array.isArray(r.bt)?r.bt:null,stx:r.stx||null,s:Array.isArray(r.s)?r.s:null,x:r.x||null,_o:{}};
+    const m={id:day+'_'+r.id,day,sp,comp:frc(r.c)||SPORTS[sp].name,flag:r.f||SPORTS[sp].ic,home:frn(r.h),away:frn(r.a),rh:r.h,ra:r.a,ko:new Date(r.t).getTime(),o:r.o,bo:r.bo||3,tl:r.tl,bt:Array.isArray(r.bt)?r.bt:null,stx:r.stx||null,e:r.e||null,lp:r.lp||null,s:Array.isArray(r.s)?r.s:null,x:r.x||null,_o:{}};
     if(m.bt&&m.s&&!Array.isArray(m.s[2]))m.s=null; // buteurs pas encore connus : le match n'est pas réglé
     const same=prev&&prev.o.join()===r.o.join()&&prev.tl===r.tl&&prev.bo===m.bo;
     if(same){m.dist=prev.dist;m.hl=prev.hl}
@@ -3743,7 +3743,7 @@ function matchCard(m){
     '<div class="mc-h"><span class="mc-w">'+whenHtml(m)+'</span><span class="mc-c">'+m.flag+' '+esc(m.comp)+'</span>'+(myBets?'<span class="mc-b">Pari en cours</span>':'')+(st!=='annule'&&ui.open!==m.id?mcBtn(m,false):'')+'</div>'+
     '<button class="mc-t" data-open="'+m.id+'"><span>'+avatar(m.home)+'<i>'+esc(m.home)+(isFav(m.home)?' <em class="fv">❤️</em>':'')+'</i>'+sc(0)+'</span><span>'+avatar(m.away)+'<i>'+esc(m.away)+(isFav(m.away)?' <em class="fv">❤️</em>':'')+'</i>'+sc(1)+'</span></button>'+
     '<div class="mc-o'+(three?'':' two')+'">'+quick+'</div>'+(st==='avenir'?tendBar(m):'')+
-    '<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris ▼')+'</button>';
+    '<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+'<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris ▼')+'</button></div>';
   if(ui.open===m.id){
     html+='<div class="fav-row"><span>Suivre</span>'+[m.home,m.away].map(n=>'<button class="fav'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'❤️':'🤍')+' '+esc(n)+'</button>').join('')+'</div>';
     html+=statsHtml(m);html+='<button class="ai-btn" data-ai="'+m.id+'">🤖 Demander à l\'assistant IA <small>stats · score exact · buteur · BTTS…</small></button>';if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
@@ -4430,13 +4430,13 @@ function liveCard(m){
   const pend=state.bets.filter(b=>b.status==='pending'&&b.sels.some(x=>x.matchId===m.id)).length;
   let h='<article class="mc lvm'+(ui.open===m.id?' open':'')+'" style="--sc:'+SPORTS[m.sp].col+'"><div class="mc-h"><span class="mc-w">'+st+'</span><span class="mc-c">'+SPORTS[m.sp].ic+' '+esc(m.comp)+'</span>'+(pend?'<span class="mc-b">Pari en cours</span>':'')+(r.st!=='post'?mcBtn(m,true):'')+'</div>'+
     '<button class="mc-t" data-open="'+m.id+'"><span>'+avatar(m.home)+liveSrv(m,0)+'<i>'+esc(m.home)+'</i>'+(r.st==='pre'?'':liveScore(m,0))+'</span><span>'+avatar(m.away)+liveSrv(m,1)+'<i>'+esc(m.away)+'</i>'+(r.st==='pre'?'':liveScore(m,1))+'</span></button>';
-  if(r.st==='post')return h+'</article>';
-  if(!first)return h+'<p class="lv-note">Score en direct uniquement (pas de paris sur ce sport)</p></article>';
+  if(r.st==='post')return h+'<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+'</div></article>';
+  if(!first)return h+'<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+'</div><p class="lv-note">Score en direct uniquement (pas de paris sur ce sport)</p></article>';
   const three=first.key==='1x2',ops=first.opts(m);
   h+='<div class="mc-o'+(three?'':' two')+'">'+ops.map(o=>liveBtn(m,first.key,o,three?o.id:(o.id==='1'?'1':'2'))).join('')+'</div>';
   if(susp)h+='<div class="lv-susp">⏸ Paris suspendus quelques secondes (action en cours)</div>';
   const nb=mks.slice(1).reduce((n,k)=>n+k.opts(m).filter(o=>oddsOf(m,k.key,o.id)!=null).length,0);
-  if(open&&nb)h+='<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris en direct ▼')+'</button>';
+  h+='<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+(open&&nb?'<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris en direct ▼')+'</button>':'')+'</div>';
   if(open&&ui.open===m.id)h+='<div class="markets">'+mks.slice(1).map(k=>{const btns=k.opts(m).map(o=>liveBtn(m,k.key,o)).join('');return btns?'<div class="mk"><h4>'+esc(mkTitle(k,m))+'</h4><div class="opts'+(k.key==='cs'?' cs':'')+'">'+btns+'</div></div>':''}).join('')+'</div>';
   return h+'</article>';
 }
@@ -5520,6 +5520,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=8"></script><script src="ai.js?v=3"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="club-match.js?v=16"></script><script src="ui.js?v=1"></script>
+<script src="club.js?v=8"></script><script src="ai.js?v=3"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="club-match.js?v=16"></script><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>
