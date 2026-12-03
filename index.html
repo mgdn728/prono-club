@@ -2699,6 +2699,7 @@ try{session=JSON.parse(lsGet(LS_SESSION)||'null')}catch(e){}
   if(q.has('classement')){ui.tab='chat';ui.social='board'}
   if(q.has('experts')){ui.tab='chat';ui.social='experts'}
   if(q.has('live'))ui.tab='live';
+  if(q.has('notif'))setTimeout(()=>{try{sessionStorage.setItem('pc_land','1');landingClose()}catch(e){}if(session)openNotifs()},1500);
   if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}})();
 if(session){try{const s=lsGet('pronoclub_state_'+session.pseudo.toLowerCase());if(s)state=Object.assign(fresh(),JSON.parse(s))}catch(e){}}
 
@@ -3661,12 +3662,12 @@ function notifHelp(titre){
   // Explique comment autoriser les notifications depuis les réglages, selon l'appareil
   const app=isStandalone(),and=/android/i.test(navigator.userAgent);
   const steps=isIOS?'1. Ouvre les <b>Réglages</b> de l\'iPhone.<br>2. Touche <b>Notifications</b>, puis <b>PronoClub</b>.<br>3. Active <b>Autoriser les notifications</b>.<br>4. Reviens dans l\'appli et touche à nouveau « Activer ».'
-    :and&&app?'1. Garde le doigt appuyé sur l\'icône <b>PronoClub</b> de ton écran d\'accueil.<br>2. Touche <b>ⓘ Infos sur l\'appli</b>.<br>3. Touche <b>Notifications</b> et active-les.<br>4. Reviens dans l\'appli et touche à nouveau « Activer ».'
+    :and&&app?'Sur certains téléphones, la demande ne peut pas s\'afficher dans l\'appli. Le plus simple : <b>active-les une fois depuis Chrome</b>, ça marchera ensuite aussi dans l\'appli.<br><br>1. Touche le bouton ci-dessous : PronoClub s\'ouvre dans Chrome.<br>2. Touche <b>« Activer »</b>, puis <b>Autoriser</b> (ou la petite cloche 🔔 en haut, à côté de l\'adresse).<br>3. Reviens dans l\'appli : c\'est activé.'
     :and?'1. Touche le <b>cadenas</b> (ou les réglages) à gauche de l\'adresse du site.<br>2. Touche <b>Autorisations</b> puis <b>Notifications</b> → <b>Autoriser</b>.<br>3. Recharge la page et touche à nouveau « Activer ».'
     :'1. Clique sur le <b>cadenas</b> (ou la cloche barrée 🔔) à gauche de l\'adresse du site.<br>2. Mets <b>Notifications</b> sur <b>Autoriser</b>.<br>3. Recharge la page et clique à nouveau sur « Activer ».';
   popQ.length=0;$('#popModal').classList.remove('open');
   const diag='Code : '+(typeof Notification!=='undefined'?Notification.permission:'?')+' · '+(app?'appli':'navigateur')+' · '+(isIOS?'iOS':and?'Android':'autre');
-  popup('<div class="pop-ic big">🔔</div><h3>'+(titre||'Autorise les notifications')+'</h3><p style="text-align:left">'+steps+'</p><div class="pop-btns"><button class="pbtn" data-popclose="1">OK</button></div><p style="font-size:10.5px;opacity:.55;margin-top:10px">'+diag+'</p>');
+  popup('<div class="pop-ic big">🔔</div><h3>'+(titre||'Autorise les notifications')+'</h3><p style="text-align:left">'+steps+'</p><div class="pop-btns">'+(and&&app?'<button class="pbtn ghost2" data-popclose="1">Plus tard</button><a class="pbtn" href="intent://prono-club.fr/?notif#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fprono-club.fr%2F%3Fnotif;end">🌐 Ouvrir dans Chrome</a>':'<button class="pbtn" data-popclose="1">OK</button>')+'</div><p style="font-size:10.5px;opacity:.55;margin-top:10px">'+diag+'</p>');
 }
 async function notifActiver(){
   const btn=$('#notifOnBtn')||$('#notifAskBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Activation…'}
