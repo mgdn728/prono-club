@@ -3598,6 +3598,11 @@ async function openNotifs(){
   try{const reg=await swReg();sub=await tmo(reg.pushManager.getSubscription(),5000)}catch(e){}
   try{st=await tmo(rpc('notif_etat',{p_token:session.token,p_endpoint:sub?sub.endpoint:''}),10000)}
   catch(e){ui.notif={off:true};renderNotifPop();return}
+  // déjà autorisé sur le téléphone mais pas (ou plus) abonné : on l'abonne tout seul, sans rien redemander
+  if(Notification.permission==='granted'&&!(sub&&st&&st.abonne)&&lsGet('pc_notif_off')!==session.pseudo){
+    await notifResync(true);
+    try{const reg=await swReg();sub=await tmo(reg.pushManager.getSubscription(),5000);st=await tmo(rpc('notif_etat',{p_token:session.token,p_endpoint:sub?sub.endpoint:''}),10000)}catch(e){}
+  }
   const def={};NPREFS.forEach(x=>def[x[0]]=true);if(st&&st.proprio)NPROPRIO.forEach(x=>def[x[0]]=true);
   const on=!!(sub&&st&&st.abonne&&Notification.permission==='granted');
   if(on)lsSet('pc_notif',session.pseudo);else if(lsGet('pc_notif')===session.pseudo)lsSet('pc_notif',null);
@@ -3619,12 +3624,12 @@ function renderNotifPop(){
   if(M.classList.contains('open')&&$('#popBox').querySelector('.nbox')){$('#popBox .nbox').innerHTML=h;return}
   popQ.length=0;M.classList.remove('open');popup('<div class="nbox">'+h+'</div>');
 }
-async function notifResync(){
+async function notifResync(force){
   // Réenregistre en silence ce téléphone sur le serveur s'il a la permission mais n'y est plus abonné
   try{
     if(!session||!notifSupport()||Notification.permission!=='granted')return;
-    const reg=await swReg();let sub=await reg.pushManager.getSubscription();
-    if(!sub&&lsGet('pc_notif')!==session.pseudo)return;
+    const reg=await swReg();let sub=await tmo(reg.pushManager.getSubscription(),5000);
+    if(lsGet('pc_notif_off')===session.pseudo)return; // le joueur a coupé les notifications dans l'appli
     const key=await rpc('notif_cle',{});if(!key)return;
     const k=b64u(key);
     if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey);if(a.length!==k.length||a.some((x,i)=>x!==k[i])){await sub.unsubscribe();sub=null}}
@@ -3677,7 +3682,7 @@ async function notifActiver(){
     ui.notif.sub=sub;
     lsSet('pc_nprefs',JSON.stringify(ui.notif.prefs));
     const r=await tmo(rpc('notif_abonner',{p_token:session.token,p_sub:sub.toJSON(),p_prefs:ui.notif.prefs}),15000);
-    ui.notif.on=true;lsSet('pc_notif',session.pseudo);
+    ui.notif.on=true;lsSet('pc_notif',session.pseudo);lsSet('pc_notif_off',null);
     if(r&&r.proprio&&!ui.notif.proprio){ui.notif.proprio=true;NPROPRIO.forEach(x=>ui.notif.prefs[x[0]]=true);notifSave()}
     renderNotifPop();renderView();
     reg.showNotification('🔔 Notifications activées',{body:'Vous serez prévenu des résultats de vos paris et des défis du jour.',icon:'icons/icon-192.png',badge:'icons/favicon.png'});
@@ -3691,7 +3696,7 @@ async function notifActiver(){
 async function notifDesactiver(){
   const N=ui.notif;
   try{if(N.sub){await rpc('notif_desabonner',{p_token:session.token,p_endpoint:N.sub.endpoint});await N.sub.unsubscribe()}}catch(e){}
-  ui.notif.on=false;ui.notif.sub=null;lsSet('pc_notif',null);renderNotifPop();renderView();toast('🔕 Notifications désactivées');
+  ui.notif.on=false;ui.notif.sub=null;lsSet('pc_notif',null);lsSet('pc_notif_off',session.pseudo);renderNotifPop();renderView();toast('🔕 Notifications désactivées');
 }
 async function notifUnlinkOnLogout(tok){
   try{if(!notifSupport()||!tok)return;const reg=await swReg();const sub=await reg.pushManager.getSubscription();
