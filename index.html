@@ -3648,13 +3648,23 @@ async function notifSave(){
   lsSet('pc_nprefs',JSON.stringify(N.prefs));
   try{await rpc('notif_abonner',{p_token:session.token,p_sub:N.sub.toJSON(),p_prefs:N.prefs})}catch(e){toast('Réglage non enregistré, réessayez')}
 }
+function notifHelp(titre){
+  // Explique comment autoriser les notifications depuis les réglages, selon l'appareil
+  const app=isStandalone(),and=/android/i.test(navigator.userAgent);
+  const steps=isIOS?'1. Ouvre les <b>Réglages</b> de l\'iPhone.<br>2. Touche <b>Notifications</b>, puis <b>PronoClub</b>.<br>3. Active <b>Autoriser les notifications</b>.<br>4. Reviens dans l\'appli et touche à nouveau « Activer ».'
+    :and&&app?'1. Garde le doigt appuyé sur l\'icône <b>PronoClub</b> de ton écran d\'accueil.<br>2. Touche <b>ⓘ Infos sur l\'appli</b>.<br>3. Touche <b>Notifications</b> et active-les.<br>4. Reviens dans l\'appli et touche à nouveau « Activer ».'
+    :and?'1. Touche le <b>cadenas</b> (ou les réglages) à gauche de l\'adresse du site.<br>2. Touche <b>Autorisations</b> puis <b>Notifications</b> → <b>Autoriser</b>.<br>3. Recharge la page et touche à nouveau « Activer ».'
+    :'1. Clique sur le <b>cadenas</b> (ou la cloche barrée 🔔) à gauche de l\'adresse du site.<br>2. Mets <b>Notifications</b> sur <b>Autoriser</b>.<br>3. Recharge la page et clique à nouveau sur « Activer ».';
+  popQ.length=0;$('#popModal').classList.remove('open');
+  popup('<div class="pop-ic big">🔔</div><h3>'+(titre||'Autorise les notifications')+'</h3><p style="text-align:left">'+steps+'</p><div class="pop-btns"><button class="pbtn" data-popclose="1">OK</button></div>');
+}
 async function notifActiver(){
   const btn=$('#notifOnBtn')||$('#notifAskBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Activation…'}
   try{
     // Chrome peut afficher la demande en tout petit (icône de cloche dans la barre d'adresse) : on aide le joueur
-    const hint=setTimeout(()=>toast('👆 Autorise les notifications : regarde en haut de l\'écran ou touche la petite cloche 🔔 dans la barre d\'adresse'),5000);
-    let perm;try{perm=await tmo(Notification.requestPermission(),60000,'perm')}finally{clearTimeout(hint)}
-    if(perm!=='granted'){toast('🔕 Notifications refusées');renderNotifPop();return}
+    const hint=setTimeout(()=>toast(isStandalone()?'👆 Une fenêtre du téléphone doit s\'ouvrir : touche « Autoriser »':'👆 Autorise les notifications : regarde en haut de l\'écran ou touche la petite cloche 🔔 dans la barre d\'adresse'),5000);
+    let perm;try{perm=await tmo(Notification.requestPermission(),25000,'perm')}finally{clearTimeout(hint)}
+    if(perm!=='granted'){if(btn){btn.disabled=false;btn.textContent='🔔 Activer'}notifHelp(perm==='denied'?'Les notifications sont bloquées':'Autorise les notifications');return}
     const key=await tmo(rpc('notif_cle',{}),10000);
     if(!key){toast('Le serveur de notifications n\'est pas encore prêt. Réessayez dans 2 minutes.');renderNotifPop();return}
     const reg=await swReg();
@@ -3670,8 +3680,9 @@ async function notifActiver(){
   }catch(e){const m=String(e&&e.message||'');
     if(m==='push'){popQ.length=0;$('#popModal').classList.remove('open')}
     if(m==='push')popup('<div class="pop-ic big">📡</div><h3>Le navigateur ne répond pas</h3><p>Le service de notifications de ce navigateur ne répond pas. Essaie avec <b>Google Chrome</b> (ou Safari sur iPhone, avec l\'appli installée). Sur Brave ou Opera, active d\'abord les « services Google pour la messagerie push » dans les réglages.</p><div class="pop-btns"><button class="pbtn" data-popclose="1">OK</button></div>');
+    else if(m==='perm')notifHelp('La demande ne s\'est pas affichée');
     else toast(m==='sw'?'L\'appli n\'est pas encore prête, recharge la page et réessaie':'Activation impossible, réessaie dans un instant');
-    if(ui.notif)ui.notif.loading=false;if(m!=='push')renderNotifPop()}
+    if(ui.notif)ui.notif.loading=false;if(m!=='push'&&m!=='perm')renderNotifPop()}
 }
 async function notifDesactiver(){
   const N=ui.notif;
