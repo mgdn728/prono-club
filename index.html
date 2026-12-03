@@ -2046,6 +2046,52 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .rep-bar b{text-align:right;color:#F5F5F5}
 .card .cb{background:repeating-linear-gradient(45deg,#b3122e 0 6px,#8d0d24 6px 12px)!important;color:#fff!important}
 .card .cf{background:linear-gradient(160deg,#fff,#f1f1f4)!important;color:#15171c!important}.card.red .cf{color:#d0102b!important}
+
+/* Experts, concours, succès, stats, fiche équipe */
+.xp-hero{background:linear-gradient(120deg,rgba(217,164,65,.2),rgba(217,164,65,.03));border:1px solid rgba(217,164,65,.4);border-radius:16px;padding:12px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:3px}
+.xp-hero b{font-size:16px;color:#D9A441}.xp-hero span{font-size:12.5px;color:#aab2c0}
+.xp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.xp-card.on{border-color:rgba(217,164,65,.55)}
+.xp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xp-who{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}.xp-who>span{display:flex;flex-direction:column;min-width:0}
+.xp-who small{font-size:11px;color:#9aa3b2}
+.xp-sc{text-align:right;flex:none}.xp-sc b{color:#D9A441;font-size:18px}.xp-sc b i{font-style:normal;font-size:11px;color:#9aa3b2}.xp-sc small{display:block;font-size:11px;color:#9aa3b2}
+.xp-follow{margin-top:10px;width:100%;border:1px solid #D9A441;background:transparent;color:#D9A441;border-radius:12px;padding:8px;font-weight:800;cursor:pointer}
+.xp-follow.on,.pf-follow.on{background:#D9A441!important;color:#080A0F!important}
+.xp-bets{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.xp-bets::-webkit-scrollbar{display:none}
+.xp-bet{flex:0 0 250px;background:rgba(255,255,255,.04);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.xp-bh{display:flex;justify-content:space-between;font-size:12px;color:#9aa3b2}.xp-bh b{color:#D9A441;font-size:14px}
+.xp-sel{display:flex;justify-content:space-between;gap:8px;font-size:13px}.xp-sel span{display:flex;flex-direction:column;min-width:0}.xp-sel small{font-size:11px;color:#9aa3b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xp-sel em{font-style:normal;font-weight:800}
+.xp-copy{margin-top:auto;border:0;background:#D9A441;color:#080A0F;border-radius:10px;padding:8px;font-weight:800;cursor:pointer}
+.xp-none{font-size:12.5px;color:#9aa3b2;margin:10px 0 0}
+.cc-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid rgba(217,164,65,.55);border-radius:18px;padding:14px;background:radial-gradient(120% 120% at 100% 0%,rgba(217,164,65,.25),transparent 60%),var(--card);color:#F5F5F5;cursor:pointer}
+.cc-t{font-size:11.5px;font-weight:800;color:#D9A441;letter-spacing:.3px}.cc-card>b{font-size:17px;line-height:1.2}
+.cc-pot{font-weight:900;color:#F5F5F5;background:rgba(217,164,65,.18);border-radius:8px;padding:2px 8px;font-size:13px}.cc-card small{font-size:12px;color:#aab2c0}
+.cc-sub{font-size:13px;color:#aab2c0}
+.cc-pick{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:14px 0}.cc-pick>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.cc-pick small{font-size:12px;font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-pick>i{font-style:normal;font-size:28px;padding-bottom:10px}
+.cc-n{display:flex;align-items:center;gap:8px}.cc-n b{font-size:34px;min-width:34px;text-align:center}.cc-n button{width:38px;height:38px;border-radius:50%;border:1px solid #D9A441;background:transparent;color:#D9A441;font-size:22px;font-weight:900;cursor:pointer}
+.cc-note{font-size:11.5px;color:#9aa3b2}
+.cc-res{display:flex;flex-direction:column;align-items:center;margin:10px 0}.cc-res span{font-size:12px;color:#9aa3b2}.cc-res b{font-size:30px;color:#D9A441}
+.cc-win{font-weight:800}
+.cc-top{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.cc-top small{width:100%;font-size:11.5px;color:#9aa3b2}.cc-top span{background:rgba(255,255,255,.06);border-radius:8px;padding:3px 8px;font-weight:800}.cc-top i{font-style:normal;color:#9aa3b2;font-weight:600}
+.sc-list{display:flex;flex-direction:column;gap:6px;text-align:left;max-height:50vh;overflow:auto}
+.sc-b{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);opacity:.55}.sc-b.on{opacity:1;background:rgba(217,164,65,.1)}
+.sc-b i{font-style:normal;font-size:22px}.sc-b span{display:flex;flex-direction:column}.sc-b small{font-size:11.5px;color:#9aa3b2}
+.pf-plus{display:flex;gap:8px;align-items:center;margin:12px 14px 0}.pf-plus button{flex:1;border:1px solid #D9A441;background:transparent;color:#D9A441;border-radius:12px;padding:10px;font-weight:800;cursor:pointer}.pf-plus span{font-size:12px;color:#9aa3b2;flex:none}
+.st-box,.tm-box{text-align:left}.st-box h3,.tm-box h3,.st-box>p.cc-sub,.tm-box>p.cc-sub,.st-box .pop-ic,.tm-box .pop-ic{text-align:center}
+.st-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.st-k div{background:rgba(255,255,255,.04);border-radius:12px;padding:8px;text-align:center}.st-k b{display:block;font-size:18px}.st-k small{font-size:11px;color:#9aa3b2}
+.st-box .w,.st-k .w{color:#2BD67B}.st-box .l,.st-k .l{color:#FF5A5F}
+.st-sec{margin-top:12px}.st-sec h4{margin:0 0 6px;font-size:13px;color:#D9A441}.st-sec p{margin:4px 0;font-size:13px}
+.st-svg{width:100%;height:110px;display:block;background:rgba(255,255,255,.03);border-radius:10px}.st-leg{font-size:11px;color:#9aa3b2}
+.st-head,.st-row{display:grid;grid-template-columns:1fr 44px 70px 84px;gap:6px;align-items:center;font-size:12.5px;padding:5px 0}
+.st-head{font-size:10.5px;color:#9aa3b2;margin-top:12px;border-bottom:1px solid rgba(255,255,255,.08)}.st-head *{font-style:normal;font-weight:700;text-align:right}
+.st-row{border-bottom:1px solid rgba(255,255,255,.05)}.st-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st-row em,.st-row b,.st-row i{font-style:normal;text-align:right}.st-row b,.st-row i{font-weight:800}
+.tm-btns{display:flex;gap:8px;margin:6px 12px 4px}.tm-btns button{flex:1;min-width:0;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#F5F5F5;border-radius:12px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-form{display:flex;gap:6px}.tm-form i,.tm-row>i{font-style:normal;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;background:rgba(255,255,255,.08)}
+.tm-V{background:#1f7a4a!important;color:#fff}.tm-D{background:#9b2c30!important;color:#fff}.tm-N{background:#5b6170!important;color:#fff}
+.tm-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;font:inherit}
+.tm-row span{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px;font-weight:700}.tm-row small{font-size:11px;color:#9aa3b2;font-weight:500}.tm-row b{flex:none}
+.tm-nx{cursor:pointer}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="ui.css?v=2">
@@ -2651,6 +2697,8 @@ try{session=JSON.parse(lsGet(LS_SESSION)||'null')}catch(e){}
   if(q.has('fil')){ui.tab='chat';ui.social='fil'}
   if(q.has('jeux'))ui.tab='bj';
   if(q.has('classement')){ui.tab='chat';ui.social='board'}
+  if(q.has('experts')){ui.tab='chat';ui.social='experts'}
+  if(q.has('live'))ui.tab='live';
   if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}})();
 if(session){try{const s=lsGet('pronoclub_state_'+session.pseudo.toLowerCase());if(s)state=Object.assign(fresh(),JSON.parse(s))}catch(e){}}
 
@@ -3526,7 +3574,7 @@ function shareLigue(code,nom){
 }
 
 /* ---------- Notifications ---------- */
-const NPREFS=[['surv','🧟','Le Survivant','Rappel pour choisir ton équipe, résultats, gains'],['paris','🏁','Résultats de mes paris','Quand tous les matchs d\'un pari sont terminés'],['retour','🎁','Cadeaux de retour','Des pièces offertes si tu n\'es pas venu depuis 24 h ou plus'],['defi','🎯','Défi du jour','Le nouveau défi, vers 11 h'],['serie','🔥','Série en danger','Le soir, si vous n\'êtes pas encore venu'],['social','👥','Amis et ligues','Parrainage réussi, ligues, @mentions dans le chat'],['equipes','❤️','Mes équipes','1 h avant leurs matchs, et le résultat à la fin']];
+const NPREFS=[['surv','🧟','Le Survivant','Rappel pour choisir ton équipe, résultats, gains'],['paris','🏁','Résultats de mes paris','Quand tous les matchs d\'un pari sont terminés'],['retour','🎁','Cadeaux de retour','Des pièces offertes si tu n\'es pas venu depuis 24 h ou plus'],['defi','🎯','Défi du jour','Le nouveau défi, vers 11 h'],['serie','🔥','Série en danger','Le soir, si vous n\'êtes pas encore venu'],['social','👥','Amis et ligues','Parrainage réussi, ligues, @mentions dans le chat'],['equipes','❤️','Mes équipes','1 h avant leurs matchs, et le résultat à la fin'],['debut','⏰','Mes matchs commencent','15 min avant le début des matchs de tes paris']];
 const NPROPRIO=[['proprio_comptes','👤','Nouveaux joueurs','Chaque nouveau compte créé'],['proprio_chat','💬','Messages du chat','Tous les messages, pour surveiller le salon']];
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 function notifSupport(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
@@ -3776,7 +3824,7 @@ function matchCard(m){
     '<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+'<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris ▼')+'</button></div>';
   if(ui.open===m.id){
     html+='<div class="fav-row"><span>Suivre</span>'+[m.home,m.away].map(n=>'<button class="fav'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'❤️':'🤍')+' '+esc(n)+'</button>').join('')+'</div>';
-    html+=statsHtml(m);html+='<button class="ai-btn" data-ai="'+m.id+'">🤖 Demander à l\'assistant IA <small>stats · score exact · buteur · BTTS…</small></button>';if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
+    html+=statsHtml(m);html+=(window.plusTeamBtns?plusTeamBtns(m):'');html+='<button class="ai-btn" data-ai="'+m.id+'">🤖 Demander à l\'assistant IA <small>stats · score exact · buteur · BTTS…</small></button>';if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
     if(st==='avenir')html+='<p class="mm-tip">🧩 Ajoute plusieurs paris de ce match au coupon, puis choisis <b>Combiné</b> : tu obtiens un <b>combiné même match</b>.</p>';
     if(st==='avenir'&&session)html+='<button class="du-btn" data-duel="'+m.id+'">⚔️ Défier un ami sur ce match</button>';
     html+='<div class="markets">'+mks.slice(1).map(k=>{const btns=k.opts(m).map(o=>oddBtn(m,k.key,o,closed,res)).join('');return btns?'<div class="mk"><h4>'+esc(mkTitle(k,m))+'</h4><div class="opts'+(k.cs?' cs':'')+'">'+btns+'</div></div>':''}).join('')+'</div>';
@@ -3839,7 +3887,7 @@ function renderMatches(){
   const favs=Array.isArray(state.favs)&&state.favs.length?vis.filter(m=>(isFav(m.home)||isFav(m.away))&&status(m)!=='annule'&&!(m.s&&Date.now()>m.ko+3*3600e3)).sort((a,b)=>a.ko-b.ko).slice(0,6):[];
   const favH=favs.length?'<h3 class="day fav-h">❤️ Mes équipes</h3>'+favs.map(matchCard).join(''):'';
   setTimeout(grPotAnim,30);
-  return '<div class="hsw"><button class="hs-a l" data-hs="-1" aria-label="Précédent">‹</button><button class="hs-a r" data-hs="1" aria-label="Suivant">›</button><div class="hs">'+installBanner()+guestBanner()+dailyRow()+boostCard()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+comboCard()+defiCard()+invBanner()+dashHtml()+'</div></div>'+favH+tabs+
+  return '<div class="hsw"><button class="hs-a l" data-hs="-1" aria-label="Précédent">‹</button><button class="hs-a r" data-hs="1" aria-label="Suivant">›</button><div class="hs">'+installBanner()+guestBanner()+(window.plusConcoursCard?plusConcoursCard():'')+dailyRow()+boostCard()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+comboCard()+defiCard()+invBanner()+dashHtml()+'</div></div>'+favH+tabs+
    (ui.comp==='all'&&ui.sport==='foot'?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
@@ -4628,11 +4676,12 @@ function renderChatList(){
 }
 function renderSocial(){
   const b=(k,l)=>'<button data-social="'+k+'" class="'+(ui.social===k?'on':'')+'">'+l+'</button>';
-  const nA=amiCount();const seg='<div class="seg social">'+b('chat','💬 Chat')+b('fil','📣 Fil')+b('board','🏆 Classement')+b('amis','🤝 Amis<span class="sb" id="amiBadge"'+(nA?'':' style="display:none"')+'>'+(nA>9?'9+':nA)+'</span>')+b('ligues','👥 Ligues')+'</div>';
+  const nA=amiCount();const seg='<div class="seg social">'+b('chat','💬 Chat')+b('fil','📣 Fil')+b('experts','⭐ Experts')+b('board','🏆 Classement')+b('amis','🤝 Amis<span class="sb" id="amiBadge"'+(nA?'':' style="display:none"')+'>'+(nA>9?'9+':nA)+'</span>')+b('ligues','👥 Ligues')+'</div>';
   const follow='<div class="follow"><b>📲 Suis-nous</b>'+
     '<a class="ig" href="https://www.instagram.com/pronoclub_" target="_blank" rel="noopener">📸 Instagram</a>'+
     '<a class="tt" href="https://www.tiktok.com/@pronoclub_" target="_blank" rel="noopener">🎵 TikTok</a></div>';
   if(ui.social==='fil')return seg+renderFil();
+  if(ui.social==='experts')return seg+(window.plusExperts?plusExperts():'');
   if(ui.social==='board')return seg+follow+renderBoard();
   if(ui.social==='ligues')return seg+follow+renderLigues();
   if(ui.social==='amis')return seg+follow+renderAmis();
@@ -4733,7 +4782,7 @@ async function openProfil(p){
     return '<div class="pf-bet"><b>'+esc(b.match||b.type||'Pari')+'</b><em class="'+cl+'">'+(st==='won'?'+'+nf(b.payout||0)+' '+bcur(b):st==='lost'?'Perdu':st==='pending'?'⏳ En attente':'Annulé')+'</em><small>'+[b.type&&b.type!==b.match?esc(b.type):'',b.odds?'cote '+fo(Number(b.odds)):'',b.stake?'mise '+nf(b.stake)+' 💎':'',st==='pending'&&b.stake&&b.odds?'gain possible '+nf(b.stake*b.odds)+' 💎':''].filter(Boolean).join(' · ')+'</small>'+(b.pick?'<span class="pk">Pronostic : '+esc(b.pick)+(st==='pending'&&b.ko&&+b.ko>Date.now()?' · '+new Date(+b.ko).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' '+hhmm(+b.ko):'')+'</span>':'')+'</div>'}).join('')+'</div></div>':'';
   ui.amiEtat=await etatP;if(seq!==profSeq)return;
   const rpv=await repP;if(seq!==profSeq)return;
-  B.innerHTML=profHero(r.pseudo,deco,tags)+key+repCard(rpv)+(me?pfMine():'')+lvBadgesHtml(me?lvInfo(state.xp).L:(deco&&deco.l),me?state.badges:(deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+forme+serie+dern+pfMenu(r.pseudo);
+  B.innerHTML=profHero(r.pseudo,deco,tags)+key+repCard(rpv)+(window.plusProfil?plusProfil(r.pseudo,rpv,me):'')+(me?pfMine():'')+lvBadgesHtml(me?lvInfo(state.xp).L:(deco&&deco.l),me?state.badges:(deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+forme+serie+dern+pfMenu(r.pseudo);
 }
 window.addEventListener('popstate',()=>ovCloseTop());
 
@@ -5556,6 +5605,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=8"></script><script src="ai.js?v=3"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="club-match.js?v=16"></script><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=3"></script><script src="plus.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>

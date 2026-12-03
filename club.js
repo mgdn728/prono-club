@@ -487,7 +487,15 @@ function play(i){const o=ui.clOpp&&ui.clOpp[i];if(!o)return;ui.clOi=i;closePop()
     '<button class="cl-mode" data-clmode="watch"><b>📺 Regarder le match</b><small>Ton équipe joue toute seule, en direct</small></button>'+
     '<button class="cl-mode" data-clmode="fast"><b>⚡ Résultat rapide</b><small>Le résumé du match en quelques secondes</small></button></div><button class="pbtn ghost2" data-popclose="1">Annuler</button>'),200)}
 function cdist(a,b){const f=h=>{h=String(h||'#000').replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16)||0;return[n>>16,n>>8&255,n&255]};const x=f(a),y=f(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])}
-function go(mode){const o=ui.clOpp&&ui.clOpp[ui.clOi];if(!o)return;closePop();const c=C();
+// le moteur du match (club-match.js) n'est chargé qu'au premier match joué : l'appli démarre plus vite
+let clmLoad=null;
+function go(mode){
+  if(mode==='fast'||window.ClMatch)return goRun(mode);
+  if(!clmLoad)clmLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='club-match.js?v=16';s.onload=ok;s.onerror=ko;document.body.appendChild(s)});
+  toast('⚽ Préparation du match…');
+  clmLoad.then(()=>goRun(mode)).catch(()=>{clmLoad=null;goRun('fast')});
+}
+function goRun(mode){const o=ui.clOpp&&ui.clOpp[ui.clOi];if(!o)return;closePop();const c=C();
   if(!ui.clCup){energy();if(c.en<1){toast('Plus d\'énergie : reviens dans quelques minutes ⚡');return}c.en--;if(c.en===4)c.enT=Date.now()}csave();
   if(mode==='fast'||!window.ClMatch){quick(o);return}
   const home={n:c.n,e:c.e,c1:c.c1,c2:c.c2,pl:lineup().map(x=>({n:x.pl?x.pl.n:'Remplaçant',sn:x.pl?shortN(x.pl.n):'?',r:x.pl?eff(c,x.pl,x.i)+2:40}))};

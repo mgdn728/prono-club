@@ -62,7 +62,7 @@ ${extra}</head>
 `;
 const foot = `</main>
 <footer>
-<a href="/">Accueil</a><a href="/pronostics-du-jour.html">Pronos du jour</a><a href="/guides.html">Guides</a><a href="/bilan-pronostics.html">Bilan des pronos</a><a href="/a-propos.html">À propos</a><a href="/confidentialite.html">Confidentialité</a><a href="/mentions-legales.html">Mentions légales</a><a href="/contact.html">Contact</a>
+<a href="/">Accueil</a><a href="/pronostics-du-jour.html">Pronos du jour</a><a href="/guides.html">Guides</a><a href="/bilan-pronostics.html">Bilan des pronos</a><a href="/pronos-des-experts.html">Pronos des experts</a><a href="/a-propos.html">À propos</a><a href="/confidentialite.html">Confidentialité</a><a href="/mentions-legales.html">Mentions légales</a><a href="/contact.html">Contact</a>
 <p>PronoClub · jeu gratuit, sans argent réel. Les pronostics de cette page sont donnés à titre indicatif.</p>
 </footer>
 </body>
@@ -217,6 +217,30 @@ function bilan(all) {
   return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + `<div class="at-slot" data-at="n"></div><!--AT-->\n` + foot.replace('</body>', `<script src="/at.js?v=1" defer></script><!--AT-->\n</body>`));
 }
 
+
+/* ---------- Pronos des experts (page publique) ---------- */
+async function experts() {
+  const r = await fetch(SB + 'pronos_experts', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' });
+  if (!r.ok) throw new Error('Supabase ' + r.status);
+  const L = (await r.json()) || [];
+  const t = 'Pronos des experts : les pronostics des meilleurs joueurs du jour — PronoClub';
+  let h = head(t, `Les pronostics en cours des meilleurs joueurs PronoClub, classés par réputation (réussite, difficulté, régularité). Mis à jour plusieurs fois par jour.`, `${SITE}/pronos-des-experts.html`);
+  h += `<h1>Les pronos des experts</h1>\n<p class="maj">🔄 Mis à jour automatiquement le ${esc(fJourAn(today + 'T12:00:00+01:00'))}</p>\n`;
+  h += `<p>Sur PronoClub, chaque joueur a une <b>note de réputation sur 100</b>, calculée automatiquement à partir de ses vrais résultats : son taux de réussite, la difficulté des pronostics qu'il réussit (la cote moyenne), sa régularité semaine après semaine, sa forme sur les 30 derniers jours et le nombre de pronostics joués. Un joueur qui a gagné 2 paris sur 2 ne peut donc pas passer devant un joueur régulier sur des centaines de pronos.</p>\n`;
+  h += `<p>Voici les joueurs les mieux notés en ce moment et les pronostics qu'ils ont joués pour les prochains matchs. C'est une source d'idées, pas une garantie : même les meilleurs se trompent souvent, et le sport reste imprévisible.</p>\n`;
+  const top = L.filter(x => (x.rep && x.rep.nb >= 10)).slice(0, 12);
+  if (!top.length) h += `<div class="box">Les experts apparaîtront ici dès que des joueurs auront assez de pronostics terminés.</div>\n`;
+  for (const x of top) {
+    const rp = x.rep || {};
+    h += `<h2>${esc(x.pseudo)} · ${esc(rp.titre || '')}</h2>\n<p>Réputation <b>${rp.score ?? 0}/100</b> · division ${esc(rp.division || '')} · ${String(rp.taux ?? 0).replace('.', ',')} % de réussite sur ${rp.nb ?? 0} pronostics · cote moyenne des pronos réussis : ${rp.cote_moy ? nf(+rp.cote_moy) : '–'}</p>\n`;
+    const P = (x.paris || []).slice(0, 4);
+    if (!P.length) { h += `<p><i>Pas de prono en attente pour le moment.</i></p>\n`; continue }
+    h += `<ul>${P.map(b => `<li><b>${esc(b.type || 'Pari')}</b> (cote ${b.odds ? nf(+b.odds) : '–'}) : ${(b.sels || []).map(s => `${esc(s.match || '')} → ${esc(s.pick || '')}${s.market ? ' <small>(' + esc(s.market) + ')</small>' : ''}`).join(' ; ')}</li>`).join('')}</ul>\n`;
+  }
+  h += `<h2>Comment suivre et copier un expert ?</h2>\n<p>Dans l'appli PronoClub, ouvrez l'onglet <b>Social → ⭐ Experts</b>. Touchez « Suivre » pour retrouver ses pronostics en premier, puis « Copier ce prono » pour l'ajouter à votre coupon en un clic. Tout se joue avec des pièces gratuites : <b>aucun argent réel</b> n'est misé.</p>\n`;
+  h += `<p><a href="/?experts">⭐ Voir les experts dans l'appli</a> · <a href="/bilan-pronostics.html">Le bilan de nos pronostics</a> · <a href="/guide-jeu-responsable.html">Jeu responsable</a></p>\n`;
+  return writeIf(path.join(ROOT, 'pronos-des-experts.html'), h + foot);
+}
 /* ---------- sitemap ---------- */
 function sitemap() {
   const statics = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['index.html', '404.html'].includes(f));
@@ -253,5 +277,6 @@ for (const d of DAYS) {
 try { bilan(ALL) } catch (e) { console.log('bilan:', e.message) }
 const hub = writeIf(path.join(ROOT, 'pronostics-du-jour.html'), hubPage(byDay));
 let nc = 0;for (const cp of COMP) if (updateComp(cp, ALL)) nc++;
+try { await experts() } catch (e) { console.log('experts:', e.message) }
 writeIf(path.join(ROOT, 'sitemap.xml'), sitemap());
 console.log(`${n} page(s) de match écrite(s), page du jour ${hub ? 'mise à jour' : 'inchangée'}, ${nc} page(s) de compétition mise(s) à jour, ${Object.values(byDay).reduce((a, b) => a + b.length, 0)} match(s) au total.`);

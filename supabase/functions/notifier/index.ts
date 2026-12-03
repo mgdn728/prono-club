@@ -240,6 +240,7 @@ async function preparer() {
     const p = prefs.get(s.joueur_id) || {};
     for (const [k, v] of Object.entries(s.prefs || {})) if (v === true) p[k] = true;
     if ((s.prefs || {}).equipes !== false) p.equipes = true; // « Mes équipes » activé par défaut
+    if ((s.prefs || {}).debut !== false) p.debut = true; // « Mes matchs commencent » activé par défaut
     prefs.set(s.joueur_id, p);
   }
   if (paris().min % 5 === 4) { try { await progAuto(); } catch (e) { console.error("progAuto", e); } } // programme + résultats automatiques : toutes les 5 min
@@ -249,6 +250,8 @@ async function preparer() {
   if (paris().min === 30) { try { await rangs(prefs); } catch (e) { console.error("rangs", e); } }
   if (paris().min === 40) { try { await retour(); } catch (e) { console.error("retour", e); } } // cadeaux de retour : une fois par heure
   if (paris().min % 5 === 0) { try { await survivant(); } catch (e) { console.error("survivant", e); } } // Survivant : toutes les 5 min
+  if (paris().min % 5 === 3) { try { await db.rpc("concours_regler_tout"); } catch (e) { console.error("concours", e); } } // Concours du score exact
+  if (paris().min === 35) { try { await amisRangs(prefs); } catch (e) { console.error("amis", e); } } // « Ton ami t'a dépassé » : une fois par heure
   if (paris().hour === 18 && paris().min === 5) { try { await survRappel(); } catch (e) { console.error("survRappel", e); } }
   const ids = [...prefs.keys()];
   if (!ids.length) return;
@@ -327,6 +330,22 @@ async function preparer() {
   // 2 quinquies. La Grille du jour : création le matin, règlement quand tout est fini (toutes les 5 minutes)
   if (now.min % 5 === 3) { try { await grilleMaj(); } catch (e) { console.error("grille", e); } }
 
+  // 2 sexies. Mes paris : « ton match commence dans 15 min » (chaque minute)
+  for (const j of js || []) {
+    if (!prefs.get(j.id)!.debut) continue;
+    const bets = Array.isArray(j.etat?.bets) ? j.etat.bets : [];
+    for (const b of bets) {
+      if (b.status !== "pending" || !Array.isArray(b.sels)) continue;
+      for (const x of b.sels) {
+        const dt = Number(x.ko) - Date.now();
+        if (!(dt > 10 * 60e3 && dt <= 16 * 60e3)) continue;
+        if (await marquer(j.id, "debut:" + x.matchId)) {
+          await ajouter(j.id, "debut", `⏰ ${x.match || "Ton match"} commence dans 15 min`, `Ton prono : ${x.pick || ""}${x.market ? " (" + x.market + ")" : ""}. Suis le match en direct sur PronoClub ⚽`, "?live");
+        }
+      }
+    }
+  }
+
   // 3. Série en danger (à partir de 19 h)
   if (now.hour >= 19) {
     const hier = addDays(now.day, -1);
@@ -337,6 +356,21 @@ async function preparer() {
         await ajouter(j.id, "serie", `🔥 Ta série de ${s.n} jours est en danger !`, `Ouvre PronoClub avant minuit pour la garder et gagner +${Math.min(s.n + 1, 7) * 100} pièces.`, "?");
       }
     }
+  }
+}
+
+// ---------- « Ton ami t'a dépassé » (classement de la semaine entre amis) ----------
+async function amisRangs(prefs: Map<number, Record<string, boolean>>) {
+  const { data, error } = await db.rpc("amis_rangs");
+  if (error) { if (!/amis_rangs/.test(error.message || "")) console.error("amis_rangs", error.message); return; }
+  const now = paris();
+  for (const r of data || []) {
+    if (r.ancien && r.rang > r.ancien && r.devant && (prefs.get(r.joueur_id) || {}).social) {
+      if (await marquer(r.joueur_id, `amirang:${now.day}:${now.hour}`)) {
+        await ajouter(r.joueur_id, "social", `📉 ${r.devant} t'a dépassé !`, `Tu es maintenant ${r.rang}e parmi tes amis cette semaine. Reprends ta place 💪`, "?amis");
+      }
+    }
+    if (r.ancien !== r.rang) await db.from("joueurs").update({ rang_amis: r.rang }).eq("id", r.joueur_id);
   }
 }
 
@@ -387,7 +421,7 @@ async function envoyer() {
     for (const s of ss || []) {
       const pr = s.prefs || {};
       // « test », « Mes équipes », « Cadeaux de retour » et « Survivant » : envoyés sauf si le joueur les a coupés
-      if (["test", "equipes", "retour", "surv"].includes(x.type) ? pr[x.type] === false : !pr[x.type]) { bilan.push("réglage coupé"); continue; }
+      if (["test", "equipes", "retour", "surv", "debut"].includes(x.type) ? pr[x.type] === false : !pr[x.type]) { bilan.push("réglage coupé"); continue; }
       try {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
