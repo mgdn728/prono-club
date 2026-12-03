@@ -1,0 +1,207 @@
+/* =====================================================================
+   PronoClub — finitions de l'interface (décembre 2026)
+   Couche finale : uniformise cartes, boutons, menus et fenêtres,
+   ajoute animations discrètes, transitions de pages, skeletons,
+   graphiques plus élégants et typographie harmonisée.
+   Chargée après le thème Noir & Or : ses règles ont le dernier mot.
+   ===================================================================== */
+:root{
+  --ui-r-sm:10px;--ui-r:14px;--ui-r-lg:18px;
+  --ui-e1:0 1px 0 rgba(255,255,255,.035) inset,0 1px 2px rgba(0,0,0,.35);
+  --ui-e2:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.45);
+  --ui-e3:0 24px 60px rgba(0,0,0,.6);
+  --ui-ease:cubic-bezier(.2,.8,.2,1);
+  --ui-fast:.16s;--ui-med:.28s;
+  --ui-line2:#2E3647;
+  --ui-gold-soft:rgba(217,164,65,.12);
+  --ui-ring:0 0 0 3px rgba(217,164,65,.28);
+  --ui-sk1:#141924;--ui-sk2:#1D2331;
+}
+
+/* ---------- Typographie ---------- */
+html,body,button,input,select,textarea{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.45}
+b,strong{font-weight:700}
+/* chiffres alignés : soldes, cotes, scores, classements */
+.pill b,.odd b,.sc,.v,.st-t b,.rep-k b,.rep-ring b,.brow,.sel .o,.row .v,.stat b,.stats .v,.mc-t .sc,.gmv-c,.shopbtn,#coins,#dias{font-variant-numeric:tabular-nums}
+
+/* hiérarchie : titre de page > titre de section > titre de carte > texte secondaire */
+.phero b,.gm-title b,.sv-hero b,.inv-hero b{font-size:22px!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.2}
+.phero>span,.gm-title span{font-size:13.5px!important;color:var(--muted)!important;opacity:1!important;line-height:1.5}
+.gm-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 14px!important}
+.gm-title span{font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12.5px!important}
+h3.day,.day{font-size:11.5px!important;font-weight:700!important;letter-spacing:.09em!important;text-transform:uppercase;color:var(--muted)!important;margin:22px 2px 10px!important}
+.day::after{content:"";flex:1;height:1px;background:var(--line)!important}
+.mc-t,.bet .pick,.item b,.gm-c b,.sel .pick{letter-spacing:-.01em}
+.mc-h,.sel .sub,.gm-c small,.item small,.cl-hint,.reset-note{color:var(--muted)!important}
+.empty,.chat-empty,.mp-lock,.sv-hint{color:var(--muted)!important;line-height:1.6}
+
+/* ---------- Icônes harmonisées ---------- */
+svg{flex-shrink:0}
+.shopbtn svg,.bnav button svg,.ui-ic{stroke-width:1.8!important;stroke-linecap:round;stroke-linejoin:round}
+.sports .si,.gm-c i,.pop-ic,.tile i,.rep-info i{font-style:normal;line-height:1}
+.sports .si{width:28px!important;height:28px!important;font-size:16px!important;border-radius:50%!important;display:grid!important;place-items:center;background:rgba(255,255,255,.05)!important}
+.sports button.on .si{background:rgba(217,164,65,.18)!important}
+.gm-c i{display:grid!important;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:28px!important}
+.pop-ic{font-size:40px!important;margin-bottom:8px!important}
+.pop-ic.big{font-size:48px!important}
+.brand i{border-radius:10px!important}
+
+/* ---------- Cartes : une seule famille ---------- */
+.mc,.bet,.item,.prof,.pf-sec,.lgc,.inv-card,.pg-sec,.don,.parr,.rep-info,.rep-card,.gm-c,.lv-b,.fc,.tile,.cb-card,.defi,.sv-ban,.cl-tile,.cl-ban,.cl-mkt,.cl-cup,.cl-opp,.stats .stat,.st-t,.chat,.fl-list,.am-row,.nrow,.drow,.phero,.hero,.slip{
+  border-radius:var(--ui-r)!important;border:1px solid var(--line)!important;box-shadow:var(--ui-e1)!important}
+.mc,.bet,.item,.gm-c,.lv-b,.cl-tile,.tile,.am-row{transition:border-color var(--ui-fast) ease,background-color var(--ui-fast) ease,transform var(--ui-fast) var(--ui-ease),box-shadow var(--ui-fast) ease!important}
+@media (hover:hover){
+  .mc:hover,.bet:hover,.item:hover,.gm-c:hover,.lv-b:hover,.cl-tile:hover,.am-row:hover{border-color:var(--ui-line2)!important;box-shadow:var(--ui-e2)!important}
+  .gm-c:hover,.tile:hover,.item:hover{transform:translateY(-2px)}
+}
+.mc{padding:14px 16px!important;margin-bottom:10px!important}
+.item.prem{border-color:rgba(217,164,65,.55)!important}
+.bet.won{border-color:rgba(34,197,94,.5)!important}.bet.lost{border-color:rgba(239,68,68,.4)!important}
+
+/* ---------- Boutons : 3 variantes, mêmes proportions ---------- */
+.pbtn,.btn,.sv-join,.du-btn,.chat-form button,.tuto-n button,.bj-deal,.gr-btn,.cashbtn,.cl-go,.cl-play,.cl-sbtn,.ib,.go,#lgJoin button,.ai-go{
+  border-radius:12px!important;font-weight:700!important;letter-spacing:.005em;min-height:44px;
+  transition:filter var(--ui-fast) ease,transform .1s ease,box-shadow var(--ui-fast) ease,background-color var(--ui-fast) ease!important}
+.pbtn,.btn,.bj-deal,.sv-join,.cl-go:not(.alt),.cl-play,.cl-sbtn:not(.alt),.cashbtn:not(.off){background:linear-gradient(180deg,#E3B252,#D9A441 60%,#C99434)!important;color:#080A0F!important;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 12px rgba(217,164,65,.18)!important}
+.pbtn.ghost,.pbtn.ghost2,.pbtn.light,.pbtn.soft,.cl-go.alt,.cl-sbtn.alt{background:var(--card2)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+@media (hover:hover){
+  .pbtn:hover:not(:disabled),.btn:hover:not(:disabled),.bj-deal:hover:not(:disabled),.sv-join:hover,.cl-go:hover,.cl-play:hover,.cl-sbtn:hover,.cashbtn:hover{filter:brightness(1.07)}
+  .pbtn.ghost:hover,.pbtn.ghost2:hover,.pbtn.light:hover,.pbtn.soft:hover{border-color:var(--ui-line2)!important;background:#1C2230!important}
+}
+.pbtn:active:not(:disabled),.btn:active:not(:disabled),.bj-deal:active,.odd:active:not(:disabled),.chip:active,.sports button:active,.gm-c:active,.shopbtn:active,.pill:active{transform:scale(.97)!important}
+.btn:disabled,.pbtn:disabled{filter:grayscale(.4);opacity:.5}
+.link,.back,.cl-link,.mc-m{color:var(--gold)!important;font-weight:700!important}
+.back{display:inline-flex;align-items:center;gap:6px;padding:8px 12px 8px 10px!important;margin-bottom:12px!important;border:1px solid var(--line)!important;border-radius:99px!important;background:var(--card)!important;font-size:13px;transition:border-color var(--ui-fast) ease}
+.back:hover{border-color:var(--ui-line2)!important}
+/* focus clavier visible et identique partout */
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:none!important;box-shadow:var(--ui-ring)!important;border-radius:10px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:var(--ui-ring)!important}
+input,textarea,select{border-radius:var(--ui-r-sm)!important;transition:border-color var(--ui-fast) ease,box-shadow var(--ui-fast) ease}
+
+/* cotes */
+.odd{border-radius:12px!important;transition:background-color var(--ui-fast) ease,border-color var(--ui-fast) ease,color var(--ui-fast) ease,transform .1s ease!important}
+.odd b{font-weight:800!important}
+.odd.on{box-shadow:0 4px 14px rgba(217,164,65,.28)!important}
+
+/* ---------- Menus : onglets, segments, puces ---------- */
+#nav{gap:2px}
+#nav button{position:relative;font-weight:600!important;font-size:14px;padding:12px 14px!important;transition:color var(--ui-fast) ease!important;box-shadow:none!important}
+#nav button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transition:transform var(--ui-med) var(--ui-ease)}
+#nav button.on::after{transform:scaleX(1)}
+#nav button.on{box-shadow:none!important}
+.seg{border-radius:12px!important;padding:3px!important;border:1px solid var(--line)!important;background:var(--card)!important;gap:2px}
+.seg button{border:0!important;border-radius:9px!important;font-weight:600!important;transition:background-color var(--ui-fast) ease,color var(--ui-fast) ease!important}
+.seg button:not(.on){background:transparent!important}
+.chip,.cl-chips button,.cl-tabs button,.fl-rx button,.du-a,.du-o{border-radius:99px!important;font-weight:600!important;font-size:13px!important;transition:background-color var(--ui-fast) ease,border-color var(--ui-fast) ease,color var(--ui-fast) ease!important}
+.chip:hover:not(.on){color:var(--text)!important;border-color:var(--ui-line2)!important}
+.sports{gap:8px!important}
+.sports button{border-radius:99px!important;padding:6px 14px 6px 6px!important;font-weight:600!important;font-size:14px!important;transition:background-color var(--ui-fast) ease,border-color var(--ui-fast) ease,color var(--ui-fast) ease!important}
+.sports small{font-weight:700!important;background:rgba(255,255,255,.06)!important;color:var(--muted)!important}
+/* barre du bas */
+.bnav button{position:relative;transition:color var(--ui-fast) ease!important}
+.bnav button i{transition:transform var(--ui-med) var(--ui-ease)}
+.bnav button.on i{transform:translateY(-1px)}
+.bnav button::before{content:"";position:absolute;top:-6px;left:35%;right:35%;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transition:transform var(--ui-med) var(--ui-ease)}
+.bnav button.on::before{transform:scaleX(1)}
+/* pastilles de l'en-tête */
+header .pill,.shopbtn{border-radius:12px!important;height:38px;transition:border-color var(--ui-fast) ease,background-color var(--ui-fast) ease}
+header .pill:hover{border-color:var(--ui-line2)!important}
+
+/* ---------- Fenêtres : même gabarit, même entrée ---------- */
+.modal,.mpv,.pfv,.chv,#aiBox,.tuto{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal.open,#aiBox.open,.tuto{animation:uiFade var(--ui-med) ease both}
+.popbox,.auth,.tuto-b,.ai-pan{border-radius:var(--ui-r-lg)!important;border:1px solid var(--line)!important;box-shadow:var(--ui-e3)!important;background:var(--card)!important}
+.popbox{padding:24px 20px 20px!important}
+.popbox::before{height:2px!important;background:linear-gradient(90deg,transparent,var(--gold),transparent)!important;opacity:.8}
+.popbox h3,.auth h3,.tuto-b h3{font-size:19px!important;font-weight:800!important;letter-spacing:-.015em}
+.popbox p{color:#B9BFCB!important;font-size:14px!important}
+.modal.open .popbox,.modal.open .auth,.tuto-b,#aiBox.open .ai-pan{animation:uiPop var(--ui-med) var(--ui-ease) both}
+.pfv.open,.mpv.open{animation:uiSheet .32s var(--ui-ease) both!important}
+.toast{border-radius:12px!important;font-weight:600!important;transition:opacity var(--ui-med) ease,transform var(--ui-med) var(--ui-ease)!important}
+.pop-btns{gap:8px!important}
+
+/* ---------- Transitions entre les pages ---------- */
+#view.pg-in{animation:uiPage .3s var(--ui-ease) both}
+#view.pg-in>*{animation:uiRise .38s var(--ui-ease) both}
+#view.pg-in>*:nth-child(2){animation-delay:.03s}
+#view.pg-in>*:nth-child(3){animation-delay:.06s}
+#view.pg-in>*:nth-child(4){animation-delay:.09s}
+#view.pg-in>*:nth-child(5){animation-delay:.12s}
+#view.pg-in>*:nth-child(n+6){animation-delay:.15s}
+#view.pg-in .gm-list>*,#view.pg-in .mc{animation:uiRise .4s var(--ui-ease) both}
+#view.pg-in .gm-list>*:nth-child(2),#view.pg-in .mc:nth-of-type(2){animation-delay:.04s}
+#view.pg-in .gm-list>*:nth-child(3),#view.pg-in .mc:nth-of-type(3){animation-delay:.08s}
+#view.pg-in .gm-list>*:nth-child(n+4),#view.pg-in .mc:nth-of-type(n+4){animation-delay:.12s}
+/* sous-onglets (Social, paris…) : simple fondu */
+#view.sub-in{animation:uiFade .22s ease both}
+/* navigation entre les pages du site (guides, pronostics…) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.18s ease both uiFadeOut}
+::view-transition-new(root){animation:.26s var(--ui-ease) both uiRise}
+
+/* ---------- Skeletons de chargement ---------- */
+.skw{display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
+.sk{position:relative;overflow:hidden;background:var(--ui-sk1);border-radius:8px}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.045) 40%,rgba(217,164,65,.06) 50%,rgba(255,255,255,.045) 60%,transparent);animation:uiShimmer 1.4s ease-in-out infinite}
+.sk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--ui-r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.sk-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--ui-r);padding:11px 14px}
+.sk-row .sk-col{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.sk-av{width:36px;height:36px;border-radius:50%;flex:none}
+.sk-l{height:11px}.sk-l.lg{height:15px}.sk-l.w30{width:30%}.sk-l.w40{width:40%}.sk-l.w50{width:50%}.sk-l.w60{width:60%}.sk-l.w70{width:70%}.sk-l.w80{width:80%}.sk-l.w90{width:90%}
+.sk-v{width:46px;height:18px;border-radius:6px;flex:none}
+.sk-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.sk-odds .sk{height:46px;border-radius:12px}
+.sk-b{max-width:72%;height:38px;border-radius:14px}
+.sk-b.me{align-self:flex-end}
+.skw.sk-chat{padding:8px 4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pf-skel{position:relative;overflow:hidden;background:var(--ui-sk1)!important;border:1px solid var(--line);border-radius:var(--ui-r)!important;animation:none!important}
+.pf-skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);animation:uiShimmer 1.4s ease-in-out infinite}
+
+/* ---------- Graphiques ---------- */
+/* histogrammes des statistiques */
+.st-c{background:var(--card2);border:1px solid var(--line);border-radius:var(--ui-r);padding:12px 12px 8px;margin-top:12px!important}
+.st-c h4{font-size:13px!important;font-weight:700!important;color:var(--text);display:flex;align-items:baseline;gap:6px;margin:0 0 10px!important}
+.st-c h4 small{color:var(--muted);font-weight:500!important;opacity:1!important;font-size:11.5px}
+.st-b{height:132px!important;gap:4px!important;padding:16px 2px 4px!important;border-radius:0!important;background:repeating-linear-gradient(to top,rgba(255,255,255,.05) 0 1px,transparent 1px 25%) 0 4px/100% calc(100% - 22px) no-repeat!important;border:0!important}
+.st-bi i{border-radius:4px 4px 1px 1px!important;min-height:2px;transform-origin:bottom;animation:uiGrow .6s var(--ui-ease) both;background:linear-gradient(180deg,#F0C56A,#D9A441 70%,#B78631)!important;opacity:.92;transition:opacity var(--ui-fast) ease}
+.st-c:nth-of-type(3) .st-bi i{background:linear-gradient(180deg,#5EE08D,#22C55E 70%,#15803D)!important}
+.st-c:nth-of-type(4) .st-bi i{background:linear-gradient(180deg,#C9CEDA,#8B92A3 70%,#5F6676)!important}
+.st-bi:hover i{opacity:1}
+.st-bi:last-child i{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.st-bi em{font-size:9.5px!important;font-weight:700!important;color:var(--muted);opacity:1!important}
+.st-bi small{font-size:9px!important;color:#5F6676;opacity:1!important}
+.st-t{background:var(--card2)!important;padding:12px!important}
+.st-t b{font-size:21px!important;font-weight:800!important;letter-spacing:-.02em}
+.st-t span{color:var(--muted);opacity:1!important}
+.st-t i{width:36px;height:36px;border-radius:10px;display:grid!important;place-items:center;background:rgba(255,255,255,.04);font-size:18px!important}
+/* jauges et barres de progression */
+.rep-bar em,.inv-bar,.ib-bar,.cl-bar,.td-bar>div{height:6px!important;border-radius:99px!important;background:rgba(255,255,255,.07)!important;overflow:hidden}
+.rep-bar em i,.inv-bar i,.ib-bar i,.cl-bar i{border-radius:99px!important;transform-origin:left;animation:uiFill .7s var(--ui-ease) both}
+.inv-bar i,.ib-bar i,.cl-bar i{background:linear-gradient(90deg,#B78631,#D9A441,#F0C56A)!important}
+.td-bar>div{gap:2px;background:transparent!important}
+.td-bar i{border-radius:99px}
+.td-bar i.c0{background:#D9A441!important}.td-bar i.c1{background:#5F6676!important}.td-bar i.c2{background:#C9CEDA!important}
+.rep-k div{border:1px solid var(--line);background:var(--card2)!important}
+
+/* ---------- Animations discrètes ---------- */
+@keyframes uiFade{from{opacity:0}to{opacity:1}}
+@keyframes uiFadeOut{to{opacity:0}}
+@keyframes uiPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes uiSheet{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes uiPage{from{opacity:.001}to{opacity:1}}
+@keyframes uiRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes uiShimmer{to{transform:translateX(100%)}}
+@keyframes uiGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes uiFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes uiBump{40%{transform:scale(1.12)}}
+.pill.bump b{display:inline-block;animation:uiBump .35s var(--ui-ease)}
+.mc-h .st.live,.st.live{animation:uiLive 2s ease-in-out infinite!important}
+@keyframes uiLive{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}50%{box-shadow:0 0 0 5px rgba(239,68,68,0)}}
+
+/* accessibilité : pas d'animation si l'appareil le demande */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .sk::after,.pf-skel::after{display:none}
+}

@@ -424,7 +424,7 @@ function buyP(i){const c=C(),x=DB[i];if(!x)return;const pr=price(x.b),k=band(x.b
   celebrate(k==='i'?'🌟':k==='l'?'💜':'✍️',esc(x.n)+' signe au '+esc(c.n)+' !','Note <b>'+x.b+'</b> · '+POSN[x.p]+'. Fais-le entrer dans ton équipe depuis l\'onglet <b>Équipe</b>.');if(k==='i'||k==='l')winFx(k==='i'?'fx-fireworks':'fx-gold');renderView()}
 document.addEventListener('input',e=>{if(e.target.id==='clQ'){ui.clQ=e.target.value;ui.clLim=30;const L=document.getElementById('clShopL');if(L)L.innerHTML=shopList()}});
 function vBoard(){
-  if(!ui.clBoard){loadBoard();return '<p class="cl-hint">Chargement du classement…</p>'}
+  if(!ui.clBoard){loadBoard();return window.skel?skel('rows',6):'<p class="cl-hint">Chargement du classement…</p>'}
   if(ui.clBoard==='off')return '<p class="cl-hint">Le classement des clubs n\'est pas encore activé.</p>';
   const me=session&&session.pseudo;
   return '<div class="cl-board">'+ui.clBoard.map((x,i)=>'<div class="cl-br'+(x.pseudo===me?' me':'')+'"><em>'+(i+1)+'</em><i style="background:linear-gradient(135deg,'+esc(x.c1||'#333')+' 50%,'+esc(x.c2||'#999')+' 50%)">'+esc(x.e||'⚽')+'</i><span><b>'+esc(x.n||'Club')+'</b><small>'+esc(x.pseudo)+' · '+DIVN[x.div||10]+(x.tr?' · 🏆×'+x.tr:'')+'</small></span><strong>'+(x.pts||0)+' pts<small>note '+(x.note||0)+'</small></strong></div>').join('')+'</div>'}
@@ -594,7 +594,7 @@ function vMarket(){const back='<button class="cl-back" data-cv="home">‹ Retour
     if(!L.length)return h+'<p class="cl-hint">Tous tes joueurs sont titulaires. Seuls les remplaçants peuvent être vendus.</p>';
     return h+'<p class="cl-hint">Choisis un remplaçant à vendre (les titulaires ne peuvent pas être vendus).</p><div class="cl-slist">'+L.map(p=>'<div class="cl-sp">'+card(p,{sm:1})+'<div class="cl-spi"><b>'+esc(p.n)+'</b><small>'+POSN[p.p]+' · note '+p.r+' · prix conseillé '+nf(Math.round(price(p.r)/1000)*1000||1000)+' 🪙</small><button class="cl-sbtn" data-clmksell="'+p.id+'">💰 Mettre en vente</button></div></div>').join('')+'</div>'}
   if(ui.mkList===undefined){ui.mkList=null;loadMkt()}
-  if(ui.mkList===null)return h+'<p class="cl-hint">Chargement du marché…</p>';
+  if(ui.mkList===null)return h+(window.skel?skel('cards',3):'<p class="cl-hint">Chargement du marché…</p>');
   if(ui.mkList==='off')return h+'<p class="cl-hint">Le marché n\'est pas encore activé (il faut lancer <b>supabase-marche-chat.sql</b> dans Supabase).</p>';
   const L=ui.mkList.filter(x=>tab==='mine'?x.mine:!x.mine);
   if(!L.length)return h+'<p class="cl-hint">'+(tab==='mine'?'Tu n\'as aucun joueur en vente.':'Aucun joueur en vente pour l\'instant. Reviens plus tard, ou mets un des tiens en vente !')+'</p>';

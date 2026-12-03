@@ -2048,6 +2048,7 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .card .cf{background:linear-gradient(160deg,#fff,#f1f1f4)!important;color:#15171c!important}.card.red .cf{color:#d0102b!important}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="ui.css?v=1">
 <style>.at-slot{display:block;text-align:center;margin:10px auto;max-width:100%;overflow:hidden}.at-slot.at-on::before{content:"Publicité";display:block;font-size:10px;letter-spacing:.5px;color:#8a92a0;margin-bottom:3px}</style><!--AT-->
 </head>
 <body>
@@ -2130,6 +2131,15 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 
 <script>
 function toTop(){try{window.scrollTo({top:0});document.body.scrollTop=0;document.documentElement.scrollTop=0}catch(e){}}
+/* Skeletons de chargement : cartes, lignes de classement, messages, texte */
+function skel(kind,n){n=n||3;const L=(w,c)=>'<i class="sk sk-l '+(c||'')+' w'+w+'"></i>';let h='';
+  for(let i=0;i<n;i++){const a=[80,60,70,50,90][i%5],b=[40,50,30,60,40][i%5];
+    if(kind==='rows')h+='<div class="sk-row"><i class="sk sk-av"></i><div class="sk-col">'+L(a>70?60:a)+L(b)+'</div><i class="sk sk-v"></i></div>';
+    else if(kind==='chat')h+='<i class="sk sk-b'+(i%3===1?' me':'')+'" style="width:'+[62,48,70,55][i%4]+'%"></i>';
+    else if(kind==='lines')h+=L(a);
+    else h+='<div class="sk-card">'+L(30)+L(a,'lg')+L(b,'lg')+'<div class="sk-odds"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div>'}
+  return '<div class="skw sk-'+(kind||'cards')+'" aria-busy="true"><span class="sr-only">Chargement…</span>'+h+'</div>'}
+window.skel=skel;
 /* ---------- Configuration ---------- */
 const SB_URL='https://akxsucplmrdrbsmhdmvj.supabase.co';
 const SB_KEY='sb_publishable_y0r-6RnFOCPZffZJSCxvQg_whwl47yx';
@@ -3007,7 +3017,7 @@ function renderFil(){
   if(!session)return pageHero('ph-league','📣','Fil d\'activité','Les exploits de tes amis en direct.')+'<div class="empty">Connectez-vous pour voir l\'activité de vos amis.<br><button class="btn" data-auth="signup" style="margin-top:10px">Créer mon compte</button></div>';
   if(ui.fil==null||Date.now()-(ui.filAt||0)>60000){if(ui.fil==null)ui.fil=undefined;setTimeout(loadFil,0)}
   const F=ui.fil,hero='<div class="fl-head"><b>📣 Fil d\'activité</b><span>Ce que font tes amis : paris gagnés, poker, objets rares…</span></div>';
-  if(F===undefined||F===null)return hero+'<div class="empty">Chargement…</div>';
+  if(F===undefined||F===null)return hero+skel('rows',4);
   if(F==='off')return hero+'<div class="empty">Le fil d\'activité arrive bientôt.</div>';
   if(F==='err')return hero+'<div class="empty">Impossible de charger le fil pour le moment.</div>';
   const items=F.map(filItem).join('');
@@ -3276,7 +3286,7 @@ async function mcCounts(){if(Date.now()-MC.cntAt<60e3)return;MC.cntAt=Date.now()
   try{const ids=[...new Set(visibleMatches().filter(m=>status(m)!=='annule'&&Math.abs(m.ko-Date.now())<36*3600e3).map(mcKey).concat(Object.values(LV||{}).map(mcKey)))].slice(0,150);if(!ids.length)return;
     const r=await rpc('chatm_comptes',{p_ids:ids});const old=JSON.stringify(MC.cnt);MC.cnt=r||{};if(old!==JSON.stringify(MC.cnt)&&(ui.tab==='matchs'||ui.tab==='live'))renderView()}catch(e){}}
 function mcOpen(key,title){MC.key=key;MC.title=title;MC.msgs=[];MC.last=0;
-  popup('<div class="mcx"><div class="mcx-h"><b>💬 '+esc(title)+'</b><small>Chat du match · tous les joueurs</small></div><div class="mcx-l" id="mcxL"><div class="chat-empty">Chargement…</div></div>'+
+  popup('<div class="mcx"><div class="mcx-h"><b>💬 '+esc(title)+'</b><small>Chat du match · tous les joueurs</small></div><div class="mcx-l" id="mcxL">'+skel('chat',4)+'</div>'+
     (session?'<form class="chat-form mcx-f" id="mcxF" autocomplete="off"><input id="mcxIn" maxlength="200" placeholder="Ton message…" enterkeyhint="send"><button type="submit" aria-label="Envoyer">➤</button></form><div class="err" id="mcxE"></div>'
       :'<div class="chat-login"><button class="btn" data-auth="login">Connecte-toi pour écrire</button></div>')+
     '<p class="chat-rules">Reste respectueux. Pas de liens, pas de réseaux sociaux, jamais d\'informations personnelles. ⚠️ = signaler un message.</p></div>');
@@ -3315,7 +3325,7 @@ function survBanner(big){if(!SV.d){setTimeout(()=>svLoad(),0);return ''}const d=
 function svMatches(){const d=SV.d,now=Date.now();return FIX&&d?visibleMatches().filter(m=>m.sp==='foot'&&m.day===d.auj&&m.rh&&status(m)!=='annule').sort((a,b)=>compRank(a)-compRank(b)||a.ko-b.ko):[]}
 function renderSurv(){if(!SV.d||Date.now()-SV.t>60e3)setTimeout(()=>svLoad(),0);const d=SV.d;
   let h='<div class="sv"><button class="back" data-tab="matchs">← Matchs</button>';
-  if(!d)return h+'<p class="sv-hint">Chargement…</p></div>';
+  if(!d)return h+skel('cards',2)+'</div>';
   if(d.off)return h+'<p class="sv-hint">Le Survivant n\'est pas encore activé (il faut lancer <b>supabase-survivant.sql</b> dans Supabase).</p></div>';
   const mon=new Date(d.saison+'T12:00:00');
   h+='<div class="sv-hero"><i>🧟</i><h2>Le Survivant</h2><p>Saison du lundi '+mon.getDate()+' '+['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][mon.getMonth()]+'</p>'+
@@ -3543,7 +3553,7 @@ async function openNotifs(){
 }
 function renderNotifPop(){
   const N=ui.notif||{};let h='<div class="pop-ic big">🔔</div><h3>Notifications</h3>';
-  if(N.loading)h+='<p>Chargement…</p>';
+  if(N.loading)h+=skel('rows',3);
   else if(N.off)h+='<p>Les notifications ne sont pas encore activées sur le serveur. Il faut terminer la mise en place dans Supabase.</p><div class="pop-btns"><button class="pbtn" data-popclose="1">OK</button></div>';
   else{
     const row=x=>'<label class="nrow"><span class="ni">'+x[1]+'</span><span class="nt"><b>'+x[2]+'</b><small>'+x[3]+'</small></span><input type="checkbox" class="sw" data-npref="'+x[0]+'"'+(N.prefs[x[0]]?' checked':'')+'></label>';
@@ -3778,7 +3788,9 @@ function renderMatches(){
   const comp=comps.length>1?'<div class="comps">'+chip('all','Toutes')+comps.map(c=>chip(c,flag(c)+' '+esc(c))).join('')+'</div>':'';
   // regroupe par jour puis par compétition
   let body='';
-  if(!list.length){
+  if(!list.length&&lastSync===null){
+    body=skel('cards',4);
+  }else if(!list.length){
     body='<div class="empty"><div style="font-size:34px">'+SPORTS[ui.sport].ic+'</div>Pas de match de '+SPORTS[ui.sport].name.toLowerCase()+' à parier pour le moment.<br>Les prochains matchs seront ajoutés lors de la prochaine mise à jour.</div>';
   }else{
     const sections=[];
@@ -3876,7 +3888,7 @@ function renderBjBoard(){
   const T=state.bjt||{n:0,w:0},b=ui.bjBoard,pct=T.n?Math.round(1000*T.w/T.n)/10:0;
   const me=session?'<div class="bj-me"><div><small>Votre taux de victoire</small><b>'+(T.n?String(pct).replace('.',',')+' %':'–')+'</b></div><div><small>Parties gagnées</small><b>'+nf(T.w||0)+' / '+nf(T.n||0)+'</b></div></div>'+(T.n<BJ_BOARD_MIN?'<p class="bj-note" style="margin:0 0 12px">Encore <b>'+(BJ_BOARD_MIN-T.n)+'</b> partie'+(BJ_BOARD_MIN-T.n>1?'s':'')+' pour entrer au classement.</p>':''):'';
   let list;
-  if(b==null)list='<div class="empty">Chargement du classement…</div>';
+  if(b==null)list=skel('rows',6);
   else if(b==='off')list='<div class="empty">Le classement du blackjack arrive bientôt.</div>';
   else if(b==='err')list='<div class="empty">Impossible de charger le classement pour le moment.</div>';
   else if(!b.length)list='<div class="empty">Personne au classement pour l\'instant. Il faut au moins '+BJ_BOARD_MIN+' parties jouées.</div>';
@@ -4440,7 +4452,7 @@ function renderLive(){setTimeout(mcCounts,0);
   const mini=m=>'<div class="lv-mini"><span>'+SPORTS[m.sp].ic+' '+esc(m.home)+' – '+esc(m.away)+'</span><small>'+(m.s?esc(scoreTxt(m)):'en cours')+'</small></div>';
   const warn=liveErr==='off'?'<div class="empty">Le direct sera disponible très bientôt.</div>':liveErr&&!all.length?'<div class="empty">Impossible de charger le direct pour le moment.</div>':'';
   return pageHero('ph-live','📡','Live','Paris en direct sur tous les sports : les cotes bougent avec le score. Scores en direct fournis par ESPN, mis à jour toutes les 20 secondes.')+warn+
-    '<h3 class="day">🔴 En direct'+(inn.length?' <small class="cnt">'+inn.length+'</small>':'')+'</h3>'+(inn.length?'<div class="lv-upd"><i></i><span id="lvUpd">Mis à jour il y a '+Math.max(0,Math.round((Date.now()-liveLast)/1000))+' s</span> · actualisation automatique</div>':'')+(inn.length?chips+body:'<div class="empty small">'+(liveLast?'Aucun match en direct pour le moment.':'Chargement du direct…')+'</div>')+
+    '<h3 class="day">🔴 En direct'+(inn.length?' <small class="cnt">'+inn.length+'</small>':'')+'</h3>'+(inn.length?'<div class="lv-upd"><i></i><span id="lvUpd">Mis à jour il y a '+Math.max(0,Math.round((Date.now()-liveLast)/1000))+' s</span> · actualisation automatique</div>':'')+(inn.length?chips+body:liveLast?'<div class="empty small">Aucun match en direct pour le moment.</div>':skel('cards',2))+
     (soon.length?'<h3 class="day">⏱️ Ça commence bientôt <small class="cnt">'+soon.length+'</small></h3>'+soon.slice(0,20).map(liveCard).join(''):'')+
     (other.length?'<h3 class="day">Autres matchs du jour en cours</h3><div class="lv-minis">'+other.map(mini).join('')+'</div>':'')+
     (fin.length?'<h3 class="day">✅ Terminés</h3>'+fin.slice(0,20).map(liveCard).join(''):'')+
@@ -4572,7 +4584,7 @@ function chatSoon(){clearTimeout(chat.timer);chatPoll().then(chatSchedule)}
 function chatTime(t){const d=new Date(t),k=dkey(d);return (k===today()?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' ')+hhmm(t)}
 function chatListHtml(){
   if(chat.state==='off')return '<div class="chat-empty">💬 Le chat n\'est pas encore activé.<br><small>Il faut ajouter la partie « chat » dans Supabase.</small></div>';
-  if(chat.state==='loading'&&!chat.msgs.length)return '<div class="chat-empty">Chargement des messages…</div>';
+  if(chat.state==='loading'&&!chat.msgs.length)return skel('chat',6);
   if(!chat.msgs.length)return '<div class="chat-empty">👋 Aucun message pour l\'instant.<br>Lancez la discussion !</div>';
   const me=session&&session.pseudo.toLowerCase();let prev=null;
   return chat.msgs.map(m=>{const mine=m.pseudo.toLowerCase()===me,same=prev&&prev.pseudo===m.pseudo&&(new Date(m.cree_le)-new Date(prev.cree_le))<300000;prev=m;
@@ -4945,7 +4957,7 @@ async function bugGo(btn){
   bugBusy=false}
 async function openStats(){
   if(!session)return;
-  popup('<div class="pop-ic big">📊</div><h3>Statistiques</h3><div id="stL" class="st-w"><p>Chargement…</p></div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
+  popup('<div class="pop-ic big">📊</div><h3>Statistiques</h3><div id="stL" class="st-w">'+skel('rows',4)+'</div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
   let r;try{r=await rpc('admin_stats',{p_token:session.token})}catch(e){const L=$('#stL');if(L)L.innerHTML='<p>'+(/admin_stats|function/.test(e.message||'')?'Les statistiques ne sont pas encore activées dans Supabase.':'Impossible de charger.')+'</p>';return}
   const L=$('#stL');if(!L||!r)return;
   const t=(ic,v,lb)=>'<div class="st-t"><i>'+ic+'</i><b>'+nf(v||0)+'</b><span>'+lb+'</span></div>';
@@ -4960,7 +4972,7 @@ async function openStats(){
     '<p class="st-n">Seuls les joueurs <b>avec un compte</b> sont comptés (pas ceux qui jouent sans compte). Le détail des joueurs actifs jour par jour commence à partir de l\'installation des statistiques.</p>'}
 async function openBugs(){
   if(!session)return;
-  popup('<div class="pop-ic big">🐞</div><h3>Bugs signalés</h3><div id="bugL" class="bug-l"><p>Chargement…</p></div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
+  popup('<div class="pop-ic big">🐞</div><h3>Bugs signalés</h3><div id="bugL" class="bug-l">'+skel('rows',3)+'</div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
   let r;try{r=await rpc('admin_bugs',{p_token:session.token})}catch(e){const L=$('#bugL');if(L)L.innerHTML='<p>'+(/admin_bugs|function/.test(e.message||'')?'Les signalements ne sont pas encore activés dans Supabase.':'Impossible de charger.')+'</p>';return}
   const L=$('#bugL');if(!L)return;
   L.innerHTML=!r||!r.length?'<p>Aucun bug signalé pour le moment 🎉</p>':r.map(b=>{const d=new Date(b.ts);
@@ -5068,7 +5080,7 @@ function renderAmis(){
   const hero=pageHero('ph-league','🤝','Mes amis','Ajoutez des joueurs en ami depuis leur profil (touchez un pseudo dans le classement), puis discutez en privé.');
   if(!session)return hero+'<div class="lg-forms"><p style="margin:0;color:var(--muted)">Connectez-vous pour ajouter des amis et discuter en privé.</p><button class="btn" data-auth="signup">Créer mon compte</button></div>';
   const A=ui.amis;
-  if(A==null){loadAmis();return hero+'<div class="empty">Chargement…</div>'}
+  if(A==null){loadAmis();return hero+skel('rows',5)}
   if(A==='off')return hero+'<div class="empty">Les amis ne sont pas encore activés.<br><small>Il faut ajouter la partie « amis » dans Supabase.</small></div>';
   if(A==='err')return hero+'<div class="empty">Impossible de charger vos amis pour le moment.</div>';
   const rec=A.filter(a=>a.statut==='recue'),ok=A.filter(a=>a.statut==='amis'),env=A.filter(a=>a.statut==='envoyee');
@@ -5081,7 +5093,7 @@ function renderAmis(){
 }
 function mpDay(t){const k=dkey(new Date(t));return k===today()?'Aujourd\'hui':k===addDays(today(),-1)?'Hier':new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
 function mpListHtml(){
-  if(mp.state==='loading'&&!mp.msgs.length)return '<div class="mp-lock">Chargement…</div>';
+  if(mp.state==='loading'&&!mp.msgs.length)return skel('chat',5);
   if(mp.state==='pas_amis')return '<div class="mp-lock">🔒 Vous n\'êtes plus amis avec '+esc(mp.p)+'.<br>Les messages privés sont réservés aux amis.</div>';
   if(!mp.msgs.length)return '<div class="mp-lock">🔒 Conversation privée : seuls vous et '+esc(mp.p)+' la voyez.<br>Dites bonjour 👋</div>';
   let d=null;return mp.msgs.map(m=>{const k=dkey(new Date(m.cree_le)),sep=k!==d?'<div class="mp-day">'+mpDay(m.cree_le)+'</div>':'';d=k;
@@ -5122,7 +5134,7 @@ function boardSeg(season){const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(u
 const REP_DIV={Bronze:'#CD8A4B',Argent:'#C3CAD6',Or:'#D9A441',Platine:'#6FD3CB',Diamant:'#8DB8FF'};
 function repBadge(rp){return '<span class="rep-div" style="--dv:'+(REP_DIV[rp.division]||'#D9A441')+'">'+esc(rp.division||'')+'</span>'}
 function repRows(b){
-  if(b==null)return '<div class="empty">Chargement du classement…</div>';
+  if(b==null)return skel('rows',8);
   if(b==='err'||!Array.isArray(b))return '<div class="empty">Impossible de charger le classement pour le moment.</div>';
   if(!b.length)return '<div class="empty">Personne n\'a encore de pronostic terminé.</div>';
   return '<div class="board">'+b.map((r,i)=>{const rp=r.rep||{},A=r.deco&&r.deco.adm,me=session&&r.pseudo.toLowerCase()===session.pseudo.toLowerCase();
@@ -5136,7 +5148,7 @@ function repCard(rp){if(!rp||rp.nb==null)return '';
     '<p class="pf-note">Cote moyenne des pronos réussis : '+String(rp.cote_moy||'–').replace('.',',')+(rp.n30?' · 30 derniers jours : '+rp.n30+' pronos, '+String(rp.taux30??0).replace('.',',')+' % réussis':' · Aucun prono terminé ces 30 derniers jours')+'</p></details></div>'}
 const WEEK_PRIZE=[200000,100000,60000];
 function boardRows(b,mode,emptyMsg,prizes){
-  if(b==null)return '<div class="empty">Chargement du classement…</div>';
+  if(b==null)return skel('rows',8);
   if(b==='err')return '<div class="empty">Impossible de charger le classement pour le moment.</div>';
   const key=mode==='week'?'hebdo':mode==='season'?'mensuel':'diamants';
   const adm=r=>r.deco&&r.deco.adm?1:0;const rows=b.slice().sort((x,y)=>adm(x)-adm(y)||(y[key]||0)-(x[key]||0)||(y.diamants||0)-(x.diamants||0));
@@ -5181,7 +5193,7 @@ function renderLigues(){
       boardSeg()+boardRows(ui.ligueBoard,ui.boardMode==='season'||ui.boardMode==='rep'?'week':ui.boardMode,ui.boardMode==='week'?'Personne n\'a encore gagné de diamants cette semaine.':'')+
       '<button class="leave" data-ligue-leave="'+lg.code+'">Quitter la ligue</button>';
   }
-  const list=L==null?'<div class="empty">Chargement…</div>':L==='err'?'<div class="empty">Impossible de charger vos ligues.</div>':!L.length?'<div class="empty">Vous n\'êtes dans aucune ligue. Créez-en une et invitez vos amis !</div>':
+  const list=L==null?skel('rows',4):L==='err'?'<div class="empty">Impossible de charger vos ligues.</div>':!L.length?'<div class="empty">Vous n\'êtes dans aucune ligue. Créez-en une et invitez vos amis !</div>':
     L.map(l=>'<button class="lgc" data-ligue="'+l.code+'"><span class="lgi" style="--h:'+hashH(l.nom)+'">👥</span><span><b>'+esc(l.nom)+'</b><small>'+l.membres+' membre'+(l.membres>1?'s':'')+' · code '+l.code+'</small></span><span class="arr">›</span></button>').join('');
   return hero+'<div class="lg-forms"><form id="lgCreate" class="lg-f" autocomplete="off"><input id="lgName" maxlength="30" placeholder="Nom de la ligue (ex. Les potes du foot)"><button type="submit">Créer</button></form>'+
     '<form id="lgJoin" class="lg-f" autocomplete="off"><input id="lgCode" maxlength="6" placeholder="Code reçu (6 caractères)" autocapitalize="characters"><button type="submit">Rejoindre</button></form><div class="err" id="lgErr"></div></div>'+
@@ -5508,6 +5520,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=7"></script><script src="ai.js?v=3"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="club-match.js?v=16"></script>
+<script src="club.js?v=8"></script><script src="ai.js?v=3"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="club-match.js?v=16"></script><script src="ui.js?v=1"></script>
 </body>
 </html>
