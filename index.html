@@ -2681,7 +2681,7 @@ async function startSession(res){
   lsSet(LS_SESSION,JSON.stringify(session));
   state=res.etat?Object.assign(fresh(),res.etat):fresh();
   synced=true;
-  closeAuth();tick(true);loadFixtures();
+  closeAuth();tick(true);loadFixtures();setTimeout(notifResync,3000);
   toast('👋 Bienvenue '+session.pseudo+' !');
   afterLogin();
 }
@@ -3566,8 +3566,28 @@ function renderNotifPop(){
   if(M.classList.contains('open')&&$('#popBox').querySelector('.nbox')){$('#popBox .nbox').innerHTML=h;return}
   popQ.length=0;M.classList.remove('open');popup('<div class="nbox">'+h+'</div>');
 }
+async function notifResync(){
+  // Réenregistre en silence ce téléphone sur le serveur s'il a la permission mais n'y est plus abonné
+  try{
+    if(!session||!notifSupport()||Notification.permission!=='granted')return;
+    const reg=await swReg();let sub=await reg.pushManager.getSubscription();
+    if(!sub&&lsGet('pc_notif')!==session.pseudo)return;
+    const key=await rpc('notif_cle',{});if(!key)return;
+    const k=b64u(key);
+    if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey);if(a.length!==k.length||a.some((x,i)=>x!==k[i])){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+    const st=await rpc('notif_etat',{p_token:session.token,p_endpoint:sub.endpoint});
+    if(st&&st.abonne){lsSet('pc_notif',session.pseudo);return}
+    let prefs=null;try{prefs=JSON.parse(lsGet('pc_nprefs')||'null')}catch(_){}
+    if(!prefs){prefs={};NPREFS.forEach(x=>prefs[x[0]]=true)}
+    await rpc('notif_abonner',{p_token:session.token,p_sub:sub.toJSON(),p_prefs:prefs});
+    lsSet('pc_notif',session.pseudo);
+  }catch(e){}
+}
+setTimeout(()=>{if(session)notifResync()},5000);
 async function notifSave(){
   const N=ui.notif;if(!N||!N.sub)return;
+  lsSet('pc_nprefs',JSON.stringify(N.prefs));
   try{await rpc('notif_abonner',{p_token:session.token,p_sub:N.sub.toJSON(),p_prefs:N.prefs})}catch(e){toast('Réglage non enregistré, réessayez')}
 }
 async function notifActiver(){
@@ -3581,6 +3601,7 @@ async function notifActiver(){
     let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
     ui.notif.sub=sub;
+    lsSet('pc_nprefs',JSON.stringify(ui.notif.prefs));
     const r=await rpc('notif_abonner',{p_token:session.token,p_sub:sub.toJSON(),p_prefs:ui.notif.prefs});
     ui.notif.on=true;lsSet('pc_notif',session.pseudo);
     if(r&&r.proprio&&!ui.notif.proprio){ui.notif.proprio=true;NPROPRIO.forEach(x=>ui.notif.prefs[x[0]]=true);notifSave()}
