@@ -5429,7 +5429,12 @@ document.addEventListener('click',e=>{
   if(d.notifs){openNotifs();return}
   if(t.id==='notifOnBtn'){notifActiver();return}
   if(t.id==='notifOff'){notifDesactiver();return}
-  if(t.id==='notifTest'){swReg().then(r=>r.showNotification('⚽ PronoClub',{body:'Test réussi : les notifications marchent sur ce téléphone !',icon:'icons/icon-192.png',badge:'icons/favicon.png'})).catch(()=>toast('Test impossible'));return}
+  if(t.id==='notifTest'){t.disabled=true;rpc('notif_test',{p_token:session.token}).then(r=>{
+    if(r&&r.ok)toast('📨 Test envoyé par le serveur : il arrive en moins d\'une minute. Tu peux fermer l\'appli pour vérifier.',6000);
+    else if(r&&r.raison==='trop_vite')toast('Attends 30 secondes avant un nouveau test');
+    else if(r&&r.raison==='pas_abonne'){toast('Ce téléphone n\'est plus abonné : réactive les notifications');ui.notif.on=false;renderNotifPop()}
+    else toast('Test impossible pour le moment')
+  }).catch(e=>{if(isMissingFn(e))swReg().then(r=>r.showNotification('⚽ PronoClub',{body:'Test réussi : les notifications marchent sur ce téléphone !',icon:'icons/icon-192.png',badge:'icons/favicon.png'})).catch(()=>toast('Test impossible'));else toast('Test impossible pour le moment')}).finally(()=>{t.disabled=false});return}
   if(d.streak){const n=session&&state.streak?state.streak.n:0;
     if(!session){ui.authMode='signup';openAuth('Créez un compte pour lancer votre série de connexion.');return}
     popup('<div class="pop-ic big">🔥</div><h3>Série de '+n+' jour'+(n>1?'s':'')+'</h3><p>Connectez-vous chaque jour pour gagner des pièces bonus : +100 le 1er jour, +200 le 2e… jusqu\'à <b>+700 par jour</b>. Un jour raté, et la série repart à zéro !</p>'+streakDots(n)+'<div class="pop-btns"><button class="pbtn" data-popclose="1">C\'est parti</button></div>');return}

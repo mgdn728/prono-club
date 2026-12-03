@@ -382,20 +382,28 @@ async function envoyer() {
   for (const x of q || []) {
     await db.from("notifs").update({ envoye_le: new Date().toISOString() }).eq("id", x.id);
     const { data: ss } = await db.from("abonnements").select("id,endpoint,p256dh,auth,prefs").eq("joueur_id", x.joueur_id);
+    const bilan: string[] = [];
+    if (!ss || !ss.length) bilan.push("aucun appareil abonné");
     for (const s of ss || []) {
       const pr = s.prefs || {};
-      if (x.type === "equipes" || x.type === "retour" || x.type === "surv" ? pr[x.type] === false : !pr[x.type]) continue; // « Mes équipes » et « Cadeaux de retour » : activés sauf si le joueur les a coupés
+      // « test », « Mes équipes », « Cadeaux de retour » et « Survivant » : envoyés sauf si le joueur les a coupés
+      if (["test", "equipes", "retour", "surv"].includes(x.type) ? pr[x.type] === false : !pr[x.type]) { bilan.push("réglage coupé"); continue; }
       try {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
           JSON.stringify({ title: x.titre, body: x.texte, url: x.url || "?", tag: x.type }),
-          { TTL: 6 * 3600 },
+          { TTL: 6 * 3600, urgency: "high" },
         );
-        n++;
+        n++; bilan.push("ok");
       } catch (e: any) {
-        if (e && (e.statusCode === 404 || e.statusCode === 410)) await db.from("abonnements").delete().eq("id", s.id);
+        const code = e && e.statusCode;
+        const msg = String((e && (e.body || e.message)) || e).slice(0, 160);
+        console.error("push", x.type, code, msg);
+        bilan.push("erreur " + (code || "") + " " + msg);
+        if (code === 404 || code === 410) await db.from("abonnements").delete().eq("id", s.id);
       }
     }
+    try { await db.from("notifs").update({ resultat: bilan.join(" | ").slice(0, 400) }).eq("id", x.id); } catch (_) { /* colonne absente */ }
   }
   return n;
 }
