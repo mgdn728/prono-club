@@ -5315,8 +5315,11 @@ function renderView(){
 let deferredPrompt=null;
 const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(ui.tab==='matchs')renderView()});
-window.addEventListener('appinstalled',()=>{deferredPrompt=null;lsSet('pc_inst_hide','1');toast('📲 PronoClub est installé !');renderView()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;
+  // Chrome ne propose l'installation que si l'appli n'est PAS installée : on oublie donc une ancienne installation (appli supprimée)
+  if(lsGet('pc_installed')==='1'){lsSet('pc_installed',null);landingRender()}if(lsGet('pc_inst_hide')==='app')lsSet('pc_inst_hide',null);
+  if(ui.tab==='matchs')renderView()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;lsSet('pc_inst_hide','app');toast('📲 PronoClub est installé !');renderView()});
 function installBanner(){
   if(standalone()||lsGet('pc_inst_hide'))return'';
   if(!deferredPrompt&&!isIOS)return'';
