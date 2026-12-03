@@ -3580,6 +3580,7 @@ const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matc
 function notifSupport(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
 function notifOn(){return session&&lsGet('pc_notif')===session.pseudo&&notifSupport()&&Notification.permission==='granted'}
 function b64u(k){const p='='.repeat((4-k.length%4)%4),b=atob((k+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+const tmo=(p,ms,msg)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error(msg||'delai')),ms))]);
 async function swReg(){const r=await Promise.race([navigator.serviceWorker.ready,new Promise(x=>setTimeout(()=>x(null),6000))]);if(!r)throw new Error('sw');return r}
 async function openNotifs(){
   closeAuth();
@@ -3590,8 +3591,8 @@ async function openNotifs(){
     return}
   ui.notif={loading:true};renderNotifPop();
   let sub=null,st=null;
-  try{const reg=await swReg();sub=await reg.pushManager.getSubscription()}catch(e){}
-  try{st=await rpc('notif_etat',{p_token:session.token,p_endpoint:sub?sub.endpoint:''})}
+  try{const reg=await swReg();sub=await tmo(reg.pushManager.getSubscription(),5000)}catch(e){}
+  try{st=await tmo(rpc('notif_etat',{p_token:session.token,p_endpoint:sub?sub.endpoint:''}),10000)}
   catch(e){ui.notif={off:true};renderNotifPop();return}
   const def={};NPREFS.forEach(x=>def[x[0]]=true);if(st&&st.proprio)NPROPRIO.forEach(x=>def[x[0]]=true);
   const on=!!(sub&&st&&st.abonne&&Notification.permission==='granted');
@@ -3623,7 +3624,7 @@ async function notifResync(){
     const key=await rpc('notif_cle',{});if(!key)return;
     const k=b64u(key);
     if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey);if(a.length!==k.length||a.some((x,i)=>x!==k[i])){await sub.unsubscribe();sub=null}}
-    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+    if(!sub)sub=await tmo(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}),20000);
     const st=await rpc('notif_etat',{p_token:session.token,p_endpoint:sub.endpoint});
     if(st&&st.abonne){lsSet('pc_notif',session.pseudo);return}
     let prefs=null;try{prefs=JSON.parse(lsGet('pc_nprefs')||'null')}catch(_){}
@@ -3648,23 +3649,29 @@ async function notifSave(){
   try{await rpc('notif_abonner',{p_token:session.token,p_sub:N.sub.toJSON(),p_prefs:N.prefs})}catch(e){toast('Réglage non enregistré, réessayez')}
 }
 async function notifActiver(){
-  const btn=$('#notifOnBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Activation…'}
+  const btn=$('#notifOnBtn')||$('#notifAskBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Activation…'}
   try{
-    const perm=await Notification.requestPermission();
+    // Chrome peut afficher la demande en tout petit (icône de cloche dans la barre d'adresse) : on aide le joueur
+    const hint=setTimeout(()=>toast('👆 Autorise les notifications : regarde en haut de l\'écran ou touche la petite cloche 🔔 dans la barre d\'adresse'),5000);
+    let perm;try{perm=await tmo(Notification.requestPermission(),60000,'perm')}finally{clearTimeout(hint)}
     if(perm!=='granted'){toast('🔕 Notifications refusées');renderNotifPop();return}
-    const key=await rpc('notif_cle',{});
+    const key=await tmo(rpc('notif_cle',{}),10000);
     if(!key){toast('Le serveur de notifications n\'est pas encore prêt. Réessayez dans 2 minutes.');renderNotifPop();return}
     const reg=await swReg();
-    let sub=await reg.pushManager.getSubscription();
-    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+    let sub=await tmo(reg.pushManager.getSubscription(),5000);
+    if(!sub)sub=await tmo(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)}),20000,'push');
     ui.notif.sub=sub;
     lsSet('pc_nprefs',JSON.stringify(ui.notif.prefs));
-    const r=await rpc('notif_abonner',{p_token:session.token,p_sub:sub.toJSON(),p_prefs:ui.notif.prefs});
+    const r=await tmo(rpc('notif_abonner',{p_token:session.token,p_sub:sub.toJSON(),p_prefs:ui.notif.prefs}),15000);
     ui.notif.on=true;lsSet('pc_notif',session.pseudo);
     if(r&&r.proprio&&!ui.notif.proprio){ui.notif.proprio=true;NPROPRIO.forEach(x=>ui.notif.prefs[x[0]]=true);notifSave()}
     renderNotifPop();renderView();
     reg.showNotification('🔔 Notifications activées',{body:'Vous serez prévenu des résultats de vos paris et des défis du jour.',icon:'icons/icon-192.png',badge:'icons/favicon.png'});
-  }catch(e){toast('Activation impossible sur ce navigateur');renderNotifPop()}
+  }catch(e){const m=String(e&&e.message||'');
+    if(m==='push'){popQ.length=0;$('#popModal').classList.remove('open')}
+    if(m==='push')popup('<div class="pop-ic big">📡</div><h3>Le navigateur ne répond pas</h3><p>Le service de notifications de ce navigateur ne répond pas. Essaie avec <b>Google Chrome</b> (ou Safari sur iPhone, avec l\'appli installée). Sur Brave ou Opera, active d\'abord les « services Google pour la messagerie push » dans les réglages.</p><div class="pop-btns"><button class="pbtn" data-popclose="1">OK</button></div>');
+    else toast(m==='sw'?'L\'appli n\'est pas encore prête, recharge la page et réessaie':'Activation impossible, réessaie dans un instant');
+    if(ui.notif)ui.notif.loading=false;if(m!=='push')renderNotifPop()}
 }
 async function notifDesactiver(){
   const N=ui.notif;
