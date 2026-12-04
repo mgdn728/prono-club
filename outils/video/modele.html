@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;font-weight:900;color:#F5F5F5;background:#080A0F}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 80% 10%,rgba(217,164,65,.22),transparent 70%),radial-gradient(800px 800px at 10% 95%,rgba(217,164,65,.12),transparent 70%),#080A0F}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;right:0;text-align:center}
+.g{color:#D9A441}
+.bar{position:absolute;top:40px;left:60px;right:60px;height:8px;border-radius:8px;background:rgba(255,255,255,.12);z-index:50}
+.bar i{display:block;height:100%;background:#D9A441;border-radius:8px}
+.logo{position:absolute;top:90px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;font-size:46px;z-index:40}
+.logo img{width:70px;height:70px;border-radius:18px}
+.pill{display:inline-block;border:3px solid #D9A441;color:#D9A441;border-radius:999px;padding:12px 34px;font-size:44px}
+.card{position:absolute;left:70px;right:70px;background:#11141B;border:3px solid rgba(217,164,65,.55);border-radius:44px;padding:40px 44px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.tag{font-size:38px;color:#D9A441;letter-spacing:2px}
+.teams{font-size:86px;line-height:1.05;margin-top:14px}
+.meta{font-size:38px;color:#9aa3b2;font-weight:700;margin-top:12px}
+.odds{display:flex;gap:20px;margin-top:30px}
+.odds div{flex:1;background:#080A0F;border:2px solid rgba(255,255,255,.12);border-radius:26px;padding:18px 10px;text-align:center}
+.odds small{display:block;font-size:30px;color:#9aa3b2;font-weight:700}
+.odds b{font-size:62px}
+.odds .on{border-color:#D9A441;background:rgba(217,164,65,.14)}
+.fact{position:absolute;left:70px;right:70px;font-size:40px;font-weight:800;background:#11141B;border-left:10px solid #D9A441;border-radius:20px;padding:22px 30px}
+.fact .w{color:#2BD67B}.fact .l{color:#FF5A5F}
+.stamp{position:absolute;left:70px;right:70px;text-align:center;font-size:54px;color:#080A0F;background:#D9A441;border-radius:30px;padding:26px 20px;box-shadow:0 20px 60px rgba(217,164,65,.35)}
+.row{display:flex;align-items:center;justify-content:space-between;font-size:48px;padding:22px 0;border-bottom:2px solid rgba(255,255,255,.08)}
+.row b{color:#D9A441;font-size:54px}
+.big{font-size:120px;line-height:1}
+.url{display:inline-block;background:#D9A441;color:#080A0F;font-size:84px;padding:26px 64px;border-radius:999px}
+.res{display:flex;align-items:center;justify-content:space-between;font-size:44px;padding:20px 0;border-bottom:2px solid rgba(255,255,255,.08)}.res em{font-style:normal;color:#9aa3b2;font-size:38px;margin-left:12px}.res b{font-size:52px}
+.small{font-size:36px;color:#9aa3b2;font-weight:700}
+</style></head><body><div id="bg"></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="logo"><img src="icon-512.png"><span>Prono<span class="g">Club</span></span></div>
+
+
+<div class="sc" id="s1">
+ <div class="c" id="s1a" style="top:430px"><span class="pill">📅 SAMEDI 5 DÉCEMBRE</span></div>
+ <div class="c" id="s1b" style="top:600px;font-size:150px;line-height:1">LES<br>PRONOS<br><span class="g">DU JOUR</span></div>
+ <div class="c" id="s1c" style="top:1180px;font-size:54px;line-height:1.35">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League · 🇩🇪 Bundesliga<br>🇮🇹 Serie A · 🇫🇷 Ligue 1</div>
+ <div class="c" id="s1d" style="top:1450px"><span class="pill" style="background:#D9A441;color:#080A0F">100 % GRATUIT</span></div>
+</div>
+
+<div class="sc" id="s2">
+ <div class="c" id="s2t" style="top:250px;font-size:72px">📋 LE <span class="g">BILAN</span> DE JEUDI</div>
+ <div class="card" id="s2c" style="top:400px;padding-top:16px;padding-bottom:16px">
+  <div class="res" id="q0"><span>Tottenham ou nul <em>1-1</em></span><b>✅</b></div>
+  <div class="res" id="q1"><span>Toluca ou nul <em>2-1</em></span><b>✅</b></div>
+  <div class="res" id="q2"><span>Spurs <em>120-109</em></span><b>✅</b></div>
+  <div class="res" id="q3"><span>Celtics <em>105-99</em></span><b>✅</b></div>
+  <div class="res" id="q4"><span>Lakers <em>129-123</em></span><b>✅</b></div>
+  <div class="res" id="q5" style="border:0"><span>Thunder <em>111-119</em></span><b>❌</b></div>
+ </div>
+ <div class="c" id="s2x" style="top:1260px"><div class="big g">5 / 6</div></div>
+ <div class="c" id="s2m" style="top:1420px;font-size:46px;line-height:1.3">Seul le Thunder nous a lâchés 😤</div>
+ <div class="c small" id="s2n" style="top:1540px">On affiche tout, même quand ça perd.</div>
+</div>
+
+<div class="sc" id="s3">
+ <div class="c" id="s3t" style="top:250px;font-size:72px">⚽ LE <span class="g">MATCH</span> DU JOUR</div>
+ <div class="card" id="s3c" style="top:400px">
+  <div class="tag">🏴󠁧󠁢󠁥󠁮󠁧󠁿 PREMIER LEAGUE · 13H30</div>
+  <div class="teams">Chelsea<br><span class="g">–</span> Liverpool</div>
+  <div class="odds"><div><small>Chelsea</small><b>3,35</b></div><div class="on"><small>Nul</small><b>3,85</b></div><div class="on"><small>Liverpool</small><b>2,05</b></div></div>
+ </div>
+ <div class="fact" id="f1" style="top:1010px">🔥 Liverpool : <span class="w">4 victoires</span> sur les 5 derniers</div>
+ <div class="fact" id="f2" style="top:1140px">🥶 Chelsea : <span class="l">3 défaites</span> sur les 5 derniers</div>
+ <div class="fact" id="f3" style="top:1270px">🎲 72 % de chances : Liverpool ou nul</div>
+ <div class="stamp" id="s3s" style="top:1450px">🎯 PRONO : LIVERPOOL OU NUL</div>
+ <div class="c small" id="s3n" style="top:1640px">Double chance · 8e contre 3e au classement</div>
+</div>
+
+<div class="sc" id="s4">
+ <div class="c" id="s4t" style="top:250px;font-size:72px">🔥 LE <span class="g">COMBINÉ</span> DU SAMEDI</div>
+ <div class="c small" id="s4u" style="top:350px">4 favoris, 4 championnats</div>
+ <div class="card" id="s4c" style="top:440px;padding-top:20px;padding-bottom:20px">
+  <div class="row" id="r1"><span>🇩🇪 Leverkusen</span><b>1,28</b></div>
+  <div class="row" id="r2"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Bournemouth</span><b>1,38</b></div>
+  <div class="row" id="r3"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Leeds United</span><b>1,44</b></div>
+  <div class="row" id="r4" style="border:0"><span>🇮🇹 Inter Milan</span><b>1,48</b></div>
+ </div>
+ <div class="c" id="s4x" style="top:1080px"><div class="small">COTE TOTALE</div><div class="big g" id="s4v">×3,76</div></div>
+ <div class="c" id="s4m" style="top:1330px;font-size:50px;line-height:1.3">1 000 pièces misées<br>→ <span class="g">3 765 pièces</span> si tout passe</div>
+ <div class="c" id="s4q" style="top:1530px;font-size:46px">Tu le joues ? <span class="g">Dis-le en commentaire 👇</span></div>
+</div>
+<div class="sc" id="s5">
+ <div class="c" id="s5a" style="top:300px;font-size:96px;line-height:1.08">JOUE CES<br>PRONOS <span class="g">GRATUITEMENT</span></div>
+ <div class="fact" id="g1" style="top:700px">🪙 <span class="g">20 000 pièces</span> offertes chaque jour</div>
+ <div class="fact" id="g2" style="top:830px">🤖 Nouveau : l'<span class="g">assistant IA</span> t'aide à choisir</div>
+ <div class="fact" id="g3" style="top:960px">🏅 Grimpe au classement de <span class="g">réputation</span></div>
+ <div class="c" id="s5u" style="top:1180px"><span class="url">prono-club.fr</span></div>
+ <div class="c" id="s5l" style="top:1370px;font-size:46px">🔗 Lien dans la bio</div>
+ <div class="c small" id="s5d" style="top:1700px">Jeu gratuit · aucun argent réel · pronostics indicatifs</div>
+</div>
+
+<script>
+const D=24, S=[['s1',0,3.1],['s2',3.1,8.6],['s3',8.6,14.6],['s4',14.6,19.6],['s5',19.6,24]];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function ap(id,t,t0,dur=.45,dy=60,sc=false){const e=document.getElementById(id);if(!e)return;const k=(t-t0)/dur;const p=sc?eb(k):eo(k);
+  e.style.opacity=cl(k*1.6);e.style.transform=sc?`scale(${.6+.4*p})`:`translateY(${(1-p)*dy}px)`}
+function render(t){
+  document.getElementById('pb').style.width=(t/D*100)+'%';
+  for(const [id,a,b] of S){const e=document.getElementById(id);const on=t>=a&&t<b;e.style.display=on?'block':'none';
+    if(on){const out=cl((b-t)/.25);e.style.opacity=id==='s5'?1:out}}
+  if(t<3.1){ap('s1a',t,.1);ap('s1b',t,.35,.5,0,true);ap('s1c',t,1.1);ap('s1d',t,1.7,.4,0,true)}
+  else if(t<8.6){const u=t-3.1;ap('s2t',u,0);ap('s2c',u,.3,.4);['q0','q1','q2','q3','q4','q5'].forEach((r,i)=>ap(r,u,.5+i*.35,.3,40));ap('s2x',u,2.8,.45,0,true);ap('s2m',u,3.4);ap('s2n',u,4)}
+  else if(t<14.6){const u=t-8.6;ap('s3t',u,0);ap('s3c',u,.3,.5,90);ap('f1',u,1.5);ap('f2',u,2.3);ap('f3',u,3.1);ap('s3s',u,4.1,.45,0,true);ap('s3n',u,4.7)}
+  else if(t<19.6){const u=t-14.6;ap('s4t',u,0);ap('s4u',u,.3);ap('s4c',u,.5,.4);['r1','r2','r3','r4'].forEach((r,i)=>ap(r,u,.7+i*.4,.35,40));ap('s4x',u,2.5,.45,0,true);
+    const v=1+2.76*eo((u-2.5)/1.1);document.getElementById('s4v').textContent='×'+v.toFixed(2).replace('.',',');ap('s4m',u,3.3);ap('s4q',u,3.9)}
+  else {const u=t-19.6;ap('s5a',u,0,.5,0,true);ap('g1',u,.7);ap('g2',u,1.2);ap('g3',u,1.7);ap('s5u',u,2.3,.5,0,true);ap('s5l',u,2.9);ap('s5d',u,3.2);
+    const pu=document.getElementById('s5u');if(u>2.8)pu.style.transform=`scale(${1+.04*Math.sin((u-2.8)*6)})`}
+}
+render(0);
+</script></body></html>
