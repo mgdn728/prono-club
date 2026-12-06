@@ -1,7 +1,7 @@
 # Rendu de la vidéo Instagram PronoClub (1080x1920, 30 i/s) à partir d'une page HTML animée.
 # La page doit définir render(t) (t en secondes) et la constante D (durée).
 # Usage : python3 rendu.py page.html apercu 2.5 8 14   -> images p_<t>.jpg
-#         python3 rendu.py page.html video sortie.mp4  -> vidéo avec la musique
+#         python3 rendu.py page.html video sortie.mp4  -> vidéo avec la musique (+ voix.wav si présent, voir voix.py)
 import asyncio,sys,subprocess,os
 from playwright.async_api import async_playwright
 ICI=os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +23,14 @@ async def main():
         await pg.evaluate(f'render({i/30})')
         ff.stdin.write(await pg.screenshot(type='jpeg',quality=92))
       ff.stdin.close();assert ff.wait()==0
-      subprocess.run(['ffmpeg','-v','error','-y','-i',tmp,'-i',os.path.join(ICI,'musique.m4a'),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-af',f'afade=t=out:st={D-1.5}:d=1.5','-t',str(D),out],check=True)
+      voix=os.path.join(os.path.dirname(page),'voix.wav')
+      if os.path.exists(voix):  # voix off (voix.py) + musique baissée en fond
+        flt=(f'[1:a]volume=0.18,afade=t=out:st={D-1.5}:d=1.5[m];[2:a]volume=1.0[v];'
+             f'[m][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,atrim=0:{D}[a]')
+        subprocess.run(['ffmpeg','-v','error','-y','-i',tmp,'-stream_loop','-1','-i',os.path.join(ICI,'musique.m4a'),'-i',voix,
+          '-filter_complex',flt,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-t',str(D),out],check=True)
+      else:
+        subprocess.run(['ffmpeg','-v','error','-y','-i',tmp,'-i',os.path.join(ICI,'musique.m4a'),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-af',f'afade=t=out:st={D-1.5}:d=1.5','-t',str(D),out],check=True)
       os.remove(tmp);print('ok',out)
     await b.close()
 asyncio.run(main())

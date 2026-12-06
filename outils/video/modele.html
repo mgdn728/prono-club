@@ -91,20 +91,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display'
 </div>
 
 <script>
-const D=24, S=[['s1',0,3.1],['s2',3.1,8.6],['s3',8.6,14.6],['s4',14.6,19.6],['s5',19.6,24]];
+const D=31.73, S=[['s1', 0.0, 4.93], ['s2', 4.93, 11.96], ['s3', 11.96, 18.38], ['s4', 18.38, 24.61], ['s5', 24.61, 31.73]];
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 function ap(id,t,t0,dur=.45,dy=60,sc=false){const e=document.getElementById(id);if(!e)return;const k=(t-t0)/dur;const p=sc?eb(k):eo(k);
   e.style.opacity=cl(k*1.6);e.style.transform=sc?`scale(${.6+.4*p})`:`translateY(${(1-p)*dy}px)`}
 function render(t){
   document.getElementById('pb').style.width=(t/D*100)+'%';
-  for(const [id,a,b] of S){const e=document.getElementById(id);const on=t>=a&&t<b;e.style.display=on?'block':'none';
+  for(const [id,a,b] of S){const e=document.getElementById(id);const on=(t>=a&&t<b)||(id===S[S.length-1][0]&&t>=b);e.style.display=on?'block':'none';
     if(on){const out=cl((b-t)/.25);e.style.opacity=id==='s5'?1:out}}
-  if(t<3.1){ap('s1a',t,.1);ap('s1b',t,.35,.5,0,true);ap('s1c',t,1.0);ap('s1d',t,1.6,.4,0,true)}
-  else if(t<8.6){const u=t-3.1;ap('s2t',u,0);ap('s2u',u,.2);ap('s2c',u,.3,.4);['q0','q1','q2','q3'].forEach((r,i)=>ap(r,u,.5+i*.3,.3,40));ap('s2m',u,1.9);ap('s2x',u,2.7,.45,0,true);ap('s2n',u,3.7)}
-  else if(t<14.6){const u=t-8.6;ap('s3t',u,0);ap('s3c',u,.3,.5,90);ap('f1',u,1.5);ap('f2',u,2.3);ap('f3',u,3.1);ap('s3s',u,4.1,.45,0,true);ap('s3n',u,4.7)}
-  else if(t<19.6){const u=t-14.6;ap('s4t',u,0);ap('s4u',u,.3);ap('s4c',u,.5,.4);['r1','r2','r3'].forEach((r,i)=>ap(r,u,.7+i*.4,.35,40));ap('s4x',u,2.5,.45,0,true);
+  const k=S.findIndex(([id,a,b])=>t>=a&&t<b),sc=S[k<0?S.length-1:k][0],u=t-S[k<0?S.length-1:k][1];
+  if(sc==='s1'){ap('s1a',u,.1);ap('s1b',u,.35,.5,0,true);ap('s1c',u,1.0);ap('s1d',u,1.6,.4,0,true)}
+  else if(sc==='s2'){ap('s2t',u,0);ap('s2u',u,.2);ap('s2c',u,.3,.4);['q0','q1','q2','q3'].forEach((r,i)=>ap(r,u,.5+i*.3,.3,40));ap('s2m',u,1.9);ap('s2x',u,2.7,.45,0,true);ap('s2n',u,3.7)}
+  else if(sc==='s3'){ap('s3t',u,0);ap('s3c',u,.3,.5,90);ap('f1',u,1.5);ap('f2',u,2.3);ap('f3',u,3.1);ap('s3s',u,4.1,.45,0,true);ap('s3n',u,4.7)}
+  else if(sc==='s4'){ap('s4t',u,0);ap('s4u',u,.3);ap('s4c',u,.5,.4);['r1','r2','r3'].forEach((r,i)=>ap(r,u,.7+i*.4,.35,40));ap('s4x',u,2.5,.45,0,true);
     const v=1+1.796822*eo((u-2.5)/1.1);document.getElementById('s4v').textContent='×'+v.toFixed(2).replace('.',',');ap('s4m',u,3.3);ap('s4q',u,3.9)}
-  else {const u=t-19.6;ap('s5a',u,0,.5,0,true);ap('g1',u,.7);ap('g2',u,1.2);ap('g3',u,1.7);ap('s5u',u,2.3,.5,0,true);ap('s5l',u,2.9);ap('s5d',u,3.2);
+  else {ap('s5a',u,0,.5,0,true);ap('g1',u,.7);ap('g2',u,1.2);ap('g3',u,1.7);ap('s5u',u,2.3,.5,0,true);ap('s5l',u,2.9);ap('s5d',u,3.2);
     const pu=document.getElementById('s5u');if(u>2.8)pu.style.transform=`scale(${1+.04*Math.sin((u-2.8)*6)})`}
 }
 render(0);
