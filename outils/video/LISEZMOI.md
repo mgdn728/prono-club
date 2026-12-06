@@ -1,6 +1,6 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (pronos du dimanche 6 décembre 2026), style noir & or, 24 s, 5 scènes
+- `modele.html` : dernière vidéo (pronos du dimanche soir 6 décembre 2026), style noir & or, 24 s, 5 scènes
   (accroche, bilan, match du jour, combiné, appel à l'action). La copier, changer les textes/données, garder `render(t)`.
 - `rendu.py` : `python3 rendu.py page.html apercu 2.5 8 14 19` (images de contrôle) puis
   `python3 rendu.py page.html video sortie.mp4` (vidéo + `musique.m4a`).
