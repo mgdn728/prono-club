@@ -1,6 +1,6 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (pronos du dimanche soir 6 décembre 2026), style noir & or, 24 s, 5 scènes
+- `modele.html` : dernière vidéo (pronos du lundi soir 7 décembre 2026), style noir & or, 30 s, 5 scènes
   (accroche, bilan, match du jour, combiné, appel à l'action). La copier, changer les textes/données, garder `render(t)`.
 - Voix off (homme, français) : `voix/fr_FR-tom-medium.onnx` (+ `.json`), voix Piper « tom ».
   Installer une fois par session : `pip install --break-system-packages piper-tts`.
