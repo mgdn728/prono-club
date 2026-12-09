@@ -2,14 +2,11 @@
 
 - `modele.html` : dernière vidéo (pronos du mercredi soir 9 décembre 2026), style noir & or, 30 s, 5 scènes
   (accroche, bilan, match du jour, combiné, appel à l'action). La copier, changer les textes/données, garder `render(t)`.
-- Voix off (homme, français) : `voix/fr_FR-tom-medium.onnx` (+ `.json`), voix Piper « tom ».
-  Installer une fois par session : `pip install --break-system-packages piper-tts`.
-  Écrire un `textes.json` (une phrase courte par scène, voir `textes-exemple.json` ; nombres écrits en lettres,
-  « prono club point f r »), puis `python3 voix.py page.html textes.json` : crée `voix.wav` et cale la durée
-  des scènes sur la voix (jamais sous la durée prévue). Viser ~30 s au total : phrases courtes.
-  Les animations de `render(t)` sont relatives au début de chaque scène (on peut changer `S` librement).
+- PAS de voix off (décision du 9 décembre 2026 : la voix de synthèse faisait fuir les spectateurs). Musique seule :
+  le texte à l'écran doit se suffire à lui-même. Régler la ligne `const D=..., S=[...]` pour ~30 s (5-6,5 s par scène).
+  `voix.py` et `voix/` restent dans le dépôt mais ne servent plus ; ne pas laisser de `voix.wav` à côté de la page.
 - `rendu.py` : `python3 rendu.py page.html apercu 2.5 8 14 19` (images de contrôle) puis
-  `python3 rendu.py page.html video sortie.mp4` (vidéo + `musique.m4a`, et la voix `voix.wav` par-dessus si elle existe, musique baissée).
+  `python3 rendu.py page.html video sortie.mp4` (vidéo + `musique.m4a`).
 - Données : uniquement celles du site (pronostics-du-jour.html, prono/*.html : cotes, forme, classement, « Notre pronostic »,
   section « Les résultats d'hier » pour le bilan). Ne rien inventer.
 - Publication : copier la vidéo dans `videos/pronos-AAAA-MM-JJ.mp4`, pousser sur main, attendre le déploiement (~1-2 min),
