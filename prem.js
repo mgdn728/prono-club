@@ -1,0 +1,59 @@
+/* PronoClub Premium : abonnement payé avec Stripe (liens de paiement) */
+(function(){
+// Colle ici les 4 liens de paiement Stripe (https://buy.stripe.com/...)
+const LIENS={1:'',3:'',6:'',12:''};
+const OFFRES=[{m:1,p:'3,99 €',pm:'3,99 €/mois'},{m:3,p:'10,99 €',pm:'3,66 €/mois',e:'-8 %'},{m:6,p:'19,99 €',pm:'3,33 €/mois',e:'-17 %'},{m:12,p:'35,99 €',pm:'3,00 €/mois',e:'-25 %',best:1}];
+let ref=null;
+if(!SHOP.find(i=>i.id==='t_premium'))SHOP.push({id:'t_premium',sec:'Exclusif',ic:'👑',name:'Titre « Premium »',desc:'Réservé aux abonnés PronoClub Premium.',cost:0,kind:'title',label:'Premium 👑',hidden:true});
+const actif=()=>(state.premiumUntil||0)>Date.now();
+function appliquer(){
+  const own=state.owned||(state.owned=[]);
+  if(actif()){if(!own.includes('t_premium'))own.push('t_premium')}
+  else{const k=own.indexOf('t_premium');if(k>=0){own.splice(k,1);if(state.title==='Premium 👑')state.title=null}}
+}
+async function charger(){
+  if(!session)return;
+  try{const r=await rpc('premium_statut',{p_token:session.token});if(!r)return;ref=r.ref;
+    const avant=actif();state.premiumUntil=r.jusqua?Date.parse(r.jusqua):0;appliquer();save();
+    if(!avant&&actif()&&new URLSearchParams(location.search).has('premium'))
+      celebrate('👑','Bienvenue dans Premium !','Ton abonnement est actif jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.');
+    if(ui.tab==='boutique')renderView();
+  }catch(e){}
+}
+window.premOk=actif;
+function carte(){
+  const a=actif();
+  return '<div class="prem-card"><div class="prem-h">👑 PronoClub Premium</div>'+
+   (a?'<p><b>Ton abonnement est actif</b> jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.</p>':'<p>Analyse complète des matchs, assistant IA inclus et avantages exclusifs.</p>')+
+   '<button class="prem-go" data-prem="1">'+(a?'Prolonger':'Voir les offres · dès 3,00 €/mois')+'</button></div>';
+}
+function offres(){
+  if(!session){toast('Connecte-toi d\'abord.');return}
+  const it=o=>{const l=LIENS[o.m];return '<a class="prem-o'+(o.best?' best':'')+'" '+(l&&ref?'href="'+l+'?client_reference_id='+ref+'" target="_blank" rel="noopener"':'data-prem-off="1"')+'>'+
+    '<b>'+o.m+' mois</b>'+(o.e?'<em>'+o.e+'</em>':'')+'<span>'+o.p+'</span><small>'+o.pm+(o.m>1?' · payé en une fois':'')+'</small></a>'};
+  popup('<div class="pop-ic big">👑</div><h3>PronoClub Premium</h3><ul class="prem-l"><li>📊 Analyse complète des matchs</li><li>🤖 Assistant IA inclus (30 questions par jour)</li><li>👑 Titre exclusif « Premium »</li><li>💎 500 diamants offerts par mois payé</li></ul>'+
+    '<div class="prem-os">'+OFFRES.map(it).join('')+'</div><p class="prem-n">Paiement sécurisé par carte avec Stripe. Pas de renouvellement automatique : tu paies une seule fois pour la durée choisie. Les pièces et les paris restent virtuels.</p>');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-prem],[data-prem-off]');if(!t)return;
+  if(t.dataset.premOff){e.preventDefault();toast('Le paiement arrive très bientôt !');return}
+  e.preventDefault();e.stopPropagation();offres();
+},true);
+const rs=window.renderShop;
+window.renderShop=function(){return carte()+rs.apply(this,arguments)};
+const st=document.createElement('style');st.textContent=`
+.prem-card{margin:0 0 16px;padding:16px;border-radius:16px;border:1px solid rgba(255,206,80,.55);background:linear-gradient(135deg,#2a2208,#0D1328 70%)}
+.prem-h{font-weight:800;font-size:18px;color:#FFD54F;margin-bottom:4px}.prem-card p{margin:0 0 12px;color:var(--muted)}.prem-card p b{color:#fff}
+.prem-go{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFD54F,#FFB300);color:#1a1300;font-weight:800;font:inherit;font-weight:800;cursor:pointer}
+.prem-l{list-style:none;padding:0;margin:0 0 12px;text-align:left}.prem-l li{padding:4px 0}
+.prem-os{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prem-o{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#0D1328;color:#fff;text-decoration:none;cursor:pointer}
+.prem-o.best{border-color:#FFD54F;box-shadow:0 0 0 1px #FFD54F inset}
+.prem-o span{font-size:20px;font-weight:800;color:#FFD54F}.prem-o small{color:var(--muted);font-size:11px}
+.prem-o em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:800;background:#3DFF8F;color:#0A0F1F;border-radius:10px;padding:1px 6px}
+.prem-n{font-size:11px;color:var(--muted);margin-top:10px}`;
+document.head.appendChild(st);
+let fait=0;const go=()=>{if(session&&!fait){fait=1;charger()}else if(!session)fait=0};
+setInterval(go,2000);setTimeout(go,800);
+addEventListener('visibilitychange',()=>{if(!document.hidden&&session)charger()});
+})();
