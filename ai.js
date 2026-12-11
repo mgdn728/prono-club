@@ -117,7 +117,7 @@ async function loadRest(){
   if(!session)return;
   try{const r=await rpc('assistant_restant',{p_token:session.token});if(r&&r.restant!=null){AI.rest=r.restant;draw()}}catch(_){}
 }
-function open(id){
+function open(id){if(!window.aiOk())return;
   const m=id?findMatch(id):null;
   if((m&&m!==AI.match)||(!m&&AI.match)){AI.match=m||null;AI.msgs=[]}
   draw();el().classList.add('open');document.body.classList.add('ai-on');
@@ -128,6 +128,9 @@ function close(){const b=document.getElementById('aiBox');if(b)b.classList.remov
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const fab=document.createElement('button');fab.className='ai-fab';fab.setAttribute('aria-label','Assistant IA PronoClub');fab.innerHTML='🤖<small>IA</small>';
 document.body.appendChild(fab);
+// IA réservée à l'admin (mgdn367) et aux abonnés
+window.aiOk=()=>{try{return !!session&&(String(session.pseudo||'').toLowerCase()==='mgdn367'||(state.premiumUntil||0)>Date.now())}catch(e){return false}};
+const fabShow=()=>{fab.style.display=aiOk()?'':'none'};fabShow();setInterval(fabShow,1500);
 // Bulle déplaçable (la position revient en bas à droite à chaque ouverture de l'appli)
 let drag=null,moved=false;
 const clamp=(x,y)=>{const w=fab.offsetWidth,h=fab.offsetHeight;return[Math.max(6,Math.min(innerWidth-w-6,x)),Math.max(6,Math.min(innerHeight-h-6,y))]};
