@@ -1,6 +1,6 @@
 // PronoClub — service worker : l'appli s'ouvre même sans réseau (dernière version connue)
-const CACHE = 'pronoclub-v126';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=9','./ai.js?v=3','./plus.js?v=1','./noel.js?v=1','./club-match.js?v=16','./ui.css?v=3','./nuit.css?v=2','./passe.js?v=1','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1'];
+const CACHE = 'pronoclub-v127';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=9','./ai.js?v=3','./plus.js?v=1','./noel.js?v=2','./club-match.js?v=16','./ui.css?v=3','./nuit.css?v=2','./passe.js?v=1','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

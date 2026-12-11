@@ -2263,7 +2263,7 @@ const SHOP=[
  {id:'c1000',sec:'Bonus',ic:'💰',name:'+20 000 pièces',desc:'Doublez votre budget du jour.',cost:10500,kind:'coins',val:20000},
  {id:'mystery',sec:'Avantages',ic:'🎁',name:'Boîte mystère',desc:'Surtout des pièces ou des diamants. Très rarement un objet de la boutique, et exceptionnellement un des 3 objets introuvables ailleurs. Chances : pièces 52 % · diamants 46,5 % · objet de la boutique 1 % · objet exclusif 0,5 %.',cost:25000,kind:'mystery'},
  {id:'vip',sec:'Avantages',ic:'👑',name:'Pass VIP 7 jours',desc:'+10 000 pièces chaque jour pendant 7 jours, en plus de tes 20 000. Une couronne 👑 à côté de ton pseudo.',cost:60000,kind:'vip'},
- {id:'boost25',sec:'Avantages',ic:'⚡',name:'Super boost +25 %',desc:'À utiliser sur un pari : sa cote est multipliée par 1,25.',cost:6000,kind:'inv'},
+ {id:'boost25',sec:'Avantages',ic:'⚡',name:'Super boost +10 %',desc:'À utiliser sur un pari : sa cote est multipliée par 1,10.',cost:6000,kind:'inv'},
  {id:'spin',sec:'Avantages',ic:'🎡',name:'Tour de roue en plus',desc:'Un tour de roue de la fortune en plus, quand tu veux.',cost:4500,kind:'inv'},
  {id:'chestx',sec:'Avantages',ic:'🧰',name:'Coffre en plus',desc:'Ouvre un 2e coffre du jour (jackpot de 100 000 pièces possible).',cost:7500,kind:'inv'},
  {id:'boost',sec:'Bonus',ic:'🚀',name:'Boost de cote +10 %',desc:'À utiliser sur un pari : sa cote est multipliée par 1,10.',cost:4500,kind:'inv'},
@@ -2329,6 +2329,9 @@ const SHOP=[
  {id:'t_admin',sec:'Exclusif',ic:'🛡️',name:'Titre « Administrateur »',desc:'Réservé à l\'administrateur du club.',cost:0,kind:'title',label:'Administrateur',hidden:true}
 ];
 SHOP.forEach(i=>{i.cost*=3});
+// hausse des prix par section (décembre 2026)
+{const MULT={'⏳ Édition limitée':10,'Avantages':20,'💠 Collection Ultra Premium':25,'🪙 Collection Pièces':50,'Bonus':100,'Pseudo en couleur':25,'Cadres d\'avatar':10,'Titres':50,'Thèmes':10,'Avatars animés':45,'Effets de victoire':100};
+ SHOP.forEach(i=>{const k=MULT[i.sec];if(k&&i.cost>0)i.cost*=k})}
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
@@ -2667,8 +2670,8 @@ function cashValue(b){
     if(m.s){const o=getOpt(m,s.mk,s.opt);if(!(o&&o.fn(m.s[0],m.s[1],m.s[2])))return null;f*=s.odds;continue}
     const c=curOddsSel(m,s);if(!c)return null;f*=s.odds/c;pend++}
   if(!pend)return null;
-  const bm=b.boost?(b.boost===true?1.1:Math.min(1.25,+b.boost||1)):1;
-  let v=b.stake*f*bm*0.94;v=Math.min(v,b.stake*b.odds*0.97);
+  // le boost ne compte pas dans l'encaissement : il ne paie que si le pari est gagné jusqu'au bout
+  let v=b.stake*f*0.94;v=Math.min(v,b.stake*b.odds*0.97);
   return Math.max(1,Math.floor(v))}
 function cashBtn(b,v){return v!=null?'<button class="cashbtn" data-cash="'+b.id+'" data-v="'+v+'">💸 Encaisser <b>'+nf(v)+' '+bcur(b)+'</b><em></em></button>':'<div class="cashbtn off" data-cashph="'+b.id+'">💸 Encaissement indisponible pour le moment</div>'}
 // le montant du cash out bouge en direct, sans recharger la page
@@ -2955,7 +2958,7 @@ function slipCalc(){
   ui.slip=ui.slip.filter(s=>{const m=findMatch(s.matchId);return !m||!!getOpt(m,s.mk,s.opt)});
   const sels=ui.slip.map(s=>{const m=findMatch(s.matchId);return{...s,m,odds:m?(s.bo||oddsOf(m,s.mk,s.opt)):1,open:m&&(m.L?liveOpen(m):status(m)==='avenir')}}).filter(s=>s.m&&s.odds);
   const single=(ui.mode==='simple'&&sels.length===1)||(ui.mode==='combi'&&sels.length>=2);
-  const b25On=ui.boost25&&single&&(state.inv.boost25||0)>0, boostOn=!b25On&&ui.boost&&single&&state.inv.boost>0, shieldOn=ui.shield&&single&&state.inv.shield>0, bm=b25On?1.25:boostOn?1.1:1;
+  const b25On=ui.boost25&&single&&(state.inv.boost25||0)>0, boostOn=!b25On&&ui.boost&&single&&state.inv.boost>0, shieldOn=ui.shield&&single&&state.inv.shield>0, bm=b25On?1.1:boostOn?1.1:1;
   let total=0,gain=0,err='',combiOdds=1;const groups=[];
   if(ui.mode==='simple'){
     for(const s of sels){const st=Math.max(0,Math.floor(+ui.stakes[selKey(s)]||0));total+=st;gain+=st*s.odds*bm}
@@ -2980,7 +2983,7 @@ function slipCalc(){
 function placeBets(){
   const c=slipCalc();if(c.err||!c.sels.length)return;
   const snap=s=>({matchId:s.matchId,mk:s.mk,opt:s.opt,odds:s.odds,sp:s.m.sp,bo:s.bo?1:undefined,match:s.m.home+' – '+s.m.away,market:mkTitle(marketOf(s.m,s.mk),s.m),pick:getOpt(s.m,s.mk,s.opt).label,comp:s.m.flag+' '+s.m.comp,ko:s.m.ko,live:s.m.L?(s.m.lv.s||[0,0]).join('-')+' · '+liveClock(s.m.lv):undefined});
-  const ex=evVal('dia'),PC=ui.pay==='c',base={placedAt:Date.now(),status:'pending',boost:c.b25On?1.25:c.boostOn,shield:c.shieldOn,evx:ex>1&&!PC?ex:undefined,pay:PC?'c':undefined};
+  const ex=evVal('dia'),PC=ui.pay==='c',base={placedAt:Date.now(),status:'pending',boost:c.b25On?1.1:c.boostOn,shield:c.shieldOn,evx:ex>1&&!PC?ex:undefined,pay:PC?'c':undefined};
   if(c.sels.some(s=>s.bo))state.boostDay=today();
   if(ui.mode==='simple'){
     for(const s of c.sels){const st=Math.floor(+ui.stakes[selKey(s)]);state.bets.push({...base,id:uid(),type:'Simple',sels:[snap(s)],stake:st,odds:Math.round(s.odds*c.bm*100)/100})}
@@ -5481,7 +5484,7 @@ function renderSlip(){
 function slipFootHtml(c){
   const ex=(id,icon,label,on,n)=>{const dis=!c.single||n<=0;return '<label class="'+(dis?'off':'')+'"><input type="checkbox" data-ex="'+id+'" '+(on&&!dis?'checked':'')+' '+(dis?'disabled':'')+'>'+icon+' '+label+' <span style="margin-left:auto;color:var(--muted)">×'+n+'</span></label>'};
   let extras='';
-  if(state.inv.boost>0||state.inv.shield>0||(state.inv.boost25||0)>0)extras='<div class="extras">'+((state.inv.boost25||0)>0?ex('boost25','⚡','Super boost +25 %',ui.boost25,state.inv.boost25):'')+(state.inv.boost>0?ex('boost','🚀','Boost +10 %',ui.boost,state.inv.boost):'')+(state.inv.shield>0?ex('shield','🛡️','Assurance',ui.shield,state.inv.shield):'')+(!c.single?'<span style="font-size:12px;color:var(--muted)">Bonus utilisables sur un seul pari (1 simple ou 1 combiné).</span>':'')+'</div>';
+  if(state.inv.boost>0||state.inv.shield>0||(state.inv.boost25||0)>0)extras='<div class="extras">'+((state.inv.boost25||0)>0?ex('boost25','⚡','Super boost +10 %',ui.boost25,state.inv.boost25):'')+(state.inv.boost>0?ex('boost','🚀','Boost +10 %',ui.boost,state.inv.boost):'')+(state.inv.shield>0?ex('shield','🛡️','Assurance',ui.shield,state.inv.shield):'')+(!c.single?'<span style="font-size:12px;color:var(--muted)">Bonus utilisables sur un seul pari (1 simple ou 1 combiné).</span>':'')+'</div>';
   const pay='<div class="paych"><span>Si je gagne, je veux :</span><div class="seg"><button data-pay="d" class="'+(ui.pay!=='c'?'on':'')+'">💎 Des diamants</button><button data-pay="c" class="'+(ui.pay==='c'?'on':'')+'">🪙 Des pièces</button></div><small>'+(ui.pay==='c'?'Les pièces gagnées s\'ajoutent à tes pièces pour rejouer. Elles ne comptent pas pour le classement.':'Les diamants comptent pour le classement et servent dans la boutique.')+'</small></div>';
   return extras+pay+'<div class="row"><span>Mise totale</span><span class="v" style="color:var(--coin)">'+nf(c.total)+' 🪙</span></div>'+
    '<div class="row big"><span>Gain possible</span><span class="v">'+nf(c.gain)+' '+payCur()+'</span></div>'+
@@ -5682,6 +5685,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=9"></script><script src="ai.js?v=3"></script><script src="plus.js?v=1"></script><script src="noel.js?v=1"></script><script src="passe.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=3"></script><script src="plus.js?v=1"></script><script src="noel.js?v=2"></script><script src="passe.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@ const XITEMS=[
  {id:'fr_etoile',sec:'Exclusif',ic:'⭐',name:'Avatar Étoile de Noël',desc:'Uniquement dans la case du 24 décembre du calendrier de l\'Avent.',cost:0,kind:'frame',cls:'fr-etoile',hidden:true},
  {id:'t_noel_champ',sec:'Exclusif',ic:'🏆',name:'Titre « Champion de Noël »',desc:'Pour le vainqueur du tournoi de Noël.',cost:0,kind:'title',label:'Champion de Noël 🎄',hidden:true}];
 try{
-  for(const it of XITEMS){if(it.xmas&&!DECOR())it.hidden=true;if(!SHOP.some(x=>x.id===it.id))SHOP.push(it)}
+  for(const it of XITEMS){if(it.xmas&&!it._x){it.cost*=150;it._x=1}if(it.xmas&&!DECOR())it.hidden=true;if(!SHOP.some(x=>x.id===it.id))SHOP.push(it)}
   ['nx-noel'].forEach(c=>NAMEFX.includes(c)||NAMEFX.push(c));['fr-noel','fr-etoile'].forEach(c=>FRAMES.includes(c)||FRAMES.push(c));
 }catch(_){}
 function snow(){
@@ -44,7 +44,7 @@ const AV=[null,
  {c:10000},{d:10},{inv:'spin'},{c:15000},{d:15},{inv:'boost'},{c:20000},{inv:'chestx'},{d:20},{c:25000},{inv:'boost25'},{d:25},
  {c:30000},{inv:'spin'},{d:30},{c:40000},{inv:'shield'},{d:40},{c:50000},{inv:'chestx'},{d:50},{c:75000},{inv:'boost25'},
  {c:250000,d:100,own:'fr_etoile'}];
-const INVN={spin:'🎡 Tour de roue',boost:'🚀 Boost +10 %',boost25:'⚡ Super boost +25 %',chestx:'🧰 Coffre en plus',shield:'🛡️ Assurance'};
+const INVN={spin:'🎡 Tour de roue',boost:'🚀 Boost +10 %',boost25:'⚡ Super boost +10 %',chestx:'🧰 Coffre en plus',shield:'🛡️ Assurance'};
 const rwTxt=r=>[r.c?'🪙 '+nf(r.c)+' pièces':'',r.d?'💎 '+r.d+' diamants':'',r.inv?INVN[r.inv]:'',r.own?'⭐ Avatar exclusif « Étoile de Noël »':''].filter(Boolean).join(' + ');
 const avDone=()=>Array.isArray(state.avent2026)?state.avent2026:[];
 const avMax=()=>{const x=D();return x.y===2026&&x.m===12?Math.min(24,x.d):0};
