@@ -97,3 +97,32 @@ header{background:rgba(10,15,31,.92)!important;backdrop-filter:blur(14px);-webki
 
 /* ---------- Fenêtres ---------- */
 #popBox,.popbox{background:#0D1328!important;border:1px solid var(--line)!important;border-radius:22px!important}
+
+/* ---------- Pass Saison ---------- */
+.xc-pass{background:radial-gradient(120% 120% at 100% 0%,rgba(91,91,247,.45),transparent 60%),var(--card)!important}
+.xc-ny{background:radial-gradient(120% 120% at 100% 0%,rgba(255,210,63,.3),transparent 55%),radial-gradient(100% 100% at 0% 100%,rgba(124,58,237,.35),transparent 60%),var(--card)!important}
+.ny-cd{font-variant-numeric:tabular-nums}
+.ps-bar{display:block;width:100%;height:7px;border-radius:6px;background:#1E2744;overflow:hidden;margin:2px 0}.ps-bar i{display:block;height:100%;background:linear-gradient(90deg,#3DFF8F,#5B5BF7);border-radius:6px}
+.ps-box{max-height:78vh;overflow-y:auto;scrollbar-width:thin}
+.ps-top{display:flex;flex-direction:column;gap:4px;align-items:center;margin:8px 0}.ps-top b{font-size:20px}.ps-top small{font-size:12px;color:var(--muted)}
+.ps-buy{width:100%;border:0;border-radius:14px;padding:11px;background:var(--nv-grad);color:#fff;font-weight:900;font-size:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.ps-buy small{font-weight:600;font-size:11.5px;opacity:.85}
+.ps-prem.on{background:rgba(91,91,247,.18);border:1px solid rgba(91,91,247,.5);border-radius:12px;padding:8px;font-size:13px;font-weight:800}
+.ps-head{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;font-size:11px;color:var(--muted);font-weight:800;margin:12px 0 4px;text-align:center}
+.ps-list{display:flex;flex-direction:column;gap:5px}
+.ps-row{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:stretch}
+.ps-l{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;border-radius:10px;background:#141B31;color:var(--muted)}
+.ps-row.ok .ps-l{background:rgba(61,255,143,.16);color:var(--acc)}.ps-row.cur .ps-l{background:var(--acc);color:var(--acc-ink)}
+.ps-row.big .ps-l{box-shadow:0 0 0 1px #FFD23F inset}
+.ps-c{border:1px solid var(--line);background:#111830;color:var(--muted);border-radius:10px;padding:7px 6px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.25}
+.ps-c.can{border-color:var(--acc);color:var(--text);background:rgba(61,255,143,.1);cursor:pointer;animation:avp 1.6s ease-in-out infinite}
+.ps-c.done{color:var(--muted);opacity:.7}
+/* ---------- Nouvel An ---------- */
+.ny-fw{position:fixed;inset:0;pointer-events:none;z-index:9500}
+/* ---------- Objets exclusifs ---------- */
+.nx-aurore{background:linear-gradient(90deg,#3DFF8F,#0EA5A4,#5B5BF7,#7C3AED,#3DFF8F);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 4s linear infinite;font-weight:900}
+.fr-hiver{background:transparent!important;isolation:isolate;overflow:visible;padding:3.5px}
+.fr-hiver{background:conic-gradient(#e8fbff,#7fe7ff,#ffffff,#4fc3ff,#e8fbff)!important;box-shadow:0 0 12px rgba(127,231,255,.7);animation:frdia 2s ease-in-out infinite}
+.fr-hiver::after{content:"❄️";position:absolute;top:-8px;right:-6px;font-size:11px;line-height:1}
+.fr-aurore{background:transparent!important;isolation:isolate;overflow:visible;padding:3.5px}
+.fr-aurore{background:conic-gradient(#3DFF8F,#0EA5A4,#5B5BF7,#7C3AED,#3DFF8F)!important;box-shadow:0 0 14px rgba(91,91,247,.7);animation:frspin 3s linear infinite}
+@keyframes frspin{to{filter:hue-rotate(360deg)}}

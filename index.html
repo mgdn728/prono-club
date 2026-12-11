@@ -2139,7 +2139,7 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .an-l{font-size:13.5px;margin:8px 0 0;text-align:left}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="ui.css?v=3"><link rel="stylesheet" href="nuit.css?v=1">
+<link rel="stylesheet" href="ui.css?v=3"><link rel="stylesheet" href="nuit.css?v=2">
 <style>.at-slot{display:block;text-align:center;margin:10px auto;max-width:100%;overflow:hidden}.at-slot.at-on::before{content:"Publicité";display:block;font-size:10px;letter-spacing:.5px;color:#8a92a0;margin-bottom:3px}</style><!--AT-->
 </head>
 <body>
@@ -3961,7 +3961,7 @@ function renderMatches(){
   const favs=Array.isArray(state.favs)&&state.favs.length?vis.filter(m=>(isFav(m.home)||isFav(m.away))&&status(m)!=='annule'&&!(m.s&&Date.now()>m.ko+3*3600e3)).sort((a,b)=>a.ko-b.ko).slice(0,6):[];
   const favH=favs.length?'<h3 class="day fav-h">❤️ Mes équipes</h3>'+favs.map(matchCard).join(''):'';
   setTimeout(grPotAnim,30);
-  return '<div class="hsw"><button class="hs-a l" data-hs="-1" aria-label="Précédent">‹</button><button class="hs-a r" data-hs="1" aria-label="Suivant">›</button><div class="hs">'+installBanner()+guestBanner()+(window.plusConcoursCard?plusConcoursCard():'')+(window.noelCards?noelCards():'')+dailyRow()+boostCard()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+comboCard()+defiCard()+invBanner()+dashHtml()+'</div></div>'+favH+tabs+
+  return '<div class="hsw"><button class="hs-a l" data-hs="-1" aria-label="Précédent">‹</button><button class="hs-a r" data-hs="1" aria-label="Suivant">›</button><div class="hs">'+installBanner()+guestBanner()+(window.plusConcoursCard?plusConcoursCard():'')+(window.passCards?passCards():'')+(window.noelCards?noelCards():'')+dailyRow()+boostCard()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+comboCard()+defiCard()+invBanner()+dashHtml()+'</div></div>'+favH+tabs+
    (ui.comp==='all'&&ui.sport==='foot'?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
@@ -5682,6 +5682,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=9"></script><script src="ai.js?v=3"></script><script src="plus.js?v=1"></script><script src="noel.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=3"></script><script src="plus.js?v=1"></script><script src="noel.js?v=1"></script><script src="passe.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>
