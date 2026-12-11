@@ -78,7 +78,7 @@ header{background:rgba(10,15,31,.92)!important;backdrop-filter:blur(14px);-webki
 
 /* ---------- Cartes génériques : bords fins et réguliers ---------- */
 .card,.panel,.bo-card,.defi,.drow,.inv-ban,.sv-ban,.cl-ban,.ev-ban,.tile,.cc-card,.xc-card,.xp-card,.rep-card,.brow,.gm,.gcard,.game,.mg-card{border-radius:var(--nv-r)!important}
-.hs>*{border:1px solid var(--line)!important}
+.hs>*,.hub>*,.hub .dash>.tile{border:1px solid var(--line)!important}
 .xc-card,.cc-card{border-color:rgba(61,255,143,.35)!important}
 
 /* ---------- Barre du bas ---------- */
