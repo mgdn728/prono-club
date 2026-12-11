@@ -1,0 +1,99 @@
+/* =====================================================================
+   PronoClub — style « Nuit électrique » (décembre 2026)
+   Bleu nuit, vert fluo, cartes nettes à bords fins, liste de matchs compacte,
+   transitions douces entre les pages. Chargé en dernier : il a le dernier mot.
+   ===================================================================== */
+:root{
+  --bg:#0A0F1F;--panel:#0D1328;--card:#111830;--card2:#18213D;--line:#1E2744;
+  --text:#EAF0FF;--muted:#6B7591;--acc:#3DFF8F;--acc-ink:#04120A;
+  --nv-vio:#5B5BF7;--nv-grad:linear-gradient(135deg,#2B2BEA 0%,#7C3AED 58%,#0EA5A4 125%);
+  --nv-r:16px;--nv-r-sm:12px;
+}
+html,body{background:var(--bg)!important;color:var(--text)}
+
+/* ---------- En-tête ---------- */
+header{background:rgba(10,15,31,.92)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+.brand i{background:var(--acc)!important;color:var(--acc-ink)!important;border-radius:10px!important}
+.brand span{color:var(--acc)!important}
+.pill,.shopbtn{background:#141B31!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:none!important}
+.shopbtn{color:var(--acc)!important}
+
+/* ---------- Onglets des sports : soulignés ---------- */
+.sports{gap:22px!important;border-bottom:1px solid var(--line);margin-bottom:12px!important;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap!important}
+.sports::-webkit-scrollbar{display:none}
+.sports button{background:none!important;border:0!important;border-radius:0!important;padding:10px 0 12px!important;box-shadow:none!important;color:var(--muted)!important;position:relative;font-weight:800!important;flex:none;gap:6px!important}
+.sports button.on{color:var(--text)!important}
+.sports button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:var(--acc)}
+.sports .si{background:none!important;width:auto!important;height:auto!important;box-shadow:none!important;border:0!important;font-size:16px}
+.sports button b,.sports button small,.sports button em{background:#18213D!important;color:var(--muted)!important;border-radius:6px!important;padding:0 5px!important;font-size:10.5px!important}
+.sports button.on b,.sports button.on small,.sports button.on em{background:var(--acc)!important;color:var(--acc-ink)!important}
+
+/* ---------- Filtres de championnats ---------- */
+.comps{gap:7px!important}
+.comps .chip{width:auto!important;height:auto!important;min-width:0!important;aspect-ratio:auto!important;border-radius:12px!important;padding:7px 12px!important;font-size:12.5px!important;font-weight:800!important;background:var(--card)!important;border:1px solid var(--line)!important;color:var(--text)!important;white-space:nowrap;flex:none}
+.comps .chip.on{background:var(--acc)!important;color:var(--acc-ink)!important;border-color:var(--acc)!important}
+
+/* ---------- À la une : cartes en dégradé ---------- */
+.feat-h b{font-size:18px!important;letter-spacing:-.2px}
+.fc{background:var(--nv-grad)!important;border:0!important;border-radius:20px!important;box-shadow:0 14px 34px rgba(43,43,234,.32)!important;color:#fff!important}
+.fc::before,.fc::after{display:none!important}
+.fc-h{color:rgba(255,255,255,.85)!important}.fc-t b{color:#fff!important}
+.fc .av{border:2px solid rgba(255,255,255,.85)}
+.fc .odd{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.26)!important;color:#fff!important}
+.fc .odd b{color:#fff!important}.fc .odd span{color:rgba(255,255,255,.75)!important}
+.fc .odd.on{background:#fff!important;border-color:#fff!important}
+.fc .odd.on b,.fc .odd.on span{color:#2B2BEA!important}
+
+/* ---------- Titres de jour ---------- */
+.day{color:var(--text)!important;font-size:15px!important;font-weight:900!important;letter-spacing:-.1px!important;text-transform:none!important;margin:18px 2px 9px!important}
+.day::before,.day::after{display:none!important}
+
+/* ---------- Liste des matchs compacte (carte fermée) ---------- */
+.mc:not(.open){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h h" "t o" "d d" "a a";column-gap:10px;row-gap:6px;
+  padding:11px 12px 9px!important;border-radius:var(--nv-r)!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:none!important;margin-bottom:8px!important}
+.mc::before{display:none!important}
+.mc:not(.open)>.mc-h{grid-area:h;margin:0!important;font-size:11.5px!important;min-width:0}
+.mc:not(.open)>.mc-t{grid-area:t;margin:0!important;font-size:14px!important;gap:6px!important;align-self:center;min-width:0}
+.mc:not(.open)>.mc-t>span{gap:8px!important;min-width:0}
+.mc:not(.open)>.mc-t i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc:not(.open)>.mc-t .av{width:22px!important;height:22px!important;min-width:22px!important;font-size:8.5px!important}
+.mc:not(.open)>.mc-o{grid-area:o;display:grid!important;grid-template-columns:repeat(3,54px)!important;gap:5px!important;align-self:center}
+.mc:not(.open)>.mc-o.two{grid-template-columns:repeat(2,58px)!important}
+.mc:not(.open)>.mc-o .odd{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:6px 2px!important;min-height:0!important;height:auto!important;border-radius:var(--nv-r-sm)!important}
+.mc:not(.open)>.mc-o .odd span{font-size:10px!important;opacity:.6;margin:0!important}
+.mc:not(.open)>.mc-o .odd b{font-size:14px!important;margin:0!important}
+.mc:not(.open)>.td-bar{grid-area:d;margin:2px 0 0!important}
+.mc:not(.open)>.mc-act{grid-area:a;display:flex!important;justify-content:space-between;align-items:center;margin:2px 0 0!important;padding:7px 0 0!important;border-top:1px solid var(--line)!important;gap:8px}
+.mc:not(.open)>.mc-act button{flex:none!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;font-weight:800!important;color:var(--muted)!important;box-shadow:none!important;min-height:0!important;height:auto!important;width:auto!important}
+.mc:not(.open)>.mc-act .mc-m{color:var(--acc)!important}
+.mc.open{border-radius:20px!important;border:1px solid rgba(61,255,143,.35)!important;background:var(--card)!important}
+
+/* ---------- Cotes ---------- */
+.odd{background:#18213D!important;border:1px solid #24305A!important;color:var(--text)!important;border-radius:var(--nv-r-sm)!important;box-shadow:none!important;transition:transform .12s ease,background .15s ease}
+.odd b{color:var(--text)!important}
+.odd:active:not(:disabled){transform:scale(.95)}
+.odd.on{background:var(--acc)!important;border-color:var(--acc)!important}
+.odd.on b,.odd.on span{color:var(--acc-ink)!important;opacity:1!important}
+.odd:disabled{opacity:.55}
+
+/* ---------- Cartes génériques : bords fins et réguliers ---------- */
+.card,.panel,.bo-card,.defi,.drow,.inv-ban,.sv-ban,.cl-ban,.ev-ban,.tile,.cc-card,.xc-card,.xp-card,.rep-card,.brow,.gm,.gcard,.game,.mg-card{border-radius:var(--nv-r)!important}
+.hs>*{border:1px solid var(--line)!important}
+.xc-card,.cc-card{border-color:rgba(61,255,143,.35)!important}
+
+/* ---------- Barre du bas ---------- */
+.bnav,#bnav{background:rgba(13,19,40,.96)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)!important;box-shadow:none!important}
+.bnav button.on,#bnav button.on{color:var(--acc)!important}
+.bnav button.on::before,#bnav button.on::before{background:rgba(61,255,143,.14)!important}
+
+/* ---------- Coupon flottant ---------- */
+#fab,.fab{background:var(--acc)!important;color:var(--acc-ink)!important;border:0!important;border-radius:16px!important;box-shadow:0 12px 30px rgba(61,255,143,.28)!important}
+#fab *,.fab *{color:var(--acc-ink)!important}
+
+/* ---------- Transitions entre les pages ---------- */
+@keyframes nvIn{from{opacity:0;transform:translateX(var(--nv-dx,18px))}to{opacity:1;transform:none}}
+#view.nv-in{animation:nvIn .26s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){#view.nv-in{animation:none}}
+
+/* ---------- Fenêtres ---------- */
+#popBox,.popbox{background:#0D1328!important;border:1px solid var(--line)!important;border-radius:22px!important}

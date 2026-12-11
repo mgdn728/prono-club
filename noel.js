@@ -183,22 +183,22 @@ async function openAnnee(){
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 async function shareAnnee(btn){
   btn.disabled=true;const s=anneeStats(),W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const F=(w,px)=>w+' '+px+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',GOLD='#D9A441';
-  let gr=g.createRadialGradient(W*.8,H*.08,50,W*.8,H*.08,900);gr.addColorStop(0,'rgba(217,164,65,.35)');gr.addColorStop(1,'rgba(8,10,15,0)');
-  g.fillStyle='#080A0F';g.fillRect(0,0,W,H);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const F=(w,px)=>w+' '+px+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',GOLD='#3DFF8F';
+  let gr=g.createRadialGradient(W*.8,H*.08,50,W*.8,H*.08,900);gr.addColorStop(0,'rgba(61,255,143,.35)');gr.addColorStop(1,'rgba(10,15,31,0)');
+  g.fillStyle='#0A0F1F';g.fillRect(0,0,W,H);g.fillStyle=gr;g.fillRect(0,0,W,H);
   g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<90;i++){g.beginPath();g.arc((i*197)%W,(i*331)%H,1+(i%3),0,6.28);g.fill()}
   g.textAlign='center';g.fillStyle=GOLD;g.font=F(800,40);g.fillText('PRONOCLUB',W/2,150);
-  g.fillStyle='#F5F5F5';g.font=F(900,110);g.fillText('Ton année',W/2,290);g.fillStyle=GOLD;g.font=F(900,170);g.fillText('2026',W/2,460);
-  g.fillStyle='#F5F5F5';g.font=F(700,52);g.fillText(session.pseudo,W/2,550);
-  rr(g,90,600,W-180,230,40);g.fillStyle='rgba(217,164,65,.16)';g.fill();g.strokeStyle='rgba(217,164,65,.6)';g.lineWidth=4;g.stroke();
+  g.fillStyle='#EAF0FF';g.font=F(900,110);g.fillText('Ton année',W/2,290);g.fillStyle=GOLD;g.font=F(900,170);g.fillText('2026',W/2,460);
+  g.fillStyle='#EAF0FF';g.font=F(700,52);g.fillText(session.pseudo,W/2,550);
+  rr(g,90,600,W-180,230,40);g.fillStyle='rgba(61,255,143,.16)';g.fill();g.strokeStyle='rgba(61,255,143,.6)';g.lineWidth=4;g.stroke();
   g.font=F(400,90);g.fillText(s.perso[0],W/2,705);g.fillStyle=GOLD;g.font=F(900,58);g.fillText(s.perso[1],W/2,790);
   const K=[[nf(s.nb),'pronos joués'],[s.taux+' %','de réussite'],[String(s.best),'victoires d\'affilée'],[s.big?nf(s.big.payout):'–','plus gros gain'],[s.odd?'× '+fo(+s.odd.odds):'–','plus grosse cote'],[String(s.badges),'succès']];
-  K.forEach((k,i)=>{const x=90+(i%2)*((W-180)/2+15),y=880+Math.floor(i/2)*230,w=(W-180)/2-15;rr(g,x,y,w,200,32);g.fillStyle='#11141B';g.fill();g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=2;g.stroke();
-    g.fillStyle='#F5F5F5';g.font=F(900,72);g.fillText(k[0],x+w/2,y+105);g.fillStyle='#9aa3b2';g.font=F(600,34);g.fillText(k[1],x+w/2,y+160)});
-  let y=1630;g.font=F(700,40);g.fillStyle='#F5F5F5';
+  K.forEach((k,i)=>{const x=90+(i%2)*((W-180)/2+15),y=880+Math.floor(i/2)*230,w=(W-180)/2-15;rr(g,x,y,w,200,32);g.fillStyle='#111830';g.fill();g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=2;g.stroke();
+    g.fillStyle='#EAF0FF';g.font=F(900,72);g.fillText(k[0],x+w/2,y+105);g.fillStyle='#7C87A8';g.font=F(600,34);g.fillText(k[1],x+w/2,y+160)});
+  let y=1630;g.font=F(700,40);g.fillStyle='#EAF0FF';
   if(s.team){g.fillText('❤️ Équipe de l\'année : '+s.team,W/2,y);y+=60}
   if(REP&&REP.score!=null){g.fillText('🏅 Réputation : '+REP.score+'/100',W/2,y);y+=60}
-  g.fillStyle=GOLD;rr(g,W/2-300,1780,600,96,48);g.fill();g.fillStyle='#080A0F';g.font=F(900,48);g.fillText('prono-club.fr',W/2,1844);
+  g.fillStyle=GOLD;rr(g,W/2-300,1780,600,96,48);g.fill();g.fillStyle='#0A0F1F';g.font=F(900,48);g.fillText('prono-club.fr',W/2,1844);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'mon-annee-pronoclub-2026.png',{type:'image/png'});
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Mon année 2026 sur PronoClub 🎯 Et toi ? prono-club.fr'})}
