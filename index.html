@@ -2332,6 +2332,9 @@ SHOP.forEach(i=>{i.cost*=3});
 // hausse des prix par section (décembre 2026)
 {const MULT={'⏳ Édition limitée':10,'Avantages':20,'💠 Collection Ultra Premium':25,'🪙 Collection Pièces':50,'Bonus':100,'Pseudo en couleur':25,'Cadres d\'avatar':10,'Titres':50,'Thèmes':10,'Avatars animés':45,'Effets de victoire':100};
  SHOP.forEach(i=>{const k=MULT[i.sec];if(k&&i.cost>0)i.cost*=k})}
+// 2e hausse (11 décembre 2026)
+{const M2={'Pseudo en couleur':50,'⏳ Édition limitée':50,'💠 Collection Ultra Premium':10,'Cadres d\'avatar':50,'Titres':25,'Avatars animés':35};
+ SHOP.forEach(i=>{const k=M2[i.sec];if(k&&i.cost>0)i.cost*=k});const sb=SHOP.find(i=>i.id==='boost25');if(sb)sb.cost=1000000}
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
