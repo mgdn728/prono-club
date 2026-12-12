@@ -41,7 +41,7 @@ function offres(){
   const it=o=>'<div class="prem-o" role="button" tabindex="0" data-prem-sel="'+o.m+'">'+
     '<b>'+o.m+' mois</b>'+(o.e?'<em>'+o.e+'</em>':'')+'<span>'+o.p+'</span><small>'+o.pm+(o.m>1?' · payé en une fois':'')+'</small></div>';
   popup('<div class="pop-ic big">👑</div><h3>PronoClub Premium</h3><ul class="prem-l"><li>🪙 <b>50 000 pièces offertes chaque jour</b></li><li>💎 <b>20 000 diamants offerts chaque jour</b></li><li>🚫 <b>Zéro publicité</b> sur tout le site</li><li>🔮 Analyse IA poussée de chaque match : score exact, mi-temps, buteurs, les deux marquent, +/− buts, corners, cartons, indice de confiance</li><li>🤖 Assistant IA inclus (30 questions par jour)</li><li>👑 Titre exclusif « Premium »</li></ul><div class="prem-val">Chaque mois : <b>1 500 000 🪙</b> + <b>600 000 💎</b> offerts</div>'+
-    '<div class="prem-os">'+OFFRES.map(it).join('')+'</div><a class="prem-pay" id="premPay" target="_blank" rel="noopener" hidden></a><p class="prem-n">Paiement sécurisé par carte avec Stripe. Pas de renouvellement automatique : tu paies une seule fois pour la durée choisie. Les pièces et les paris restent virtuels.</p>');
+    '<div class="prem-os">'+OFFRES.map(it).join('')+'</div><a class="prem-pay" id="premPay" target="_blank" rel="noopener" hidden></a><p class="prem-n">Paiement sécurisé par carte avec Stripe. Pas de renouvellement automatique : tu paies une seule fois pour la durée choisie. Les pièces et les paris restent virtuels. Un souci de paiement ? <a href="mailto:contact@prono-club.fr">contact@prono-club.fr</a></p>');
 }
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-prem-sel]');
