@@ -19,7 +19,7 @@ window.openAuth=function(){
   const f=document.getElementById('authForm');
   if(f&&!document.getElementById('gBtn')){
     const d=document.createElement('div');d.className='g-wrap';
-    d.innerHTML='<button type="button" id="gBtn" class="g-btn">'+GSVG+'<span>Continuer avec Google</span></button><div class="g-or"><span>ou avec un pseudo</span></div>';
+    d.innerHTML='<button type="button" id="gBtn" class="g-btn">'+GSVG+'<span>Continuer avec Google</span></button><div class="g-or"><span>ou</span></div>';
     f.parentNode.insertBefore(d,f);
   }
   return r;
@@ -30,6 +30,7 @@ function choix(msg){
   const par=lsGet('pc_parrain');
   $('#authBox').innerHTML='<div class="brand"><i>⚽</i>Prono<span>Club</span></div><p class="lead">Connecté avec Google ✅<br>Choisis ton pseudo pour terminer.</p>'+
    '<form id="gForm"><label for="gPseudo">Pseudo</label><input id="gPseudo" maxlength="20" required autocomplete="off"><div class="hint">3 à 20 caractères : lettres, chiffres, _ . -</div>'+
+   '<label class="mail-ok"><input type="checkbox" id="gMail"> <span>J\'accepte de recevoir par e-mail les nouveautés, bonus et offres de PronoClub. Je peux me désabonner à tout moment.</span></label><div class="hint">En créant un compte, tu acceptes les <a href="conditions-utilisation.html" target="_blank">conditions d\'utilisation</a> et la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</div>'+
    '<button class="btn" type="submit" id="gSub">Créer mon compte</button><div class="err" id="gErr">'+(msg?esc(msg):'')+'</div></form>'+
    '<details class="g-rel"><summary>J\'ai déjà un compte PronoClub</summary><form id="gLink"><label for="gLp">Pseudo</label><input id="gLp" required autocomplete="username"><label for="gLm">Mot de passe</label><input id="gLm" type="password" required autocomplete="current-password"><button class="btn" type="submit" id="gLs">Relier à Google</button><div class="hint">Ensuite, tu pourras te connecter avec Google.</div><div class="err" id="gLe"></div></form></details>'+
    '<button class="later" id="closeAuth">Annuler</button>';
@@ -43,7 +44,9 @@ document.addEventListener('submit',async e=>{
   try{
     let res;
     if(link)res=await grpc('google_relier',{p_pseudo:$('#gLp').value.trim(),p_mdp:$('#gLm').value});
-    else{const par=lsGet('pc_parrain');res=await grpc('google_inscription',par?{p_pseudo:$('#gPseudo').value.trim(),p_parrain:par}:{p_pseudo:$('#gPseudo').value.trim()});lsSet('pc_parrain',null)}
+    else{const par=lsGet('pc_parrain'),mo=!!$('#gMail').checked;res=await grpc('google_inscription',par?{p_pseudo:$('#gPseudo').value.trim(),p_parrain:par}:{p_pseudo:$('#gPseudo').value.trim()});lsSet('pc_parrain',null);
+      try{await grpc('google_email',{p_token:res.token})}catch(e){}
+      if(mo)try{await rpc('mail_consentement',{p_token:res.token,p_ok:true})}catch(e){}}
     jwt=null;closeAuth();await startSession(res);
   }catch(err){er.textContent=err.code==='google'?'La connexion Google a expiré : recommence.':(ERR[err.code]||'Impossible pour le moment. Réessaie.')}
   btn.disabled=false;

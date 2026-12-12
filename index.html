@@ -2036,6 +2036,7 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .hub>*,.hub .dash>.tile{margin:0!important;min-width:0!important;width:auto!important;max-width:none!important;box-sizing:border-box}
 @media (min-width:700px){.hub{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.hub{grid-template-columns:1fr 1fr 1fr}}
+#authBox .mail-ok{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;font-size:13px;color:var(--muted);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}#authBox .mail-ok input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#3DFF8F}#authBox .hint a{color:#3DFF8F}
 .hsw{position:relative}
 .hs-a{display:none}
 @media (min-width:901px){.hs-a{display:flex;position:absolute;top:calc(50% - 25px);z-index:3;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;border:1px solid rgba(61,255,143,.5);background:#0D1328;color:#3DFF8F;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}.hs-a.l{left:-14px}.hs-a.r{right:-14px}}
@@ -2778,7 +2779,7 @@ async function rpc(fn,args){
   if(!r.ok){const e=new Error((data&&data.message)||('Erreur '+r.status));e.code=data&&data.message;throw e}
   return data;
 }
-const ERR={pseudo_invalide:'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).',mdp_court:'Le mot de passe doit faire au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo ou mot de passe incorrect.',session:'Session expirée, reconnectez-vous.'};
+const ERR={pseudo_invalide:'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).',mdp_court:'Le mot de passe doit faire au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo, e-mail ou mot de passe incorrect.',email_invalide:'Adresse e-mail invalide.',email_pris:'Cette adresse e-mail est déjà utilisée par un autre compte.',session:'Session expirée, reconnectez-vous.'};
 function save(){
   if(!session||!synced)return;
   state.updated=Date.now();
@@ -5456,10 +5457,12 @@ function openAuth(msg){
     $('#authBox').innerHTML=brand+'<p class="lead">Paris sportifs gratuits sur les vrais matchs.<br>20 000 pièces offertes chaque jour !</p>'+
     (par&&m==='signup'?'<div class="parr">🎁 Invité par <b>'+esc(par)+'</b> : +'+nf(PARRAIN_BONUS)+' pièces offertes à l\'inscription</div>':'')+
     '<div class="seg"><button data-auth="login" class="'+(m==='login'?'on':'')+'">Se connecter</button><button data-auth="signup" class="'+(m==='signup'?'on':'')+'">Créer un compte</button></div>'+
-    '<form id="authForm" autocomplete="on"><label for="fPseudo">Pseudo</label><input id="fPseudo" name="username" autocomplete="username" maxlength="20" required>'+
+    '<form id="authForm" autocomplete="on">'+
+    (m==='signup'?'<label for="fEmail">Adresse e-mail</label><input id="fEmail" name="email" type="email" autocomplete="email" maxlength="120" required>':'')+
+    '<label for="fPseudo">'+(m==='signup'?'Pseudo':'Pseudo ou adresse e-mail')+'</label><input id="fPseudo" name="username" autocomplete="username" maxlength="'+(m==='signup'?20:120)+'" required>'+
     (m==='signup'?'<div class="hint">3 à 20 caractères : lettres, chiffres, _ . -</div>':'')+
     '<label for="fMdp">Mot de passe</label><input id="fMdp" name="password" type="password" autocomplete="'+(m==='signup'?'new-password':'current-password')+'" required>'+
-    (m==='signup'?'<div class="hint">Au moins 6 caractères. Notez-le bien : il n\'y a pas de récupération par e-mail.</div>':'')+
+    (m==='signup'?'<div class="hint">Au moins 6 caractères.</div><label class="mail-ok"><input type="checkbox" id="fMail"> <span>J\'accepte de recevoir par e-mail les nouveautés, bonus et offres de PronoClub. Je peux me désabonner à tout moment.</span></label><div class="hint">En créant un compte, tu acceptes les <a href="conditions-utilisation.html" target="_blank">conditions d\'utilisation</a> et la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</div>':'')+
     '<button class="btn" type="submit" id="authSubmit">'+(m==='signup'?'Créer mon compte':'Se connecter')+'</button><div class="err" id="authErr">'+(msg?esc(msg):'')+'</div></form>'+
     '<button class="later" id="closeAuth">Continuer sans compte</button>';
   }
@@ -5475,10 +5478,13 @@ document.addEventListener('submit',async e=>{
   try{let res;
     if(ui.authMode==='signup'){
       const par=lsGet('pc_parrain');
-      try{res=await rpc('inscription',par?{p_pseudo:p,p_mdp:w,p_parrain:par}:{p_pseudo:p,p_mdp:w})}
-      catch(e1){if(par&&!ERR[e1.code]&&/function|PGRST2|schema cache/i.test(e1.message||''))res=await rpc('inscription',{p_pseudo:p,p_mdp:w});else throw e1}
+      const em=($('#fEmail').value||'').trim(),mo=!!$('#fMail').checked,nf2=e1=>!ERR[e1.code]&&/function|PGRST2|schema cache/i.test(e1.message||'');
+      try{const a={p_pseudo:p,p_mdp:w,p_email:em,p_mail_ok:mo};if(par)a.p_parrain=par;res=await rpc('inscription_email',a)}
+      catch(e0){if(!nf2(e0))throw e0;
+        try{res=await rpc('inscription',par?{p_pseudo:p,p_mdp:w,p_parrain:par}:{p_pseudo:p,p_mdp:w})}
+        catch(e1){if(par&&nf2(e1))res=await rpc('inscription',{p_pseudo:p,p_mdp:w});else throw e1}}
       lsSet('pc_parrain',null);
-    }else res=await rpc('connexion',{p_pseudo:p,p_mdp:w});
+    }else{try{res=await rpc('connexion2',{p_login:p,p_mdp:w})}catch(e2){if(!ERR[e2.code]&&/function|PGRST2|schema cache/i.test(e2.message||''))res=await rpc('connexion',{p_pseudo:p,p_mdp:w});else throw e2}}
     await startSession(res)}
   catch(err){er.textContent=ERR[err.code]||'Connexion impossible. Vérifiez votre réseau et réessayez.'}
   btn.disabled=false;
@@ -5711,6 +5717,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=3"></script><script src="passe.js?v=2"></script><script src="prem.js?v=5"></script><script src="google.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=3"></script><script src="passe.js?v=2"></script><script src="prem.js?v=5"></script><script src="google.js?v=2"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>
