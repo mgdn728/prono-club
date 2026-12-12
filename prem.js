@@ -1,7 +1,7 @@
 /* PronoClub Premium : abonnement payé avec Stripe (liens de paiement) */
 (function(){
 // Colle ici les 4 liens de paiement Stripe (https://buy.stripe.com/...)
-const LIENS={1:'',3:'',6:'',12:''};
+const LIENS={1:'https://buy.stripe.com/5kQfZg8ej2tZfLr4JE3ZK03',3:'https://buy.stripe.com/8x23cu7af0lRdDjb823ZK04',6:'https://buy.stripe.com/bJe3cucuzecH6aR1xs3ZK05',12:'https://buy.stripe.com/cNi6oGdyDb0v1UB4JE3ZK06'};
 const OFFRES=[{m:1,p:'3,99 €',pm:'3,99 €/mois'},{m:3,p:'10,99 €',pm:'3,66 €/mois',e:'-8 %'},{m:6,p:'19,99 €',pm:'3,33 €/mois',e:'-17 %'},{m:12,p:'35,99 €',pm:'3,00 €/mois',e:'-25 %',best:1}];
 let ref=null;
 if(!SHOP.find(i=>i.id==='t_premium'))SHOP.push({id:'t_premium',sec:'Exclusif',ic:'👑',name:'Titre « Premium »',desc:'Réservé aux abonnés PronoClub Premium.',cost:0,kind:'title',label:'Premium 👑',hidden:true});
