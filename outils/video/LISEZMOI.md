@@ -1,7 +1,7 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (vendredi 11 décembre 2026 : match du soir Auxerre – Toulouse, prono « Toulouse ou nul » ;
-  combiné de SAMEDI 12 déc. Stuttgart, Dortmund, Paris SG, Barcelone ×3,33), style noir & or, 30 s, 5 scènes
+- `modele.html` : dernière vidéo (samedi 12 décembre 2026 : match du soir Manchester City – Chelsea, prono « victoire de City » ;
+  combiné du soir Barcelone, Man City, Strasbourg ×3,71), style noir & or, 30,5 s, 5 scènes
   (accroche, bilan, match du jour, combiné, appel à l'action). La copier, changer les textes/données, garder `render(t)`.
 - PAS de voix off (décision du 9 décembre 2026 : la voix de synthèse faisait fuir les spectateurs). Musique seule :
   le texte à l'écran doit se suffire à lui-même. Régler la ligne `const D=..., S=[...]` pour ~30 s (5-6,5 s par scène).
