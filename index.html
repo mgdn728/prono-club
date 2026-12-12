@@ -1968,6 +1968,7 @@ header .pill.dia{cursor:pointer}
 
 /* Assistant IA */
 .ai-btn{display:block;width:calc(100% - 24px);margin:6px 12px 10px;border:1px solid rgba(61,255,143,.45);border-radius:14px;padding:11px 12px;font-weight:800;font-size:14px;color:#EAF0FF;background:linear-gradient(120deg,rgba(61,255,143,.18),rgba(61,255,143,.04));text-align:left;cursor:pointer}
+.ai-deep{border-color:rgba(255,213,79,.6)!important;background:linear-gradient(135deg,#2a2208,#0D1328 75%)!important}.ai-deep small{color:#FFD54F!important}
 .ai-btn small{display:block;font-weight:600;font-size:11.5px;color:#3DFF8F;margin-top:2px}
 .ai-glob{width:100%;box-sizing:border-box;margin:0 0 12px}
 #aiBox{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
@@ -3919,7 +3920,7 @@ function matchCard(m){
     '<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+'<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris ▼')+'</button></div>';
   if(ui.open===m.id){
     html+='<div class="fav-row"><span>Suivre</span>'+[m.home,m.away].map(n=>'<button class="fav'+(isFav(n)?' on':'')+'" data-fav="'+esc(n)+'">'+(isFav(n)?'❤️':'🤍')+' '+esc(n)+'</button>').join('')+'</div>';
-    html+=statsHtml(m);html+=(window.plusTeamBtns?plusTeamBtns(m):'');if(window.aiOk&&aiOk())html+='<button class="ai-btn" data-ai="'+m.id+'">🤖 Demander à l\'assistant IA <small>stats · score exact · buteur · BTTS…</small></button>';if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
+    html+=statsHtml(m);html+=(window.plusTeamBtns?plusTeamBtns(m):'');html+='<button class="ai-btn ai-deep" data-deep="'+m.id+'">🔮 Analyse IA complète'+(window.aiOk&&aiOk()?'':' 👑')+' <small>score exact · mi-temps · buteurs · BTTS · +/− buts · corners</small></button>';if(window.aiOk&&aiOk())html+='<button class="ai-btn" data-ai="'+m.id+'">🤖 Demander à l\'assistant IA <small>stats · score exact · buteur · BTTS…</small></button>';if(st!=='annule'&&st!=='fini')html+='<div class="mc-cr">'+mcBtn(m,true)+'</div>';
     if(st==='avenir')html+='<p class="mm-tip">🧩 Ajoute plusieurs paris de ce match au coupon, puis choisis <b>Combiné</b> : tu obtiens un <b>combiné même match</b>.</p>';
     if(st==='avenir'&&session)html+='<button class="du-btn" data-duel="'+m.id+'">⚔️ Défier un ami sur ce match</button>';
     html+='<div class="markets">'+mks.slice(1).map(k=>{const btns=k.opts(m).map(o=>oddBtn(m,k.key,o,closed,res)).join('');return btns?'<div class="mk"><h4>'+esc(mkTitle(k,m))+'</h4><div class="opts'+(k.cs?' cs':'')+'">'+btns+'</div></div>':''}).join('')+'</div>';
@@ -5639,6 +5640,7 @@ document.addEventListener('click',e=>{
   if(d.sel){const[id,mk,opt]=d.sel.split('|');toggleSel(id,mk,opt);return}
   if(d.hub!==undefined){ui.hub=d.hub==='1'?1:0;renderView();toTop();return}
   if(d.hs){const h=t.closest('.hsw').querySelector('.hs');h.scrollBy({left:+d.hs*Math.max(282,h.clientWidth-60),behavior:'smooth'});return}
+  if(d.deep!==undefined){if(window.aiOk&&aiOk())aiAnalyse(d.deep);else if(window.premOffres)premOffres();return}
   if(d.ai!==undefined){if(window.aiOpen)aiOpen(d.ai);return}
   if(d.open){ui.open=ui.open===d.open?null:d.open;renderView();return}
   if(d.go){ui.tab='matchs';ui.sport=d.go;ui.comp='all';renderHeader();renderView();toTop();return}
@@ -5707,6 +5709,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=9"></script><script src="ai.js?v=4"></script><script src="plus.js?v=1"></script><script src="noel.js?v=2"></script><script src="passe.js?v=1"></script><script src="prem.js?v=3"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=2"></script><script src="passe.js?v=1"></script><script src="prem.js?v=4"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>

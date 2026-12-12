@@ -91,7 +91,7 @@ function draw(){
   b.querySelector('.ai-m').innerHTML=m?'<span>'+esc(m.home)+' – '+esc(m.away)+' <small>'+esc(m.comp||'')+'</small></span><button class="ai-clr">Tous les matchs</button>':'<span>Questions générales · programme du jour</span>';
   const log=b.querySelector('.ai-log');
   log.innerHTML=(AI.msgs.length?'':'<div class="ai-b a">Salut 👋 Je peux t\'expliquer les stats d\'un match, comparer deux équipes et te donner un avis sur tous les marchés (score exact, buteur, les deux équipes marquent…). Je sépare toujours les <b>📊 données réelles</b> des <b>🔮 estimations</b>.'+(m?'':'<br><br>Astuce : ouvre un match et appuie sur <b>🤖 Assistant</b> pour une analyse complète.')+'</div>')+
-    AI.msgs.map(x=>'<div class="ai-b '+(x.role==='user'?'u':'a')+(x.err?' err':'')+'">'+(x.role==='user'?esc(x.content):md(x.content))+'</div>').join('')+(AI.busy?'<div class="ai-b a ai-dots"><i></i><i></i><i></i></div>':'');
+    AI.msgs.map(x=>'<div class="ai-b '+(x.role==='user'?'u':'a')+(x.err?' err':'')+'">'+(x.role==='user'?esc(String(x.content).startsWith('🔮 ANALYSE PREMIUM')?'🔮 Analyse Premium complète de ce match':x.content):md(x.content))+'</div>').join('')+(AI.busy?'<div class="ai-b a ai-dots"><i></i><i></i><i></i></div>':'');
   log.scrollTop=log.scrollHeight;
   b.querySelector('.ai-chips').innerHTML=AI.busy?'':chips().map(q=>'<button data-q="'+esc(q)+'">'+esc(q)+'</button>').join('');
   b.querySelector('.ai-rest').textContent=AI.rest!=null?AI.rest+' question'+(AI.rest>1?'s':'')+' restante'+(AI.rest>1?'s':''):'';
@@ -143,5 +143,7 @@ const end=()=>{if(!drag)return;drag=null;fab.classList.remove('drag');if(moved)f
 fab.addEventListener('pointerup',end);fab.addEventListener('pointercancel',end);
 fab.addEventListener('click',e=>{e.stopPropagation();if(moved){moved=false;return}open('')});
 addEventListener('resize',()=>{if(!fab.dataset.moved)return;const r=fab.getBoundingClientRect(),[x,y]=clamp(r.left,r.top);fab.style.left=x+'px';fab.style.top=y+'px'});
+const DEEP="🔮 ANALYSE PREMIUM COMPLÈTE de ce match (réponse détaillée autorisée, jusqu'à 400 mots, sections courtes avec titres en gras) :\n1) Forme et stats réelles en bref\n2) Probabilités 1 / N / 2 en %\n3) Score exact le plus probable + 2 autres scores possibles\n4) Score à la mi-temps et résultat mi-temps/fin de match\n5) Les deux équipes marquent : oui/non avec %\n6) Plus/moins de 1,5 / 2,5 / 3,5 buts avec %\n7) Buteurs les plus probables (à vérifier)\n8) Corners et cartons (estimation)\n9) Le pari le plus sûr, le pari « value » et le pari audacieux, chacun avec la cote PronoClub si disponible et un indice de confiance sur 10.";
+window.aiAnalyse=id=>{if(!window.aiOk())return;open(id);setTimeout(()=>ask(DEEP),80)};
 window.aiOpen=open;window.aiMatchCtx=matchCtx;
 })();

@@ -17,21 +17,28 @@ async function charger(){
     const avant=actif();state.premiumUntil=r.jusqua?Date.parse(r.jusqua):0;appliquer();save();
     if(!avant&&actif()&&new URLSearchParams(location.search).has('premium'))
       celebrate('👑','Bienvenue dans Premium !','Ton abonnement est actif jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.');
+    quotidien();
     if(ui.tab==='boutique')renderView();
   }catch(e){}
 }
 window.premOk=actif;
+function quotidien(){
+  if(!session||!actif()||state.premJour===today())return;
+  state.premJour=today();state.coins+=50000;state.diamonds+=20000;save();renderHeader();
+  celebrate('👑','Cadeau Premium du jour','+50 000 🪙 et +20 000 💎 ajoutés à ton compte. Reviens demain !');
+}
 function carte(){
   const a=actif();
   return '<div class="prem-card"><div class="prem-h">👑 PronoClub Premium</div>'+
-   (a?'<p><b>Ton abonnement est actif</b> jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.</p>':'<p>Analyse complète des matchs, assistant IA inclus et avantages exclusifs.</p>')+
+   (a?'<p><b>Ton abonnement est actif</b> jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.</p>':'<p><b>50 000 🪙 + 20 000 💎 chaque jour</b>, analyse IA poussée (score exact, buteurs, mi-temps…) et avantages exclusifs.</p>')+
    '<button class="prem-go" data-prem="1">'+(a?'Prolonger':'Voir les offres · dès 3,00 €/mois')+'</button></div>';
 }
+window.premOffres=()=>offres();
 function offres(){
   if(!session){toast('Connecte-toi d\'abord.');return}
   const it=o=>'<div class="prem-o" role="button" tabindex="0" data-prem-sel="'+o.m+'">'+
     '<b>'+o.m+' mois</b>'+(o.e?'<em>'+o.e+'</em>':'')+'<span>'+o.p+'</span><small>'+o.pm+(o.m>1?' · payé en une fois':'')+'</small></div>';
-  popup('<div class="pop-ic big">👑</div><h3>PronoClub Premium</h3><ul class="prem-l"><li>📊 Analyse complète des matchs</li><li>🤖 Assistant IA inclus (30 questions par jour)</li><li>👑 Titre exclusif « Premium »</li><li>💎 500 diamants offerts par mois payé</li></ul>'+
+  popup('<div class="pop-ic big">👑</div><h3>PronoClub Premium</h3><ul class="prem-l"><li>🪙 <b>50 000 pièces offertes chaque jour</b></li><li>💎 <b>20 000 diamants offerts chaque jour</b></li><li>🔮 Analyse IA poussée de chaque match : score exact, mi-temps, buteurs, les deux marquent, +/− buts, corners, cartons, indice de confiance</li><li>🤖 Assistant IA inclus (30 questions par jour)</li><li>👑 Titre exclusif « Premium »</li></ul><div class="prem-val">Chaque mois : <b>1 500 000 🪙</b> + <b>600 000 💎</b> offerts</div>'+
     '<div class="prem-os">'+OFFRES.map(it).join('')+'</div><a class="prem-pay" id="premPay" target="_blank" rel="noopener" hidden></a><p class="prem-n">Paiement sécurisé par carte avec Stripe. Pas de renouvellement automatique : tu paies une seule fois pour la durée choisie. Les pièces et les paris restent virtuels.</p>');
 }
 document.addEventListener('click',e=>{
@@ -59,9 +66,11 @@ const st=document.createElement('style');st.textContent=`
 .prem-pay[hidden]{display:none}
 .prem-o span{font-size:20px;font-weight:800;color:#FFD54F}.prem-o small{color:var(--muted);font-size:11px}
 .prem-o em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:800;background:#3DFF8F;color:#0A0F1F;border-radius:10px;padding:1px 6px}
+.prem-val{margin:0 0 12px;padding:8px;border-radius:10px;background:rgba(61,255,143,.12);color:#3DFF8F;font-size:13px}.prem-val b{color:#fff}
 .prem-n{font-size:11px;color:var(--muted);margin-top:10px}`;
 document.head.appendChild(st);
 let fait=0;const go=()=>{if(session&&!fait){fait=1;charger()}else if(!session)fait=0};
 setInterval(go,2000);setTimeout(go,800);
 addEventListener('visibilitychange',()=>{if(!document.hidden&&session)charger()});
+setInterval(()=>{if(session&&actif()&&state.premJour!==today())quotidien()},60000);
 })();
