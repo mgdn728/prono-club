@@ -41,8 +41,8 @@ decor();
 
 /* ================= 1. Calendrier de l'Avent ================= */
 const AV=[null,
- {c:10000},{d:10},{inv:'spin'},{c:15000},{d:15},{inv:'boost'},{c:20000},{inv:'chestx'},{d:20},{c:25000},{inv:'boost25'},{d:25},
- {c:30000},{inv:'spin'},{d:30},{c:40000},{inv:'shield'},{d:40},{c:50000},{inv:'chestx'},{d:50},{c:75000},{inv:'boost25'},
+ {c:10000},{d:10},{inv:'spin'},{c:15000},{d:15},{inv:'boost'},{c:20000},{inv:'chestx'},{d:20},{c:25000},{inv:'boost'},{d:25},
+ {c:30000},{inv:'spin'},{d:30},{c:40000},{inv:'shield'},{d:40},{c:50000},{inv:'chestx'},{d:50},{c:75000},{inv:'boost'},
  {c:250000,d:100,own:'fr_etoile'}];
 const INVN={spin:'🎡 Tour de roue',boost:'🚀 Boost +10 %',boost25:'⚡ Super boost +10 %',chestx:'🧰 Coffre en plus',shield:'🛡️ Assurance'};
 const rwTxt=r=>[r.c?'🪙 '+nf(r.c)+' pièces':'',r.d?'💎 '+r.d+' diamants':'',r.inv?INVN[r.inv]:'',r.own?'⭐ Avatar exclusif « Étoile de Noël »':''].filter(Boolean).join(' + ');

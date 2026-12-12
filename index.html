@@ -2350,7 +2350,8 @@ SHOP.forEach(i=>{i.cost*=3});
  SHOP.forEach(i=>{const k=MULT[i.sec];if(k&&i.cost>0)i.cost*=k})}
 // 2e hausse (11 décembre 2026)
 {const M2={'Pseudo en couleur':50,'⏳ Édition limitée':50,'💠 Collection Ultra Premium':10,'Cadres d\'avatar':50,'Titres':25,'Avatars animés':35};
- SHOP.forEach(i=>{const k=M2[i.sec];if(k&&i.cost>0)i.cost*=k});const sb=SHOP.find(i=>i.id==='boost25');if(sb)sb.cost=1000000}
+ SHOP.forEach(i=>{const k=M2[i.sec];if(k&&i.cost>0)i.cost*=k});// le super boost est supprimé : le boost normal prend sa place (même prix)
+ const k25=SHOP.findIndex(i=>i.id==='boost25');if(k25>=0)SHOP.splice(k25,1);const bn=SHOP.find(i=>i.id==='boost');if(bn){bn.sec='Avantages';bn.cost=1000000}}
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
@@ -5378,6 +5379,7 @@ function renderLigues(){
     '<h3 class="day">Mes ligues</h3>'+list;
 }
 function renderView(){
+  if(state.inv&&(state.inv.boost25||0)>0){state.inv.boost=(state.inv.boost||0)+state.inv.boost25;state.inv.boost25=0;save()}
   if(ui.tab==='classement'){ui.tab='chat';ui.social='board'}
   $('#view').innerHTML=ui.tab==='matchs'?renderMatches():ui.tab==='paris'?renderBets():ui.tab==='boutique'?renderShop():ui.tab==='chat'?renderSocial():ui.tab==='live'?renderLive():ui.tab==='bj'?renderGames():ui.tab==='club'?(window.renderClub?renderClub():''):ui.tab==='surv'?renderSurv():ui.tab==='invite'?renderInvite():ui.tab==='prog'?renderProg():renderRules();
 }
@@ -5506,7 +5508,7 @@ function renderSlip(){
 function slipFootHtml(c){
   const ex=(id,icon,label,on,n)=>{const dis=!c.single||n<=0;return '<label class="'+(dis?'off':'')+'"><input type="checkbox" data-ex="'+id+'" '+(on&&!dis?'checked':'')+' '+(dis?'disabled':'')+'>'+icon+' '+label+' <span style="margin-left:auto;color:var(--muted)">×'+n+'</span></label>'};
   let extras='';
-  if(state.inv.boost>0||state.inv.shield>0||(state.inv.boost25||0)>0)extras='<div class="extras">'+((state.inv.boost25||0)>0?ex('boost25','⚡','Super boost +10 %',ui.boost25,state.inv.boost25):'')+(state.inv.boost>0?ex('boost','🚀','Boost +10 %',ui.boost,state.inv.boost):'')+(state.inv.shield>0?ex('shield','🛡️','Assurance',ui.shield,state.inv.shield):'')+(!c.single?'<span style="font-size:12px;color:var(--muted)">Bonus utilisables sur un seul pari (1 simple ou 1 combiné).</span>':'')+'</div>';
+  if(state.inv.boost>0||state.inv.shield>0||(state.inv.boost25||0)>0)extras='<div class="extras">'+('')+(state.inv.boost>0?ex('boost','🚀','Boost +10 %',ui.boost,state.inv.boost):'')+(state.inv.shield>0?ex('shield','🛡️','Assurance',ui.shield,state.inv.shield):'')+(!c.single?'<span style="font-size:12px;color:var(--muted)">Bonus utilisables sur un seul pari (1 simple ou 1 combiné).</span>':'')+'</div>';
   const pay='<div class="paych"><span>Si je gagne, je veux :</span><div class="seg"><button data-pay="d" class="'+(ui.pay!=='c'?'on':'')+'">💎 Des diamants</button><button data-pay="c" class="'+(ui.pay==='c'?'on':'')+'">🪙 Des pièces</button></div><small>'+(ui.pay==='c'?'Les pièces gagnées s\'ajoutent à tes pièces pour rejouer. Elles ne comptent pas pour le classement.':'Les diamants comptent pour le classement et servent dans la boutique.')+'</small></div>';
   return extras+pay+'<div class="row"><span>Mise totale</span><span class="v" style="color:var(--coin)">'+nf(c.total)+' 🪙</span></div>'+
    '<div class="row big"><span>Gain possible</span><span class="v">'+nf(c.gain)+' '+payCur()+'</span></div>'+
@@ -5709,6 +5711,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=2"></script><script src="passe.js?v=1"></script><script src="prem.js?v=4"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=3"></script><script src="passe.js?v=2"></script><script src="prem.js?v=4"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>

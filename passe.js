@@ -16,7 +16,7 @@ function own(id){if(state.owned.includes(id))return;state.owned.push(id);const i
 /* ================= Pass Saison Hiver ================= */
 const S={id:'hiver2026',nom:'Saison Hiver',debut:'2026-12-11',fin:'2027-01-31',xpLv:150,max:50,prix:1500};
 const ON=()=>inRange(S.debut,S.fin);
-const INV=['spin','boost','chestx','boost25','shield'],INVN={spin:'🎡 Tour de roue',boost:'🚀 Boost +10 %',chestx:'🧰 Coffre en plus',boost25:'⚡ Super boost',shield:'🛡️ Assurance'};
+const INV=['spin','boost','chestx','boost','shield'],INVN={spin:'🎡 Tour de roue',boost:'🚀 Boost +10 %',chestx:'🧰 Coffre en plus',boost25:'⚡ Super boost',shield:'🛡️ Assurance'};
 function rwFree(l){
   if(l===50)return{own:['fr_hiver','t_hiver'],c:200000,t:'❄️ Avatar + titre exclusifs + 200 000 🪙'};
   if(l%10===0)return l%20===0?{d:40+l,t:'💎 '+(40+l)+' diamants'}:{c:20000*l/5,t:'🪙 '+nf(20000*l/5)+' pièces'};
