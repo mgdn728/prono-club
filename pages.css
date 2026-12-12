@@ -19,7 +19,8 @@ input,textarea{width:100%;background:#0B0E14;color:var(--text);border:1px solid 
 textarea{min-height:150px;resize:vertical}
 .msg{margin-top:12px;font-weight:700}
 footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size:14px;color:var(--muted)}
-footer a{color:var(--muted);margin:0 8px;white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}footer p{width:100%;margin:6px 0 0}
+footer a{color:var(--muted);margin:0;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 th{color:var(--gold)}
@@ -38,3 +39,8 @@ a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(217,
 @keyframes pgIn{from{opacity:0;transform:translateY(8px)}}
 main>*{animation:pgIn .4s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* pas de défilement de côté sur téléphone */
+html{overflow-x:hidden}@supports (overflow:clip){html{overflow-x:clip}}
+img,iframe,video{max-width:100%}
+@media (max-width:600px){table{font-size:13px}td,th{padding:6px 4px}td,th{overflow-wrap:anywhere}}
