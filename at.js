@@ -1,6 +1,8 @@
 /* Publicités Adsterra (bannières, natif, social bar). Pour tout enlever : supprimer les lignes marquées <!--AT--> et ce fichier. */
 (function(){
 if(window.__atOn)return;window.__atOn=1;
+// abonnés Premium : aucune publicité
+try{if(+localStorage.getItem('pc_noads')>Date.now())return}catch(e){}
 const B={d:{k:'f0de5674685082a4f25baba5635dfc6a',w:728,h:90},m:{k:'085abd3f4a642253b9ea71467f8ffd7a',w:320,h:50}};
 const NAT='793edd432db0f34d02c6a1aff119cede',SB='b8a2134e8377113f369107b13a07466f',H='https://bauval.org/';
 function banner(el){
