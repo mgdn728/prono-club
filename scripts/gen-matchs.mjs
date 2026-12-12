@@ -175,9 +175,16 @@ function updateComp(cp, all) {
   let s = fs.readFileSync(f, 'utf8'); const sec = compSection(cp, all), name = cp[2];
   if (s.includes('<!--AUTO-->')) s = s.replace(/<!--AUTO-->[\s\S]*?<!--\/AUTO-->/, sec);
   else { const i = s.indexOf('</p>', s.indexOf('class="btn"')); if (i < 0) return false; s = s.slice(0, i + 4) + '\n' + sec + s.slice(i + 4) }
-  s = s.replace(/<title>[^<]*<\/title>/, `<title>Pronostic ${esc(name)} : nos pronos gratuits des prochains matchs — PronoClub</title>`)
-    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Pronostic ${esc(name)} gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Pariez entre amis sur PronoClub, sans argent réel.">`)
-    .replace(/<h1>[^<]*<\/h1>/, `<h1>Pronostic ${esc(name)}</h1>`);
+  const SEO = {
+    'pronostics-nhl.html': ['Pronostic NHL et hockey : nos pronos gratuits des prochains matchs — PronoClub', 'Pronostic NHL et hockey sur glace gratuit : les prochains matchs avec leurs cotes, notre prono et nos conseils, mis à jour chaque jour. Sans argent réel.', 'Pronostic NHL et hockey sur glace'],
+    'pronostics-ligue-1.html': ['Pronostic Ligue 1 gratuit : nos pronos des prochains matchs — PronoClub', 'Pronostic Ligue 1 gratuit : chaque prochain match avec ses cotes, notre prono et la probabilité de chaque issue, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue 1 gratuit'],
+    'pronostics-ligue-des-champions.html': ['Pronostic Ligue des champions (Champions League) : pronos gratuits — PronoClub', 'Pronostic Ligue des champions et Champions League gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue des champions'] }[cp[1]];
+  const T = SEO ? SEO[0] : `Pronostic ${esc(name)} : nos pronos gratuits des prochains matchs — PronoClub`,
+    D = SEO ? SEO[1] : `Pronostic ${esc(name)} gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Pariez entre amis sur PronoClub, sans argent réel.`,
+    H = SEO ? SEO[2] : `Pronostic ${esc(name)}`;
+  s = s.replace(/<title>[^<]*<\/title>/, `<title>${T}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${D}">`)
+    .replace(/<h1>[^<]*<\/h1>/, `<h1>${H}</h1>`);
   return writeIf(f, s);
 }
 
