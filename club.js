@@ -491,7 +491,7 @@ function cdist(a,b){const f=h=>{h=String(h||'#000').replace('#','');if(h.length=
 let clmLoad=null;
 function go(mode){
   if(mode==='fast'||window.ClMatch)return goRun(mode);
-  if(!clmLoad)clmLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='club-match.js?v=16';s.onload=ok;s.onerror=ko;document.body.appendChild(s)});
+  if(!clmLoad)clmLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='club-match.js?v=17';s.onload=ok;s.onerror=ko;document.body.appendChild(s)});
   toast('⚽ Préparation du match…');
   clmLoad.then(()=>goRun(mode)).catch(()=>{clmLoad=null;goRun('fast')});
 }
