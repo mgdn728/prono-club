@@ -53,7 +53,7 @@ document.addEventListener('submit',async e=>{
 });
 // retour de Google
 async function retour(){
-  const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);
+  const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(window.__q0||location.search);
   const errG=h.get('error_description')||q.get('error_description');
   if(!h.get('access_token')&&!errG)return;
   history.replaceState(null,'',location.pathname+location.search.replace(/[?&](error|error_code|error_description)=[^&]*/g,''));

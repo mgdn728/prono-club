@@ -249,6 +249,35 @@ async function experts() {
   h += `<p><a href="/?experts">⭐ Voir les experts dans l'appli</a> · <a href="/bilan-pronostics.html">Le bilan de nos pronostics</a> · <a href="/guide-jeu-responsable.html">Jeu responsable</a></p>\n`;
   return writeIf(path.join(ROOT, 'pronos-des-experts.html'), h + foot);
 }
+/* ---------- Meilleurs pronostiqueurs du mois (page publique) ---------- */
+async function meilleurs() {
+  const call = async (f) => { const r = await fetch(SB + f, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' }); if (!r.ok) throw new Error(f + ' ' + r.status); return (await r.json()) || [] };
+  const pasAdmin = x => x && x.pseudo && x.pseudo.toLowerCase() !== 'mgdn367';
+  const S = (await call('classement_saison')).filter(pasAdmin), R = (await call('classement_reputation')).filter(pasAdmin);
+  const rep = new Map(R.map(x => [x.pseudo.toLowerCase(), x.rep || {}]));
+  const mois = new Date(today + 'T12:00:00+01:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
+  const ancre = p => 'j-' + String(p).toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+  const t = `Meilleurs pronostiqueurs du mois (${mois}) : le classement — PronoClub`;
+  let h = head(t, `Le classement des meilleurs pronostiqueurs PronoClub en ${mois} : diamants gagnés, taux de réussite et réputation. Mis à jour plusieurs fois par jour.`, `${SITE}/meilleurs-pronostiqueurs.html`);
+  h += `<h1>Les meilleurs pronostiqueurs du mois</h1>\n<p class="maj">🏆 Classement de ${esc(mois)} · 🔄 mis à jour automatiquement le ${esc(fJourAn(today + 'T12:00:00+01:00'))}</p>\n`;
+  h += `<p>Chaque mois, les joueurs de PronoClub s'affrontent sur les vrais matchs de football, basket, tennis et hockey, avec des pièces gratuites. Chaque pronostic gagné rapporte des <b>diamants 💎</b> : ce classement montre qui en a gagné le plus depuis le début du mois. Le compteur repart à zéro le 1er de chaque mois, tout le monde a sa chance.</p>\n`;
+  const top = S.filter(x => (x.mensuel || 0) > 0).slice(0, 20);
+  if (!top.length) h += `<div class="box">Le classement du mois démarre : les premiers pronostiqueurs apparaîtront ici dès leurs premiers paris gagnés.</div>\n`;
+  else {
+    h += `<table>\n<tr><th>#</th><th>Joueur</th><th>💎 du mois</th><th>Réussite</th><th>Réputation</th></tr>\n`;
+    top.forEach((x, i) => { const r = rep.get(x.pseudo.toLowerCase()) || {};
+      h += `<tr id="${ancre(x.pseudo)}"><td>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td><b>${esc(x.pseudo)}</b>${r.titre ? '<br><small>' + esc(r.titre) + '</small>' : ''}</td><td>${Number(x.mensuel).toLocaleString('fr-FR')}</td><td>${r.nb ? String(r.taux ?? 0).replace('.', ',') + ' %' : '–'}</td><td>${r.score != null ? r.score + '/100' : '–'}</td></tr>\n` });
+    h += `</table>\n`;
+  }
+  const best = R.filter(x => x.rep && x.rep.nb >= 10).slice(0, 10);
+  if (best.length) {
+    h += `<h2>Les joueurs les plus fiables (réputation)</h2>\n<p>La réputation est une note sur 100 calculée sur tous les pronostics d'un joueur : réussite, difficulté des pronos réussis (cote moyenne), régularité et forme récente. Seuls les joueurs avec au moins 10 pronostics terminés sont classés.</p>\n<ol>`;
+    h += best.map(x => `<li><b>${esc(x.pseudo)}</b> · ${x.rep.score}/100 · ${String(x.rep.taux ?? 0).replace('.', ',')} % de réussite sur ${x.rep.nb} pronostics</li>`).join('') + `</ol>\n`;
+  }
+  h += `<h2>Comment entrer dans le classement ?</h2>\n<p>Crée un compte gratuit, choisis tes matchs et place tes pronostics avec les pièces offertes chaque jour. Chaque pari gagné te rapporte des diamants et te fait monter. <b>Aucun argent réel</b> n'est misé : c'est un jeu entre passionnés.</p>\n`;
+  h += `<p><a href="/?classement">🏆 Voir le classement complet dans l'appli</a> · <a href="/pronos-des-experts.html">Les pronos des experts</a> · <a href="/bilan-pronostics.html">Le bilan de nos pronostics</a></p>\n`;
+  return writeIf(path.join(ROOT, 'meilleurs-pronostiqueurs.html'), h + foot);
+}
 /* ---------- sitemap ---------- */
 function sitemap() {
   const statics = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['index.html', '404.html'].includes(f));
@@ -286,5 +315,6 @@ try { bilan(ALL) } catch (e) { console.log('bilan:', e.message) }
 const hub = writeIf(path.join(ROOT, 'pronostics-du-jour.html'), hubPage(byDay));
 let nc = 0;for (const cp of COMP) if (updateComp(cp, ALL)) nc++;
 try { await experts() } catch (e) { console.log('experts:', e.message) }
+try { await meilleurs() } catch (e) { console.log('meilleurs:', e.message) }
 writeIf(path.join(ROOT, 'sitemap.xml'), sitemap());
 console.log(`${n} page(s) de match écrite(s), page du jour ${hub ? 'mise à jour' : 'inchangée'}, ${nc} page(s) de compétition mise(s) à jour, ${Object.values(byDay).reduce((a, b) => a + b.length, 0)} match(s) au total.`);

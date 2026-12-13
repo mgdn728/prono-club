@@ -28,7 +28,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://akxsucplmrdrbsmhdmvj.supabase.co" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#0a0e13;--panel:#111821;--card:#161f2a;--card2:#1c2734;--line:#253244;
@@ -2216,7 +2219,7 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
   </main>
   <div class="at-slot" data-at="n"></div><!--AT-->
   <footer class="sitefoot"><p><b>PronoClub</b> (aussi écrit <b>Prono Club</b> ou Prono-Club) : pronostics foot et paris sportifs 100 % gratuits sur les vrais matchs, sans argent réel.</p>
-  <p><a href="pronostics-du-jour.html">Pronos du jour</a> · <a href="pronostics-ligue-1.html">Pronostic Ligue 1</a> · <a href="pronostics-ligue-des-champions.html">Pronostic Ligue des champions</a> · <a href="pronostics-premier-league.html">Premier League</a> · <a href="pronostics-liga.html">Liga</a> · <a href="pronostics-serie-a.html">Serie A</a> · <a href="pronostics-bundesliga.html">Bundesliga</a> · <a href="pronostics-nba.html">NBA</a> · <a href="guides.html">Guides</a> · <a href="bilan-pronostics.html">Bilan de nos pronos</a> · <a href="guide-analyser-un-match.html">Analyser un match</a> · <a href="lexique-paris-sportifs.html">Lexique</a> · <a href="a-propos.html">À propos</a></p></footer>
+  <p><a href="pronostics-du-jour.html">Pronos du jour</a> · <a href="meilleurs-pronostiqueurs.html">Meilleurs pronostiqueurs du mois</a> · <a href="pronostics-ligue-1.html">Pronostic Ligue 1</a> · <a href="pronostics-ligue-des-champions.html">Pronostic Ligue des champions</a> · <a href="pronostics-premier-league.html">Premier League</a> · <a href="pronostics-liga.html">Liga</a> · <a href="pronostics-serie-a.html">Serie A</a> · <a href="pronostics-bundesliga.html">Bundesliga</a> · <a href="pronostics-nba.html">NBA</a> · <a href="guides.html">Guides</a> · <a href="bilan-pronostics.html">Bilan de nos pronos</a> · <a href="guide-analyser-un-match.html">Analyser un match</a> · <a href="lexique-paris-sportifs.html">Lexique</a> · <a href="a-propos.html">À propos</a></p></footer>
 </div>
 <button class="fab hide" id="fab"></button>
 <nav class="bnav" id="bnav">
@@ -2769,7 +2772,7 @@ try{session=JSON.parse(lsGet(LS_SESSION)||'null')}catch(e){}
   if(q.has('experts')){ui.tab='chat';ui.social='experts'}
   if(q.has('live'))ui.tab='live';
   if(q.has('notif'))setTimeout(()=>{try{sessionStorage.setItem('pc_land','1');landingClose()}catch(e){}if(session)openNotifs()},1500);
-  if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}})();
+  window.__q0=location.search;if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}})();
 if(session){try{const s=lsGet('pronoclub_state_'+session.pseudo.toLowerCase());if(s)state=Object.assign(fresh(),JSON.parse(s))}catch(e){}}
 
 /* --- Supabase : comptes, sauvegarde, classement --- */
@@ -5087,9 +5090,10 @@ function isMe(p){return !!(session&&p&&p.toLowerCase()===session.pseudo.toLowerC
 function pfMine(){return '<div class="pf-mine"><div><i>🪙</i><b>'+nf(state.coins)+'</b><small>pièces aujourd\'hui</small></div><div><i>💎</i><b>'+nf(state.diamonds)+'</b><small>diamants à dépenser</small></div></div>'}
 function pfMenu(p){if(!isMe(p))return '';
   const b=(k,ic,t,cl)=>'<button data-pfgo="'+k+'"'+(cl?' class="'+cl+'"':'')+'><i>'+ic+'</i><span>'+t+'</span><em>›</em></button>';
-  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés'):'')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
+  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés'):'')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
 function pfGo(k){ovBack();setTimeout(()=>{
   if(k==='logout'){notifUnlinkOnLogout(session&&session.token);ui.authMode='login';logout();return}
+  if(k==='mails'){if(window.mailsProfil)mailsProfil();return}
   if(k==='notifs'){openNotifs();return}
   if(k==='tuto'){tutoOpen();return}
   if(k==='invite'){openInvite();return}
@@ -5717,6 +5721,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=3"></script><script src="passe.js?v=2"></script><script src="prem.js?v=6"></script><script src="google.js?v=2"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=9"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=3"></script><script src="passe.js?v=2"></script><script src="prem.js?v=6"></script><script src="google.js?v=2"></script><script src="compte.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>

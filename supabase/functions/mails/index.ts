@@ -105,7 +105,31 @@ async function lot(type: string, max: number, fabrique: (u: any) => { sujet: str
   return ok.length;
 }
 
+function mailReset(u: any) {
+  const lien = `${SITE}/?reset=${u.jeton}`;
+  return { sujet: "Ton nouveau mot de passe PronoClub", html: gabarit("Mot de passe oublié", `
+<h1 style="font-size:22px;color:#fff;margin:6px 0 10px">Mot de passe oublié ? 🔑</h1>
+<p>Bonjour ${esc(u.pseudo)}, tu as demandé à changer le mot de passe de ton compte PronoClub.</p>
+${bouton("Choisir un nouveau mot de passe", lien)}
+<p style="font-size:13px;color:#8fa0c0">Ce lien marche pendant 1 heure et une seule fois. Si tu n'as rien demandé, ignore simplement cet e-mail : ton mot de passe ne change pas.</p>`, null, false) };
+}
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+
 Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  // mot de passe oublié : appelé depuis le site, sans clé
+  const ct = req.headers.get("content-type") || "";
+  if (!req.headers.get("x-cle") && ct.includes("json")) {
+    const b = await req.json().catch(() => ({}));
+    if (b && typeof b.reset === "string" && b.reset.length < 130) {
+      try {
+        const { data } = await db.rpc("mdp_demande", { p_email: b.reset });
+        if (data && data.jeton) await envoyer(data.email, data.pseudo, mailReset(data), null);
+      } catch (e) { console.error("reset", String(e)); }
+      return Response.json({ ok: true }, { headers: CORS });
+    }
+    return new Response("non", { status: 401, headers: CORS });
+  }
   if (!Deno.env.get("MAILS_CLE") || req.headers.get("x-cle") !== Deno.env.get("MAILS_CLE")) return new Response("non", { status: 401 });
   const p = paris(), jour = p.getDay(), h = p.getHours();
   const samedi = new Date(p); samedi.setDate(p.getDate() + ((6 - jour + 7) % 7));

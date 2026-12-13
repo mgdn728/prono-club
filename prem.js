@@ -17,7 +17,7 @@ async function charger(){
     const avant=actif();state.premiumUntil=r.jusqua?Date.parse(r.jusqua):0;appliquer();save();
     try{if(actif())localStorage.setItem('pc_noads',String(state.premiumUntil));else localStorage.removeItem('pc_noads')}catch(e){}
     if(!avant&&actif())document.querySelectorAll('.at-slot').forEach(e=>e.remove());
-    if(!avant&&actif()&&new URLSearchParams(location.search).has('premium'))
+    if(!avant&&actif()&&new URLSearchParams(window.__q0||location.search).has('premium'))
       celebrate('👑','Bienvenue dans Premium !','Ton abonnement est actif jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.');
     quotidien();
     if(ui.tab==='boutique')renderView();
