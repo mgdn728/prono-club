@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se désabonner — PronoClub</title>
+<meta name="description" content="Se désabonner des e-mails de PronoClub.">
+<meta property="og:image" content="https://prono-club.fr/icons/og-image.png">
+<link rel="canonical" href="https://prono-club.fr/desabonnement.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png"><link rel="icon" type="image/png" sizes="144x144" href="/icons/favicon-144.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="stylesheet" href="pages.css">
+<script>try{if(+localStorage.getItem("pc_noads")>Date.now())(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1}catch(e){}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="in"><img src="icons/icon-192.png" alt=""><a href="./">Prono<span>Club</span></a><nav><a href="pronostics-du-jour.html">Pronos du jour</a></nav></div></header>
+<main>
+<h1>Se désabonner des e-mails</h1>
+<div class="box" id="r"><p>Un instant…</p></div>
+<p>Tu continueras à pouvoir jouer normalement sur PronoClub. Tu peux te réabonner à tout moment en nous écrivant à <a href="mailto:contact@prono-club.fr">contact@prono-club.fr</a>.</p>
+<script>
+(async()=>{const r=document.getElementById('r'),c=new URLSearchParams(location.search).get('c');
+if(!c||!/^[0-9a-f-]{36}$/i.test(c)){r.innerHTML='<p>Ce lien de désabonnement est incomplet. Écris-nous à <a href="mailto:contact@prono-club.fr">contact@prono-club.fr</a> et nous le ferons pour toi.</p>';return}
+try{const x=await fetch('https://akxsucplmrdrbsmhdmvj.supabase.co/rest/v1/rpc/mail_desabo',{method:'POST',headers:{apikey:'sb_publishable_y0r-6RnFOCPZffZJSCxvQg_whwl47yx','Content-Type':'application/json'},body:JSON.stringify({p_cle:c})});
+if(!x.ok)throw 0;r.innerHTML='<p><b>C\'est fait ✅</b> Tu ne recevras plus les e-mails d\'actualités et d\'offres de PronoClub.</p>'}
+catch(e){r.innerHTML='<p>Le désabonnement n\'a pas fonctionné. Réessaie plus tard ou écris-nous à <a href="mailto:contact@prono-club.fr">contact@prono-club.fr</a>.</p>'}})();
+</script>
+</main>
+<footer>
+<a href="./">Accueil</a><a href="guides.html">Guides</a><a href="bilan-pronostics.html">Bilan des pronos</a><a href="a-propos.html">À propos</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><a href="conditions-utilisation.html">Conditions d'utilisation</a><a href="contact.html">Contact</a><a href="#" id="ckLink">Gérer les cookies</a>
+<p>PronoClub · jeu gratuit, sans argent réel</p>
+</footer>
+<script>
+document.getElementById('ckLink').addEventListener('click',function(e){e.preventDefault();
+  try{window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];
+    if(window.googlefc.showRevocationMessage)googlefc.callbackQueue.push(googlefc.showRevocationMessage);
+    else alert("Aucun cookie publicitaire n'est utilisé pour le moment.")}catch(_){}});
+</script>
+
+</body>
+</html>

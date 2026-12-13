@@ -1,0 +1,24 @@
+# Lance l'envoi des e-mails automatiques PronoClub (bienvenue, récap du vendredi, relance) chaque heure.
+# Pour un test : Actions > E-mails automatiques > Run workflow, et indique ton adresse e-mail.
+name: E-mails automatiques
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Adresse e-mail pour recevoir les 3 modèles en test (laisser vide pour un envoi normal)"
+        required: false
+        default: ""
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Appeler la fonction mails
+        env:
+          CLE: ${{ secrets.MAILS_CLE }}
+          TEST: ${{ github.event.inputs.test }}
+        run: |
+          if [ -z "$CLE" ]; then echo "Secret MAILS_CLE absent : rien à faire."; exit 0; fi
+          if [ -n "$TEST" ]; then BODY="{\"test\":\"$TEST\"}"; else BODY='{}'; fi
+          curl -sS -m 120 -X POST "https://akxsucplmrdrbsmhdmvj.supabase.co/functions/v1/mails" -H "x-cle: $CLE" -H "Content-Type: application/json" -d "$BODY"
