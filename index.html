@@ -5314,7 +5314,7 @@ document.addEventListener('submit',async e=>{
   mp.sending=false;inp.focus();
 });
 
-function boardSeg(season){const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(ui.boardMode===k?'on':'')+'">'+l+'</button>';return '<div class="seg mini">'+(season?B('rep','🏅 Réputation'):'')+B('week','📅 Semaine')+(season?B('season','🗓️ Saison'):'')+B('all','⭐ Depuis le début')+'</div>'}
+function boardSeg(season){if(ui.boardMode==='all')ui.boardMode=season?'rep':'week';const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(ui.boardMode===k?'on':'')+'">'+l+'</button>';return '<div class="seg mini">'+(season?B('rep','🏅 Réputation'):'')+B('week','📅 Semaine')+(season?B('season','🗓️ Saison'):'')+'</div>'}
 const REP_DIV={Bronze:'#CD8A4B',Argent:'#C3CAD6',Or:'#D9A441',Platine:'#6FD3CB',Diamant:'#8DB8FF'};
 function repBadge(rp){return '<span class="rep-div" style="--dv:'+(REP_DIV[rp.division]||'#D9A441')+'">'+esc(rp.division||'')+'</span>'}
 function repRows(b){
@@ -5341,13 +5341,14 @@ function boardRows(b,mode,emptyMsg,prizes){
     const A=adm(r);return '<div class="brow r'+(A?'x':i+1)+(me?' me':'')+'" data-prof="'+esc(r.pseudo)+'" role="button" tabindex="0" title="Voir le profil"><span class="rk">'+(A?'🛡️':i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="who">'+pav(r.pseudo,r.deco)+'<span class="wn"><span class="nm">'+pname(r.pseudo,r.deco,me?' <small>(vous)</small>':'')+'</span><small>'+r.gagnes+' paris gagnés</small></span></span><span class="val">'+(prizes&&i<3&&!adm(r)?'<em class="prize p'+(i+1)+'">+'+nf((Array.isArray(prizes)?prizes:WEEK_PRIZE)[i])+' 🪙</em>':'')+'<b>'+nf(r[key]||0)+' 💎</b><small>'+(mode==='week'?'cette semaine':mode==='season'?'ce mois':'au total')+'</small></span></div>'}).join('')+'</div>';
 }
 function renderBoard(){
+  if(ui.boardMode==='all'){ui.boardMode='rep';if(ui.boards.rep==null)loadBoard()}
   let mode=ui.boardMode,b=ui.boards[mode];
   if(mode==='rep')return pageHero('ph-board','🏅','Réputation','Le vrai niveau des pronostiqueurs : pas les pièces, la qualité des pronos.')+boardSeg(true)+
     '<div class="rep-info"><b>Comment est calculée la réputation ?</b><span>Note sur 100, mise à jour automatiquement : réussite (30 %), difficulté des pronos réussis (20 %), forme des 30 derniers jours (20 %), régularité semaine après semaine (15 %) et nombre de pronostics (15 %).</span></div>'+
     (b==='off'?'<div class="empty">Le classement de réputation arrive bientôt.</div>':repRows(b));
   if(mode==='week'&&b==='old'){mode='all';b=ui.boards.all}
   if(mode==='season'){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);
-    return pageHero('ph-board','🏆','Classement','Semaine, saison du mois ou depuis le début : à toi de grimper !')+boardSeg(true)+
+    return pageHero('ph-board','🏆','Classement','Réputation, semaine ou saison du mois : à toi de grimper !')+boardSeg(true)+
       '<div class="wprize"><b>🗓️ '+saisonNom()+'</b><div class="wp-row">'+[400000,200000,100000].map((v,i)=>'<span>'+['🥇','🥈','🥉'][i]+' '+nf(v)+' 🪙</span>').join('')+'</div><small>Classement des diamants gagnés ce mois-ci. Fin dans '+leftTxt(end-now)+'. Le 1er gagne aussi le titre « Champion de saison ».</small></div>'+
       (b==='off'?'<div class="empty">Les saisons arrivent bientôt.</div>':boardRows(b,'season','Personne n\'a encore gagné de diamants ce mois-ci.',[400000,200000,100000]))}
   return pageHero('ph-board','🏆','Classement','Le classement de la semaine repart à zéro chaque lundi : tout le monde a sa chance !')+boardSeg(true)+
