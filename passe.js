@@ -116,6 +116,8 @@ function fireworks(ms){
 if(NY_ON())nyTimer=setInterval(tickNy,1000);
 
 /* ================= Accueil + clics ================= */
+window.passN=()=>{try{if(!ON()||!session)return 0;const q=P(),L=lvl();let n=0;for(let l=1;l<=L;l++){if(!q.cf.includes(l))n++;if(q.prem&&!q.cp.includes(l))n++}return n}catch(_){return 0}};
+window.passRecup=()=>{const out=[];try{if(!ON()||!session)return out;const q=P(),L=lvl();for(let l=1;l<=L;l++){if(!q.cf.includes(l)){q.cf.push(l);const r=rwFree(l);give(r);out.push('🎟️ Pass niv. '+l+' : '+r.t)}if(q.prem&&!q.cp.includes(l)){q.cp.push(l);const r=rwPrem(l);give(r);out.push('⭐ Pass Premium niv. '+l+' : '+r.t)}}}catch(_){}return out};
 window.passCards=()=>{try{return nyCard()+passCard()}catch(_){return''}};
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-pass],[data-pcl],[data-passbuy],[data-ny]');if(!t)return;

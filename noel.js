@@ -209,6 +209,8 @@ async function shareAnnee(btn){
 function anneeCard(){if(!ANNEE_ON())return'';return '<button class="xc-card xc-an" data-annee="1"><span class="xc-t">🎁 Ton année 2026</span><b>Ton résumé PronoClub</b><small>Tes chiffres de l\'année, à partager en story</small></button>'}
 
 /* ================= Accueil + clics ================= */
+window.aventN=()=>{try{if(!AVENT_ON()||!session)return 0;const m=avMax();return [...Array(m)].map((_,i)=>i+1).filter(d=>!avDone().includes(d)).length}catch(_){return 0}};
+window.aventRecup=()=>{const out=[];try{if(!AVENT_ON()||!session)return out;const m=avMax();for(let d=1;d<=m;d++){if(avDone().includes(d))continue;const r=AV[d];if(!r)continue;state.avent2026=avDone().concat(d);if(r.c)state.coins+=r.c;if(r.d)state.diamonds+=r.d;if(r.inv)state.inv[r.inv]=(state.inv[r.inv]||0)+1;if(r.own&&!state.owned.includes(r.own)){state.owned.push(r.own);const i=SHOP.find(x=>x.id===r.own);if(i)state.frame=i.cls}out.push('🎄 Avent, case '+d+' : '+rwTxt(r))}}catch(_){}return out};
 window.noelCards=()=>{try{return aventCard()+anneeCard()+noelCard()+spCard()}catch(_){return''}};
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-avent],[data-avd],[data-snow],[data-noel],[data-spec],[data-spo],[data-spm],[data-spgo],[data-annee],[data-anshare]');if(!t)return;

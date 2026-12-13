@@ -2040,6 +2040,21 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 @media (min-width:700px){.hub{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.hub{grid-template-columns:1fr 1fr 1fr}}
 #authBox .mail-ok{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;font-size:13px;color:var(--muted);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}#authBox .mail-ok input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#3DFF8F}#authBox .hint a{color:#3DFF8F}
+/* barre bonus */
+.bxbar{margin:0 0 14px}
+.bxbar-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}@media(min-width:700px){.bxbar-g{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
+.hb-i{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;color:var(--text,#fff);font:inherit;min-width:0}
+.hb-c{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:21px;background:linear-gradient(135deg,#13203f,#0D1328);border:2px solid rgba(61,255,143,.35);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hb-i.sel .hb-c{border-color:#3DFF8F;box-shadow:0 0 0 3px rgba(61,255,143,.25)}
+.hb-c i{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;border:2px solid #0A0F1F}
+.hb-i small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hb-i.sel small{color:#3DFF8F;font-weight:700}
+.hb-i,.hb-i.sel,.hb-i:hover{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.hb-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#3DFF8F,#1fd47a);color:#0A0F1F;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(61,255,143,.25)}
+.hb-all b{background:#0A0F1F;color:#3DFF8F;border-radius:20px;padding:1px 9px;font-size:13px}
+.hub-one>*{margin:0 0 12px!important;width:auto!important;max-width:none!important;min-width:0!important}
+.hub-one .dash{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc-l{text-align:left;display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:14px}
 .hsw{position:relative}
 .hs-a{display:none}
 @media (min-width:901px){.hs-a{display:flex;position:absolute;top:calc(50% - 25px);z-index:3;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;border:1px solid rgba(61,255,143,.5);background:#0D1328;color:#3DFF8F;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}.hs-a.l{left:-14px}.hs-a.r{right:-14px}}
@@ -3350,6 +3365,38 @@ const WHEEL=[{t:'100',ic:'🪙',r:{c:100},w:20,col:'#ffcf3d'},{t:'250',ic:'🪙'
   {t:'Boost',ic:'🚀',r:{inv:'boost'},w:10,col:'#7a2cf5'},{t:'500',ic:'💎',r:{d:500},w:9,col:'#1f88e5'},{t:'Assur.',ic:'🛡️',r:{inv:'shield'},w:8,col:'#12a150'},{t:'2 000',ic:'💰',r:{c:2000},w:3,col:'#e0182d',big:true}];
 function wheelBase(){const w=state.wheel||{};const used=w.day===today()?w.used||0:0;return Math.max(0,1+(state.shareDay===today()?1:0)-used)}
 function wheelLeft(){if(!session)return 0;return wheelBase()+((state.inv&&state.inv.spin)||0)}
+/* ---- barre Bonus / défis / événements ---- */
+function hubItems(){const L=[],add=(id,ic,t,h,dot)=>{try{const x=h(false);if(x)L.push({id,ic,t,h,dot:!!(dot&&dot())})}catch(e){}};
+  add('bonus','🎁','Bonus',()=>dailyRow(),()=>session&&(chestReady()||calReady()||wheelLeft()>0||missReady()>0));
+  add('noel','🎄','Noël',()=>window.noelCards?noelCards():'',()=>window.aventN&&aventN()>0);
+  add('pass','🎟️','Pass',()=>window.passCards?passCards():'',()=>window.passN&&passN()>0);
+  add('defi','⚔️','Défi',()=>defiCard());
+  add('concours','🎯','Score exact',()=>window.plusConcoursCard?plusConcoursCard():'');
+  add('grille','🎰','Grille',()=>grilleBanner());
+  L.push(...[]);try{const sv=survBanner(true);if(sv)L.push({id:'surv',ic:'💀',t:'Survivor',h:()=>survBanner(true),dot:/Choisis ton équipe/.test(sv)})}catch(e){}
+  add('boost','🚀','Cote boostée',()=>boostCard());
+  add('combo','🧩','Combiné',()=>comboCard());
+  add('club','⚽','Club',()=>window.clubBanner?clubBanner():'');
+  add('event','🎉','Événement',()=>eventBanner());
+  add('amis','👥','Inviter',()=>invBanner());
+  return L}
+function hubBar(L,sel){if(!L.length)return'';const n=recupN();
+  return '<div class="bxbar"><div class="bxbar-g">'+L.map(x=>'<button class="hb-i'+(x.id===sel?' sel':'')+'" data-hub="'+x.id+'"><span class="hb-c">'+x.ic+(x.dot?'<i></i>':'')+'</span><small>'+x.t+'</small></button>').join('')+'</div>'+
+    (n&&session?'<button class="hb-all" data-recup="1">🎁 Tout récupérer <b>'+n+'</b></button>':'')+'</div>'}
+function recupN(){if(!session)return 0;let n=0;try{if(chestReady())n++;if(calReady())n++;n+=missReady();if(window.aventN)n+=aventN();if(window.passN)n+=passN()}catch(e){}return n}
+function recupTout(){if(!session)return;const G=[];
+  try{if(window.aventRecup)G.push(...aventRecup())}catch(e){}
+  try{if(window.passRecup)G.push(...passRecup())}catch(e){}
+  for(let k=0;k<10;k++)try{if(!chestReady())break;{const x=chestDraw(),i=CHEST.indexOf(x);if(state.chest&&state.chest.day===today())state.inv.chestx=Math.max(0,(state.inv.chestx||0)-1);state.chest={day:today(),i};
+    const mul=evVal('chest');if(x.k==='coins')state.coins+=x.v*mul;else if(x.k==='dia')state.diamonds+=x.v*mul;else state.inv[x.v]=(state.inv[x.v]||0)+mul;track('chest');if(x.jp)unlockBadge('jackpot');G.push('🧰 Coffre : '+x.t+(mul>1?' ×2':''))}}catch(e){}
+  try{if(calReady()){const N=calNext();if(!N.done){const r=CAL[N.i-1];state.cal={n:N.i,last:today()};giveRw(r);track('cal');if(N.i===7)unlockBadge('cal7');G.push('📅 Calendrier jour '+N.i+' : '+rwTxt(r))}}}catch(e){}
+  try{const M=dmDay();dmList().forEach(m=>{if((M.p[m.id]||0)>=m.n&&!M.c.includes(m.id)){M.c.push(m.id);giveRw(m.rw);addXp(Math.round(XPV.mission/2));G.push('🎯 Mission : '+rwTxt(m.rw))}});
+    if(M.c.length>=3&&!M.b){M.b=1;giveRw(DM_BONUS);addXp(XPV.mission);G.push('🎉 Bonus 3 missions : '+rwTxt(DM_BONUS))}}catch(e){}
+  try{const W=missWeek();missList().forEach(m=>{if((W.p[m.id]||0)>=m.n&&!W.c.includes(m.id)){W.c.push(m.id);giveRw(m.rw);addXp(XPV.mission);G.push('🏅 Mission de la semaine : '+rwTxt(m.rw))}});if(W.c.length===missList().length)unlockBadge('allmiss')}catch(e){}
+  save();renderAll();
+  if(!G.length){toast('Tout est déjà récupéré ✓');return}
+  bjSnd('win');winFx('fx-gold');
+  celebrate('🎁','Tout est récupéré !','<div class="rc-l">'+G.map(x=>'<div>'+x+'</div>').join('')+'</div>'+(wheelLeft()>0?'<p>🎡 Il te reste <b>'+wheelLeft()+' tour'+(wheelLeft()>1?'s':'')+' de roue</b> à jouer !</p>':''))}
 function dailyRow(){if(!session)return '';const c=chestReady(),k=calReady(),w=wheelLeft(),m=missReady();
   const it=(on,ic,t,a,s)=>'<button class="dr-b'+(on?' on':'')+'" '+a+'><span class="dr-ic">'+ic+(on?'<i></i>':'')+'</span><b>'+t+'</b><small>'+s+'</small></button>';
   return '<div class="drow"><div class="dr-h"><b>🎁 Bonus du jour</b>'+(c||k||w||m?'<span>'+[c,k,w>0,m>0].filter(Boolean).length+' à récupérer</span>':'<span>Tout est récupéré ✓</span>')+'</div><div class="dr-g">'+
@@ -3988,10 +4035,10 @@ function renderMatches(){
   const favs=Array.isArray(state.favs)&&state.favs.length?vis.filter(m=>(isFav(m.home)||isFav(m.away))&&status(m)!=='annule'&&!(m.s&&Date.now()>m.ko+3*3600e3)).sort((a,b)=>a.ko-b.ko).slice(0,6):[];
   const favH=favs.length?'<h3 class="day fav-h">❤️ Mes équipes</h3>'+favs.map(matchCard).join(''):'';
   setTimeout(grPotAnim,30);
-  const hubC=(window.plusConcoursCard?plusConcoursCard():'')+(window.passCards?passCards():'')+(window.noelCards?noelCards():'')+dailyRow()+boostCard()+grilleBanner()+survBanner(false)+(window.clubBanner?clubBanner():'')+eventBanner()+comboCard()+defiCard()+invBanner()+dashHtml();
-  if(ui.hub)return '<div class="hub-top"><button class="hub-back" data-hub="0">‹ Retour aux matchs</button><h2>🎁 Bonus, défis & événements</h2></div><div class="hub">'+hubC+'</div>';
-  const hubN=(()=>{const x=document.createElement('div');x.innerHTML=hubC;return [...x.children].reduce((n,c)=>n+(c.classList.contains('dash')?c.querySelectorAll(':scope>.tile').length:1),0)})();
-  return installBanner()+guestBanner()+(hubN?'<button class="hub-btn" data-hub="1"><span class="hub-i">🎁</span><span><b>Bonus, défis & événements</b><small>Coffre, roue, missions, concours, pass, Noël…</small></span><em>'+hubN+'</em><i>›</i></button>':'')+favH+tabs+
+  const HB=hubItems();
+  if(ui.hub){const it=HB.find(x=>x.id===ui.hub)||HB[0];if(!it){ui.hub=0}else{ui.hub=it.id;
+    return '<div class="hub-top"><button class="hub-back" data-hub="0">‹ Retour aux matchs</button></div>'+hubBar(HB,it.id)+'<div class="hub-one">'+it.h(true)+'</div>'}}
+  return installBanner()+guestBanner()+hubBar(HB,null)+favH+tabs+
    (ui.comp==='all'&&ui.sport==='foot'?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
@@ -5651,7 +5698,8 @@ document.addEventListener('click',e=>{
   if(d.defi){const[id,mk,opt]=d.defi.split('|'),m=findMatch(id);if(!m||status(m)!=='avenir'||defiToday())return;
     state.defis=(state.defis||[]).concat([{day:today(),matchId:id,mk,opt,status:'pending'}]).slice(-20);save();renderView();toast('🎯 Réponse enregistrée ! Résultat après le match.');return}
   if(d.sel){const[id,mk,opt]=d.sel.split('|');toggleSel(id,mk,opt);return}
-  if(d.hub!==undefined){ui.hub=d.hub==='1'?1:0;renderView();toTop();return}
+  if(d.recup){recupTout();return}
+  if(d.hub!==undefined){ui.hub=d.hub==='0'?0:d.hub;renderView();toTop();return}
   if(d.hs){const h=t.closest('.hsw').querySelector('.hs');h.scrollBy({left:+d.hs*Math.max(282,h.clientWidth-60),behavior:'smooth'});return}
   if(d.deep!==undefined){if(window.aiOk&&aiOk())aiAnalyse(d.deep);else if(window.premOffres)premOffres();return}
   if(d.ai!==undefined){if(window.aiOpen)aiOpen(d.ai);return}
@@ -5722,6 +5770,6 @@ else if(!lsGet('pc_welcome')){lsSet('pc_welcome','1');const par=lsGet('pc_parrai
 chatSoon();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){loadFixtures();refreshFromServer()}});
 </script>
-<script src="club.js?v=10"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=3"></script><script src="passe.js?v=2"></script><script src="prem.js?v=6"></script><script src="google.js?v=2"></script><script src="compte.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
+<script src="club.js?v=10"></script><script src="ai.js?v=5"></script><script src="plus.js?v=1"></script><script src="noel.js?v=4"></script><script src="passe.js?v=3"></script><script src="prem.js?v=6"></script><script src="google.js?v=2"></script><script src="compte.js?v=1"></script><script src="nuit.js?v=1"></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2"></script><script src="match.js?v=1"></script>
 </body>
 </html>
