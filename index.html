@@ -2055,6 +2055,12 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .hub-one>*{margin:0 0 12px!important;width:auto!important;max-width:none!important;min-width:0!important}
 .hub-one .dash{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rc-l{text-align:left;display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:14px}
+.bxmini{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.bxm-i{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:19px;padding:0!important;background:linear-gradient(135deg,#13203f,#0D1328)!important;border:2px solid rgba(61,255,143,.3)!important;cursor:pointer;color:#fff}
+.bxm-i i{position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#ff3b5c;border:2px solid #0A0F1F}
+.bxm-more{font-size:13px;font-weight:800;color:#3DFF8F}
+.bxm-all{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;padding:9px 12px!important;border:0!important;border-radius:20px;background:linear-gradient(135deg,#3DFF8F,#1fd47a)!important;color:#0A0F1F!important;font:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.bxm-all b{background:#0A0F1F;color:#3DFF8F;border-radius:20px;padding:0 7px;font-size:12px}
 .hsw{position:relative}
 .hs-a{display:none}
 @media (min-width:901px){.hs-a{display:flex;position:absolute;top:calc(50% - 25px);z-index:3;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;border:1px solid rgba(61,255,143,.5);background:#0D1328;color:#3DFF8F;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}.hs-a.l{left:-14px}.hs-a.r{right:-14px}}
@@ -3383,6 +3389,10 @@ function hubItems(){const L=[],add=(id,ic,t,h,dot)=>{try{const x=h(false);if(x)L
 function hubBar(L,sel){if(!L.length)return'';const n=recupN();
   return '<div class="bxbar"><div class="bxbar-g">'+L.map(x=>'<button class="hb-i'+(x.id===sel?' sel':'')+'" data-hub="'+x.id+'"><span class="hb-c">'+x.ic+(x.dot?'<i></i>':'')+'</span><small>'+x.t+'</small></button>').join('')+'</div>'+
     (n&&session?'<button class="hb-all" data-recup="1">🎁 Tout récupérer <b>'+n+'</b></button>':'')+'</div>'}
+function hubMini(L){if(!L.length)return'';const n=recupN(),T=[...L].sort((a,b)=>(b.dot?1:0)-(a.dot?1:0)),max=n&&session?4:6,show=T.slice(0,max),rest=T.length-show.length;
+  return '<div class="bxmini">'+show.map(x=>'<button class="bxm-i" data-hub="'+x.id+'" title="'+x.t+'" aria-label="'+x.t+'">'+x.ic+(x.dot?'<i></i>':'')+'</button>').join('')+
+    (rest>0?'<button class="bxm-i bxm-more" data-hub="'+T[max].id+'" aria-label="Voir tout">+'+rest+'</button>':'')+
+    (n&&session?'<button class="bxm-all" data-recup="1">🎁 Récupérer <b>'+n+'</b></button>':'')+'</div>'}
 function recupN(){if(!session)return 0;let n=0;try{if(chestReady())n++;if(calReady())n++;n+=missReady();if(window.aventN)n+=aventN();if(window.passN)n+=passN()}catch(e){}return n}
 function recupTout(){if(!session)return;const G=[];
   try{if(window.aventRecup)G.push(...aventRecup())}catch(e){}
@@ -4038,7 +4048,7 @@ function renderMatches(){
   const HB=hubItems();
   if(ui.hub){const it=HB.find(x=>x.id===ui.hub)||HB[0];if(!it){ui.hub=0}else{ui.hub=it.id;
     return '<div class="hub-top"><button class="hub-back" data-hub="0">‹ Retour aux matchs</button></div>'+hubBar(HB,it.id)+'<div class="hub-one">'+it.h(true)+'</div>'}}
-  return installBanner()+guestBanner()+hubBar(HB,null)+favH+tabs+
+  return installBanner()+guestBanner()+hubMini(HB)+favH+tabs+
    (ui.comp==='all'&&ui.sport==='foot'?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
