@@ -39,5 +39,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # Le site est aussi publié par GitHub depuis le dépôt (pages-build-deployment) : si cette étape échoue, le site reste à jour.
       - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
