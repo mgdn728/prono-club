@@ -137,7 +137,7 @@ function matchPage(m) {
 /* ---------- page « Pronos du jour » ---------- */
 function hubPage(byDay) {
   const url = `${SITE}/pronostics-du-jour.html`;
-  const title = `Pronostics du jour gratuits : cotes et analyses des matchs (${fJourAn(today + 'T12:00:00+01:00')})`;
+  const title = `Pronostics du jour gratuits – ${fJourAn(today + 'T12:00:00+01:00')} — PronoClub`;
   const desc = `Les pronostics gratuits des grands matchs d'aujourd'hui et de demain : Ligue 1, Ligue des champions, Premier League, NBA… Cotes, analyse et prono, sans argent réel.`;
   let h = head(title, desc, url);
   h += `<h1>Pronostics du jour</h1>\n<p class="maj">Mis à jour automatiquement plusieurs fois par jour · ${esc(fJourAn(today + 'T12:00:00+01:00'))}</p>\n`;
@@ -177,10 +177,10 @@ function updateComp(cp, all) {
   if (s.includes('<!--AUTO-->')) s = s.replace(/<!--AUTO-->[\s\S]*?<!--\/AUTO-->/, sec);
   else { const i = s.indexOf('</p>', s.indexOf('class="btn"')); if (i < 0) return false; s = s.slice(0, i + 4) + '\n' + sec + s.slice(i + 4) }
   const SEO = {
-    'pronostics-nhl.html': ['Pronostic NHL et hockey : nos pronos gratuits des prochains matchs — PronoClub', 'Pronostic NHL et hockey sur glace gratuit : les prochains matchs avec leurs cotes, notre prono et nos conseils, mis à jour chaque jour. Sans argent réel.', 'Pronostic NHL et hockey sur glace'],
-    'pronostics-ligue-1.html': ['Pronostic Ligue 1 gratuit : nos pronos des prochains matchs — PronoClub', 'Pronostic Ligue 1 gratuit : chaque prochain match avec ses cotes, notre prono et la probabilité de chaque issue, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue 1 gratuit'],
-    'pronostics-ligue-des-champions.html': ['Pronostic Ligue des champions (Champions League) : pronos gratuits — PronoClub', 'Pronostic Ligue des champions et Champions League gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue des champions'] }[cp[1]];
-  const T = SEO ? SEO[0] : `Pronostic ${esc(name)} : nos pronos gratuits des prochains matchs — PronoClub`,
+    'pronostics-nhl.html': ['Pronostic NHL et hockey gratuit du jour — PronoClub', 'Pronostic NHL et hockey sur glace gratuit : les prochains matchs avec leurs cotes, notre prono et nos conseils, mis à jour chaque jour. Sans argent réel.', 'Pronostic NHL et hockey sur glace'],
+    'pronostics-ligue-1.html': ['Pronostic Ligue 1 gratuit : nos pronos du jour — PronoClub', 'Pronostic Ligue 1 gratuit : chaque prochain match avec ses cotes, notre prono et la probabilité de chaque issue, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue 1 gratuit'],
+    'pronostics-ligue-des-champions.html': ['Pronostic Ligue des champions gratuit — PronoClub', 'Pronostic Ligue des champions et Champions League gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue des champions'] }[cp[1]];
+  const T = SEO ? SEO[0] : `Pronostic ${esc(name)} gratuit du jour — PronoClub`,
     D = SEO ? SEO[1] : `Pronostic ${esc(name)} gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Pariez entre amis sur PronoClub, sans argent réel.`,
     H = SEO ? SEO[2] : `Pronostic ${esc(name)}`;
   s = s.replace(/<title>[^<]*<\/title>/, `<title>${T}</title>`)
@@ -206,7 +206,7 @@ function bilan(all) {
   const sec = L.filter(x => !x.dc), dcs = L.filter(x => x.dc), r = a => a.length ? Math.round(a.filter(x => x.ok).length / a.length * 100) + ' %' : '–';
   const winC = sec.filter(x => x.ok && x.c), avgC = winC.length ? (winC.reduce((a, b) => a + b.c, 0) / winC.length) : 0;
   const d30 = shift(-30), L30 = L.filter(x => x.d >= d30), r30 = r(L30);
-  const t = 'Bilan de nos pronostics : taux de réussite mis à jour chaque jour — PronoClub';
+  const t = 'Bilan de nos pronostics : taux de réussite — PronoClub';
   let h = head(t, `Le bilan honnête des pronostics PronoClub : ${N} matchs analysés, ${N ? pc(ok / N) : 0} % de réussite, détail par compétition. Mis à jour automatiquement.`, `${SITE}/bilan-pronostics.html`);
   h += `<h1>Bilan de nos pronostics</h1>\n<p class="maj">🔄 Mis à jour automatiquement le ${esc(fJourAn(today + 'T12:00:00+01:00'))} · ${N} matchs terminés sur les 6 derniers mois</p>\n`;
   h += `<p>Sur chaque page de match, PronoClub donne un pronostic indicatif. Plutôt que de ne montrer que les réussites, cette page publie <b>tous</b> les résultats, bons comme mauvais, pour que chacun puisse juger de la fiabilité de la méthode.</p>\n`;
