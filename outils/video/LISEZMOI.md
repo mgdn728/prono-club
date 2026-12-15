@@ -1,8 +1,10 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (lundi 14 décembre 2026 : match du soir Juventus – Monza, prono « victoire de la Juve » ;
-  combiné du soir Juventus, Tottenham, Benfica ×3,32), style noir & or, 30,5 s, 5 scènes
-  (accroche, bilan, match du jour, combiné, appel à l'action). La copier, changer les textes/données, garder `render(t)`.
+- `modele.html` : dernière vidéo (mardi 15 décembre 2026 : discussion entre potes, Sami et Léa inventés ; Juve 1-2 Monza, puis
+  match de la nuit Cleveland – San Antonio, prono « victoire des Spurs » à 1,52, sans combiné), 32 s, avec un aperçu de l'appli
+  à la fin (captures `a1.png`, `a2.png`, `a3.png`, à refaire pour un autre match). Musique propre à cette vidéo : `musique-potes.m4a`
+  (à renommer `musique.m4a` à côté de la page et de `rendu.py` pour refaire le rendu). Garder `render(t)`.
+- `modele-classique.html` : ancien format noir & or en 5 scènes (accroche, bilan, match du jour, combiné, appel à l'action), avec `musique.m4a`.
 - PAS de voix off (décision du 9 décembre 2026 : la voix de synthèse faisait fuir les spectateurs). Musique seule :
   le texte à l'écran doit se suffire à lui-même. Régler la ligne `const D=..., S=[...]` pour ~30 s (5-6,5 s par scène).
   `voix.py` et `voix/` restent dans le dépôt mais ne servent plus ; ne pas laisser de `voix.wav` à côté de la page.
