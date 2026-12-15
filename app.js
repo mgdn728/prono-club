@@ -1675,7 +1675,7 @@ function offerShare(){const b=state.bets.find(x=>x.id===winOffer);winOffer=null;
 
 /* ---------- Rendu ---------- */
 function renderHeader(){
-  {const sm=innerWidth<=600,cp=v=>{v=Math.floor(v||0);if(!sm||v<100000)return nf(v);const u=v>=1e9?[1e9,' Md']:v>=1e6?[1e6,' M']:[1e3,' k'];const x=v/u[0];return (x>=100?Math.floor(x):Math.floor(x*10)/10).toString().replace('.',',')+u[1]};
+  {const sm=innerWidth<=600,cp=v=>{v=Math.floor(v||0);if(sm?v<100000:v<1e7)return nf(v);const u=v>=1e9?[1e9,' Md']:v>=1e6?[1e6,' M']:[1e3,' k'];const x=v/u[0];return (x>=100?Math.floor(x):Math.floor(x*10)/10).toString().replace('.',',')+u[1]};
    $('#coins').textContent=cp(state.coins);$('#dias').textContent=cp(state.diamonds);$('#coins').parentNode.title=nf(state.coins)+' pièces';$('#dias').parentNode.title=nf(state.diamonds)+' diamants'}
   $('#titleChip').innerHTML=state.title?'<span class="title-chip">'+esc(state.title)+'</span>':'';
   document.body.className=state.theme||'';
