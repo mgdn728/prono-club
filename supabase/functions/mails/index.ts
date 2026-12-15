@@ -140,9 +140,14 @@ Deno.serve(async (req) => {
   if (body.test) {
     const u = { pseudo: "Testeur", cle: "00000000-0000-0000-0000-000000000000", premium: false };
     const ms = await matchs([iso(samedi), iso(dimanche)]), ms2 = await matchs([iso(p), iso(demain)]);
-    await envoyer(body.test, "Test", mailBienvenue(u), null);
-    await envoyer(body.test, "Test", mailRecap(u, ms), u.cle);
-    await envoyer(body.test, "Test", mailRelance(u, ms2), u.cle);
+    try {
+      await envoyer(body.test, "Test", mailBienvenue(u), null);
+      await envoyer(body.test, "Test", mailRecap(u, ms), u.cle);
+      await envoyer(body.test, "Test", mailRelance(u, ms2), u.cle);
+    } catch (e) {
+      // on renvoie l'erreur de Brevo pour comprendre ce qui bloque (aucune clé secrète dedans)
+      return Response.json({ ok: false, test: body.test, erreur: String(e).slice(0, 400) }, { status: 200 });
+    }
     return Response.json({ ok: true, test: body.test, matchsWeekend: ms.length });
   }
   const res: Record<string, number> = {};
