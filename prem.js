@@ -31,9 +31,9 @@ function quotidien(){
 }
 function carte(){
   const a=actif();
-  return '<div class="prem-card"><div class="prem-h">👑 PronoClub Premium</div>'+
-   (a?'<p><b>Ton abonnement est actif</b> jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.</p>':'<p><b>50 000 🪙 + 20 000 💎 chaque jour</b>, zéro pub, analyse IA poussée (score exact, buteurs, mi-temps…) et avantages exclusifs.</p>')+
-   '<button class="prem-go" data-prem="1">'+(a?'Prolonger':'Voir les offres · dès 3,00 €/mois')+'</button></div>';
+  return '<div class="prem-card"><div class="prem-h"><i class="prem-crown" aria-hidden="true"></i><span>PronoClub <b>Premium</b></span>'+(a?'<em class="prem-st">Actif</em>':'')+'</div>'+
+   (a?'<p><b>Ton abonnement est actif</b> jusqu\'au '+new Date(state.premiumUntil).toLocaleDateString('fr-FR')+'.</p>':'<ul class="prem-pts"><li><i>🪙</i><span><b>50 000 pièces</b>chaque jour</span></li><li><i>💎</i><span><b>20 000 diamants</b>chaque jour</span></li><li><i>🚫</i><span><b>Zéro pub</b>sur tout le site</span></li><li><i>🔮</i><span><b>Analyse IA</b>score exact, buteurs…</span></li></ul>')+
+   '<button class="prem-go" data-prem="1">'+(a?'Prolonger':'Voir les offres <small>dès 3,00 €/mois</small>')+'</button></div>';
 }
 window.premOffres=()=>offres();
 function offres(){
@@ -57,18 +57,18 @@ document.addEventListener('click',e=>{
 const rs=window.renderShop;
 window.renderShop=function(){return carte()+rs.apply(this,arguments)};
 const st=document.createElement('style');st.textContent=`
-.prem-card{margin:0 0 16px;padding:16px;border-radius:16px;border:1px solid rgba(255,206,80,.55);background:linear-gradient(135deg,#2a2208,#0D1328 70%)}
-.prem-h{font-weight:800;font-size:18px;color:#FFD54F;margin-bottom:4px}.prem-card p{margin:0 0 12px;color:var(--muted)}.prem-card p b{color:#fff}
-.prem-go{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#FFD54F,#FFB300);color:#1a1300;font-weight:800;font:inherit;font-weight:800;cursor:pointer}
+.prem-card{margin:0 0 16px;padding:16px;border-radius:16px;border:1px solid rgba(255,206,80,.55);background:linear-gradient(135deg,#2a2208,#0B1121 70%)}
+.prem-h{font-weight:800;font-size:18px;color:#E9C46A;margin-bottom:4px}.prem-card p{margin:0 0 12px;color:var(--muted)}.prem-card p b{color:#fff}
+.prem-go{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#E9C46A,#FFB300);color:#1a1300;font-weight:800;font:inherit;font-weight:800;cursor:pointer}
 .prem-l{list-style:none;padding:0;margin:0 0 12px;text-align:left}.prem-l li{padding:4px 0}
 .prem-os{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prem-o{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#0D1328;color:#fff;text-decoration:none;cursor:pointer}
-.prem-o.sel{border-color:#FFD54F;box-shadow:0 0 0 2px #FFD54F inset;background:#1d1a0c}
-.prem-pay{display:block;margin-top:12px;padding:14px;border-radius:12px;background:#3DFF8F;color:#0A0F1F;font-weight:800;text-align:center;text-decoration:none;font-size:16px;cursor:pointer}
+.prem-o{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#0B1121;color:#fff;text-decoration:none;cursor:pointer}
+.prem-o.sel{border-color:#E9C46A;box-shadow:0 0 0 2px #E9C46A inset;background:#1d1a0c}
+.prem-pay{display:block;margin-top:12px;padding:14px;border-radius:12px;background:#34E3A4;color:#070B16;font-weight:800;text-align:center;text-decoration:none;font-size:16px;cursor:pointer}
 .prem-pay[hidden]{display:none}
-.prem-o span{font-size:20px;font-weight:800;color:#FFD54F}.prem-o small{color:var(--muted);font-size:11px}
-.prem-o em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:800;background:#3DFF8F;color:#0A0F1F;border-radius:10px;padding:1px 6px}
-.prem-val{margin:0 0 12px;padding:8px;border-radius:10px;background:rgba(61,255,143,.12);color:#3DFF8F;font-size:13px}.prem-val b{color:#fff}
+.prem-o span{font-size:20px;font-weight:800;color:#E9C46A}.prem-o small{color:var(--muted);font-size:11px}
+.prem-o em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:800;background:#34E3A4;color:#070B16;border-radius:10px;padding:1px 6px}
+.prem-val{margin:0 0 12px;padding:8px;border-radius:10px;background:rgba(52,227,164,.12);color:#34E3A4;font-size:13px}.prem-val b{color:#fff}
 .prem-n{font-size:11px;color:var(--muted);margin-top:10px}`;
 document.head.appendChild(st);
 let fait=0;const go=()=>{if(session&&!fait){fait=1;charger()}else if(!session)fait=0};

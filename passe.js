@@ -103,7 +103,7 @@ function fireworks(ms){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const c=document.createElement('canvas');c.className='ny-fw';document.body.appendChild(c);const g=c.getContext('2d');
   const W=c.width=innerWidth,H=c.height=innerHeight,P=[],end=Date.now()+ms;let last=0,raf;
-  const COL=['#3DFF8F','#5B5BF7','#FFD23F','#FF3D71','#7C3AED','#0EA5A4','#ffffff'];
+  const COL=['#34E3A4','#6D7CFF','#FFD23F','#FF3D71','#7C3AED','#0EA5A4','#ffffff'];
   const boom=()=>{const x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.4),col=COL[Math.floor(Math.random()*COL.length)];
     for(let i=0;i<70;i++){const a=Math.random()*6.283,v=1.5+Math.random()*4.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60+Math.random()*30,col})}};
   const step=t=>{raf=requestAnimationFrame(step);if(Date.now()<end&&t-last>420){last=t;boom()}

@@ -203,6 +203,8 @@ const SPORTS={
   wpolo:{name:'Water-polo',ic:'🤽',col:'#0284c7',three:false,markets:()=>[]}
 };
 const SPORT_ORDER=['foot','tennis','basket','rugby','hockey','hand','mma','tt'];
+const SPIC={foot:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/><path d="M12 3v4.6M20.4 9.4l-4.2 1.2M16.9 19.4l-2.3-3.9M7.1 19.4l2.3-3.9M3.6 9.4l4.2 1.2"/></svg>',tennis:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.6c3.2 3.4 3.2 9.4 0 12.8M18.3 5.6c-3.2 3.4-3.2 9.4 0 12.8"/></svg>',basket:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.7c2.9 3.1 2.9 9.5 0 12.6M18.4 5.7c-2.9 3.1-2.9 9.5 0 12.6"/></svg>',rugby:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-45 12 12)"/><path d="M8.6 15.4l6.8-6.8M10 12.6l1.4 1.4M11.4 11.2l1.4 1.4M12.8 9.8l1.4 1.4"/></svg>',hockey:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l6.2 13.5c.3.6.9 1 1.6 1H20"/><path d="M13.2 16.5H20v3h-6.6a3 3 0 0 1-2.7-1.7L4 3"/><ellipse cx="6.5" cy="19.5" rx="3" ry="1.5"/></svg>',hand:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.6 2.8 2.6 6.2 0 9s-2.6 6.2 0 9M3.4 9.3c3.4.4 6.3 1.4 8.6 2.7M20.6 9.3c-3.4.4-6.3 1.4-8.6 2.7"/></svg>',mma:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5h-2.5A3.5 3.5 0 0 1 7 13.5z"/><path d="M7 11.5h5.5M11 3.2v4M8.5 17v4h7v-4.3"/></svg>',tt:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M14.7 14.7l5 5"/><circle cx="18.6" cy="5.6" r="1.7"/></svg>'};
+
 function marketsOf(m){if(!m._mk)m._mk=SPORTS[m.sp].markets(m);return m._mk}
 
 /* ---------- Modèle de cotes : on part des cotes du vainqueur pour calculer les autres marchés ---------- */
@@ -823,7 +825,7 @@ function winFx(force){const k=force||state.winFx;if(!k)return;
   const E={'fx-money':['💸','💵','💶'],'fx-fire':['🔥','🔥','💥'],'fx-diamond':['💎','💎','✨'],'fx-trophy':['🏆','🥇','⭐'],'fx-gold':['👑','🥇','🪙','✨'],'fx-fireworks':['🎆','🎇','✨','💥'],'fx-jackpot':['🎰','🪙','💰','7️⃣']}[k];
   const L=document.createElement('div');L.className='winfx';let h='';
   for(let i=0;i<(k==='fx-confetti'?70:34);i++){const x=Math.random()*100,d=Math.random()*.9,t=1.8+Math.random()*1.4,r=Math.round(Math.random()*720-360);
-    h+=k==='fx-confetti'?'<i class="cf" style="left:'+x+'%;background:'+['#ffd23f','#ff2d55','#3dff8f','#4fc3ff','#b06cff','#ff9f1a'][i%6]+';animation-delay:'+d+'s;animation-duration:'+t+'s;--r:'+r+'deg"></i>'
+    h+=k==='fx-confetti'?'<i class="cf" style="left:'+x+'%;background:'+['#ffd23f','#ff2d55','#34E3A4','#4fc3ff','#b06cff','#ff9f1a'][i%6]+';animation-delay:'+d+'s;animation-duration:'+t+'s;--r:'+r+'deg"></i>'
      :'<i style="left:'+x+'%;font-size:'+(22+Math.random()*22)+'px;animation-delay:'+d+'s;animation-duration:'+t+'s;--r:'+r+'deg">'+E[i%E.length]+'</i>'}
   if(k==='fx-fire'||k==='fx-gold'||k==='fx-fireworks'||k==='fx-jackpot')h+='<b class="'+k+'-glow"></b>';
   L.innerHTML=h;document.body.appendChild(L);setTimeout(()=>L.remove(),4200)}
@@ -1614,7 +1616,7 @@ async function storyImage(b){
   const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#2a0a5e');g.addColorStop(.45,'#7a1fd0');g.addColorStop(1,'#ff1f5a');x.fillStyle=g;x.fillRect(0,0,W,H);
   const glow=(cx,cy,r,col)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(cx-r,cy-r,2*r,2*r)};
   glow(900,260,520,'rgba(255,200,60,.35)');glow(120,1650,560,'rgba(255,60,140,.35)');
-  const cols=['#ffd23f','#3dff8f','#4fc3ff','#ff5c8a','#ffffff'];
+  const cols=['#ffd23f','#34E3A4','#4fc3ff','#ff5c8a','#ffffff'];
   for(let i=0;i<60;i++){const cx=i%2?40+(i*37)%170:870+(i*53)%180;x.save();x.translate(cx,(i*577)%1500+40);x.rotate(i);x.fillStyle=cols[i%5];x.globalAlpha=.75;x.fillRect(-9,-4,18+(i%4)*4,8);x.restore()}
   x.globalAlpha=1;
   const ic=await loadImg('icons/icon-192.png');
@@ -1752,7 +1754,7 @@ function featured(vis){
   const pick=[],seen=new Set();
   for(const m of up){if(pick.length>=6)break;if(seen.has(m.sp+m.comp)&&pick.length<4)continue;seen.add(m.sp+m.comp);pick.push(m)}
   if(!pick.length)return'';
-  return '<div class="feat-h"><b>🔥 À la une</b><span>Les grosses affiches, tous sports</span></div><div class="feat">'+pick.map(m=>{
+  return '<div class="feat-h"><b>À la une</b><span>Les grosses affiches, tous sports</span></div><div class="feat">'+pick.map(m=>{
     const k=marketsOf(m)[0],three=SPORTS[m.sp].three;
     return '<div class="fc" style="--sc:'+SPORTS[m.sp].col+'"><div class="fc-h"><span>'+SPORTS[m.sp].ic+' '+esc(m.comp)+'</span><span>'+whenHtml(m).replace(/<[^>]+>/g,'')+'</span></div>'+
       '<div class="fc-t">'+avatar(m.home)+'<b>'+esc(m.home)+'</b></div><div class="fc-t">'+avatar(m.away)+'<b>'+esc(m.away)+'</b></div>'+
@@ -1769,7 +1771,7 @@ function renderMatches(){
   const order={avenir:0,live:1,fini:2,annule:3};
   const list=(ui.comp==='all'?all:all.filter(m=>m.comp===ui.comp)).slice().sort((a,b)=>order[status(a)]-order[status(b)]||a.ko-b.ko);
   const flag=c=>all.find(m=>m.comp===c).flag;
-  const tabs='<div class="sports">'+SPORT_ORDER.map(k=>{const n=count(k);return '<button class="'+(ui.sport===k?'on':'')+'" style="--sc:'+SPORTS[k].col+'" data-sport="'+k+'"><span class="si">'+SPORTS[k].ic+'</span><span class="sn">'+SPORTS[k].name+'</span>'+(n?'<small>'+n+'</small>':'')+'</button>'}).join('')+'</div>';
+  const tabs='<div class="sports">'+SPORT_ORDER.map(k=>{const n=count(k);return '<button class="'+(ui.sport===k?'on':'')+'" style="--sc:'+SPORTS[k].col+'" data-sport="'+k+'"><span class="si">'+(SPIC[k]||SPORTS[k].ic)+'</span><span class="sn">'+SPORTS[k].name+'</span>'+(n?'<small>'+n+'</small>':'')+'</button>'}).join('')+'</div>';
   const chip=(c,lbl)=>'<button class="chip'+(ui.comp===c?' on':'')+'" data-comp="'+esc(c)+'">'+lbl+'</button>';
   const comp=comps.length>1?'<div class="comps">'+chip('all','Toutes')+comps.map(c=>chip(c,flag(c)+' '+esc(c))).join('')+'</div>':'';
   // regroupe par jour puis par compétition

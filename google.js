@@ -68,7 +68,7 @@ async function retour(){
 const st=document.createElement('style');st.textContent=`
 .g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;cursor:pointer}
 .g-or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--muted);font-size:12px}.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:var(--line)}
-.g-wrap{margin:6px 0 4px}.g-rel{margin-top:14px}.g-rel summary{cursor:pointer;color:#3DFF8F;font-size:14px}
+.g-wrap{margin:6px 0 4px}.g-rel{margin-top:14px}.g-rel summary{cursor:pointer;color:#34E3A4;font-size:14px}
 #authBox .g-btn{background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;box-shadow:none!important;background-image:none!important}
 #authBox .g-btn span{color:#1f1f1f!important}
 #authBox .g-wrap,#authBox .g-or,#authBox .g-rel,#authBox .g-rel summary{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}

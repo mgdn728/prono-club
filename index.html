@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PronoClub (Prono Club) : pronostics et paris sportifs gratuits</title>
-<meta name="theme-color" content="#0A0F1F">
+<meta name="theme-color" content="#070B16">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png"><link rel="icon" type="image/png" sizes="144x144" href="/icons/favicon-144.png"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -26,28 +26,19 @@
 {"@type":"Organization","@id":"https://prono-club.fr/#org","name":"PronoClub","alternateName":["Prono Club","Prono-Club","pronoclub"],"url":"https://prono-club.fr/","logo":"https://prono-club.fr/icons/icon-512.png","description":"PronoClub est un site de pronostics sportifs et de paris 100 % gratuits, sans argent réel.","sameAs":["https://www.instagram.com/pronoclub_","https://www.tiktok.com/@pronoclub_"]}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://akxsucplmrdrbsmhdmvj.supabase.co" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 <script>try{if(+localStorage.getItem("pc_noads")>Date.now())(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1}catch(e){}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="ui.css?v=4"><link rel="stylesheet" href="nuit.css?v=3">
+<link rel="stylesheet" href="ui.css?v=5"><link rel="stylesheet" href="nuit.css?v=4"><link rel="stylesheet" href="lux.css?v=1">
 <style>.at-slot{display:block;text-align:center;margin:10px auto;max-width:100%;overflow:hidden}.at-slot.at-on::before{content:"Publicité";display:block;font-size:10px;letter-spacing:.5px;color:#8a92a0;margin-bottom:3px}</style><!--AT-->
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <div class="sp-glow"></div>
-  <div class="sp-orbit"><i>⚽</i><i>🏀</i><i>🎾</i><i>🏒</i><i>🏈</i><i>🥊</i></div>
-  <div class="sp-ring"></div>
-  <div class="sp-logo"><span>⚽</span></div>
-  <div class="sp-shadow"></div>
-  <h1 class="sp-name">Prono<b>Club</b></h1>
-  <p class="sp-tip" id="spTip">Chargement des matchs du jour…</p>
-  <div class="sp-bar"><i></i></div>
-  <div class="sp-coins"><i>🪙</i><i>💎</i><i>🪙</i><i>💎</i><i>🪙</i></div>
+  <div class="spx-aura"></div>
+  <div class="spx-mark"><img src="icons/mark.svg" alt="" width="88" height="88"></div>
+  <p class="spx-name">Prono<b>Club</b></p>
+  <p class="sp-tip spx-tip" id="spTip">Chargement des matchs du jour…</p>
+  <div class="spx-bar"><i></i></div>
 </div>
 <script>
 (function(){var T0=Date.now(),tips=['Chargement des matchs du jour…','Préparation des cotes…','Mise à jour des scores en direct…','Ouverture de ton coffre…','Presque prêt !'],k=0;
@@ -102,8 +93,8 @@
   <button data-tab="matchs"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.8 2.8-1.5 4.5H9.7l-1.5-4.5z"/><path d="M12 3v4.5M20.6 9.2l-4.8 1.1M16.9 19.6l-2.6-4.8M7.1 19.6l2.6-4.8M3.4 9.2l4.8 1.1"/></svg></i><span>Matchs</span></button>
   <button data-tab="live"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></i><span>Live</span><b class="bdg live" id="bnLive"></b></button>
   <button data-tab="paris"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i><span>Mes paris</span><b class="bdg" id="bnBets"></b></button>
-  <button class="slipbtn" id="bnSlip"><i>🎟️</i><span>Coupon</span><b class="bdg" id="bnSlipN"></b></button>
-  <button data-tab="boutique"><i>🎁</i><span>Boutique</span></button>
+  <button class="slipbtn" id="bnSlip"><i><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z"/><path d="M14 5v2.2M14 10.9v2.2M14 16.8V19"/></svg></i><span>Coupon</span><b class="bdg" id="bnSlipN"></b></button>
+  <button data-tab="boutique"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><span>Boutique</span></button>
   <button data-tab="bj"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.8" cy="13.8" r=".6" fill="currentColor"/></svg></i><span>Jeux</span></button>
   <button data-tab="chat"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i><span>Social</span><b class="bdg" id="bnChat"></b></button>
 </nav>
@@ -116,10 +107,10 @@
 <div class="pfv" id="profView" role="dialog" aria-modal="true" aria-label="Profil du joueur"><div class="pf-wrap" id="profBox"></div></div>
 <div class="modal pop" id="popModal"><div class="popbox" id="popBox"></div></div>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 <script>/* « Mon Club » chargé juste après l'affichage (appli plus rapide au démarrage) */
 (function(){function go(){if(window.__clubLd)return;window.__clubLd=1;const s=document.createElement('script');s.src='club.js?v=10';s.onload=function(){try{if(['matchs','club','bj'].includes(ui.tab))renderView()}catch(e){}};document.body.appendChild(s)}
  window.loadClub=go;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="club"],[data-clopen]'))go()},true);
- if(typeof ui!=='undefined'&&ui.tab==='club')go();else addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(go,{timeout:2500})})})();</script><script src="ai.js?v=7" defer></script><script src="plus.js?v=1" defer></script><script src="noel.js?v=4" defer></script><script src="passe.js?v=3" defer></script><script src="prem.js?v=6" defer></script><script src="google.js?v=2" defer></script><script src="compte.js?v=1" defer></script><script src="nuit.js?v=1" defer></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2" defer></script><script src="match.js?v=1" defer></script>
+ if(typeof ui!=='undefined'&&ui.tab==='club')go();else addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(go,{timeout:2500})})})();</script><script src="ai.js?v=8" defer></script><script src="plus.js?v=1" defer></script><script src="noel.js?v=5" defer></script><script src="passe.js?v=4" defer></script><script src="prem.js?v=7" defer></script><script src="google.js?v=3" defer></script><script src="compte.js?v=2" defer></script><script src="nuit.js?v=1" defer></script><script src="/at.js?v=1" defer></script><!--AT--><script src="ui.js?v=2" defer></script><script src="match.js?v=1" defer></script>
 </body>
 </html>

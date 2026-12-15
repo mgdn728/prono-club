@@ -89,14 +89,14 @@ document.addEventListener('submit',e=>{
   if(id==='oubliF')oubliEnvoyer();else if(id==='resetF')resetEnvoyer(e.target);else ajouterEmail();
 });
 const st=document.createElement('style');st.textContent=`
-.mdp-oubli{display:block;margin:8px 0 2px auto;background:none;border:0;color:#3DFF8F;font:inherit;font-size:13px;cursor:pointer;padding:0}
+.mdp-oubli{display:block;margin:8px 0 2px auto;background:none;border:0;color:#34E3A4;font:inherit;font-size:13px;cursor:pointer;padding:0}
 #authBox .mdp-oubli{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important}
 .c-form{display:flex;flex-direction:column;gap:10px;margin-top:10px;text-align:left}
-.c-form input[type=email],.c-form input[type=password]{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0A0F1F;color:#fff;font:inherit}
-.c-err{color:#ff6b6b;font-size:13px;min-height:1em}.c-note{font-size:12px;color:var(--muted)}.c-note a{color:#3DFF8F}
+.c-form input[type=email],.c-form input[type=password]{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:#070B16;color:#fff;font:inherit}
+.c-err{color:#ff6b6b;font-size:13px;min-height:1em}.c-note{font-size:12px;color:var(--muted)}.c-note a{color:#34E3A4}
 .c-later{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;margin-top:6px}
 #popBox .mail-ok,.c-switch{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);text-align:left;cursor:pointer;margin:8px 0}
-#popBox .mail-ok input,.c-switch input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#3DFF8F}`;
+#popBox .mail-ok input,.c-switch input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#34E3A4}`;
 document.head.appendChild(st);
 
 // ---------- démarrage
