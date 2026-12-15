@@ -2508,10 +2508,10 @@ function renderShop(){
   const me=session?session.pseudo:'Vous';
   const icon=i=>i.kind==='fx'?'<div class="ic">'+i.ic+'</div>':i.kind==='name'?'<div class="ic prev"><span class="pn '+i.cls+'">'+esc(me)+'</span></div>':i.kind==='frame'?'<div class="ic prev">'+pav(me,{f:i.cls})+'</div>':'<div class="ic">'+i.ic+'</div>';
   const item=i=>{
-    let btn,own='';
+    let btn,own='',st='';
     if(EQUIP[i.kind]){
       const owned=state.owned.includes(i.id),active=state[EQUIP[i.kind]]===eqVal(i);
-      if(owned){own='<span class="own">✓ Acheté</span>';btn='<button data-equip="'+i.id+'">'+(active?'Retirer':(i.kind==='title'?'Afficher':'Activer'))+'</button>'}
+      if(owned){st=active?' is-on':' is-own';own='<span class="own">'+(active?'✓ Utilisé':'✓ Acheté')+'</span>';btn='<button class="'+(active?'eq-off':'eq-on')+'" data-equip="'+i.id+'">'+(active?'Retirer':(i.kind==='title'?'Afficher':'Activer'))+'</button>'}
       else btn='<button class="buy" data-buy="'+i.id+'" '+((i.cur==='c'?state.coins:state.diamonds)<i.cost?'disabled':'')+'>'+(i.cur==='c'?'Acheter':'Échanger')+'</button>';
     }else{
       if(i.kind==='inv')own='<span class="own">'+(state.inv[i.id]?'En stock : '+state.inv[i.id]:'')+'</span>';
@@ -2519,7 +2519,7 @@ function renderShop(){
       btn='<button class="buy" data-buy="'+i.id+'" '+(state.diamonds<i.cost?'disabled':'')+'>'+(i.kind==='mystery'?'Ouvrir':i.kind==='vip'&&vipOn()?'Prolonger':'Échanger')+'</button>';
     }
     if(i.limited&&!LIM.includes(i.id)&&!state.owned.includes(i.id))btn='<button disabled>Plus en vente</button>';
-    return '<div class="item'+(i.limited?' limited':'')+(i.prem?' prem':'')+'" style="--ig:'+(SECCOL[i.sec]||'var(--grad-main)')+'">'+(i.limited?'<span class="lim-b">LIMITÉ</span>':i.prem?'<span class="lim-b prem-b">'+(i.cur==='c'?'PIÈCES':'PREMIUM')+'</span>':'')+icon(i)+'<h3>'+i.name+'</h3><p>'+i.desc+'</p><div class="cost">'+nf(i.cost)+' '+(i.cur==='c'?'🪙':'💎')+'</div>'+own+(i.kind==='fx'?'<button class="fxprev" data-fxprev="'+i.cls+'">▶ Voir l\'effet</button>':'')+btn+'</div>'};
+    return '<div class="item'+st+(i.limited?' limited':'')+(i.prem?' prem':'')+'" style="--ig:'+(SECCOL[i.sec]||'var(--grad-main)')+'">'+(st?'<span class="own-b">'+(st===' is-on'?'✓ UTILISÉ':'✓ ACHETÉ')+'</span>':i.limited?'<span class="lim-b">LIMITÉ</span>':i.prem?'<span class="lim-b prem-b">'+(i.cur==='c'?'PIÈCES':'PREMIUM')+'</span>':'')+icon(i)+'<h3>'+i.name+'</h3><p>'+i.desc+'</p><div class="cost">'+nf(i.cost)+' '+(i.cur==='c'?'🪙':'💎')+'</div>'+own+(i.kind==='fx'?'<button class="fxprev" data-fxprev="'+i.cls+'">▶ Voir l\'effet</button>':'')+btn+'</div>'};
   const prof=session?'<div class="prof">'+pav(session.pseudo,myDeco())+'<div><div class="prof-n">'+pname(session.pseudo,myDeco())+'</div><small>Comme les autres joueurs vous voient dans le chat et les classements</small></div></div>':'';
   return pageHero('ph-shop','🎁','Boutique','Échangez vos diamants contre des bonus et des récompenses à montrer à tout le monde.')+
     '<div class="wallet"><span>Vos diamants</span><b>'+nf(state.diamonds)+' 💎</b></div><div class="wallet w2"><span>Vos pièces <small>(pour la Collection Pièces)</small></span><b>'+nf(state.coins)+' 🪙</b></div>'+prof+

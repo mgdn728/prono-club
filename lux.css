@@ -670,3 +670,13 @@ html body.theme-luxe .slip,html body.theme-luxe .popbox,html body.theme-luxe .au
 body.theme-luxe #view .seg button.on{background:linear-gradient(180deg,#2B261C,#1E1B14)!important}
 body.theme-luxe #view .odd{background:#191712!important}
 body.theme-luxe #view .gm-c,body.theme-luxe #view .cl-ban,body.theme-luxe #view .sv-ban{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--gc,#E9C46A) 18%,transparent),transparent 58%),linear-gradient(170deg,#1A1813,#0F0E0B)!important}
+
+/* ---------- Boutique : articles achetés / utilisés bien visibles ---------- */
+#view .item .own{display:none!important}
+#view .own-b{position:absolute;top:10px;right:10px;z-index:1;font:800 9.5px var(--ff);letter-spacing:.08em;padding:4px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc-line)}
+#view .item.is-own{border-color:var(--acc-line)!important;background:radial-gradient(120% 80% at 100% 0%,rgba(52,227,164,.1),transparent 55%),var(--card)!important}
+#view .item.is-on{border-color:var(--acc)!important;background:radial-gradient(120% 90% at 100% 0%,rgba(52,227,164,.2),transparent 58%),var(--card)!important;box-shadow:0 0 0 1px var(--acc) inset,0 14px 34px -18px rgba(52,227,164,.6)!important}
+#view .item.is-on .own-b{background:var(--grad-acc);color:var(--acc-ink);border-color:transparent}
+#view .item.is-own .cost,#view .item.is-on .cost{text-decoration:line-through;opacity:.45}
+#view .item .eq-on{width:100%;min-height:38px;border-radius:12px!important;background:var(--grad-acc)!important;color:var(--acc-ink)!important;border:0!important;font-weight:700!important;font-size:13px!important}
+#view .item .eq-off{width:100%;min-height:38px;border-radius:12px!important;background:transparent!important;color:var(--text2)!important;border:1px solid var(--hair3)!important;font-weight:650!important;font-size:13px!important}
