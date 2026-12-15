@@ -2660,10 +2660,12 @@ function socFs(){const R=document.documentElement,on=innerWidth<=900&&typeof ui!
   R.style.setProperty('--vvt',(vv?Math.max(0,vv.offsetTop):0)+'px');R.style.setProperty('--vvh',vh+'px');
   R.style.setProperty('--hh',(h?h.offsetHeight:60)+'px');R.style.setProperty('--bnh',(kb||!n?0:n.offsetHeight)+'px')}
 function segFix(){const g=document.querySelector('#view .seg.social');if(!g)return;
-  g.scrollLeft=window.__segL||0;const o=g.querySelector('button.on');
-  if(o){const gr=g.getBoundingClientRect(),or=o.getBoundingClientRect(),t=g.scrollLeft+(or.left-gr.left)-(gr.width-or.width)/2;
-    if(Math.abs(t-g.scrollLeft)>4)g.scrollTo({left:Math.max(0,t),behavior:'smooth'})}
-  if(!g.dataset.sl){g.dataset.sl='1';g.addEventListener('scroll',()=>{window.__segL=g.scrollLeft},{passive:true})}}
+  const o=g.querySelector('button.on'),k=ui.social,chg=window.__segK!==k;window.__segK=k;
+  g.scrollLeft=window.__segL||0;
+  if(o){const gr=g.getBoundingClientRect(),or=o.getBoundingClientRect(),vis=or.left>=gr.left+4&&or.right<=gr.right-4;
+    if(!vis||chg){const t=Math.max(0,Math.min(g.scrollWidth-g.clientWidth,g.scrollLeft+(or.left-gr.left)-(gr.width-or.width)/2));
+      if(Math.abs(t-g.scrollLeft)>4){window.__segL=t;if(chg&&vis)g.scrollTo({left:t,behavior:'smooth'});else g.scrollLeft=t}}}
+  if(!g.dataset.sl){g.dataset.sl='1';g.addEventListener('scroll',()=>{if(!g.isConnected)return;window.__segL=g.scrollLeft},{passive:true})}}
 (()=>{const o=renderView;renderView=function(){const r=o.apply(this,arguments);try{socFs();segFix()}catch(e){}return r}})();
 (()=>{let t2;const g2=()=>{clearTimeout(t2);t2=setTimeout(socFs,40)};window.addEventListener('resize',g2);if(window.visualViewport){visualViewport.addEventListener('resize',g2);visualViewport.addEventListener('scroll',g2)}})();
 (()=>{let t;const go=()=>{clearTimeout(t);t=setTimeout(()=>chatFit(),60)};
