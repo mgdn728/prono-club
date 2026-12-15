@@ -2,6 +2,7 @@
 // Secrets Supabase : BREVO_API_KEY (clé API Brevo) et MAILS_CLE (même valeur que le secret GitHub MAILS_CLE).
 // Déployer SANS vérification JWT. Appelée chaque heure par GitHub Actions (.github/workflows/mails.yml).
 import { createClient } from "npm:@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const SITE = "https://prono-club.fr";
@@ -84,9 +85,31 @@ ${bouton("Récupérer mes bonus", utm("relance"))}`, u.cle, true) };
 }
 
 // ---------- envoi
+// Envoi direct par la boîte mail OVH contact@prono-club.fr (port 465 sécurisé).
+// Le mot de passe est dans le secret Supabase SMTP_PASS (jamais dans le code).
+// S'il n'y a pas de SMTP_PASS, on garde l'ancien envoi par Brevo.
+let smtp: any = null;
+function transport() {
+  if (!smtp) smtp = nodemailer.createTransport({
+    host: Deno.env.get("SMTP_HOST") || "ssl0.ovh.net", port: 465, secure: true,
+    auth: { user: Deno.env.get("SMTP_USER") || FROM.email, pass: Deno.env.get("SMTP_PASS")! },
+    connectionTimeout: 15000, greetingTimeout: 15000, socketTimeout: 20000,
+  });
+  return smtp;
+}
 async function envoyer(to: string, nom: string, m: { sujet: string; html: string }, cle: string | null) {
   const headers: Record<string, string> = {};
   if (cle) headers["List-Unsubscribe"] = `<${SITE}/desabonnement.html?c=${cle}>`;
+  if (Deno.env.get("SMTP_PASS")) {
+    try {
+      await transport().sendMail({ from: `"${FROM.name}" <${FROM.email}>`, replyTo: FROM.email, to: nom ? `"${nom.replace(/"/g, "")}" <${to}>` : to, subject: m.sujet, html: m.html, headers });
+    } catch (e) {
+      const t = String((e as any)?.message || e);
+      // erreur de connexion ou de mot de passe : inutile de continuer le lot
+      throw new Error((/auth|login|535|ECONN|ETIMEDOUT|timeout|greeting/i.test(t) ? "SMTP bloquant " : "SMTP ") + t.slice(0, 200));
+    }
+    return;
+  }
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST", headers: { "api-key": Deno.env.get("BREVO_API_KEY")!, "Content-Type": "application/json", accept: "application/json" },
     body: JSON.stringify({ sender: FROM, replyTo: FROM, to: [{ email: to, name: nom }], subject: m.sujet, htmlContent: m.html, headers }),
@@ -99,7 +122,7 @@ async function lot(type: string, max: number, fabrique: (u: any) => { sujet: str
   const ok: number[] = [];
   for (const u of data || []) {
     try { await envoyer(u.email, u.pseudo, fabrique(u), marketing ? u.cle : null); ok.push(u.id); }
-    catch (e) { console.error(type, u.id, String(e)); if (String(e).includes("Brevo 4")) break; }
+    catch (e) { console.error(type, u.id, String(e)); if (String(e).includes("Brevo 4") || String(e).includes("SMTP bloquant")) break; }
   }
   if (ok.length) await db.rpc("mails_marquer", { p_type: type, p_ids: ok });
   return ok.length;
@@ -145,7 +168,7 @@ Deno.serve(async (req) => {
       await envoyer(body.test, "Test", mailRecap(u, ms), u.cle);
       await envoyer(body.test, "Test", mailRelance(u, ms2), u.cle);
     } catch (e) {
-      // on renvoie l'erreur de Brevo pour comprendre ce qui bloque (aucune clé secrète dedans)
+      // on renvoie l'erreur d'envoi pour comprendre ce qui bloque (aucun mot de passe dedans)
       return Response.json({ ok: false, test: body.test, erreur: String(e).slice(0, 400) }, { status: 200 });
     }
     return Response.json({ ok: true, test: body.test, matchsWeekend: ms.length });
