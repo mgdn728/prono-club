@@ -63,10 +63,18 @@ Deno.serve(async (req) => {
         contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
         generationConfig: { maxOutputTokens: 4096, temperature: 0.4 },
       });
+      const t0 = Date.now();
       for (let i = 0; i < models.length && !ok; i++) {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
-          method: "POST", headers: { "x-goog-api-key": gkey, "content-type": "application/json" }, body,
-        });
+        // chaque modèle a 35 s max, et on s'arrête à 100 s au total : la réponse ne peut plus rester bloquée
+        const reste = 100000 - (Date.now() - t0);
+        if (reste < 5000) { info += " [temps dépassé]"; break; }
+        let r: Response;
+        try {
+          r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
+            method: "POST", headers: { "x-goog-api-key": gkey, "content-type": "application/json" }, body,
+            signal: AbortSignal.timeout(Math.min(35000, reste)),
+          });
+        } catch (e) { info += ` [${models[i]}] délai dépassé`; continue; }
         const j = await r.json().catch(() => ({}));
         info += ` [${models[i]}] ${r.status} ${JSON.stringify(j).slice(0, 200)}`;
         if (r.ok) {

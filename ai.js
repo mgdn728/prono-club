@@ -104,11 +104,15 @@ async function ask(q){
   let txt,err=false;
   try{
     const ctx=AI.match?matchCtx(AI.match):listCtx();
-    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({token:session.token,ctx,messages:AI.msgs.filter(x=>!x.err).map(x=>({role:x.role,content:x.content}))})});
+    // au bout de 2 minutes sans réponse, on arrête d'attendre
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),120000);
+    let r;try{r=await fetch(FN,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({token:session.token,ctx,messages:AI.msgs.filter(x=>!x.err).map(x=>({role:x.role,content:x.content}))})})}
+    catch(e){clearTimeout(to);throw e.name==='AbortError'?new Error('lent'):e}
+    clearTimeout(to);
     const j=await r.json().catch(()=>({}));
     if(j.restant!=null)AI.rest=j.restant;
     if(!r.ok||j.error){txt=j.error||'L\'assistant est indisponible pour le moment.';err=true}else txt=j.text;
-  }catch(_){txt='Connexion impossible. Vérifie ta connexion et réessaie.';err=true}
+  }catch(e){txt=e&&e.message==='lent'?'⏳ L\'IA met trop de temps à répondre (elle est très demandée). Réessaie dans une minute.':'Connexion impossible. Vérifie ta connexion et réessaie.';err=true}
   AI.busy=false;AI.msgs.push({role:'assistant',content:txt,err});
   if(err&&AI.msgs.length>=2)AI.msgs[AI.msgs.length-2].err=true;
   draw();
@@ -143,7 +147,7 @@ const end=()=>{if(!drag)return;drag=null;fab.classList.remove('drag');if(moved)f
 fab.addEventListener('pointerup',end);fab.addEventListener('pointercancel',end);
 fab.addEventListener('click',e=>{e.stopPropagation();if(moved){moved=false;return}open('')});
 addEventListener('resize',()=>{if(!fab.dataset.moved)return;const r=fab.getBoundingClientRect(),[x,y]=clamp(r.left,r.top);fab.style.left=x+'px';fab.style.top=y+'px'});
-const DEEP="🔮 ANALYSE PREMIUM COMPLÈTE de ce match (réponse détaillée autorisée, jusqu'à 400 mots, sections courtes avec titres en gras) :\n1) Forme et stats réelles en bref\n2) Probabilités 1 / N / 2 en %\n3) Score exact le plus probable + 2 autres scores possibles\n4) Score à la mi-temps et résultat mi-temps/fin de match\n5) Les deux équipes marquent : oui/non avec %\n6) Plus/moins de 1,5 / 2,5 / 3,5 buts avec %\n7) Buteurs les plus probables (à vérifier)\n8) Corners et cartons (estimation)\n9) Le pari le plus sûr, le pari « value » et le pari audacieux, chacun avec la cote PronoClub si disponible et un indice de confiance sur 10.";
+const DEEP="🔮 ANALYSE PREMIUM COMPLÈTE de ce match (réponse détaillée autorisée, jusqu'à 300 mots, sections courtes avec titres en gras) :\n1) Forme et stats réelles en bref\n2) Probabilités 1 / N / 2 en %\n3) Score exact le plus probable + 2 autres scores possibles\n4) Score à la mi-temps et résultat mi-temps/fin de match\n5) Les deux équipes marquent : oui/non avec %\n6) Plus/moins de 1,5 / 2,5 / 3,5 buts avec %\n7) Buteurs les plus probables (à vérifier)\n8) Corners et cartons (estimation)\n9) Le pari le plus sûr, le pari « value » et le pari audacieux, chacun avec la cote PronoClub si disponible et un indice de confiance sur 10.";
 window.aiAnalyse=id=>{if(!window.aiOk())return;open(id);setTimeout(()=>ask(DEEP),80)};
 window.aiOpen=open;window.aiMatchCtx=matchCtx;
 })();
