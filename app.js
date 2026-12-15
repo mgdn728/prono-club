@@ -2643,6 +2643,7 @@ document.addEventListener('input',e=>{if(e.target.id==='chatIn')ui.chatDraft=e.t
 /* Chat : tient dans l'écran (onglets visibles, même clavier ouvert) */
 function chatFit(bottom){
   const L=document.getElementById('chatList');if(!L||ui.tab!=='chat'||ui.social!=='chat')return;
+  socFs();if(document.documentElement.classList.contains('soc-fs')){L.style.height='';const atB0=L.scrollHeight-L.scrollTop-L.clientHeight<80;if(atB0||bottom)L.scrollTop=L.scrollHeight;return}
   if(innerWidth>900){L.style.height='';return}
   const vv=window.visualViewport,vh=vv?vv.height:innerHeight,kb=vv?innerHeight-vv.height>120:false;
   try{window.scrollTo(0,0);document.body.scrollTop=0;document.documentElement.scrollTop=0}catch(e){}
@@ -2651,6 +2652,16 @@ function chatFit(bottom){
   const top=L.getBoundingClientRect().top,low=kb?6:((nav?nav.offsetHeight:70)+10);
   L.style.height=Math.max(120,Math.floor(vh-top-fh-low))+'px';
   if(atB||bottom)L.scrollTop=L.scrollHeight}
+/* Social en plein écran sur téléphone : onglets toujours visibles, contenu qui défile dessous, chat collé au clavier */
+function socFs(){const R=document.documentElement,on=innerWidth<=900&&typeof ui!=='undefined'&&ui.tab==='chat';
+  R.classList.toggle('soc-fs',on);R.classList.toggle('soc-chat',on&&ui.social==='chat');
+  if(!on){R.classList.remove('kb');return}
+  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,kb=vv?innerHeight-vv.height>120:false,h=document.querySelector('header'),n=document.getElementById('bnav');
+  R.classList.toggle('kb',kb);
+  R.style.setProperty('--vvt',(vv?Math.max(0,vv.offsetTop):0)+'px');R.style.setProperty('--vvh',vh+'px');
+  R.style.setProperty('--hh',(h?h.offsetHeight:60)+'px');R.style.setProperty('--bnh',(kb||!n?0:n.offsetHeight)+'px')}
+(()=>{const o=renderView;renderView=function(){const r=o.apply(this,arguments);try{socFs()}catch(e){}return r}})();
+(()=>{let t2;const g2=()=>{clearTimeout(t2);t2=setTimeout(socFs,40)};window.addEventListener('resize',g2);if(window.visualViewport){visualViewport.addEventListener('resize',g2);visualViewport.addEventListener('scroll',g2)}})();
 (()=>{let t;const go=()=>{clearTimeout(t);t=setTimeout(()=>chatFit(),60)};
   window.addEventListener('resize',go);if(window.visualViewport){visualViewport.addEventListener('resize',go);visualViewport.addEventListener('scroll',go)}
   document.addEventListener('focusin',e=>{if(e.target.id==='chatIn'){setTimeout(()=>chatFit(true),250);setTimeout(()=>chatFit(true),600)}});

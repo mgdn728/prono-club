@@ -745,3 +745,24 @@ header .brand span{margin-left:.04em}
 .tb-lad span{background:var(--card2)!important;color:var(--text2)!important;border:1px solid var(--hair)}
 .tb-lad span.ok{background:var(--acc-soft)!important;color:var(--acc)!important;border-color:var(--acc-line)}
 .tb-lad span.cur{outline:0!important;border-color:var(--or);color:var(--or)!important}
+
+/* ---------- Social en plein écran (téléphone) ---------- */
+@media (max-width:900px){
+  html.soc-fs body{overflow:hidden!important}
+  html.soc-fs header{position:fixed!important;left:0;right:0;top:var(--vvt,0px)!important;z-index:60}
+  html.soc-fs #view{position:fixed!important;left:0!important;right:0!important;top:calc(var(--vvt,0px) + var(--hh,60px))!important;height:calc(var(--vvh,100vh) - var(--hh,60px) - var(--bnh,64px))!important;
+    overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0!important;padding:0 14px 14px!important;z-index:5;background:var(--bg)!important;max-width:none!important;min-height:0!important;width:auto!important}
+  html.soc-fs #view .seg.social{position:sticky!important;top:0!important;z-index:4;margin:0 -14px 12px!important;border-radius:0!important;border-left:0!important;border-right:0!important;border-top:0!important;padding:8px 10px!important;background:rgba(9,13,26,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 20px -12px rgba(0,0,0,.8)!important}
+  html.soc-fs .sitefoot,html.soc-fs .pc-ads .at-slot{display:none!important}
+  html.soc-fs.kb #bnav,html.soc-fs.kb #fab{display:none!important}
+  html.soc-chat #view{overflow:hidden!important;display:flex!important;flex-direction:column!important;padding-bottom:8px!important}
+  html.soc-chat #view .seg.social{flex:none;margin-bottom:8px!important}
+  html.soc-chat #view .chat{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column!important;margin:0!important}
+  html.soc-chat #view .chat-h{flex:none;padding:9px 14px!important}
+  html.soc-chat #view .chat-h span{display:none!important}
+  html.soc-chat #chatList{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important}
+  html.soc-chat #chatForm{flex:none}
+  html.soc-chat #view .chat-rules{flex:none;margin:4px 0 0!important;font-size:11px!important}
+  html.soc-chat.kb #view .chat-rules{display:none!important}
+  html.soc-chat #view>*:not(.seg):not(.chat){flex:none}
+}
