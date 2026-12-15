@@ -1,4 +1,4 @@
-/* Publicités Adsterra (bannières, natif, social bar). Pour tout enlever : supprimer les lignes marquées <!--AT--> et ce fichier. */
+/* Publicités Adsterra (bannières et natif uniquement). Pour tout enlever : supprimer les lignes marquées <!--AT--> et ce fichier. */
 (function(){
 if(window.__atOn)return;window.__atOn=1;
 // abonnés Premium : aucune publicité
@@ -20,8 +20,7 @@ function native(el){
 function go(){
   document.querySelectorAll('[data-at="b"]').forEach(banner);
   const n=document.querySelector('[data-at="n"]');if(n)native(n);
-  // Social bar : chargé après quelques secondes pour ne pas gêner l'arrivée sur le site
-  setTimeout(()=>{const s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src=H+'14/'+SB;document.body.appendChild(s)},8000);
+  // Social bar SUPPRIMÉE (15/12/2026) : elle posait des zones invisibles qui volaient les clics (ex. case du chat) et menait vers des sites pour adultes.
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
