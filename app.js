@@ -2632,7 +2632,7 @@ document.addEventListener('submit',async e=>{
   const inp=$('#chatIn'),txt=inp.value.trim(),er=$('#chatErr');
   if(!txt||chat.sending)return;
   chat.sending=true;er.textContent='';
-  try{const m=await rpc('chat_envoyer',{p_token:session.token,p_texte:txt});
+  try{const m=await rpc('chat_envoyer',{p_token:session.token,p_texte:txt});try{window.rtPing&&rtPing('pc-chat',{})}catch(_){}
     inp.value='';ui.chatDraft='';
     await chatPoll();if(m&&!chat.msgs.some(x=>x.id===m.id)){chat.msgs.push(m);chat.last=Math.max(chat.last,m.id)}
     const el=document.getElementById('chatList');if(el)el.dataset.ready='';renderChatList();markChatSeen();chatFit(true);
@@ -3137,7 +3137,7 @@ document.addEventListener('submit',async e=>{
   if(e.target.id!=='mpForm')return;e.preventDefault();
   const inp=$('#mpIn'),txt=inp.value.trim(),er=$('#mpErr');if(!txt||mp.sending||!session)return;
   mp.sending=true;er.textContent='';
-  try{const m=await rpc('mp_envoyer',{p_token:session.token,p_pseudo:mp.p,p_texte:txt});inp.value='';
+  try{const m=await rpc('mp_envoyer',{p_token:session.token,p_pseudo:mp.p,p_texte:txt});try{window.rtPing&&rtPing('pc-mp-'+String(mp.p).toLowerCase(),{from:session.pseudo})}catch(_){}inp.value='';
     if(m&&!mp.msgs.some(x=>x.id===m.id)){mp.msgs.push(m)}mpRender(true);mpPoll();
   }catch(err){if(err.code==='session'){closeMp();logout(ERR.session)}else{er.textContent=AMI_ERR[err.code]||'Envoi impossible, réessayez.';if(err.code==='pas_amis'){mp.state='pas_amis';mpRender()}}}
   mp.sending=false;inp.focus();
