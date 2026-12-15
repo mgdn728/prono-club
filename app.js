@@ -2608,7 +2608,6 @@ function renderChatList(){
 }
 function renderSocial(){
   const b=(k,l)=>'<button data-social="'+k+'" class="'+(ui.social===k?'on':'')+'">'+l+'</button>';
-  setTimeout(()=>{const o=document.querySelector('.seg.social button.on');if(o)o.scrollIntoView({block:'nearest',inline:'center'})},30);
   const nA=amiCount();const seg='<div class="seg social">'+b('chat','💬 Chat')+b('fil','📣 Fil')+b('experts','⭐ Experts')+b('board','🏆 Classement')+b('amis','🤝 Amis<span class="sb" id="amiBadge"'+(nA?'':' style="display:none"')+'>'+(nA>9?'9+':nA)+'</span>')+b('ligues','👥 Ligues')+'</div>';
   const follow='<div class="follow"><b>📲 Suis-nous</b>'+
     '<a class="ig" href="https://www.instagram.com/pronoclub_" target="_blank" rel="noopener">📸 Instagram</a>'+
@@ -2660,7 +2659,12 @@ function socFs(){const R=document.documentElement,on=innerWidth<=900&&typeof ui!
   R.classList.toggle('kb',kb);
   R.style.setProperty('--vvt',(vv?Math.max(0,vv.offsetTop):0)+'px');R.style.setProperty('--vvh',vh+'px');
   R.style.setProperty('--hh',(h?h.offsetHeight:60)+'px');R.style.setProperty('--bnh',(kb||!n?0:n.offsetHeight)+'px')}
-(()=>{const o=renderView;renderView=function(){const r=o.apply(this,arguments);try{socFs()}catch(e){}return r}})();
+function segFix(){const g=document.querySelector('#view .seg.social');if(!g)return;
+  g.scrollLeft=window.__segL||0;const o=g.querySelector('button.on');
+  if(o){const gr=g.getBoundingClientRect(),or=o.getBoundingClientRect(),t=g.scrollLeft+(or.left-gr.left)-(gr.width-or.width)/2;
+    if(Math.abs(t-g.scrollLeft)>4)g.scrollTo({left:Math.max(0,t),behavior:'smooth'})}
+  if(!g.dataset.sl){g.dataset.sl='1';g.addEventListener('scroll',()=>{window.__segL=g.scrollLeft},{passive:true})}}
+(()=>{const o=renderView;renderView=function(){const r=o.apply(this,arguments);try{socFs();segFix()}catch(e){}return r}})();
 (()=>{let t2;const g2=()=>{clearTimeout(t2);t2=setTimeout(socFs,40)};window.addEventListener('resize',g2);if(window.visualViewport){visualViewport.addEventListener('resize',g2);visualViewport.addEventListener('scroll',g2)}})();
 (()=>{let t;const go=()=>{clearTimeout(t);t=setTimeout(()=>chatFit(),60)};
   window.addEventListener('resize',go);if(window.visualViewport){visualViewport.addEventListener('resize',go);visualViewport.addEventListener('scroll',go)}

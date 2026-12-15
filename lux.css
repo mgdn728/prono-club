@@ -766,3 +766,4 @@ header .brand span{margin-left:.04em}
   html.soc-chat.kb #view .chat-rules{display:none!important}
   html.soc-chat #view>*:not(.seg):not(.chat){flex:none}
 }
+@media (max-width:900px){html.soc-fs #view{overflow-x:hidden!important;animation:none!important}html.soc-fs #view>*:not(.seg){animation:uiFade .18s ease both}}
