@@ -767,3 +767,20 @@ header .brand span{margin-left:.04em}
   html.soc-chat #view>*:not(.seg):not(.chat){flex:none}
 }
 @media (max-width:900px){html.soc-fs #view{overflow-x:hidden!important;animation:none!important}html.soc-fs #view>*:not(.seg){animation:uiFade .18s ease both}}
+
+/* ---------- Messages privés ---------- */
+html body .mpv{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .mpv::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(80% 40% at 90% 0%,rgba(109,124,255,.12),transparent 62%),radial-gradient(60% 35% at 0% 0%,rgba(52,227,164,.07),transparent 60%)}
+html body .mpv>*{position:relative;z-index:1}
+html body .mp-h{background:rgba(9,13,26,.92)!important;border-bottom:1px solid var(--hair)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body .mp-h b{color:var(--text)!important;font-family:var(--ff-d);letter-spacing:-.02em}
+html body .mp-m .cb{background:var(--card2)!important;color:var(--text)!important;border:1px solid var(--hair2)!important;border-radius:16px 16px 16px 6px!important;padding:9px 12px!important;box-shadow:none!important}
+html body .mp-m .cb *{color:inherit}
+html body .mp-m .ct{color:var(--text)!important}
+html body .mp-m small{color:var(--muted)!important;opacity:1!important}
+html body .mp-m.me .cb{background:var(--grad-acc)!important;color:var(--acc-ink)!important;border:0!important;border-radius:16px 16px 6px 16px!important}
+html body .mp-m.me .cb *,html body .mp-m.me .ct{color:var(--acc-ink)!important}
+html body .mp-m.me small{color:rgba(3,21,14,.62)!important}
+html body .mp-day{color:var(--muted)!important}
+html body .mp-f{background:rgba(9,13,26,.94)!important;border-top:1px solid var(--hair)!important}
+html body .mp-f button{background:var(--grad-acc)!important;color:var(--acc-ink)!important;border:0!important;border-radius:14px!important}
