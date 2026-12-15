@@ -690,3 +690,58 @@ body.theme-luxe #view .gm-c,body.theme-luxe #view .cl-ban,body.theme-luxe #view 
 @media (min-width:901px) and (max-width:1599px){header #titleChip{display:none!important}}
 @media (min-width:901px) and (max-width:1100px){header .pill.fire{display:none!important}html body header{gap:14px}#nav button{padding:9px 8px!important;font-size:13.5px!important}}
 header .brand span{margin-left:.04em}
+
+/* =====================================================================
+   TIRS AU BUT : 12 zones, gardien qui plonge
+   ===================================================================== */
+.tb2{position:relative;width:100%;max-width:540px;margin:6px auto 4px;aspect-ratio:16/11;border-radius:20px;overflow:hidden;border:1px solid var(--hair2);box-shadow:0 24px 50px -24px rgba(0,0,0,.9);background:#060b18;user-select:none;-webkit-user-select:none}
+.tb2-sky{position:absolute;inset:0 0 40% 0;background:radial-gradient(40% 60% at 12% 0%,rgba(255,255,255,.22),transparent 70%),radial-gradient(40% 60% at 88% 0%,rgba(255,255,255,.22),transparent 70%),linear-gradient(180deg,#0b1630,#0a1226)}
+.tb2-crowd{position:absolute;left:0;right:0;top:6%;height:18%;background:radial-gradient(circle at 3px 3px,rgba(255,255,255,.16) 1.4px,transparent 1.8px) 0 0/9px 8px,radial-gradient(circle at 6px 5px,rgba(52,227,164,.18) 1.3px,transparent 1.7px) 0 0/13px 9px,linear-gradient(180deg,#10182c,#0c1324);opacity:.9}
+.tb2-pitch{position:absolute;left:0;right:0;top:54%;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%),repeating-linear-gradient(90deg,#1c7a3c 0 12.5%,#218a45 12.5% 25%);transform-origin:top}
+.tb2-pitch::before{content:"";position:absolute;left:4%;right:4%;top:22%;height:2px;background:rgba(255,255,255,.75)}
+.tb2-pitch::after{content:"";position:absolute;left:24%;right:24%;top:22%;height:38%;border:2px solid rgba(255,255,255,.7);border-top:0}
+.tb2-goal{position:absolute;left:10%;right:10%;top:14%;height:52%;border:5px solid #F2F5FA;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.45);background:linear-gradient(180deg,rgba(8,14,28,.55),rgba(8,14,28,.25))}
+.tb2-net{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.17) 0 1px,transparent 1px 10px),repeating-linear-gradient(-45deg,rgba(255,255,255,.17) 0 1px,transparent 1px 10px)}
+.tb2-net.hit{animation:tbNet .6s .5s ease-out both}
+@keyframes tbNet{0%{transform:none}35%{transform:scale(1.035,1.05);filter:brightness(1.4)}100%{transform:none}}
+.tb2-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);z-index:3}
+.tb2-c{border:0;margin:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+.tb2-c i{width:24%;max-width:22px;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(52,227,164,.0);transition:transform .15s,background .15s,border-color .15s}
+.tb2-c:not(:disabled):hover{background:rgba(52,227,164,.13)}
+.tb2-c:not(:disabled):hover i{border-color:var(--acc);background:rgba(52,227,164,.35);transform:scale(1.2)}
+.tb2-c:not(:disabled):active{background:rgba(52,227,164,.22)}
+.tb2-c:disabled{cursor:default}
+.tb2-c:disabled i{opacity:.25}
+.tb2-c.sel i{opacity:1;border-color:#fff;background:rgba(255,255,255,.35)}
+/* gardien */
+.tb2-gk{position:absolute;left:50%;top:47%;width:19%;aspect-ratio:.8;transform:translate(-50%,-50%);z-index:4;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.tb2-gk svg{width:100%;height:100%;overflow:visible}
+.tb2-gk:not(.dive){animation:tbIdle 1.6s ease-in-out infinite}
+@keyframes tbIdle{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-56%,-50%)}75%{transform:translate(-44%,-50%)}}
+.tb2-gk.dive{animation:tbDive .55s .2s cubic-bezier(.2,.75,.25,1) both}
+@keyframes tbDive{0%{left:50%;top:47%;transform:translate(-50%,-50%) rotate(0) scale(1)}25%{left:50%;top:50%;transform:translate(-50%,-50%) rotate(0) scale(1,.9)}100%{left:var(--gx);top:var(--gy);transform:translate(-50%,-50%) rotate(var(--gr)) scale(var(--gs))}}
+.tb2-gk .lg{fill:none;stroke:#F2F5FA;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tb2-gk .sh{stroke:#111827;stroke-width:6;stroke-linecap:round}
+.tb2-gk .st{fill:#111827}
+.tb2-gk .jr{fill:#FF7A1A;stroke:#C2410C;stroke-width:1.2}
+.tb2-gk .jl{fill:none;stroke:#111827;stroke-width:2.2;stroke-linecap:round}
+.tb2-gk .nb{font:800 11px var(--ff-d);fill:#111827;text-anchor:middle}
+.tb2-gk .ar{fill:none;stroke:#FF7A1A;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tb2-gk .gl{fill:#F2F5FA;stroke:#34E3A4;stroke-width:2.4}
+.tb2-gk .hd{fill:#D9A47A}
+.tb2-gk .hr{fill:#2A1A12}
+/* ballon */
+.tb2-spot{position:absolute;left:50%;top:88%;width:2.2%;aspect-ratio:1;border-radius:50%;background:#fff;transform:translate(-50%,-50%);opacity:.85}
+.tb2-ball{position:absolute;left:50%;top:86%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.tb2-ball svg{width:100%;height:100%;display:block}
+.tb2-ball.shot{animation:tbShot .55s .12s cubic-bezier(.25,.7,.3,1) both}
+@keyframes tbShot{0%{left:50%;top:86%;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(.62) rotate(720deg)}}
+.tb2.save .tb2-ball.shot{animation:tbSave 1.05s .12s cubic-bezier(.25,.7,.3,1) both}
+@keyframes tbSave{0%{left:50%;top:86%;transform:translate(-50%,-50%) scale(1) rotate(0)}52%{left:var(--bx);top:var(--by);transform:translate(-50%,-50%) scale(.62) rotate(720deg)}100%{left:var(--rx);top:var(--ry);transform:translate(-50%,-50%) scale(.75) rotate(980deg)}}
+.tb2-msg{position:absolute;left:0;right:0;top:66%;text-align:center;z-index:6;font:800 clamp(26px,7vw,40px)/1 var(--ff-d);letter-spacing:-.03em;animation:tbMsg .45s .75s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.tb2-msg.ok{color:var(--or)}.tb2-msg.ko{color:#FF7A8C}
+@keyframes tbMsg{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.tb2.fin .tb2-gk,.tb2.fin .tb2-ball,.tb2.fin .tb2-msg,.tb2.fin .tb2-net{animation-duration:0s!important;animation-delay:0s!important}
+.tb-lad span{background:var(--card2)!important;color:var(--text2)!important;border:1px solid var(--hair)}
+.tb-lad span.ok{background:var(--acc-soft)!important;color:var(--acc)!important;border-color:var(--acc-line)}
+.tb-lad span.cur{outline:0!important;border-color:var(--or);color:var(--or)!important}

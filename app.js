@@ -1936,7 +1936,7 @@ function bjAction(a){
   if(a==='stand'){c.st='dealer';bjReveal=true;save();bjRender();bjDealer()}
 }
 /* ---------- Mini-jeux : roulette, machine à sous, plinko (pièces uniquement) ---------- */
-const GAMES=[{id:'bj',ic:'🃏',n:'Blackjack',s:'Battez le croupier · gain ×2'},{id:'rl',ic:'🎡',n:'Roulette',s:'Couleur, douzaine ou numéro · jusqu\'à ×36'},{id:'sl',ic:'🎰',n:'Machine à sous',s:'3 symboles alignés · jusqu\'à ×150'},{id:'pl',ic:'🔻',n:'Plinko',s:'La bille rebondit · jusqu\'à ×16'},{id:'cr',ic:'🚀',n:'Crash du ballon',s:'Encaisse avant l\'explosion · sans limite'},{id:'tb',ic:'🥅',n:'Tir au but express',s:'Enchaîne les buts · jusqu\'à ×55'},{id:'mn',ic:'💣',n:'Mines',s:'Évite les mines · jusqu\'à ×1 000+'},{id:'gt',ic:'🎟️',n:'Gratte-ticket',s:'3 symboles identiques · jusqu\'à ×50'},{id:'jp',ic:'👑',n:'Méga-jackpot',s:'Un jackpot commun à tous les joueurs'},{id:'hl',ic:'🃏',n:'Plus haut / plus bas',s:'Devine la carte suivante · encaisse quand tu veux'},{id:'tw',ic:'🗼',n:'La Tour',s:'Grimpe sans tomber · jusqu\'à ×24'},{id:'jg',ic:'⚽',n:'Jongles',s:'Tape vite et au bon moment'},{id:'lf',ic:'🏀',n:'Lancer franc',s:'Vise vite et juste'},{id:'bn',ic:'🥤',n:'Bonneteau',s:'Trouve la balle · ×2,8'},{id:'ch',ic:'🏇',n:'Course de chevaux',s:'6 chevaux · jusqu\'à ×19'},{id:'rf',ic:'🎡',n:'Roue de la fortune',s:'Fais tourner · jusqu\'à ×20'},{id:'de',ic:'🎲',n:'Dés',s:'Choisis ton risque · jusqu\'à ×9,7'},{id:'pf',ic:'🪙',n:'Pile ou face',s:'Double ou encaisse'},{id:'kn',ic:'🎯',n:'Keno',s:'10 numéros sur 40 · gros gains'},{id:'bc',ic:'🎴',n:'Baccarat',s:'Joueur, Banquier ou Égalité'},{id:'po',ic:'♠️',n:'Poker',s:'En face à face contre un ami'}];
+const GAMES=[{id:'bj',ic:'🃏',n:'Blackjack',s:'Battez le croupier · gain ×2'},{id:'rl',ic:'🎡',n:'Roulette',s:'Couleur, douzaine ou numéro · jusqu\'à ×36'},{id:'sl',ic:'🎰',n:'Machine à sous',s:'3 symboles alignés · jusqu\'à ×150'},{id:'pl',ic:'🔻',n:'Plinko',s:'La bille rebondit · jusqu\'à ×16'},{id:'cr',ic:'🚀',n:'Crash du ballon',s:'Encaisse avant l\'explosion · sans limite'},{id:'tb',ic:'🥅',n:'Tirs au but',s:'12 zones, un vrai gardien · jusqu\'à ×55'},{id:'mn',ic:'💣',n:'Mines',s:'Évite les mines · jusqu\'à ×1 000+'},{id:'gt',ic:'🎟️',n:'Gratte-ticket',s:'3 symboles identiques · jusqu\'à ×50'},{id:'jp',ic:'👑',n:'Méga-jackpot',s:'Un jackpot commun à tous les joueurs'},{id:'hl',ic:'🃏',n:'Plus haut / plus bas',s:'Devine la carte suivante · encaisse quand tu veux'},{id:'tw',ic:'🗼',n:'La Tour',s:'Grimpe sans tomber · jusqu\'à ×24'},{id:'bn',ic:'🥤',n:'Bonneteau',s:'Trouve la balle · ×2,8'},{id:'ch',ic:'🏇',n:'Course de chevaux',s:'6 chevaux · jusqu\'à ×19'},{id:'rf',ic:'🎡',n:'Roue de la fortune',s:'Fais tourner · jusqu\'à ×20'},{id:'de',ic:'🎲',n:'Dés',s:'Choisis ton risque · jusqu\'à ×9,7'},{id:'pf',ic:'🪙',n:'Pile ou face',s:'Double ou encaisse'},{id:'kn',ic:'🎯',n:'Keno',s:'10 numéros sur 40 · gros gains'},{id:'bc',ic:'🎴',n:'Baccarat',s:'Joueur, Banquier ou Égalité'},{id:'po',ic:'♠️',n:'Poker',s:'En face à face contre un ami'}];
 let gBusy=false,gFx=null;
 function gGame(){if(!ui.game)ui.game=lsGet('pc_game')||'bj';if(!GAMES.some(g=>g.id===ui.game&&g.id!=='po'))ui.game='bj';return ui.game}
 function gSt(g){state.gst=state.gst||{};return state.gst[g]=state.gst[g]||{n:0,w:0,best:0}}
@@ -2124,15 +2124,34 @@ function crStart(){const r0=Math.random(),crash=Math.max(1,Math.floor(.97/(1-r0)
 
 /* Tir au but express */
 const TB_M=[1.45,2.1,3.1,4.6,7,10.5,16,24,36,55];
+/* 12 zones : 4 colonnes × 3 lignes ; le gardien arrête 1 tir sur 3 (même chance partout) */
+const TBX=[21,40.5,59.5,79],TBY=[25,41.5,58];
+function tbPos(z){return {x:TBX[z%4],y:TBY[Math.floor(z/4)],c:z%4,r:Math.floor(z/4)}}
+function tbGkStyle(z){const p=tbPos(z),rot=[[-62,-28,28,62],[-80,-40,40,80],[-95,-12,12,95]][p.r][p.c];
+  const x=p.c===1||p.c===2?50+(p.x-50)*.85:p.x,y=p.r===0?(p.c===1||p.c===2?36:40):p.r===1?47:p.r===2&&(p.c===1||p.c===2)?56:58;
+  return '--gx:'+x+'%;--gy:'+y+'%;--gr:'+rot+'deg;--gs:'+(p.r===2&&(p.c===1||p.c===2)?.92:1)}
 function tbParts(){const r=MG.run&&MG.run.g==='tb'?MG.run:null,L=MG.tbLast;
-  const n=r?r.n:0,goal='<div class="tb-goal"><div class="tb-net"></div><div class="tb-gk'+(L?' d'+L.k:'')+'" id="tbGk">🧤</div><div class="tb-ball'+(L?' z'+L.z+(L.ok?' in':' out'):'')+'" id="tbBall">⚽</div>'+
-    (L?'<div class="tb-msg '+(L.ok?'ok':'ko')+'">'+(L.ok?'BUT !':'ARRÊT !')+'</div>':'')+'</div>';
+  const n=r?r.n:0,can=r&&!r.busy&&n<10;
+  let gk='',ball='',msg='';
+  if(L){const b=tbPos(L.z);
+    gk=' style="'+tbGkStyle(L.k)+'"';
+    const rx=b.x<50?b.x-18:b.x+18;
+    ball=' style="--bx:'+b.x+'%;--by:'+b.y+'%;--rx:'+rx+'%;--ry:'+(b.y+30)+'%"';
+    msg='<div class="tb2-msg '+(L.ok?'ok':'ko')+'">'+(L.ok?'BUT !':'ARRÊT !')+'</div>'}
+  const cells=Array.from({length:12},(_,z)=>'<button class="tb2-c'+(L&&L.z===z?' sel':'')+'" data-tbz="'+z+'" aria-label="Tirer zone '+(z+1)+'"'+(can?'':' disabled')+'><i></i></button>').join('');
+  const keeper='<div class="tb2-gk'+(L?' dive':'')+(L&&L.done?' fin':'')+'"'+gk+'><svg viewBox="0 0 80 100" aria-hidden="true"><path d="M30 52 L27 82 L24 95" class="lg"/><path d="M50 52 L53 82 L56 95" class="lg"/><path d="M24 95h-6M56 95h6" class="sh"/><rect x="26" y="49" width="28" height="14" rx="4" class="st"/><path d="M27 26 Q40 20 53 26 L56 52 Q40 57 24 52 Z" class="jr"/><path d="M33 30 L40 44 L47 30" class="jl"/><text x="40" y="45" class="nb">1</text><path d="M28 29 L14 16 L8 6" class="ar"/><path d="M52 29 L66 16 L72 6" class="ar"/><circle cx="8" cy="5" r="5.2" class="gl"/><circle cx="72" cy="5" r="5.2" class="gl"/><circle cx="40" cy="14" r="8" class="hd"/><path d="M32 12 Q34 4 41 5 Q48 5 48.5 12 Q44 9 40 9.5 Q35 10 32 12Z" class="hr"/></svg></div>';
+  const stage='<div class="tb2'+(L?(L.ok?' goal':' save'):'')+(L&&L.done?' fin':'')+'"><div class="tb2-sky"></div><div class="tb2-crowd"></div><div class="tb2-pitch"></div>'+
+    '<div class="tb2-goal"><div class="tb2-net'+(L&&L.ok?' hit':'')+'"></div><div class="tb2-grid">'+cells+'</div></div>'+keeper+
+    '<div class="tb2-spot"></div><div class="tb2-ball'+(L?' shot':'')+'"'+ball+'><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#1b2333" stroke-width="1"/><path d="M12 7.2l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#1b2333"/><path d="M12 1.5v5.7M22.2 9.2l-6 1M18.5 20.4l-3.9-5.3M5.5 20.4l3.9-5.3M1.8 9.2l6 1" stroke="#1b2333" stroke-width="1.1"/></svg></div>'+msg+'</div>';
   const ladder='<div class="tb-lad">'+TB_M.map((m,i)=>'<span class="'+(i<n?'ok':i===n&&r?'cur':'')+'">'+mgM(m)+'</span>').join('')+'</div>';
-  const ctl=r?'<div class="tb-z">'+['⬅️ Gauche','⬆️ Milieu','➡️ Droite'].map((t,i)=>'<button data-tbz="'+i+'"'+(r.busy||n>=10?' disabled':'')+'>'+t+'</button>').join('')+'</div>'+(n?mgCashBtn(r.bet*TB_M[n-1]):'<p class="bj-note">Choisis où tirer !</p>'):gBetCtl('tb','🥅 Commencer');
-  return {stage:ladder+goal+gFxHtml('tb'),ctl}}
+  const ctl=r?(n?mgCashBtn(r.bet*TB_M[n-1]):'<p class="bj-note">Touche une des 12 zones du but pour tirer !</p>'):gBetCtl('tb','🥅 Commencer');
+  return {stage:ladder+stage+gFxHtml('tb'),ctl}}
 function tbStart(){const r=mgBegin('tb',{n:0});if(!r)return;MG.tbLast=null;gRefresh()}
-function tbShoot(z){const r=MG.run;if(!r||r.g!=='tb'||r.busy||r.n>=10)return;r.busy=1;const k=bjRand(3),ok=k!==z;if(!ok)r.lost=1;MG.tbLast={z,k,ok};bjSnd('chip');gRefresh();
-  setTimeout(()=>{if(MG.run!==r)return;r.busy=0;if(ok){r.n++;bjSnd('win');mgSetWin(r.bet*TB_M[r.n-1]);if(r.n>=10){mgEnd(r.bet*TB_M[9]);return}gRefresh()}else{bjSnd('lose');mgEnd(0)}},750)}
+function tbShoot(z){const r=MG.run;if(!r||r.g!=='tb'||r.busy||r.n>=10)return;z=Math.max(0,Math.min(11,z|0));r.busy=1;
+  const ok=bjRand(3)!==0;let k=z;
+  if(ok){const p=tbPos(z);k=bjRand(3)*4+(p.c<2?3:0)}
+  if(!ok)r.lost=1;MG.tbLast={z,k,ok};bjSnd('chip');gRefresh();
+  setTimeout(()=>{if(MG.run!==r)return;r.busy=0;MG.tbLast.done=1;if(ok){r.n++;bjSnd('win');mgSetWin(r.bet*TB_M[r.n-1]);if(r.n>=10){mgEnd(r.bet*TB_M[9]);return}gRefresh()}else{bjSnd('lose');mgEnd(0)}},1250)}
 
 /* Mines */
 function mnMult(m,k){let x=1;for(let i=0;i<k;i++)x*=(25-i)/(25-m-i);return x*.97}
