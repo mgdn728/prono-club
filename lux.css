@@ -828,3 +828,4 @@ html body .mp-m.ph small{padding:0 6px 2px}
 .c-bar .c-ic.on{background:#fff;color:#111}
 @keyframes cRing{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 html body .mp-who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .mp-who>span{min-width:0}
+.at-slot[data-at="n"]{display:none!important}

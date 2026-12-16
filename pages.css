@@ -125,3 +125,4 @@ main>*{animation:pgIn .45s var(--ease) both}
   .box{padding:16px;border-radius:16px}
 }
 @media (max-width:380px){header nav a{padding:7px 11px;font-size:12.5px}}
+.at-slot[data-at="n"]{display:none!important}
