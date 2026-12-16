@@ -3127,7 +3127,7 @@ function mpListHtml(){
   if(mp.state==='pas_amis')return '<div class="mp-lock">🔒 Vous n\'êtes plus amis avec '+esc(mp.p)+'.<br>Les messages privés sont réservés aux amis.</div>';
   if(!mp.msgs.length)return '<div class="mp-lock">🔒 Conversation privée : seuls vous et '+esc(mp.p)+' la voyez.<br>Dites bonjour 👋</div>';
   let d=null;return mp.msgs.map(m=>{const k=dkey(new Date(m.cree_le)),sep=k!==d?'<div class="mp-day">'+mpDay(m.cree_le)+'</div>':'';d=k;
-    return sep+'<div class="mp-m'+(m.moi?' me':'')+'"><div class="cb"><div class="ct">'+esc(m.texte)+'</div><small>'+hhmm(m.cree_le)+'</small></div></div>'}).join('')+(mp.state==='err'?'<div class="mp-day">Connexion perdue, nouvelle tentative…</div>':'');
+    return sep+'<div class="mp-m'+(m.moi?' me':'')+(m.photo?' ph':'')+'"><div class="cb">'+(m.photo&&window.mpPhoto?mpPhoto(m):'<div class="ct">'+esc(m.texte)+'</div>')+'<small>'+hhmm(m.cree_le)+'</small></div></div>'}).join('')+(mp.state==='err'?'<div class="mp-day">Connexion perdue, nouvelle tentative…</div>':'');
 }
 function mpRender(stick){const el=$('#mpList');if(!el)return;const atB=stick||el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=mpListHtml();if(atB)el.scrollTop=el.scrollHeight}
 async function mpPoll(){

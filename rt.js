@@ -28,6 +28,7 @@
         if(typeof chatSoon==='function'&&ui.tab==='chat')chatSoon();
         else if(typeof chatPoll==='function')chatPoll();
       }else if(t===myTopic()){
+        if(p.call){if(typeof window.callSignal==='function')window.callSignal(p);return}
         const from=String(p.from||'').toLowerCase();
         if(typeof mp!=='undefined'&&mp.open&&mp.p&&mp.p.toLowerCase()===from&&typeof mpPoll==='function')mpPoll();
         else if(typeof loadAmis==='function')loadAmis();

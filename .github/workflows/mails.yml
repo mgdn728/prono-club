@@ -22,3 +22,5 @@ jobs:
           if [ -z "$CLE" ]; then echo "Secret MAILS_CLE absent : rien à faire."; exit 0; fi
           if [ -n "$TEST" ]; then BODY="{\"test\":\"$TEST\"}"; else BODY='{}'; fi
           curl -sS -m 120 -X POST "https://akxsucplmrdrbsmhdmvj.supabase.co/functions/v1/mails" -H "x-cle: $CLE" -H "Content-Type: application/json" -d "$BODY"
+          # ménage : photos des messages privés de plus de 30 jours
+          curl -sS -m 60 -X POST "https://akxsucplmrdrbsmhdmvj.supabase.co/functions/v1/mp-media" -H "x-cle: $CLE" -H "Content-Type: application/json" -d '{"action":"menage"}' || true
