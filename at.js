@@ -1,6 +1,8 @@
 /* Publicités Adsterra (bannières uniquement, enfermées dans un cadre). Pour tout enlever : supprimer les lignes marquées <!--AT--> et ce fichier. */
 (function(){
 if(window.__atOn)return;window.__atOn=1;
+// 16/12/2026 : TOUTES les pubs Adsterra sont coupées à la demande du propriétaire (zones invisibles, redirections vers des sites pour adultes).
+return;
 // abonnés Premium : aucune publicité
 try{if(+localStorage.getItem('pc_noads')>Date.now())return}catch(e){}
 const B={d:{k:'f0de5674685082a4f25baba5635dfc6a',w:728,h:90},m:{k:'085abd3f4a642253b9ea71467f8ffd7a',w:320,h:50}};
