@@ -830,3 +830,18 @@ html body .mp-m.ph small{padding:0 6px 2px}
 html body .mp-who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .mp-who>span{min-width:0}
 .at-slot[data-at="n"]{display:none!important}
 .at-slot{display:none!important}
+/* traces d'appel, signaler un message, menu admin */
+html body .mp-call{display:flex;align-items:center;gap:10px;font-weight:600}
+.mp-call i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(52,227,164,.15);color:var(--acc)}
+html body .mp-m.me .mp-call i{background:rgba(3,21,14,.14);color:var(--acc-ink)}
+.mp-call i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mp-call.rate i{background:rgba(255,93,115,.15);color:#FF7A8C}
+html body .mp-m.me .mp-call.rate i{background:rgba(120,10,25,.16);color:#7a0a1a}
+.mp-rep2{display:none;margin:6px 0 0;background:none;border:0;padding:0;color:var(--bad);font:700 12px var(--ff);cursor:pointer}
+html body .mp-m.sel .mp-rep2{display:block}
+html body .mp-m:not(.me) .cb{cursor:pointer}
+html body .mp-m.sel .cb{box-shadow:0 0 0 2px rgba(255,93,115,.45)!important}
+html body .mp-m small{font-variant-numeric:tabular-nums;opacity:1!important}
+.rsn{display:grid;gap:8px;margin-top:6px}.rsn .pbtn{text-align:left;justify-content:flex-start;width:100%}
+.sig-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+html body .mp-m,html body .mp-m.sel{background:none!important;border:0!important;box-shadow:none!important;outline:0!important}

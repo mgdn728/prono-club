@@ -7,6 +7,34 @@
   const ERRP={pas_amis:'Vous n\'êtes plus amis.',trop_lourd:'Photo trop lourde.',format:'Format non accepté (JPEG ou WebP).',trop_photos:'Limite atteinte : 20 photos par jour.',session:ERR.session,vide:'Aucune photo choisie.'};
   try{AMI_ERR.bloque='Impossible : l\'un de vous a bloqué l\'autre.'}catch(e){}
 
+  /* ---------- TEXTE : traces d'appel + signaler ---------- */
+  const CALLRX=/^(📞|🎥) Appel/;
+  window.mpText=function(m){
+    const t=String(m.texte||'');
+    if(CALLRX.test(t)){const rate=/sans réponse|refusé|manqué|échoué/.test(t),vid=t[0]!=='📞'&&/🎥/.test(t.slice(0,2));
+      return '<div class="ct mp-call'+(rate?' rate':'')+'"><i>'+(vid?'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>')+'</i><span>'+esc(t.replace(/^(📞|🎥)\s*/,''))+'</span></div>'}
+    return '<div class="ct">'+esc(t)+'</div>'+(!m.moi&&!/^🚫/.test(t)?'<button class="mp-rep2" data-mprep2="'+m.id+'">🚩 Signaler ce message</button>':'');
+  };
+  const RAISONS=[['harcelement','😡 Insultes ou harcèlement'],['sexuel','🔞 Contenu sexuel ou choquant'],['arnaque','💸 Arnaque ou spam'],['danger','⚠️ Il me met mal à l\'aise / danger'],['autre','📝 Autre']];
+  function signalerMsg(id){
+    popup('<div class="pop-ic">🚩</div><h3>Signaler ce message</h3><p>Pourquoi ? L\'équipe PronoClub va le vérifier. La personne ne saura pas que c\'est toi.</p><div class="rsn">'+RAISONS.map(r=>'<button class="pbtn ghost" data-mprsn="'+id+'|'+r[0]+'">'+r[1]+'</button>').join('')+'</div><p style="font-size:12px;margin-top:10px">Si tu te sens en danger, parles-en tout de suite à un adulte de confiance, ou appelle le <b>3018</b> (gratuit et anonyme).</p><button class="pbtn" data-popclose="1" style="width:100%;margin-top:8px">Annuler</button>');
+  }
+  async function envoyerSignal(id,raison){
+    try{await rpc('mp_signaler',{p_token:session.token,p_id:+id,p_raison:raison});closePop();toast('Merci, le message a été signalé.');const m=mp.msgs.find(x=>x.id==id);if(m)m.signale=true;
+      const el=document.querySelector('.mp-m[data-mid="'+id+'"]');if(el)el.classList.remove('sel')}
+    catch(e){toast(e.code==='trop_signalements'?'Trop de signalements aujourd\'hui.':/mp_signaler|function/.test(e.message||'')?'Les signalements ne sont pas encore activés.':'Signalement impossible, réessayez.')}
+  }
+  /* ---------- ADMIN : menu des signalements ---------- */
+  window.openSignalements=async function(){
+    popup('<div class="pop-ic big">🚩</div><h3>Signalements</h3><div id="sigL" class="bug-l">'+skel('rows',3)+'</div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
+    let r;try{r=await rpc('admin_signalements',{p_token:session.token})}catch(e){const L=$('#sigL');if(L)L.innerHTML='<p>'+(/admin_signalements|function/.test(e.message||'')?'Les signalements ne sont pas encore activés dans Supabase.':'Impossible de charger.')+'</p>';return}
+    const L=$('#sigL');if(!L)return;const R=Object.fromEntries(RAISONS.map(x=>[x[0],x[1]]));R.photo='📷 Photo';
+    L.innerHTML=!r||!r.length?'<p>Aucun signalement pour le moment 👍</p>':r.map(s=>{const d=new Date(s.ts);
+      return '<div class="bug-i'+(s.traite?'':' new')+'" id="sig'+s.id+'"><div class="bug-h"><b>'+esc(s.par||'?')+' → '+esc(s.contre||'?')+'</b><small>'+d.getDate()+' '+MOIS[d.getMonth()]+' · '+hhmm(s.ts)+' · '+esc(R[s.raison]||s.raison||'')+(s.nb_contre>1?' · <b style="color:var(--bad)">'+s.nb_contre+' signalements contre lui</b>':'')+'</small></div>'+
+        '<p>'+esc(s.extrait||'')+'</p><div class="sig-b">'+(s.traite?'<small>✓ Traité</small>':(s.visible?'<button class="bug-x" data-sigdo="'+s.id+'|1">🗑️ Effacer le message</button>':'')+'<button class="bug-x" data-sigdo="'+s.id+'|0">✓ Traité</button>')+'<button class="bug-x" data-prof="'+esc(s.contre||'')+'">Voir son profil</button></div></div>'}).join('');
+  };
+  async function traiter(id,eff,btn){btn.disabled=true;try{await rpc('admin_signalement_traiter',{p_token:session.token,p_id:+id,p_effacer:!!+eff});const el=$('#sig'+id);if(el){el.classList.remove('new');const b=el.querySelector('.sig-b');if(b)b.innerHTML='<small>✓ Traité'+(+eff?' · message effacé':'')+'</small>'}}catch(e){btn.disabled=false;toast('Action impossible')}}
+
   /* ---------- PHOTOS ---------- */
   window.mpPhoto=function(m){
     const u=X.urls[m.id];
@@ -83,7 +111,11 @@
     return h};
 
   document.addEventListener('click',async e=>{
-    const t=e.target.closest('[data-call],[data-mpmenu],[data-mpblock],[data-mprep],[data-mpzoom],#mpCam,[data-mpunblock],[data-callact]');if(!t)return;
+    const t=e.target.closest('[data-call],[data-mpmenu],[data-mpblock],[data-mprep],[data-mpzoom],#mpCam,[data-mpunblock],[data-callact],[data-mprep2],[data-mprsn],[data-sigdo]');
+    if(!t){const cb=e.target.closest('#mpList .mp-m:not(.me) .cb');if(cb){const m=cb.parentNode,on=!m.classList.contains('sel');document.querySelectorAll('#mpList .mp-m.sel').forEach(z=>z.classList.remove('sel'));if(on)m.classList.add('sel')}return}
+    if(t.dataset.mprep2){signalerMsg(t.dataset.mprep2);return}
+    if(t.dataset.mprsn){const [i,r]=t.dataset.mprsn.split('|');envoyerSignal(i,r);return}
+    if(t.dataset.sigdo){const [i,f]=t.dataset.sigdo.split('|');traiter(i,f,t);return}
     if(t.id==='mpCam'){$('#mpFile').click();return}
     if(t.dataset.call){C.appeler(mp.p,t.dataset.call==='video');return}
     if(t.dataset.mpmenu){menu();return}
@@ -115,7 +147,13 @@
       '<div class="c-top">'+pav(s.p,null)+'<b>'+esc(s.p)+'</b><span id="cEtat">'+esc(texte||'')+'</span></div><div class="c-bar">'+bts+'</div>';
     const r=$('#cRem'),l=$('#cLoc');if(s.remote&&r)r.srcObject=s.remote;if(s.local&&l&&s.video)l.srcObject=s.local}
   function etat(t){const e=$('#cEtat');if(e)e.textContent=t}
+  function duree(ms){const d=Math.max(1,Math.round(ms/1000)),h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=d%60;return h?h+' h '+String(m).padStart(2,'0')+' min':m?m+' min '+String(s).padStart(2,'0')+' s':s+' s'}
+  async function trace(s,issue){if(!s.sortant||s.trace)return;s.trace=1;
+    const t=(s.video?'🎥 Appel vidéo':'📞 Appel vocal')+(s.debut?' · '+duree(Date.now()-s.debut):issue==='refus'?' refusé':' sans réponse');
+    try{const m=await rpc('mp_envoyer',{p_token:session.token,p_pseudo:s.p,p_texte:t});try{rtPing&&rtPing(topic(s.p),{from:session.pseudo})}catch(_){}
+      if(mp.open&&mp.p&&mp.p.toLowerCase()===s.p.toLowerCase()&&m&&!mp.msgs.some(x=>x.id===m.id)){mp.msgs.push(m);mpRender(true)}}catch(e){}}
   function fin(msg,envoyer){const s=C.st;if(!s)return;C.st=null;sonner(false);clearTimeout(s.to);clearInterval(s.chrono);
+    trace(s,msg==='Appel refusé'?'refus':'');
     if(envoyer)sig(s.p,{k:'fin',cid:s.cid});
     try{s.pc&&s.pc.close()}catch(e){}try{s.local&&s.local.getTracks().forEach(t=>t.stop())}catch(e){}
     const v=document.getElementById('callView');if(v){etat(msg||'Appel terminé');setTimeout(()=>{if(!C.st)v.classList.remove('open')},msg?1600:300)}}
@@ -137,8 +175,7 @@
     ecran('sortant','Appel en cours…');sonner(true,true);
     const pc=nouveauPC(s);const off=await pc.createOffer();await pc.setLocalDescription(off);
     sig(p,{k:'offre',cid:s.cid,video:!!video,sdp:pc.localDescription.sdp});
-    s.to=setTimeout(async()=>{if(C.st!==s||s.debut)return;fin('Pas de réponse',true);
-      try{await rpc('mp_envoyer',{p_token:session.token,p_pseudo:p,p_texte:(video?'🎥':'📞')+' Appel manqué'});rtPing&&rtPing(topic(p),{from:session.pseudo})}catch(e){}},35000);
+    s.to=setTimeout(()=>{if(C.st!==s||s.debut)return;fin('Pas de réponse',true)},35000);
   };
   C.action=async function(a){const s=C.st;if(!s)return;
     if(a==='raccrocher'){fin('Appel terminé',true);return}

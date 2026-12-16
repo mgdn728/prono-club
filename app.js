@@ -2937,7 +2937,7 @@ function isMe(p){return !!(session&&p&&p.toLowerCase()===session.pseudo.toLowerC
 function pfMine(){return '<div class="pf-mine"><div><i>🪙</i><b>'+nf(state.coins)+'</b><small>pièces aujourd\'hui</small></div><div><i>💎</i><b>'+nf(state.diamonds)+'</b><small>diamants à dépenser</small></div></div>'}
 function pfMenu(p){if(!isMe(p))return '';
   const b=(k,ic,t,cl)=>'<button data-pfgo="'+k+'"'+(cl?' class="'+cl+'"':'')+'><i>'+ic+'</i><span>'+t+'</span><em>›</em></button>';
-  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés'):'')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
+  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés')+b('signal','🚩','Admin · signalements'):'')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
 function pfGo(k){ovBack();setTimeout(()=>{
   if(k==='logout'){notifUnlinkOnLogout(session&&session.token);ui.authMode='login';logout();return}
   if(k==='mails'){if(window.mailsProfil)mailsProfil();return}
@@ -2950,6 +2950,7 @@ function pfGo(k){ovBack();setTimeout(()=>{
   if(k==='delacc'){openDelAcc();return}
   if(k==='guides'){location.href='guides.html';return}
   if(k==='bugs'){openBugs();return}
+  if(k==='signal'){window.openSignalements&&openSignalements();return}
   if(k==='stats'){openStats();return}
   ui.tab=k;renderHeader();renderView();toTop()},120)}
 /* Signaler un bug */
@@ -3128,7 +3129,7 @@ function mpListHtml(){
   if(mp.state==='pas_amis')return '<div class="mp-lock">🔒 Vous n\'êtes plus amis avec '+esc(mp.p)+'.<br>Les messages privés sont réservés aux amis.</div>';
   if(!mp.msgs.length)return '<div class="mp-lock">🔒 Conversation privée : seuls vous et '+esc(mp.p)+' la voyez.<br>Dites bonjour 👋</div>';
   let d=null;return mp.msgs.map(m=>{const k=dkey(new Date(m.cree_le)),sep=k!==d?'<div class="mp-day">'+mpDay(m.cree_le)+'</div>':'';d=k;
-    return sep+'<div class="mp-m'+(m.moi?' me':'')+(m.photo?' ph':'')+'"><div class="cb">'+(m.photo&&window.mpPhoto?mpPhoto(m):'<div class="ct">'+esc(m.texte)+'</div>')+'<small>'+hhmm(m.cree_le)+'</small></div></div>'}).join('')+(mp.state==='err'?'<div class="mp-day">Connexion perdue, nouvelle tentative…</div>':'');
+    return sep+'<div class="mp-m'+(m.moi?' me':'')+(m.photo?' ph':'')+'" data-mid="'+m.id+'"><div class="cb">'+(m.photo&&window.mpPhoto?mpPhoto(m):window.mpText?mpText(m):'<div class="ct">'+esc(m.texte)+'</div>')+'<small>'+hhmm(m.cree_le)+'</small></div></div>'}).join('')+(mp.state==='err'?'<div class="mp-day">Connexion perdue, nouvelle tentative…</div>':'');
 }
 function mpRender(stick){const el=$('#mpList');if(!el)return;const atB=stick||el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=mpListHtml();if(atB)el.scrollTop=el.scrollHeight}
 async function mpPoll(){
