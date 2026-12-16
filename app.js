@@ -2661,6 +2661,7 @@ function socFs(){const R=document.documentElement,on=innerWidth<=900&&typeof ui!
   R.style.setProperty('--hh',(h?h.offsetHeight:60)+'px');R.style.setProperty('--bnh',(kb||!n?0:n.offsetHeight)+'px')}
 function segFix(){const g=document.querySelector('#view .seg.social');if(!g)return;
   const o=g.querySelector('button.on'),k=ui.social,chg=window.__segK!==k;window.__segK=k;
+  if(chg){const v=document.getElementById('view');v.classList.add('sub-new');clearTimeout(window.__subT);window.__subT=setTimeout(()=>v.classList.remove('sub-new'),260)}
   g.scrollLeft=window.__segL||0;
   if(o){const gr=g.getBoundingClientRect(),or=o.getBoundingClientRect(),vis=or.left>=gr.left+4&&or.right<=gr.right-4;
     if(!vis||chg){const t=Math.max(0,Math.min(g.scrollWidth-g.clientWidth,g.scrollLeft+(or.left-gr.left)-(gr.width-or.width)/2));
