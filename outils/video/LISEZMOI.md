@@ -1,8 +1,8 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (mardi 15 décembre 2026 : discussion entre potes, Sami et Léa inventés ; Juve 1-2 Monza, puis
-  match de la nuit Cleveland – San Antonio, prono « victoire des Spurs » à 1,52, sans combiné), 32 s, avec un aperçu de l'appli
-  à la fin (captures `a1.png`, `a2.png`, `a3.png`, à refaire pour un autre match). Musique propre à cette vidéo : `musique-potes.m4a`
+- `modele.html` : dernière vidéo (mercredi 16 décembre 2026 : quiz « Trouve le joueur », 2 joueurs, 3 indices, 3/2/1 points ; Vardy révélé,
+  réponse du joueur 2 (Griezmann) laissée aux commentaires), 30 s, avec le vrai écran « Défi du jour » à la fin (`d1.png`, à refaire chaque jour).
+  Maillots dessinés par nos soins (`m1.png`, `m2.png`), police `anton.woff2`. Musique propre à cette vidéo : `musique-quiz.m4a`
   (à renommer `musique.m4a` à côté de la page et de `rendu.py` pour refaire le rendu). Garder `render(t)`.
 - `modele-classique.html` : ancien format noir & or en 5 scènes (accroche, bilan, match du jour, combiné, appel à l'action), avec `musique.m4a`.
 - PAS de voix off (décision du 9 décembre 2026 : la voix de synthèse faisait fuir les spectateurs). Musique seule :
