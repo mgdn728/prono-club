@@ -1,6 +1,6 @@
 // PronoClub — service worker : l'appli s'ouvre même sans réseau (dernière version connue)
-const CACHE = 'pronoclub-v174';
-const SHELL = ['./', './index.html', './app.css?v=2', './app.js?v=14', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=10','./ai.js?v=8','./plus.js?v=1','./noel.js?v=5','./club-match.js?v=17','./ui.css?v=5','./nuit.css?v=4','./passe.js?v=4','./prem.js?v=7','./google.js?v=3','./compte.js?v=2','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1','./rt.js?v=5','./mpx.js?v=7','./lux.css?v=15','./fonts/inter.woff2','./fonts/sora.woff2','./icons/mark.svg'];
+const CACHE = 'pronoclub-v175';
+const SHELL = ['./', './index.html', './app.css?v=2', './app.js?v=14', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=10','./ai.js?v=8','./plus.js?v=1','./noel.js?v=5','./club-match.js?v=17','./ui.css?v=5','./nuit.css?v=4','./passe.js?v=4','./prem.js?v=7','./google.js?v=3','./compte.js?v=2','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1','./rt.js?v=5','./mpx.js?v=8','./lux.css?v=15','./fonts/inter.woff2','./fonts/sora.woff2','./icons/mark.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -41,6 +41,20 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
+  if (d.type === 'appel_fin') {
+    e.waitUntil(self.registration.getNotifications({ tag: 'appel-' + d.cid }).then(L => L.forEach(n => n.close())));
+    return;
+  }
+  if (d.type === 'appel') {
+    e.waitUntil(self.registration.showNotification(d.title || 'Appel PronoClub', {
+      body: d.body || 'Touche pour répondre', icon: 'icons/icon-192.png', badge: 'icons/favicon.png',
+      tag: 'appel-' + d.cid, renotify: true, requireInteraction: true,
+      vibrate: [600, 300, 600, 300, 600, 300, 600, 300, 600],
+      actions: [{ action: 'refuser', title: '❌ Refuser' }, { action: 'accepter', title: '✅ Accepter' }],
+      data: { url: d.url || './', appel: d }
+    }));
+    return;
+  }
   e.waitUntil(self.registration.showNotification(d.title || 'PronoClub', {
     body: d.body || '',
     icon: 'icons/icon-192.png',
@@ -52,6 +66,12 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const ap = e.notification.data && e.notification.data.appel;
+  if (ap && e.action === 'refuser') {
+    e.waitUntil(fetch('https://akxsucplmrdrbsmhdmvj.supabase.co/functions/v1/turn', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_y0r-6RnFOCPZffZJSCxvQg_whwl47yx' }, body: JSON.stringify({ action: 'refuser', cid: ap.cid, de: ap.de, a: ap.a, rk: ap.rk }) }).catch(() => {}));
+    return;
+  }
+  if (ap) e.notification.data.url = (ap.url || './') + (e.action === 'accepter' ? '&ok=1' : '');
   const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const c of list) {

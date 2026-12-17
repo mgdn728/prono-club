@@ -142,17 +142,22 @@
   function sig(to,o){const p=Object.assign({from:session.pseudo,call:1},o);
     try{rtPing&&rtPing(topic(to),p)}catch(e){}
     const L=t=>{try{window.rtLog&&rtLog(t)}catch(_){}};
-    rpc('appel_signal',{p_token:session.token,p_pseudo:to,p_data:p}).then(()=>L('base : '+o.k+' envoyé à '+to)).catch(e=>{L('base : ERREUR envoi '+o.k+' → '+(e.code||e.message||'?'));if(o.k==='offre'&&C.st&&/appel_signal|function/.test(e.message||''))etat('Appels pas encore activés')})}
+    rpc('appel_signal',{p_token:session.token,p_pseudo:to,p_data:p}).then(()=>{L('base : '+o.k+' envoyé à '+to);if(o.k==='offre')sonnerAmi(to,o.cid,o.video);if(o.k==='fin'||o.k==='refus')notifStop(to,o.cid)}).catch(e=>{L('base : ERREUR envoi '+o.k+' → '+(e.code||e.message||'?'));if(o.k==='offre'&&C.st&&/appel_signal|function/.test(e.message||''))etat('Appels pas encore activés')})}
+  // notification qui sonne sur le téléphone de l'ami (même appli fermée)
+  async function turnFn(body){try{const r=await fetch(SB_URL+'/functions/v1/turn',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(Object.assign({token:session.token},body))});return await r.json()}catch(e){return null}}
+  function sonnerAmi(to,cid,video){let n=0;const go=async()=>{const s=C.st;if(!s||s.cid!==cid||s.debut)return;const r=await turnFn({action:'sonner',pseudo:to,cid,video:!!video});try{rtLog('notification d\'appel : '+(r&&r.n!=null?r.n+' appareil(s)':(r&&r.error)||'?'))}catch(_){}if(++n<6)setTimeout(go,6000)};go()}
+  function notifStop(to,cid){turnFn({action:'stop',pseudo:to,cid})}
   // relève des signaux reçus (toutes les 2,5 s, 1 s pendant un appel)
   let sigApres=0,sigInit=false,sigT=null;const vus=new Set();
+  let voulu=null;try{const q=new URLSearchParams(window.__q0||location.search);if(q.get('appel'))voulu={cid:q.get('appel'),de:q.get('de')||'',ok:q.get('ok')==='1'}}catch(e){}
   async function releve(){clearTimeout(sigT);
     if(session&&document.visibilityState==='visible'){
       try{const L=await rpc('appel_lire',{p_token:session.token,p_apres:sigApres})||[];
         if(!sigInit)try{window.rtLog&&rtLog('base : relève active')}catch(_){}
-        for(const r of L){sigApres=Math.max(sigApres,r.id);if(!sigInit)continue;const d=r.data||{};d.from=r.de;try{window.rtLog&&rtLog('base : reçu '+d.k+' de '+r.de)}catch(_){}window.callSignal(d)}
+        for(const r of L){sigApres=Math.max(sigApres,r.id);if(!sigInit&&!(voulu&&r.data&&r.data.cid===voulu.cid))continue;const d=r.data||{};d.from=r.de;try{window.rtLog&&rtLog('base : reçu '+d.k+' de '+r.de)}catch(_){}window.callSignal(d)}
         sigInit=true}catch(e){try{window.rtLog&&rtLog('base : ERREUR relève → '+(e.code||e.message||'?'))}catch(_){}if(/appel_lire|function/.test(e.message||'')){sigT=setTimeout(releve,60000);return}}}
     sigT=setTimeout(releve,C.st?1000:2500)}
-  setTimeout(releve,3000);
+  setTimeout(releve,voulu?800:3000);
   function estAmi(p){const A=Array.isArray(ui.amis)?ui.amis:[];return A.some(a=>a.statut==='amis'&&a.pseudo.toLowerCase()===String(p).toLowerCase())}
   let ringT=null,ac=null;
   function sonner(on,sortant){clearInterval(ringT);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
@@ -173,7 +178,7 @@
     const t=(s.video?'🎥 Appel vidéo':'📞 Appel vocal')+(s.debut?' · '+duree(Date.now()-s.debut):issue==='refus'?' refusé':' sans réponse');
     try{const m=await rpc('mp_envoyer',{p_token:session.token,p_pseudo:s.p,p_texte:t});try{rtPing&&rtPing(topic(s.p),{from:session.pseudo})}catch(_){}
       if(mp.open&&mp.p&&mp.p.toLowerCase()===s.p.toLowerCase()&&m&&!mp.msgs.some(x=>x.id===m.id)){mp.msgs.push(m);mpRender(true)}}catch(e){}}
-  function fin(msg,envoyer){const s=C.st;if(!s)return;C.st=null;sonner(false);clearTimeout(s.to);clearInterval(s.chrono);
+  function fin(msg,envoyer){const s=C.st;if(!s)return;if(s.sortant&&!s.debut&&!envoyer)notifStop(s.p,s.cid);C.st=null;sonner(false);clearTimeout(s.to);clearInterval(s.chrono);
     trace(s,msg==='Appel refusé'?'refus':'');
     if(envoyer)sig(s.p,{k:'fin',cid:s.cid});
     try{s.pc&&s.pc.close()}catch(e){}try{s.local&&s.local.getTracks().forEach(t=>t.stop())}catch(e){}
@@ -185,7 +190,7 @@
   function nouveauPC(s,ice){const pc=creerPC(ice||ICE);s.pc=pc;s.remote=new MediaStream();
     pc.ontrack=e=>{e.streams[0]?e.streams[0].getTracks().forEach(t=>s.remote.addTrack(t)):s.remote.addTrack(e.track);const r=$('#cRem');if(r&&r.srcObject!==s.remote)r.srcObject=s.remote};
     s.types=new Set();pc.onicecandidate=e=>{if(e.candidate&&e.candidate.type)s.types.add(e.candidate.type)};
-    pc.onconnectionstatechange=()=>{const c=pc.connectionState;if(c==='connected'&&!s.debut){s.debut=Date.now();sonner(false);clearTimeout(s.to);s.chrono=setInterval(()=>{const d=Math.floor((Date.now()-s.debut)/1000);etat(String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0'))},1000)}
+    pc.onconnectionstatechange=()=>{const c=pc.connectionState;if(c==='connected'&&!s.debut){s.debut=Date.now();if(s.sortant)notifStop(s.p,s.cid);sonner(false);clearTimeout(s.to);s.chrono=setInterval(()=>{const d=Math.floor((Date.now()-s.debut)/1000);etat(String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0'))},1000)}
       if(c==='failed'){console.warn('appel: échec, candidats locaux',[...(s.types||[])]);fin('Connexion impossible avec ce réseau',true)}if(c==='disconnected')etat('Connexion instable…')};
     s.local.getTracks().forEach(t=>pc.addTrack(t,s.local));return pc}
   C.appeler=async function(p,video){
@@ -227,6 +232,7 @@
       const s=C.st={p:from,video:!!p.video,cid:p.cid,sortant:false,offre:p.sdp,pend:[]};
       const a=Array.isArray(ui.amis)&&ui.amis.find(x=>x.pseudo.toLowerCase()===from.toLowerCase());if(a)s.p=a.pseudo;
       ecran('entrant',(s.video?'Appel vidéo':'Appel vocal')+' entrant…');sonner(true,false);
+      if(voulu&&voulu.cid===p.cid){const ok=voulu.ok;voulu=null;if(ok)setTimeout(()=>{if(C.st===s&&!s.pc)C.action('accepter')},300)}
       s.to=setTimeout(()=>{if(C.st===s&&!s.pc)fin('Appel manqué',false)},35000);return}
     const s=C.st;if(!s||p.cid!==s.cid||from.toLowerCase()!==s.p.toLowerCase())return;
     if(k==='reponse'&&s.sortant&&s.pc){sonner(false);etat('Connexion…');try{await s.pc.setRemoteDescription({type:'answer',sdp:p.sdp});for(const c of s.pend.splice(0))try{await s.pc.addIceCandidate(c)}catch(e){}}catch(e){fin('Connexion impossible',true)}return}
