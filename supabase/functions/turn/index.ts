@@ -1,0 +1,28 @@
+// PronoClub — serveurs relais (TURN Cloudflare) pour les appels entre téléphones en 4G/5G.
+// Donne des accès temporaires (24 h) aux joueurs connectés. Les clés restent secrètes :
+// secrets Supabase CF_TURN_KEY_ID et CF_TURN_TOKEN.
+import { createClient } from "npm:@supabase/supabase-js@2";
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  try {
+    const b = await req.json().catch(() => ({}));
+    if (typeof b.token !== "string" || !/^[0-9a-f-]{36}$/i.test(b.token)) return Response.json({ error: "session" }, { status: 401, headers: CORS });
+    const { data } = await db.from("joueurs").select("id").eq("token", b.token).maybeSingle();
+    if (!data) return Response.json({ error: "session" }, { status: 401, headers: CORS });
+    const id = Deno.env.get("CF_TURN_KEY_ID"), tok = Deno.env.get("CF_TURN_TOKEN");
+    if (!id || !tok) return Response.json({ error: "pas_configure" }, { status: 503, headers: CORS });
+    const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${id}/credentials/generate-ice-servers`, {
+      method: "POST", headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ ttl: 86400, customIdentifier: "pc" + data.id }),
+    });
+    if (!r.ok) { console.error("turn", r.status, (await r.text()).slice(0, 200)); return Response.json({ error: "cloudflare" }, { status: 502, headers: CORS }); }
+    const j = await r.json();
+    return Response.json({ iceServers: j.iceServers }, { headers: CORS });
+  } catch (e) {
+    console.error("turn", String(e));
+    return Response.json({ error: "erreur" }, { status: 500, headers: CORS });
+  }
+});
