@@ -1830,12 +1830,6 @@ function bjSnd(k){if(!bjSndOn())return;try{
   else if(k==='push')tone(440,.15,0,'sine',.06);
   else if(k==='tick')tone(1500,.025,0,'square',.025);
 }catch(e){}}
-function bjCardHtml(c,delay,hidden,flip){
-  const fresh=!bjSeen.has(c.id);if(fresh){bjSeen.add(c.id);setTimeout(()=>bjSnd('card'),delay*1000)}
-  const red=c.s==='♥'||c.s==='♦',fig=['J','Q','K'].includes(c.r);
-  const face='<div class="cf"><span class="c-tl">'+c.r+'<i>'+c.s+'</i></span>'+(fig?'<span class="c-mid fig"><b>'+c.r+'</b><i>'+c.s+'</i></span>':'<span class="c-mid">'+c.s+'</span>')+'<span class="c-br">'+c.r+'<i>'+c.s+'</i></span></div>';
-  return '<div class="card'+(red?' red':'')+(hidden?' back':'')+(fresh?' deal':'')+(fresh&&!hidden?' flipin':'')+(flip?' reveal':'')+'" style="--d:'+(fresh?delay.toFixed(2):0)+'s"><div class="in">'+face+'<div class="cb"><span>P</span></div></div></div>';
-}
 function renderBJ(){
   if(ui.bjView==='board')return renderBjBoard();
   if(state.bj&&state.bj.cur&&state.bj.cur.st==='dealer'&&!bjBusy)setTimeout(bjResume,50);
@@ -2163,27 +2157,6 @@ function slDraw(){let r=bjRand(SL_TOT);for(const[s,w]of SL_SYM){if(r<w)return s;
 const PL_ROWS=12,PL_MULT=[16,6,3,1.5,1.2,0.7,0.5,0.7,1.2,1.5,3,6,16],PL_SP=6.8;
 let plLast=null;
 const plBinX=k=>50+(k-6)*PL_SP;
-function plParts(){
-  let pegs='';for(let r=0;r<PL_ROWS;r++)for(let j=0;j<r+3;j++)pegs+='<i style="left:'+(50+(j-(r+2)/2)*PL_SP).toFixed(2)+'%;top:'+(5+r*7)+'%"></i>';
-  const bins=PL_MULT.map((m,k)=>'<span class="pl-bin m'+(m>=6?'h':m>=1.5?'m':m>=1?'l':'x')+(plLast===k?' hit':'')+'" style="left:'+plBinX(k).toFixed(2)+'%">'+String(m).replace('.',',')+'</span>').join('');
-  const ball=plLast!=null?'<b class="pl-ball rest" id="plBall" style="left:'+plBinX(plLast).toFixed(2)+'%;top:87%"></b>':'<b class="pl-ball" id="plBall"></b>';
-  return {stage:'<div class="pl-board" id="plBoard">'+pegs+bins+ball+'</div>'+gFxHtml('pl'),ctl:gBetCtl('pl','Lâcher la bille')}}
-function plDrop(){
-  if(gBusy)return;if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour jouer.');return}
-  const bet=bjBet();if(state.coins<bet){toast('Pas assez de pièces');return}
-  const path=[];let k=0;for(let r=0;r<PL_ROWS;r++){const d=bjRand(2);path.push(d);k+=d}
-  gStart('pl',bet,Math.floor(bet*PL_MULT[k]),{k});gBusy=true;plLast=null;bjSnd('chip');gRefresh();
-  const ball=$('#plBall');const done=()=>{plLast=k;gBusy=false;gFinish();gRefresh()};
-  if(!ball){setTimeout(done,2200);return}
-  const pts=[[50,-2]];let x=50;for(let r=0;r<PL_ROWS;r++){pts.push([x,5+r*7-2.6]);x+=(path[r]?1:-1)*PL_SP/2}pts.push([x,87]);
-  const seg=150,t0=performance.now();ball.style.opacity=1;let last=-1,ended=false;
-  const step=now=>{if(ended)return;const t=Math.max(0,(now-t0)/seg),i=Math.min(Math.floor(t),pts.length-2),f=Math.min(1,t-i),A=pts[i],B=pts[i+1];
-    const xx=A[0]+(B[0]-A[0])*f,yy=A[1]+(B[1]-A[1])*f-Math.sin(f*Math.PI)*(i>0&&i<pts.length-2?2.2:0);
-    const bl=$('#plBall');if(bl){bl.style.left=xx+'%';bl.style.top=yy+'%';bl.style.opacity=1}
-    if(i!==last&&i>0&&i<=PL_ROWS){last=i;bjSnd('tick')}
-    if(t<pts.length-1)requestAnimationFrame(step);else{ended=true;done()}};
-  requestAnimationFrame(step);
-  setTimeout(()=>{if(!ended){ended=true;done()}},seg*(pts.length+4))}
 
 /* ---- Mini-jeux à encaisser : Crash, Tir au but, Mines + Gratte-ticket ---- */
 const MG={run:null,mines:3,crHist:[],tbLast:null,gt:null,deX:50,rfRot:0,chSel:0,knSel:[],bcSel:'J'};
@@ -2290,7 +2263,6 @@ function mgGo(g,bet,win,ms,after){gStart(g,bet,Math.floor(win),null);gBusy=true;
 const mgF2=x=>Math.floor(x*100)/100;
 const CARD_V=['A','2','3','4','5','6','7','8','9','10','V','D','R'],CARD_S=['♠','♥','♦','♣'];
 const rCard=()=>({v:1+bjRand(13),s:bjRand(4)});
-function cardHtml(c,cls){return '<div class="hl-c '+(c.s===1||c.s===2?'red ':'')+(cls||'')+'"><b>'+CARD_V[c.v-1]+'</b><span>'+CARD_S[c.s]+'</span></div>'}
 
 /* 1. Dés */
 const deM=x=>mgF2(97/x);
@@ -2429,15 +2401,95 @@ function pfPick(s){const r=MG.run;if(!r||r.g!=='pf'||r.busy)return;const res=bjR
 /* 5. Course de chevaux */
 const CH=[['Éclair',.32,'#ef4444'],['Tonnerre',.24,'#3b82f6'],['Mistral',.17,'#22c55e'],['Comète',.13,'#eab308'],['Tornade',.09,'#a855f7'],['Fantôme',.05,'#94a3b8']];
 const chM=i=>Math.floor(.95/CH[i][1]*10)/10;
-function chParts(){const L=MG.chL,sel=MG.chSel;
-  const lanes=CH.map((h,i)=>'<div class="ch-l'+(L&&!gBusy&&L.w===i?' win':'')+'" style="--hc:'+h[2]+'"><span class="ch-n">'+(i+1)+'</span><div class="ch-t"><b class="ch-h" id="chH'+i+'" style="left:'+(L?L.end[i]:2)+'%">🏇</b></div></div>').join('');
+
+/* Cartes à jouer réalistes (index dans les coins, vrais emplacements des symboles, figures encadrées) */
+const PC_PIPS={1:[[50,50,0,1]],2:[[50,18],[50,82,1]],3:[[50,18],[50,50],[50,82,1]],4:[[28,18],[72,18],[28,82,1],[72,82,1]],5:[[28,18],[72,18],[50,50],[28,82,1],[72,82,1]],
+  6:[[28,18],[72,18],[28,50],[72,50],[28,82,1],[72,82,1]],7:[[28,18],[72,18],[50,34],[28,50],[72,50],[28,82,1],[72,82,1]],8:[[28,18],[72,18],[50,34],[28,50],[72,50],[50,66,1],[28,82,1],[72,82,1]],
+  9:[[28,18],[72,18],[28,39],[72,39],[50,50],[28,61,1],[72,61,1],[28,82,1],[72,82,1]],10:[[28,18],[72,18],[50,29],[28,39],[72,39],[28,61,1],[72,61,1],[50,71,1],[28,82,1],[72,82,1]]};
+const PC_FIG={J:'♞',V:'♞',Q:'♛',D:'♛',K:'♚',R:'♚'};
+function pcFace(r,s){const n=r==='A'?1:+r,fig=PC_FIG[r];
+  let mid;if(fig)mid='<div class="pc-fig"><b>'+r+'</b><i>'+fig+'</i><em>'+s+'</em></div>';
+  else mid='<div class="pc-pips'+(n===1?' ace':'')+'">'+PC_PIPS[n].map(p=>'<i style="left:'+p[0]+'%;top:'+p[1]+'%'+(p[2]?';transform:translate(-50%,-50%) rotate(180deg)':'')+'">'+s+'</i>').join('')+'</div>';
+  return '<div class="pc-face"><span class="pc-i tl"><b>'+r+'</b><i>'+s+'</i></span>'+mid+'<span class="pc-i br"><b>'+r+'</b><i>'+s+'</i></span></div>'}
+function bjCardHtml(c,delay,hidden,flip){
+  const fresh=!bjSeen.has(c.id);if(fresh){bjSeen.add(c.id);setTimeout(()=>bjSnd('card'),delay*1000)}
+  const red=c.s==='♥'||c.s==='♦';
+  return '<div class="card pc'+(red?' red':'')+(hidden?' back':'')+(fresh?' deal':'')+(fresh&&!hidden?' flipin':'')+(flip?' reveal':'')+'" style="--d:'+(fresh?delay.toFixed(2):0)+'s"><div class="in"><div class="cf">'+pcFace(c.r,c.s)+'</div><div class="cb"><span>PC</span></div></div></div>'}
+function cardHtml(c,cls){const s=CARD_S[c.s];return '<div class="hl-c pc '+(c.s===1||c.s===2?'red ':'')+(cls||'')+'">'+pcFace(CARD_V[c.v-1],s)+'</div>'}
+
+/* Plinko — vraie chute avec gravité et rebonds sur les clous */
+const PLX={raf:0,run:null,hits:{},bin:null,W:0};
+function plGeo(W){const H=Math.round(W*1.08),SP=W*.068,top=H*.07,rs=H*.062;return {W,H,SP,top,rs,rb:SP*.21,rp:SP*.12,binY:top+PL_ROWS*rs+H*.02,binH:H*.075}}
+function plPegX(G,r,j){return G.W/2+(j-(r+2)/2)*G.SP}
+function plFrame(){PLX.raf=0;const cv=document.getElementById('plCv');if(!cv||!ui.gmOpen)return;
+  const box=cv.parentElement,dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(220,Math.floor(Math.min(box.clientWidth,box.clientHeight/1.08,460))),G=plGeo(W);
+  if(cv.width!==Math.round(G.W*dpr)||cv.height!==Math.round(G.H*dpr)){cv.width=Math.round(G.W*dpr);cv.height=Math.round(G.H*dpr);cv.style.width=G.W+'px';cv.style.height=G.H+'px'}
+  const x=cv.getContext('2d'),now=performance.now();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,G.W,G.H);
+  // planche
+  const bg=x.createLinearGradient(0,0,0,G.H);bg.addColorStop(0,'#13234a');bg.addColorStop(1,'#070d1f');x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(0,0,G.W,G.H,22):x.rect(0,0,G.W,G.H);x.fill();
+  const sp=x.createRadialGradient(G.W/2,0,10,G.W/2,0,G.H*.9);sp.addColorStop(0,'rgba(110,150,255,.28)');sp.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sp;x.fillRect(0,0,G.W,G.H);
+  // clous
+  for(let r=0;r<PL_ROWS;r++)for(let j=0;j<r+3;j++){const px=plPegX(G,r,j),py=G.top+r*G.rs,h=PLX.hits[r+'_'+j],glow=h?Math.max(0,1-(now-h)/350):0;
+    if(glow){const gg=x.createRadialGradient(px,py,0,px,py,G.SP*.5);gg.addColorStop(0,'rgba(140,200,255,'+(.8*glow)+')');gg.addColorStop(1,'rgba(140,200,255,0)');x.fillStyle=gg;x.beginPath();x.arc(px,py,G.SP*.5,0,7);x.fill()}
+    x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.arc(px+1.5,py+2,G.rp,0,7);x.fill();
+    const pg=x.createRadialGradient(px-G.rp*.4,py-G.rp*.4,.5,px,py,G.rp*1.1);pg.addColorStop(0,'#ffffff');pg.addColorStop(.5,'#c9d3e6');pg.addColorStop(1,'#56627a');x.fillStyle=pg;x.beginPath();x.arc(px,py,G.rp,0,7);x.fill()}
+  // cases du bas
+  PL_MULT.forEach((m,k)=>{const cx=G.W/2+(k-6)*G.SP,w=G.SP*.9,hit=PLX.bin&&PLX.bin.k===k?Math.max(0,1-(now-PLX.bin.t)/900):0,y=G.binY+hit*4;
+    const c=m>=6?['#ff5a6e','#a3122a']:m>=1.5?['#ffb547','#b36a05']:m>=1?['#ffe066','#b38f0a']:['#8b95a8','#4a5263'];
+    if(hit){x.fillStyle='rgba(255,220,120,'+(.5*hit)+')';x.beginPath();x.arc(cx,y+G.binH/2,G.SP*.9,0,7);x.fill()}
+    const g=x.createLinearGradient(0,y,0,y+G.binH);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(cx-w/2,y,w,G.binH,5):x.rect(cx-w/2,y,w,G.binH);x.fill();
+    x.fillStyle='rgba(255,255,255,.35)';x.fillRect(cx-w/2+2,y+2,w-4,2);
+    x.fillStyle='#1b1300';x.font='800 '+Math.max(8,Math.round(G.SP*.27))+'px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(m).replace('.',','),cx,y+G.binH/2+1)});
+  // bille
+  let b=null;if(PLX.run){const s=PLX.run,t=(now-s.t0)/1000;let acc=0,seg=null;for(const q of s.seg){if(t<acc+q.T){seg=q;break}acc+=q.T}
+    if(!seg){b={x:s.end[0],y:s.end[1]};if(!s.done){s.done=1;s.cb()}}
+    else{const u=t-acc;b={x:seg.x0+(seg.x1-seg.x0)*(u/seg.T),y:seg.y0-seg.v*u+seg.g*u*u/2};if(seg.peg&&!seg.hit){seg.hit=1;PLX.hits[seg.peg]=now;bjSnd('tick')}}}
+  else if(plLast!=null)b={x:G.W/2+(plLast-6)*G.SP,y:G.binY-G.rb*.2};
+  if(b){x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(b.x+2,b.y+3,G.rb,G.rb*.7,0,0,7);x.fill();
+    const bb=x.createRadialGradient(b.x-G.rb*.4,b.y-G.rb*.45,.5,b.x,b.y,G.rb*1.1);bb.addColorStop(0,'#fff6f0');bb.addColorStop(.35,'#ff7a8a');bb.addColorStop(1,'#9c0f22');x.fillStyle=bb;x.beginPath();x.arc(b.x,b.y,G.rb,0,7);x.fill()}
+  if(PLX.run||PLX.bin&&now-PLX.bin.t<1000||Object.values(PLX.hits).some(h=>now-h<400))PLX.raf=requestAnimationFrame(plFrame);else PLX.raf=0}
+function plLoop(){if(!PLX.raf)PLX.raf=requestAnimationFrame(plFrame)}
+function plParts(){setTimeout(plLoop,0);return {stage:'<div class="pl3"><canvas id="plCv" aria-label="Plinko"></canvas></div>'+gFxHtml('pl'),ctl:gBetCtl('pl','Lâcher la bille')}}
+function plDrop(){
+  if(gBusy)return;if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour jouer.');return}
+  const bet=bjBet();if(state.coins<bet){toast('Pas assez de pièces');return}
+  const path=[];let k=0;for(let r=0;r<PL_ROWS;r++){const d=bjRand(2);path.push(d);k+=d}
+  gStart('pl',bet,Math.floor(bet*PL_MULT[k]),{k});gBusy=true;plLast=null;PLX.bin=null;bjSnd('chip');gRefresh();
+  const cv=document.getElementById("plCv"),W=cv?parseFloat(cv.style.width)||360:360,G=plGeo(W),g=G.H*7;
+  // points de contact : sur le clou, un peu du côté où la bille va partir
+  const C=[];let j=1;for(let r=0;r<PL_ROWS;r++){const side=path[r]?1:-1;C.push({x:plPegX(G,r,j)+side*G.rb*(.25+Math.random()*.25),y:G.top+r*G.rs-(G.rp+G.rb)*.92,peg:r+'_'+j});j+=path[r]}
+  const end=[G.W/2+(k-6)*G.SP,G.binY-G.rb*.2],seg=[];
+  const hop=(a,b,h,peg)=>{const dy=b.y-a.y,v=Math.sqrt(2*g*h),T=(v+Math.sqrt(v*v+2*g*dy))/g;seg.push({x0:a.x,y0:a.y,x1:b.x,y1:b.y,v,g,T,peg})};
+  hop({x:G.W/2+(Math.random()-.5)*G.rb,y:-G.rb},C[0],0,null);
+  for(let r=0;r<PL_ROWS-1;r++)hop(C[r],C[r+1],G.rs*(.22+Math.random()*.12),C[r].peg);
+  hop(C[PL_ROWS-1],{x:end[0],y:end[1]},G.rs*.25,C[PL_ROWS-1].peg);
+  const last=seg[seg.length-1];seg.push({x0:end[0],y0:end[1],x1:end[0],y1:end[1],v:Math.sqrt(2*g*G.rs*.08),g,T:2*Math.sqrt(2*g*G.rs*.08)/g,peg:null});
+  PLX.hits={};PLX.run={t0:performance.now(),seg,end,cb:()=>{PLX.run=null;PLX.bin={k,t:performance.now()};bjSnd('card');plLast=k;gBusy=false;gFinish();gRefresh()}};plLoop();
+  setTimeout(()=>{if(PLX.run&&!PLX.run.done){PLX.run.done=1;PLX.run.cb()}},12000)}
+
+/* Bonneteau — vrais gobelets sur un tapis, mélangés en profondeur */
+function bnParts(){const r=MG.run&&MG.run.g==='bn'?MG.run:null,L=r||MG.bnL,pos=L?L.pos:[0,1,2],ph=r?r.ph:L?'end':'idle';
+  const cups=[0,1,2].map(c=>'<button class="bn-cup bn3'+(ph==='show'||ph==='end'?' up':'')+(L&&L.pick===c?' pk':'')+'" id="bnC'+c+'" data-bnc="'+c+'" style="left:'+(pos[c]*33.3+16.6)+'%"><i class="bn3-sh"></i>'+(c===1?'<i class="bn3-ball"></i>':'')+'<div class="bn3-cup"><i></i></div></button>').join('');
+  const msg=ph==='pick'?'Où est la balle ?':ph==='shuffle'?'Ça mélange…':ph==='show'?'Regarde bien la balle !':'';
+  return {stage:'<div class="bn-w"><div class="bn-t bn3-t">'+cups+'</div><div class="hl-m">'+msg+'</div></div>'+gFxHtml('bn'),ctl:r?'<p class="bj-note">'+(ph==='pick'?'Touche un gobelet · gain '+mgM(BN_M):'…')+'</p>':gBetCtl('bn','🥤 Jouer')}}
+function bnPlay(){const r=mgBegin('bn',{pos:[0,1,2],ph:'show'});if(!r)return;r.cash=()=>null;MG.bnL=null;gRefresh();
+  let i=0;const N=11;const sw=()=>{if(MG.run!==r)return;if(i>=N){r.ph='pick';gRefresh();return}
+    const a=bjRand(3),b=(a+1+bjRand(2))%3,ca=r.pos.indexOf(a),cb=r.pos.indexOf(b);r.pos[ca]=b;r.pos[cb]=a;const d=Math.max(.17,.32-i*.014);
+    [ca,cb].forEach((c,k)=>{const e=$('#bnC'+c);if(!e)return;e.style.transition='left '+d+'s cubic-bezier(.45,0,.55,1),transform '+d+'s ease-in-out';e.style.left=(r.pos[c]*33.3+16.6)+'%';e.style.zIndex=k?1:3;e.style.transform='translateX(-50%) translateY('+(k?-10:8)+'px) scale('+(k?.88:1.1)+')';setTimeout(()=>{e.style.transform='translateX(-50%)'},d*500)});
+    bjSnd('tick');i++;setTimeout(sw,d*1000+20)};
+  setTimeout(()=>{if(MG.run!==r)return;r.ph='shuffle';gRefresh();setTimeout(sw,380)},1100)}
+
+/* Course de chevaux — piste en gazon, foule, poussière et galop */
+function chParts(){const L=MG.chL,sel=MG.chSel,run=gBusy&&MG.chRun;
+  const lanes=CH.map((h,i)=>'<div class="ch-l ch3-l'+(L&&!gBusy&&L.w===i?' win':'')+'" style="--hc:'+h[2]+'"><span class="ch-n">'+(i+1)+'</span><div class="ch-t"><b class="ch-h ch3-h'+(run?' run':'')+'" id="chH'+i+'" style="left:'+(L?L.end[i]:2)+'%;animation-delay:-'+(i*.13)+'s"><em>🏇</em><s></s></b></div></div>').join('');
   const picks='<div class="ch-p">'+CH.map((h,i)=>'<button class="'+(sel===i?'on':'')+'" data-chs="'+i+'" style="--hc:'+h[2]+'"'+(gBusy?' disabled':'')+'><b>'+(i+1)+'. '+h[0]+'</b><small>'+mgM(chM(i))+'</small></button>').join('')+'</div>';
-  return {stage:'<div class="ch-w"><div class="ch-race">'+lanes+'<i class="ch-fin"></i></div>'+(L&&!gBusy?'<div class="hl-m">🏆 Vainqueur : <b>'+CH[L.w][0]+'</b></div>':'')+picks+'</div>'+gFxHtml('ch'),ctl:gBetCtl('ch','🏇 Lancer la course')}}
+  return {stage:'<div class="ch-w"><div class="ch3-stand'+(run?' run':'')+'"></div><div class="ch-race ch3-race'+(run?' run':'')+'">'+lanes+'<i class="ch-fin"></i></div>'+(L&&!gBusy?'<div class="hl-m">🏆 Vainqueur : <b>'+CH[L.w][0]+'</b></div>':'')+picks+'</div>'+gFxHtml('ch'),ctl:gBetCtl('ch','🏇 Lancer la course')}}
 function chPlay(){const bet=mgPre();if(!bet)return;const sel=MG.chSel;let r=Math.random(),w=CH.length-1;for(let i=0;i<CH.length;i++){if(r<CH[i][1]){w=i;break}r-=CH[i][1]}
   const fin=CH.map((_,i)=>i===w?100:72+Math.random()*24),ph=CH.map(()=>Math.random()*6),end=fin.map(f=>2+f*.86);
-  MG.chL=null;mgGo('ch',bet,w===sel?bet*chM(sel):0,5000,()=>{MG.chL={w,end}});
-  const t0=performance.now(),D=4600;const step=()=>{const t=Math.min(1,(performance.now()-t0)/D);
+  MG.chL=null;MG.chRun=1;mgGo('ch',bet,w===sel?bet*chM(sel):0,5000,()=>{MG.chRun=0;MG.chL={w,end}});
+  const t0=performance.now(),D=4600;let gl=0;const step=()=>{const t=Math.min(1,(performance.now()-t0)/D);
     CH.forEach((_,i)=>{const e=$('#chH'+i);if(!e)return;const p=fin[i]*(t*t*(3-2*t))+Math.sin(t*9+ph[i])*7*(1-t)*t;e.style.left=(2+Math.max(0,p)*.86)+'%'});
+    if(t-gl>.045&&t<.97){gl=t;bjSnd('tick')}
     if(t<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
 /* 6. La Tour */
@@ -2496,15 +2548,6 @@ function tmTap(){const r=MG.run;if(!r||!TM[r.g])return;const g=r.g,ok=Math.abs(r
 
 /* 9. Bonneteau */
 const BN_M=2.8;
-function bnParts(){const r=MG.run&&MG.run.g==='bn'?MG.run:null,L=r||MG.bnL,pos=L?L.pos:[0,1,2],ph=r?r.ph:L?'end':'idle';
-  const cups=[0,1,2].map(c=>'<button class="bn-cup'+(ph==='show'||ph==='end'?' up':'')+(L&&L.pick===c?' pk':'')+'" id="bnC'+c+'" data-bnc="'+c+'" style="left:'+(pos[c]*33.3+16.6)+'%">'+'<div class="bn-g">🥤</div>'+(c===1?'<div class="bn-ball">⚪</div>':'')+'</button>').join('');
-  const msg=ph==='pick'?'Où est la balle ?':ph==='shuffle'?'Ça mélange…':ph==='show'?'Regarde bien la balle !':'';
-  return {stage:'<div class="bn-w"><div class="bn-t">'+cups+'</div><div class="hl-m">'+msg+'</div></div>'+gFxHtml('bn'),ctl:r?'<p class="bj-note">'+(ph==='pick'?'Touche un gobelet · gain '+mgM(BN_M):'…')+'</p>':gBetCtl('bn','🥤 Jouer')}}
-function bnPlay(){const r=mgBegin('bn',{pos:[0,1,2],ph:'show'});if(!r)return;r.cash=()=>null;MG.bnL=null;gRefresh();
-  let i=0;const N=11;const sw=()=>{if(MG.run!==r)return;if(i>=N){r.ph='pick';gRefresh();return}
-    const a=bjRand(3),b=(a+1+bjRand(2))%3,ca=r.pos.indexOf(a),cb=r.pos.indexOf(b);r.pos[ca]=b;r.pos[cb]=a;
-    [ca,cb].forEach(c=>{const e=$('#bnC'+c);if(e)e.style.left=(r.pos[c]*33.3+16.6)+'%'});bjSnd('tick');i++;setTimeout(sw,Math.max(150,300-i*14))};
-  setTimeout(()=>{if(MG.run!==r)return;r.ph='shuffle';gRefresh();setTimeout(sw,350)},1100)}
 function bnPick(c){const r=MG.run;if(!r||r.g!=='bn'||r.ph!=='pick')return;r.pick=c;MG.bnL=r;const ok=c===1;bjSnd(ok?'win':'lose');mgEnd(ok?r.bet*BN_M:0)}
 
 /* 10. Baccarat */

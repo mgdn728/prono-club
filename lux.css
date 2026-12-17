@@ -939,3 +939,57 @@ html.soc-fs .sitefoot .hab{display:none}
 .c3-f b{font:900 50px/1 Sora,Inter,sans-serif;color:#b07d18;text-shadow:-1px -1px 0 #fff2bf,1px 2px 2px rgba(80,50,0,.55);margin:2px 0}
 .c3-f em{font:800 10px/1 Sora,Inter,sans-serif;font-style:normal;letter-spacing:.2em;color:#7a5212}
 .c3-sh{position:absolute;bottom:14px;left:50%;width:130px;height:24px;margin-left:-65px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));opacity:.55}
+
+/* ===== Jeux réalistes · vague 2 ===== */
+/* Cartes à jouer */
+.pc-face{position:absolute;inset:0;container-type:inline-size;font-family:Georgia,'Times New Roman',serif;border-radius:inherit;background:linear-gradient(160deg,#ffffff 0%,#f7f6f1 60%,#ecebe4 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),inset 0 0 0 3px rgba(255,255,255,.9)}
+.pc-i{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:.9;z-index:1}
+.pc-i b{font-size:21cqw;font-weight:700;letter-spacing:-.04em}.pc-i i{font-style:normal;font-size:17cqw}
+.pc-i.tl{top:5cqw;left:5cqw}.pc-i.br{bottom:5cqw;right:5cqw;transform:rotate(180deg)}
+.pc-pips{position:absolute;inset:6% 16%}
+.pc-pips i{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:27cqw;line-height:1}
+.pc-pips.ace i{font-size:58cqw}
+.pc-fig{position:absolute;inset:11% 16%;border-radius:5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff8e1,#f3e3b5);box-shadow:inset 0 0 0 1.5px #b8902f,inset 0 0 0 4cqw #fbf1d2,inset 0 0 0 calc(4cqw + 1px) #b8902f}
+.pc-fig b{font-size:34cqw;line-height:.9;font-weight:700}
+.pc-fig i{font-style:normal;font-size:30cqw;line-height:1;margin:-1cqw 0}
+.pc-fig em{font-style:normal;font-size:16cqw;line-height:1}
+.pc,.pc .cf{color:#16181d}.pc.red,.pc.red .cf{color:#c8102e}
+.card.pc .cf{background:none;box-shadow:none}
+.card.pc .cf .c-tl,.card.pc .cf .c-br{display:none}
+.card .cb,.hl-c.back{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),repeating-linear-gradient(45deg,#9e1028 0 4px,#c4163a 4px 5px,#9e1028 5px 9px),repeating-linear-gradient(-45deg,transparent 0 4px,rgba(255,255,255,.22) 4px 5px)!important;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(0,0,0,.15)!important;border:0!important}
+.card .cb span{width:44%!important;height:auto!important;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#e9c46a 55%,#9a7524)!important;color:#5a3d06!important;font:800 13px/1 Sora,Inter,sans-serif!important;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.hl-c.pc{position:relative;padding:0;background:none;overflow:hidden;border-radius:9px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.hl-c.pc.sm{opacity:.85;border-radius:5px}.hl-c.pc.big{border-radius:12px}
+.hl-c.pc.ko{box-shadow:0 0 0 4px #ef4444,0 8px 18px rgba(0,0,0,.4)}
+.hl-c.pc.sm .pc-pips,.hl-c.pc.sm .pc-fig{display:none}
+.hl-c.pc.sm .pc-i.tl{left:50%;top:50%;transform:translate(-50%,-50%)}.hl-c.pc.sm .pc-i b{font-size:34cqw}.hl-c.pc.sm .pc-i i{font-size:30cqw}.hl-c.pc.sm .pc-i.br{display:none}
+.s-hl,.s-bc{background:radial-gradient(110% 80% at 50% 30%,#0f6b45 0%,#0a4d32 55%,#052a1b 100%)!important;border-radius:18px}
+.s-bc .bc-h{background:rgba(0,0,0,.18)!important;box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.55)}
+/* Plinko */
+.pl3{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:240px}.pl3 canvas{display:block}
+/* Bonneteau */
+.bn3-t{height:200px!important;background:radial-gradient(120% 90% at 50% 20%,#0f7a4f 0%,#0a5537 55%,#053121 100%)!important;box-shadow:inset 0 0 0 3px #6b3a14,inset 0 0 0 6px #a8692e,inset 0 10px 30px rgba(0,0,0,.45)!important;perspective:600px}
+.bn3{width:88px!important;height:120px!important;bottom:26px!important}
+.bn3-cup{position:absolute;left:50%;bottom:0;width:78px;height:96px;margin-left:-39px;transition:transform .45s cubic-bezier(.3,1.3,.5,1);z-index:2;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);border-radius:6px 6px 4px 4px;background:linear-gradient(90deg,#7a0a18 0%,#c8102e 20%,#ff5a6e 36%,#d81f36 52%,#9e0b20 78%,#5c0612 100%)}
+.bn3-cup:before{content:'';position:absolute;left:0;right:0;bottom:0;height:13px;background:linear-gradient(90deg,#9aa3b2,#f4f6fa 35%,#c9d0db 60%,#7d8594)}
+.bn3-cup i{position:absolute;left:0;right:0;top:20px;height:6px;background:rgba(255,255,255,.28)}
+.bn3-cup:after{content:'';position:absolute;left:14%;right:14%;top:0;height:6px;background:#4a0510}
+.bn3.up .bn3-cup{transform:translateY(-62px) rotate(-6deg)}
+.bn3 .bn-g{display:none}
+.bn3-ball{position:absolute;left:50%;bottom:-2px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd166 30%,#e09f1f 70%,#8a5a08);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:1}
+.bn3-sh{position:absolute;left:50%;bottom:-8px;width:92px;height:18px;margin-left:-46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.bn3.pk .bn3-cup{filter:drop-shadow(0 0 10px #ffd166)}
+/* Course de chevaux */
+.ch3-stand{height:34px;border-radius:12px 12px 4px 4px;background:repeating-linear-gradient(90deg,#3b4252 0 6px,#2b303b 6px 12px);position:relative;overflow:hidden;box-shadow:inset 0 -6px 0 #1b1f27}
+.ch3-stand:before{content:'';position:absolute;inset:4px 0 8px;background-image:radial-gradient(circle,#f4d0a4 2px,transparent 2.5px),radial-gradient(circle,#ff6b6b 2px,transparent 2.5px),radial-gradient(circle,#6bb0ff 2px,transparent 2.5px);background-size:9px 8px,13px 9px,11px 10px;background-position:0 0,4px 3px,7px 1px;opacity:.9}
+.ch3-stand.run:before{animation:chCrowd .3s steps(2) infinite}
+@keyframes chCrowd{50%{transform:translateY(-1.5px)}}
+.ch3-race{background:repeating-linear-gradient(90deg,#3f8a37 0 22px,#367c2f 22px 44px)!important;box-shadow:inset 0 3px 0 #fff,inset 0 -3px 0 #fff,inset 0 0 0 5px #2a5e24!important;padding:8px 6px!important}
+.ch3-l{background:rgba(0,0,0,.08)!important;border-bottom:1px dashed rgba(255,255,255,.35);border-radius:4px!important}
+.ch3-l.win{background:rgba(255,209,102,.35)!important}
+.ch3-h em{display:inline-block;font-style:normal;font-size:26px}
+.ch3-h.run em{animation:chGal .32s ease-in-out infinite}
+@keyframes chGal{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-6deg)}}
+.ch3-h s{position:absolute;right:70%;top:55%;width:0;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,190,140,.7),rgba(214,190,140,0));transition:width .3s}
+.ch3-h.run s{width:34px}
+.ch3-race .ch-fin{background:repeating-linear-gradient(0deg,#fff 0 6px,#111 6px 12px)!important;width:6px!important}
