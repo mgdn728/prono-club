@@ -1,5 +1,5 @@
 // PronoClub — service worker : l'appli s'ouvre même sans réseau (dernière version connue)
-const CACHE = 'pronoclub-v176';
+const CACHE = 'pronoclub-v177';
 const SHELL = ['./', './index.html', './app.css?v=2', './app.js?v=14', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=10','./ai.js?v=8','./plus.js?v=1','./noel.js?v=5','./club-match.js?v=17','./ui.css?v=5','./nuit.css?v=4','./passe.js?v=4','./prem.js?v=7','./google.js?v=3','./compte.js?v=2','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1','./rt.js?v=5','./mpx.js?v=9','./lux.css?v=15','./fonts/inter.woff2','./fonts/sora.woff2','./icons/mark.svg'];
 
 self.addEventListener('install', e => {
@@ -48,7 +48,7 @@ self.addEventListener('push', e => {
   if (d.type === 'appel') {
     e.waitUntil(self.registration.showNotification(d.title || 'Appel PronoClub', {
       body: d.body || 'Touche pour répondre', icon: 'icons/icon-192.png', badge: 'icons/favicon.png',
-      tag: 'appel-' + d.cid, renotify: true, requireInteraction: true,
+      tag: 'appel-' + d.cid, renotify: true, silent: false, requireInteraction: true,
       vibrate: [600, 300, 600, 300, 600, 300, 600, 300, 600],
       actions: [{ action: 'refuser', title: '❌ Refuser' }, { action: 'accepter', title: '✅ Accepter' }],
       data: { url: d.url || './', appel: d }
