@@ -12,6 +12,12 @@ Deno.serve(async (req) => {
     if (typeof b.token !== "string" || !/^[0-9a-f-]{36}$/i.test(b.token)) return Response.json({ error: "session" }, { status: 401, headers: CORS });
     const { data } = await db.from("joueurs").select("id").eq("token", b.token).maybeSingle();
     if (!data) return Response.json({ error: "session" }, { status: 401, headers: CORS });
+    // 0) ExpressTURN (gratuit 1 To/mois, sans carte) : secrets EXPRESSTURN_USER et EXPRESSTURN_PASS
+    const eu = Deno.env.get("EXPRESSTURN_USER"), ep = Deno.env.get("EXPRESSTURN_PASS");
+    if (eu && ep) {
+      const h = Deno.env.get("EXPRESSTURN_HOST") || "relay1.expressturn.com";
+      return Response.json({ iceServers: [{ urls: [`turn:${h}:3478?transport=udp`, `turn:${h}:3478?transport=tcp`, `turns:${h}:443?transport=tcp`], username: eu, credential: ep }] }, { headers: CORS });
+    }
     // 1) Metered « Open Relay » (gratuit, sans carte) : secrets METERED_APP et METERED_KEY
     const app = Deno.env.get("METERED_APP"), key = Deno.env.get("METERED_KEY");
     if (app && key) {
