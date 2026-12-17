@@ -51,6 +51,7 @@
   function start(){want=true;connect()}
   function stop(){want=false;clearInterval(hb);try{ws&&ws.close()}catch(e){}ws=null}
   /* toc toc : on rejoint le canal si besoin, puis on envoie */
+  window.rtLog=log;
   window.rtEtat=()=>({ws:ws?['connexion','connecté','fermeture','fermé'][ws.readyState]:'aucun',moi:myTopic(),canaux:Object.assign({},joined),log:LOG.slice()});
   window.rtDiag=function(){const e=rtEtat();
     popup('<div class="pop-ic">📡</div><h3>Test du direct</h3><p><b>Connexion :</b> '+esc(e.ws)+'<br><b>Mon canal :</b> '+esc(e.moi||'-')+'<br><b>Canaux :</b> '+esc(JSON.stringify(e.canaux))+'</p><pre style="text-align:left;white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto;background:var(--bg2);padding:10px;border-radius:10px">'+esc(e.log.join(String.fromCharCode(10))||'(vide)')+'</pre><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>')};
