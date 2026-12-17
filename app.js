@@ -2158,27 +2158,6 @@ const SL_SYM=[['🍒',8],['🍋',7],['🍉',6],['🔔',5],['⭐',4],['💎',3],[
 const SL_PAY={'7️⃣':150,'💎':60,'⭐':30,'🔔':20,'🍉':12,'🍋':10,'🍒':8},SL_TWO=1.4;
 let slCur=null;
 function slDraw(){let r=bjRand(SL_TOT);for(const[s,w]of SL_SYM){if(r<w)return s;r-=w}return '🍒'}
-function slParts(){
-  if(!slCur)slCur=[0,1,2].map(()=>[slDraw(),slDraw(),slDraw()]);
-  const reels=slCur.map((c,i)=>'<div class="sl-reel"><div class="sl-strip" id="slR'+i+'">'+c.map(s=>'<span>'+s+'</span>').join('')+'</div></div>').join('');
-  const stage='<div class="sl-machine"><div class="sl-top">★ JACKPOT ×150 ★</div><div class="sl-win">'+reels+'<div class="sl-line"></div></div><div class="sl-mini">7️⃣×150 · 💎×60 · ⭐×30 · 🔔×20 · 🍉×12 · 🍋×10 · 🍒×8 · 2 pareils ×1,4</div></div>'+gFxHtml('sl');
-  return {stage,ctl:gBetCtl('sl','Lancer')}}
-function slSpin(){
-  if(gBusy)return;if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour jouer.');return}
-  const bet=bjBet();if(state.coins<bet){toast('Pas assez de pièces');return}
-  const res=[slDraw(),slDraw(),slDraw()],[a,b,c]=res;
-  const m=a===b&&b===c?SL_PAY[a]:(a===b||b===c||a===c)?SL_TWO:0;
-  gStart('sl',bet,Math.floor(bet*m),{res});gBusy=true;bjSnd('chip');
-  const old=slCur||[0,1,2].map(()=>[slDraw(),slDraw(),slDraw()]);
-  slCur=res.map(s=>[slDraw(),s,slDraw()]);gRefresh();
-  const r0=document.querySelector('.sl-strip span'),H=r0?r0.offsetHeight:70;
-  slCur.forEach((fin,i)=>{const el=$('#slR'+i);if(!el)return;const n=16+i*7;let html=old[i].map(s=>'<span>'+s+'</span>').join('');
-    for(let k=0;k<n;k++)html+='<span>'+SL_SYM[bjRand(7)][0]+'</span>';html+=fin.map(s=>'<span>'+s+'</span>').join('');
-    el.innerHTML=html;el.style.transition='none';el.style.transform='translateY(0)';void el.offsetWidth;
-    el.style.transition='transform '+(1.3+i*.55)+'s cubic-bezier(.3,.1,.2,1.04)';el.style.transform='translateY(-'+((n+3)*H)+'px)';
-    setTimeout(()=>bjSnd('card'),(1.3+i*.55)*1000)});
-  for(let k=0;k<14;k++)setTimeout(()=>bjSnd('tick'),k*95);
-  setTimeout(()=>{gBusy=false;gFinish();gRefresh()},2600)}
 
 /* Plinko */
 const PL_ROWS=12,PL_MULT=[16,6,3,1.5,1.2,0.7,0.5,0.7,1.2,1.5,3,6,16],PL_SP=6.8;
@@ -2315,13 +2294,6 @@ function cardHtml(c,cls){return '<div class="hl-c '+(c.s===1||c.s===2?'red ':'')
 
 /* 1. Dés */
 const deM=x=>mgF2(97/x);
-function deParts(){const L=MG.deL,x=MG.deX;
-  const st='<div class="de-w"><div class="de-n '+(L?(L.ok?'ok':'ko'):'')+'" id="deN">'+(L?L.v.toFixed(2).replace('.',','):'🎲')+'</div><div class="de-bar"><i style="width:'+x+'%"></i>'+(L?'<b style="left:'+L.v+'%"></b>':'')+'</div>'+
-    '<div class="de-lbl">Gagné si le dé (0 à 100) fait <b>moins de '+x+'</b><br>Gain <b>'+mgM(deM(x))+'</b> · chance '+x+' %</div><div class="mn-n de-o">'+[10,25,50,75,90].map(v=>'<button class="'+(x===v?'on':'')+'" data-dex="'+v+'"'+(gBusy?' disabled':'')+'>&lt; '+v+'</button>').join('')+'</div></div>';
-  return {stage:st+gFxHtml('de'),ctl:gBetCtl('de','🎲 Lancer le dé')}}
-function dePlay(){const bet=mgPre();if(!bet)return;const x=MG.deX,v=bjRand(10000)/100,ok=v<x;MG.deL=null;
-  mgGo('de',bet,ok?bet*deM(x):0,900,()=>{MG.deL={v,ok}});
-  let k=0;const it=setInterval(()=>{const e=$('#deN');if(e)e.textContent=(bjRand(10000)/100).toFixed(2).replace('.',',');if(++k>12)clearInterval(it)},60)}
 
 /* 2. Plus haut / plus bas */
 const hlP=(c,hi)=>hi?(14-c)/13:c/13;
@@ -2338,31 +2310,121 @@ function hlGuess(hi){const r=MG.run;if(!r||r.g!=='hl')return;const c=r.card,nx=r
 /* 3. Roue de la fortune */
 const RF_SEG=(()=>{const nz=[20,1.5,2,1.5,1.5,5,1.5,2,1.5,1.5,1.5,2,1.5,1.5,1.5,1.5,1.5],a=Array(50).fill(0);nz.forEach((v,i)=>a[Math.round(i*50/17)]=v);return a})();
 const RF_COL={0:'#1f2937',1.5:'#2563eb',2:'#16a34a',5:'#9333ea',20:'#f59e0b'};
-let rfSvg='';
-function rfWheel(){if(rfSvg)return rfSvg;const n=RF_SEG.length,a=360/n;let s='';
-  RF_SEG.forEach((v,i)=>{const t0=(i*a-a/2-90)*Math.PI/180,t1=(i*a+a/2-90)*Math.PI/180,R=150;
-    s+='<path d="M160 160 L'+(160+R*Math.cos(t0)).toFixed(1)+' '+(160+R*Math.sin(t0)).toFixed(1)+' A'+R+' '+R+' 0 0 1 '+(160+R*Math.cos(t1)).toFixed(1)+' '+(160+R*Math.sin(t1)).toFixed(1)+'Z" fill="'+RF_COL[v]+'" stroke="#0b1220" stroke-width="1"/>';
-    if(v)s+='<text transform="rotate('+(i*a)+' 160 160)" x="160" y="30" text-anchor="middle" font-size="'+(v>=5?13:10)+'" font-weight="900" fill="#fff">'+String(v).replace('.',',')+'</text>'});
-  return rfSvg='<svg viewBox="0 0 320 320" class="rf-svg">'+s+'<circle cx="160" cy="160" r="34" fill="#0b1220" stroke="#facc15" stroke-width="4"/><text x="160" y="168" text-anchor="middle" font-size="22">🎡</text></svg>'}
-function rfParts(){const L=MG.rfL;
-  return {stage:'<div class="rf-w"><div class="rf-ptr">▼</div><div class="rf-rot" id="rfW" style="transform:rotate('+MG.rfRot+'deg)">'+rfWheel()+'</div></div>'+(L!=null&&!gBusy?'<div class="rf-res">'+(L?'×'+String(L).replace('.',','):'×0')+'</div>':'')+gFxHtml('rf'),ctl:gBetCtl('rf','🎡 Tourner la roue')}}
-function rfPlay(){const bet=mgPre();if(!bet)return;const n=RF_SEG.length,a=360/n,k=bjRand(n),v=RF_SEG[k];
-  const base=MG.rfRot-(MG.rfRot%360)+360*6,to=base+((360-k*a)%360)+(Math.random()-.5)*a*.6;MG.rfL=null;
-  mgGo('rf',bet,bet*v,4000,()=>{MG.rfRot=to;MG.rfL=v});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const w=$('#rfW');if(w){w.style.transition='transform 3.7s cubic-bezier(.15,.7,.2,1)';w.style.transform='rotate('+to+'deg)'}}));
-  let last=0;const t0=performance.now(),tk=()=>{const t=performance.now()-t0;if(t>3700)return;if(t-last>(60+t/12)){last=t;bjSnd('tick')}requestAnimationFrame(tk)};requestAnimationFrame(tk)}
 
 /* 4. Pile ou face */
 const PF_M=1.94;
+
+/* Machine à sous — vrais rouleaux cylindriques en 3D */
+const S3N=16,S3A=360/S3N;let s3=null,s3Pull=0;
+function s3Init(){if(!s3)s3={f:[0,1,2].map(()=>Array.from({length:S3N},()=>slDraw())),i:[0,0,0],a:[0,0,0],win:0}}
+function slParts(){s3Init();
+  const reels=[0,1,2].map(r=>'<div class="s3-reel"><div class="s3-cyl" id="s3c'+r+'" style="transform:rotateX('+s3.a[r]+'deg)">'+s3.f[r].map((s,k)=>'<div class="s3-f" style="transform:rotateX('+(k*S3A)+'deg) translateZ(var(--s3r))"><span>'+s+'</span></div>').join('')+'</div><i class="s3-shade"></i></div>').join('');
+  const bulbs=Array.from({length:12},(_,i)=>'<i style="animation-delay:'+(i%2?.35:0)+'s"></i>').join('');
+  const stage='<div class="s3-m'+(s3.win&&!gBusy?' win':'')+(gBusy?' run':'')+'"><div class="s3-top"><div class="s3-bulbs">'+bulbs+'</div><b>JACKPOT</b><span>7️⃣ 7️⃣ 7️⃣ · ×150</span></div>'+
+    '<div class="s3-win">'+reels+'<i class="s3-line"></i><i class="s3-glass"></i></div><div class="s3-pay">7️⃣×150 · 💎×60 · ⭐×30 · 🔔×20 · 🍉×12 · 🍋×10 · 🍒×8 · 2 pareils ×1,4</div>'+
+    '<div class="s3-lever'+(s3Pull?' pull':'')+'"><i></i><b></b></div></div>'+gFxHtml('sl');
+  return {stage,ctl:gBetCtl('sl','Lancer')}}
+function slSpin(){
+  if(gBusy)return;if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour jouer.');return}
+  const bet=bjBet();if(state.coins<bet){toast('Pas assez de pièces');return}
+  const res=[slDraw(),slDraw(),slDraw()],[a,b,c]=res;
+  const m=a===b&&b===c?SL_PAY[a]:(a===b||b===c||a===c)?SL_TWO:0;
+  gStart('sl',bet,Math.floor(bet*m),{res});gBusy=true;bjSnd('chip');s3Init();s3.win=0;
+  const off=[0,1,2].map(r=>{const o=5+bjRand(7),t=(s3.i[r]+o)%S3N;s3.f[r][t]=res[r];return o});
+  s3Pull=1;gRefresh();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>[0,1,2].forEach(r=>{
+    const na=s3.a[r]-360*(2+r)-off[r]*S3A,d=1.45+r*.5,el=$('#s3c'+r);
+    if(el){el.style.transition='transform '+d+'s cubic-bezier(.32,.08,.18,1.03)';el.style.transform='rotateX('+na+'deg)'}
+    s3.a[r]=na;s3.i[r]=(s3.i[r]+off[r])%S3N;setTimeout(()=>bjSnd('card'),d*1000)})));
+  setTimeout(()=>{s3Pull=0;const lv=document.querySelector('.s3-lever');if(lv)lv.classList.remove('pull')},520);
+  for(let k=0;k<22;k++)setTimeout(()=>bjSnd('tick'),180+k*85);
+  setTimeout(()=>{s3.win=m>=SL_TWO&&m>1.4?1:0;gBusy=false;gFinish();gRefresh()},2650)}
+
+/* Dés — dé en relief qui roule sur le tapis */
+function deCube(v,ok){const f=k=>'<div class="d3-f d3-'+k+'">'+(k===0?(v==null?'🎲':v.toFixed(2).replace('.',',')):(bjRand(10000)/100).toFixed(2).replace('.',','))+'</div>';
+  return '<div class="d3-scene"><div class="d3-sh" id="d3S"></div><div class="d3-cube '+(ok==null?'':ok?'ok':'ko')+'" id="d3C">'+[0,1,2,3,4,5].map(f).join('')+'</div></div>'}
+function deParts(){const L=MG.deL,x=MG.deX,pend=MG.deP;
+  const v=pend!=null?pend:L?L.v:null;
+  const st='<div class="de-w d3-w">'+deCube(v,pend!=null?null:L?L.ok:null)+'<div class="de-bar"><i style="width:'+x+'%"></i>'+(L&&pend==null?'<b style="left:'+L.v+'%"></b>':'')+'</div>'+
+    '<div class="de-lbl">Gagné si le dé (0 à 100) fait <b>moins de '+x+'</b><br>Gain <b>'+mgM(deM(x))+'</b> · chance '+x+' %</div><div class="mn-n de-o">'+[10,25,50,75,90].map(v=>'<button class="'+(x===v?'on':'')+'" data-dex="'+v+'"'+(gBusy?' disabled':'')+'>&lt; '+v+'</button>').join('')+'</div></div>';
+  return {stage:st+gFxHtml('de'),ctl:gBetCtl('de','🎲 Lancer le dé')}}
+function dePlay(){const bet=mgPre();if(!bet)return;const x=MG.deX,v=bjRand(10000)/100,ok=v<x;MG.deL=null;MG.deP=v;
+  mgGo('de',bet,ok?bet*deM(x):0,1650,()=>{MG.deP=null;MG.deL={v,ok}});
+  requestAnimationFrame(()=>{const c=$('#d3C'),s=$('#d3S');if(!c||!c.animate)return;
+    const rx=720+90*bjRand(3),ry=540+90*bjRand(3);
+    c.animate([{transform:'translate3d(-130px,-70px,0) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(40deg)'},{transform:'translate3d(-60px,0,0) rotateX('+(rx*.45)+'deg) rotateY('+(ry*.45)+'deg) rotateZ(18deg)',offset:.35},{transform:'translate3d(-20px,-26px,0) rotateX('+(rx*.18)+'deg) rotateY('+(ry*.15)+'deg) rotateZ(6deg)',offset:.58},{transform:'translate3d(6px,0,0) rotateX(20deg) rotateY(-12deg)',offset:.8},{transform:'translate3d(0,-6px,0) rotateX(-6deg) rotateY(4deg)',offset:.9},{transform:'none'}],{duration:1500,easing:'cubic-bezier(.2,.6,.3,1)'});
+    if(s)s.animate([{transform:'translateX(-130px) scale(.55)',opacity:.25},{transform:'translateX(-60px) scale(1)',opacity:.6,offset:.35},{transform:'translateX(-20px) scale(.8)',opacity:.4,offset:.58},{transform:'none',opacity:.6}],{duration:1500,easing:'cubic-bezier(.2,.6,.3,1)'});
+    [520,870,1180,1330].forEach((t,i)=>setTimeout(()=>bjSnd(i<2?'card':'tick'),t))})}
+
+/* Roue de la fortune — vraie roue verticale avec clous, ampoules et languette */
+const RFX={raf:0,ang:null,spin:null,flap:0,lastSeg:null,W:0,dpr:1,bg:null};
+function rfFrame(){RFX.raf=0;const cv=document.getElementById('rfCv');if(!cv||!ui.gmOpen)return;
+  const now=performance.now(),n=RF_SEG.length,a=360/n;if(RFX.ang==null)RFX.ang=MG.rfRot||0;
+  if(RFX.spin){const s=RFX.spin,u=Math.min(1,(now-s.t0)/s.T);const e=1-Math.pow(1-u,3.2);RFX.ang=s.a0+(s.a1-s.a0)*e;if(u>=1)RFX.spin=null}
+  const seg=Math.floor((RFX.ang+a/2)/a);if(RFX.lastSeg!=null&&seg!==RFX.lastSeg&&RFX.spin){RFX.flap=1;bjSnd('tick')}RFX.lastSeg=seg;RFX.flap*=.82;
+  const box=cv.parentElement,dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(220,Math.floor(Math.min(box.clientWidth,box.clientHeight/1.12,460)));
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(W*1.12*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(W*1.12*dpr);cv.style.width=W+'px';cv.style.height=Math.round(W*1.12)+'px'}
+  if(W!==RFX.W||dpr!==RFX.dpr||!RFX.bg){RFX.W=W;RFX.dpr=dpr;RFX.bg=rfBuild(W,dpr)}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);rfDraw(x,W,now);RFX.raf=requestAnimationFrame(rfFrame)}
+function rfLoop(){if(!RFX.raf)RFX.raf=requestAnimationFrame(rfFrame)}
+function rfBuild(W,dpr){/* disque de la roue (tourné ensuite) */
+  const R=W*.42,px=Math.round(2*R*dpr),c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.translate(px/2,px/2);x.scale(dpr,dpr);
+  const n=RF_SEG.length,a=Math.PI*2/n,COL={0:['#2b3140','#141821'],1.5:['#2f6bff','#1638a8'],2:['#1fbf5f','#0c6b33'],5:['#a24dff','#5a1ea8'],20:['#ffcf3a','#c27c05']};
+  RF_SEG.forEach((v,i)=>{const t0=i*a-a/2-Math.PI/2,t1=t0+a,C=COL[v];x.beginPath();x.moveTo(0,0);x.arc(0,0,R*.93,t0,t1);x.closePath();const g=x.createRadialGradient(0,0,R*.2,0,0,R*.93);g.addColorStop(0,C[1]);g.addColorStop(.55,C[0]);g.addColorStop(1,C[1]);x.fillStyle=g;x.fill();x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=1;x.stroke();
+    if(v){x.save();x.rotate(i*a);x.fillStyle=v===20?'#3a2400':'#fff';x.font='800 '+Math.round(R*(v>=5?.085:.068))+'px Sora,Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=2;x.fillText('×'+String(v).replace('.',','),0,-R*.78);x.restore()}});
+  // jante
+  x.lineWidth=R*.075;const rg=x.createLinearGradient(-R,-R,R,R);rg.addColorStop(0,'#fff1b8');rg.addColorStop(.3,'#d9a93c');rg.addColorStop(.6,'#8a6315');rg.addColorStop(1,'#f5d77a');x.strokeStyle=rg;x.beginPath();x.arc(0,0,R*.965,0,7);x.stroke();
+  // clous
+  for(let i=0;i<n;i++){const t=i*a+a/2-Math.PI/2,cx=Math.cos(t)*R*.895,cy=Math.sin(t)*R*.895;x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.arc(cx+1.2,cy+1.6,R*.022,0,7);x.fill();
+    const pg=x.createRadialGradient(cx-R*.007,cy-R*.008,R*.002,cx,cy,R*.022);pg.addColorStop(0,'#ffffff');pg.addColorStop(.5,'#cfd6e2');pg.addColorStop(1,'#5f6878');x.fillStyle=pg;x.beginPath();x.arc(cx,cy,R*.02,0,7);x.fill()}
+  // moyeu
+  const hg=x.createRadialGradient(-R*.05,-R*.06,R*.01,0,0,R*.2);hg.addColorStop(0,'#fff8d8');hg.addColorStop(.45,'#e3b64b');hg.addColorStop(1,'#6b4a0e');x.fillStyle=hg;x.beginPath();x.arc(0,0,R*.17,0,7);x.fill();
+  x.fillStyle='#1a1205';x.font='800 '+Math.round(R*.09)+'px Sora,Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PC',0,R*.005);
+  return c}
+function rfDraw(x,W,now){const H=W*1.12,R=W*.42,cx=W/2,cy=R+W*.075;x.clearRect(0,0,W,H);
+  // pied
+  const sg=x.createLinearGradient(cx-W*.06,0,cx+W*.06,0);sg.addColorStop(0,'#3a2a10');sg.addColorStop(.4,'#e8c46a');sg.addColorStop(1,'#4a3410');x.fillStyle=sg;x.beginPath();x.moveTo(cx-W*.035,cy);x.lineTo(cx-W*.09,H-W*.05);x.lineTo(cx+W*.09,H-W*.05);x.lineTo(cx+W*.035,cy);x.fill();
+  x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(cx,H-W*.035,W*.26,W*.03,0,0,7);x.fill();
+  x.fillStyle='#2a1d08';x.beginPath();x.ellipse(cx,H-W*.05,W*.17,W*.03,0,0,7);x.fill();
+  // épaisseur de la roue
+  x.fillStyle='#3d2a07';x.beginPath();x.arc(cx+R*.025,cy+R*.04,R*1.0,0,7);x.fill();
+  // ampoules autour
+  const nb=24;for(let i=0;i<nb;i++){const t=i/nb*Math.PI*2,bx=cx+Math.cos(t)*R*1.0,by=cy+Math.sin(t)*R*1.0,on=(Math.floor(now/(RFX.spin?120:420))+i)%2===0;
+    x.fillStyle='#24190a';x.beginPath();x.arc(bx,by,R*.034,0,7);x.fill();
+    const bg=x.createRadialGradient(bx,by,0,bx,by,R*(on?.06:.03));bg.addColorStop(0,on?'#fffbe0':'#8a7a55');bg.addColorStop(.4,on?'rgba(255,214,90,.95)':'#5b4f36');bg.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=bg;x.beginPath();x.arc(bx,by,R*(on?.06:.03),0,7);x.fill()}
+  // disque
+  x.save();x.translate(cx,cy);x.rotate(RFX.ang*Math.PI/180);x.drawImage(RFX.bg,-R,-R,2*R,2*R);x.restore();
+  // reflet fixe
+  const gl=x.createRadialGradient(cx-R*.35,cy-R*.45,R*.05,cx-R*.2,cy-R*.3,R*1.05);gl.addColorStop(0,'rgba(255,255,255,.22)');gl.addColorStop(.45,'rgba(255,255,255,.03)');gl.addColorStop(1,'rgba(0,0,0,.22)');x.fillStyle=gl;x.beginPath();x.arc(cx,cy,R*.93,0,7);x.fill();
+  // languette (rebondit sur les clous)
+  const fl=RFX.flap*-.5*(RFX.spin?1:0);x.save();x.translate(cx,cy-R*1.06);x.rotate(fl);
+  x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.moveTo(-R*.05+3,4);x.lineTo(R*.05+3,4);x.lineTo(3,R*.2+4);x.closePath();x.fill();
+  const lg=x.createLinearGradient(-R*.05,0,R*.05,0);lg.addColorStop(0,'#b01226');lg.addColorStop(.5,'#ff4d61');lg.addColorStop(1,'#7a0a18');x.fillStyle=lg;x.beginPath();x.moveTo(-R*.055,0);x.lineTo(R*.055,0);x.lineTo(0,R*.2);x.closePath();x.fill();
+  const kg=x.createRadialGradient(-R*.012,-R*.012,1,0,0,R*.05);kg.addColorStop(0,'#fff6d0');kg.addColorStop(1,'#8a6315');x.fillStyle=kg;x.beginPath();x.arc(0,0,R*.045,0,7);x.fill();x.restore()}
+function rfParts(){const L=MG.rfL;setTimeout(rfLoop,0);
+  return {stage:'<div class="rf3"><canvas id="rfCv" aria-label="Roue de la fortune"></canvas></div>'+(L!=null&&!gBusy?'<div class="rf-res">'+(L?'×'+String(L).replace('.',','):'×0')+'</div>':'')+gFxHtml('rf'),ctl:gBetCtl('rf','🎡 Tourner la roue')}}
+function rfPlay(){const bet=mgPre();if(!bet)return;const n=RF_SEG.length,a=360/n,k=bjRand(n),v=RF_SEG[k];
+  if(RFX.ang==null)RFX.ang=MG.rfRot||0;const a0=RFX.ang,base=a0-(((a0%360)+360)%360)+360*6,to=base+((360-k*a)%360)+(Math.random()-.5)*a*.6;MG.rfL=null;
+  RFX.spin={t0:performance.now(),T:4800,a0,a1:to};mgGo('rf',bet,bet*v,5000,()=>{MG.rfRot=to;MG.rfL=v});rfLoop()}
+
+/* Pile ou face — vraie pièce qui tourne en l'air */
+function pfCoin(){const ang=MG.pfAng||0,layers=Array.from({length:9},(_,i)=>'<i style="transform:translateZ('+(i-4)+'px)"></i>').join('');
+  return '<div class="c3-scene"><div class="c3-sh" id="c3S"></div><div class="c3-toss" id="c3T"><div class="c3" id="c3C" style="transform:rotateX('+ang+'deg)">'+layers+
+    '<div class="c3-f c3-face"><div><small>PRONOCLUB</small><b>♛</b><em>FACE</em></div></div><div class="c3-f c3-pile"><div><small>PRONOCLUB</small><b>1</b><em>PILE</em></div></div></div></div></div>'}
 function pfParts(){const r=MG.run&&MG.run.g==='pf'?MG.run:null,L=MG.pfL;
-  const coin='<div class="pf-coin '+(L?(L.spin?'spin ':'')+'s'+L.res:'')+'" id="pfC"><div class="pf-f a">P</div><div class="pf-f b">F</div></div>';
   const msg=L&&!L.spin?'<div class="tb-msg '+(L.ok?'ok':'ko')+'">'+(L.res?'FACE':'PILE')+(L.ok?' · Gagné !':' · Perdu')+'</div>':'';
-  const st='<div class="pf-w">'+coin+msg+(r?'<div class="hl-m">Série : <b>'+r.n+'</b> · gain '+mgM(Math.pow(PF_M,r.n))+'</div>':'')+'</div>';
+  const st='<div class="pf-w">'+pfCoin()+msg+(r?'<div class="hl-m">Série : <b>'+r.n+'</b> · gain '+mgM(Math.pow(PF_M,r.n))+'</div>':'')+'</div>';
   const ctl=r?'<div class="tb-z hl-b"><button data-pf="0"'+(r.busy?' disabled':'')+'>🪙 Pile<small>'+mgM(Math.pow(PF_M,r.n+1))+'</small></button><button data-pf="1"'+(r.busy?' disabled':'')+'>🪙 Face<small>'+mgM(Math.pow(PF_M,r.n+1))+'</small></button></div>'+(r.n?mgCashBtn(r.bet*Math.pow(PF_M,r.n)):'<p class="bj-note">Pile ou face ?</p>'):gBetCtl('pf','🪙 Commencer');
   return {stage:st+gFxHtml('pf'),ctl}}
 function pfPlay(){const r=mgBegin('pf',{n:0});if(!r)return;r.cash=()=>r.n?r.bet*Math.pow(PF_M,r.n):null;MG.pfL=null;gRefresh()}
-function pfPick(s){const r=MG.run;if(!r||r.g!=='pf'||r.busy)return;const res=bjRand(2),ok=res===s;r.busy=1;if(!ok)r.lost=1;MG.pfL={res,ok,spin:1};bjSnd('chip');gRefresh();
-  setTimeout(()=>{if(MG.run!==r)return;r.busy=0;MG.pfL.spin=0;if(ok){r.n++;bjSnd('win');mgSetWin(r.bet*Math.pow(PF_M,r.n));if(r.n>=12){mgEnd(r.bet*Math.pow(PF_M,r.n));return}gRefresh()}else{bjSnd('lose');mgEnd(0)}},900)}
+function pfPick(s){const r=MG.run;if(!r||r.g!=='pf'||r.busy)return;const res=bjRand(2),ok=res===s;r.busy=1;if(!ok)r.lost=1;
+  const a0=MG.pfAng||0,want=res?0:180,a1=a0+360*6+(((want-a0)%360)+360)%360;MG.pfL={res,ok,spin:1};bjSnd('chip');gRefresh();
+  requestAnimationFrame(()=>{const c=$('#c3C'),t=$('#c3T'),sh=$('#c3S');MG.pfAng=a1;if(!c||!c.animate){if(c)c.style.transform='rotateX('+a1+'deg)';return}
+    c.animate([{transform:'rotateX('+a0+'deg)'},{transform:'rotateX('+a1+'deg)'}],{duration:1350,easing:'cubic-bezier(.25,.55,.35,1)',fill:'forwards'});
+    t.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-150px) scale(1.12)',offset:.45},{transform:'translateY(0) scale(1)',offset:.86},{transform:'translateY(-14px)',offset:.93},{transform:'translateY(0)'}],{duration:1350,easing:'ease-in-out'});
+    if(sh)sh.animate([{transform:'scale(1)',opacity:.55},{transform:'scale(.45)',opacity:.18,offset:.45},{transform:'scale(1)',opacity:.55,offset:.86},{transform:'scale(1)',opacity:.55}],{duration:1350,easing:'ease-in-out'});
+    setTimeout(()=>bjSnd('card'),1170);setTimeout(()=>bjSnd('tick'),1290)});
+  setTimeout(()=>{if(MG.run!==r)return;r.busy=0;MG.pfL.spin=0;if(ok){r.n++;bjSnd('win');mgSetWin(r.bet*Math.pow(PF_M,r.n));if(r.n>=12){mgEnd(r.bet*Math.pow(PF_M,r.n));return}gRefresh()}else{bjSnd('lose');mgEnd(0)}},1450)}
 
 /* 5. Course de chevaux */
 const CH=[['Éclair',.32,'#ef4444'],['Tonnerre',.24,'#3b82f6'],['Mistral',.17,'#22c55e'],['Comète',.13,'#eab308'],['Tornade',.09,'#a855f7'],['Fantôme',.05,'#94a3b8']];
