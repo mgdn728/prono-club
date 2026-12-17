@@ -244,6 +244,7 @@ async function experts() {
     h += `<ul>${P.map(b => `<li><b>${esc(b.type || 'Pari')}</b> (cote ${b.odds ? nf(+b.odds) : '–'}) : ${(b.sels || []).map(s => `${esc(s.match || '')} → ${esc(s.pick || '')}${s.market ? ' <small>(' + esc(s.market) + ')</small>' : ''}`).join(' ; ')}</li>`).join('')}</ul>\n`;
   }
   h += `<h2>Comment suivre et copier un expert ?</h2>\n<p>Dans l'appli PronoClub, ouvrez l'onglet <b>Social → ⭐ Experts</b>. Touchez « Suivre » pour retrouver ses pronostics en premier, puis « Copier ce prono » pour l'ajouter à votre coupon en un clic. Tout se joue avec des pièces gratuites : <b>aucun argent réel</b> n'est misé.</p>\n`;
+  h += `<h2>Conseils pour progresser</h2>\n<p>Les meilleurs joueurs ne parient pas sur tout : ils choisissent peu de matchs, qu'ils connaissent bien, et regardent la forme récente, les absences et l'enjeu avant de se décider. Ils évitent aussi les combinés trop longs, qui semblent rapporter beaucoup mais échouent presque toujours. Pour aller plus loin, lisez nos guides : <a href="/guide-analyser-un-match.html">analyser un match</a>, <a href="/guide-cotes.html">comprendre les cotes</a>, <a href="/guide-combines.html">bien utiliser les combinés</a> et <a href="/guide-erreurs-debutants.html">les erreurs de débutant</a>.</p>\n`;
   h += `<p><a href="/?experts">⭐ Voir les experts dans l'appli</a> · <a href="/bilan-pronostics.html">Le bilan de nos pronostics</a> · <a href="/guide-jeu-responsable.html">Jeu responsable</a></p>\n`;
   return writeIf(path.join(ROOT, 'pronos-des-experts.html'), h + foot);
 }
@@ -273,12 +274,13 @@ async function meilleurs() {
     h += best.map(x => `<li><b>${esc(x.pseudo)}</b> · ${x.rep.score}/100 · ${String(x.rep.taux ?? 0).replace('.', ',')} % de réussite sur ${x.rep.nb} pronostics</li>`).join('') + `</ol>\n`;
   }
   h += `<h2>Comment entrer dans le classement ?</h2>\n<p>Crée un compte gratuit, choisis tes matchs et place tes pronostics avec les pièces offertes chaque jour. Chaque pari gagné te rapporte des diamants et te fait monter. <b>Aucun argent réel</b> n'est misé : c'est un jeu entre passionnés.</p>\n`;
+  h += `<h2>Conseils pour progresser</h2>\n<p>Les meilleurs joueurs ne parient pas sur tout : ils choisissent peu de matchs, qu'ils connaissent bien, et regardent la forme récente, les absences et l'enjeu avant de se décider. Ils évitent aussi les combinés trop longs, qui semblent rapporter beaucoup mais échouent presque toujours. Pour aller plus loin, lisez nos guides : <a href="/guide-analyser-un-match.html">analyser un match</a>, <a href="/guide-cotes.html">comprendre les cotes</a>, <a href="/guide-combines.html">bien utiliser les combinés</a> et <a href="/guide-erreurs-debutants.html">les erreurs de débutant</a>.</p>\n`;
   h += `<p><a href="/?classement">🏆 Voir le classement complet dans l'appli</a> · <a href="/pronos-des-experts.html">Les pronos des experts</a> · <a href="/bilan-pronostics.html">Le bilan de nos pronostics</a></p>\n`;
   return writeIf(path.join(ROOT, 'meilleurs-pronostiqueurs.html'), h + foot);
 }
 /* ---------- sitemap ---------- */
 function sitemap() {
-  const statics = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['index.html', '404.html'].includes(f));
+  const statics = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['index.html', '404.html', 'desabonnement.html'].includes(f) && !fs.readFileSync(path.join(ROOT, f), 'utf8').includes('noindex'));
   const dir = path.join(ROOT, 'prono'), pr = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html')) : [];
   const lm = f => dayOf(fs.statSync(f).mtime);
   const urls = [[`${SITE}/`, today, '1.0'], ...statics.map(f => [`${SITE}/${f}`, f === 'pronostics-du-jour.html' ? today : lm(path.join(ROOT, f)), f === 'pronostics-du-jour.html' ? '0.9' : '0.6']),

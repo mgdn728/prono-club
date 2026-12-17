@@ -845,3 +845,16 @@ html body .mp-m small{font-variant-numeric:tabular-nums;opacity:1!important}
 .rsn{display:grid;gap:8px;margin-top:6px}.rsn .pbtn{text-align:left;justify-content:flex-start;width:100%}
 .sig-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 html body .mp-m,html body .mp-m.sel{background:none!important;border:0!important;box-shadow:none!important;outline:0!important}
+
+/* Présentation du site (accueil) */
+.sitefoot .hab{text-align:left;max-width:1100px;margin:0 auto 26px;font-size:14px;line-height:1.65;color:var(--text2)}
+.sitefoot .hab h1{font:700 21px/1.3 Sora,Inter,sans-serif;color:var(--text);margin:4px 0 10px;letter-spacing:-.01em}
+.sitefoot .hab h2{font:600 15.5px/1.35 Sora,Inter,sans-serif;color:var(--text);margin:0 0 6px}
+.sitefoot .hab-lead{font-size:15px;margin:0 0 16px}
+.sitefoot .hab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:18px}
+.sitefoot .hab-g>div{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:16px 16px 12px}
+.sitefoot .hab-g p,.sitefoot .hab-faq p{margin:0 0 6px}
+.sitefoot .hab-faq p{margin-bottom:10px}
+.sitefoot .hab a{color:var(--acc)!important}
+.sitefoot .hab b{color:var(--text)!important}
+html.soc-fs .sitefoot .hab{display:none}
