@@ -7,6 +7,7 @@
   const URL_WS=SB_URL.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0';
   let ws=null,ref=0,hb=null,retry=0,want=false,openT=0;
   const joined={},pend={},waiters={};
+  const LOG=window.__rtLog=[];const log=t=>{LOG.push(new Date().toLocaleTimeString('fr-FR')+' '+t);if(LOG.length>40)LOG.shift()};
   const nr=()=>String(++ref);
   const send=o=>{try{if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));return true}}catch(e){}return false};
   function myTopic(){return session&&session.pseudo?'pc-mp-'+String(session.pseudo).toLowerCase():null}
@@ -17,12 +18,12 @@
   }
   function onMsg(ev){
     let m;try{m=JSON.parse(ev.data)}catch(e){return}
-    if(m.event==='phx_reply'&&pend[m.ref]){const t=pend[m.ref];delete pend[m.ref];
+    if(m.event==='phx_reply'&&pend[m.ref]){const t=pend[m.ref];delete pend[m.ref];log('canal '+t+' : '+(m.payload&&m.payload.status)+(m.payload&&m.payload.status!=='ok'?' '+JSON.stringify(m.payload.response||{}).slice(0,160):''));
       joined[t]=m.payload&&m.payload.status==='ok'?'ok':'ko';
       (waiters[t]||[]).splice(0).forEach(f=>f(joined[t]==='ok'));return}
-    if(m.event==='phx_close'||m.event==='phx_error'){const t=String(m.topic||'').replace(/^realtime:/,'');delete joined[t];return}
+    if(m.event==='phx_close'||m.event==='phx_error'||m.event==='system'){log(m.event+' '+String(m.topic||'')+' '+JSON.stringify(m.payload||{}).slice(0,160));if(m.event==='system')return;const t=String(m.topic||'').replace(/^realtime:/,'');delete joined[t];return}
     if(m.event!=='broadcast'||!m.payload)return;
-    const t=String(m.topic||'').replace(/^realtime:/,''),p=m.payload.payload||{};
+    const t=String(m.topic||'').replace(/^realtime:/,''),p=m.payload.payload||{};log('reçu sur '+t+(p.call?' (appel '+p.k+')':''));
     try{
       if(t==='pc-chat'){
         if(typeof chatSoon==='function'&&ui.tab==='chat')chatSoon();
@@ -39,19 +40,20 @@
     if(!want||ws)return;
     try{ws=new WebSocket(URL_WS)}catch(e){ws=null;later();return}
     openT=Date.now();
-    ws.onopen=()=>{retry=0;for(const k in joined)delete joined[k];join('pc-chat');const me=myTopic();if(me)join(me);
+    ws.onopen=()=>{log('connecté');retry=0;for(const k in joined)delete joined[k];join('pc-chat');const me=myTopic();if(me)join(me);
       clearInterval(hb);hb=setInterval(()=>send({topic:'phoenix',event:'heartbeat',payload:{},ref:nr()}),25000)};
     ws.onmessage=onMsg;
-    ws.onclose=()=>{clearInterval(hb);ws=null;for(const k in joined)delete joined[k];later()};
+    ws.onclose=e=>{log('fermé (code '+(e&&e.code)+(e&&e.reason?' '+e.reason:'')+')');clearInterval(hb);ws=null;for(const k in joined)delete joined[k];later()};
     ws.onerror=()=>{try{ws&&ws.close()}catch(e){}};
   }
   function later(){if(!want)return;retry=Math.min(retry+1,6);setTimeout(connect,Math.min(60000,1500*2**retry))}
   function start(){want=true;connect()}
   function stop(){want=false;clearInterval(hb);try{ws&&ws.close()}catch(e){}ws=null}
   /* toc toc : on rejoint le canal si besoin, puis on envoie */
+  window.rtEtat=()=>({ws:ws?['connexion','connecté','fermeture','fermé'][ws.readyState]:'aucun',moi:myTopic(),canaux:Object.assign({},joined),log:LOG.slice()});
   window.rtPing=function(t,payload){
-    if(!ws||ws.readyState!==1)return;
-    const go=ok=>{if(ok)send({topic:'realtime:'+t,event:'broadcast',payload:{type:'broadcast',event:'msg',payload:payload||{}},ref:nr()})};
+    if(!ws||ws.readyState!==1){log('envoi impossible : pas connecté');return}
+    const go=ok=>{log('envoi vers '+t+(ok?'':' refusé'));if(ok)send({topic:'realtime:'+t,event:'broadcast',payload:{type:'broadcast',event:'msg',payload:payload||{}},ref:nr()})};
     if(joined[t]==='ok')return go(true);
     (waiters[t]=waiters[t]||[]).push(go);join(t);
   };

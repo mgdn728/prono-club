@@ -2937,7 +2937,7 @@ function isMe(p){return !!(session&&p&&p.toLowerCase()===session.pseudo.toLowerC
 function pfMine(){return '<div class="pf-mine"><div><i>🪙</i><b>'+nf(state.coins)+'</b><small>pièces aujourd\'hui</small></div><div><i>💎</i><b>'+nf(state.diamonds)+'</b><small>diamants à dépenser</small></div></div>'}
 function pfMenu(p){if(!isMe(p))return '';
   const b=(k,ic,t,cl)=>'<button data-pfgo="'+k+'"'+(cl?' class="'+cl+'"':'')+'><i>'+ic+'</i><span>'+t+'</span><em>›</em></button>';
-  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés')+b('signal','🚩','Admin · signalements'):'')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
+  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés')+b('signal','🚩','Admin · signalements')+b('rtdiag','📡','Admin · test du direct'):'')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
 function pfGo(k){ovBack();setTimeout(()=>{
   if(k==='logout'){notifUnlinkOnLogout(session&&session.token);ui.authMode='login';logout();return}
   if(k==='mails'){if(window.mailsProfil)mailsProfil();return}
@@ -2951,6 +2951,7 @@ function pfGo(k){ovBack();setTimeout(()=>{
   if(k==='guides'){location.href='guides.html';return}
   if(k==='bugs'){openBugs();return}
   if(k==='signal'){window.openSignalements&&openSignalements();return}
+  if(k==='rtdiag'){const f=()=>{const e=window.rtEtat?rtEtat():null;popup('<div class="pop-ic">📡</div><h3>Test du direct</h3>'+(e?'<p><b>Connexion :</b> '+esc(e.ws)+'<br><b>Mon canal :</b> '+esc(e.moi||'-')+'<br><b>Canaux :</b> '+esc(JSON.stringify(e.canaux))+'</p><pre style="text-align:left;white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto;background:var(--bg2);padding:10px;border-radius:10px">'+esc(e.log.join(String.fromCharCode(10))||'(vide)')+'</pre>':'<p>Le direct n\'est pas chargé.</p>')+'<div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>')};f();return}
   if(k==='stats'){openStats();return}
   ui.tab=k;renderHeader();renderView();toTop()},120)}
 /* Signaler un bug */
