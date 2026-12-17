@@ -158,11 +158,12 @@
     try{s.pc&&s.pc.close()}catch(e){}try{s.local&&s.local.getTracks().forEach(t=>t.stop())}catch(e){}
     const v=document.getElementById('callView');if(v){etat(msg||'Appel terminé');setTimeout(()=>{if(!C.st)v.classList.remove('open')},msg?1600:300)}}
   async function media(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
+  function collecte(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,3000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
   function nouveauPC(s){const pc=new RTCPeerConnection({iceServers:ICE});s.pc=pc;s.remote=new MediaStream();
     pc.ontrack=e=>{e.streams[0]?e.streams[0].getTracks().forEach(t=>s.remote.addTrack(t)):s.remote.addTrack(e.track);const r=$('#cRem');if(r&&r.srcObject!==s.remote)r.srcObject=s.remote};
-    pc.onicecandidate=e=>{if(e.candidate)sig(s.p,{k:'ice',cid:s.cid,cand:e.candidate.toJSON()})};
+    s.types=new Set();pc.onicecandidate=e=>{if(e.candidate&&e.candidate.type)s.types.add(e.candidate.type)};
     pc.onconnectionstatechange=()=>{const c=pc.connectionState;if(c==='connected'&&!s.debut){s.debut=Date.now();sonner(false);clearTimeout(s.to);s.chrono=setInterval(()=>{const d=Math.floor((Date.now()-s.debut)/1000);etat(String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0'))},1000)}
-      if(c==='failed')fin('Connexion impossible (réseau)',true);if(c==='disconnected')etat('Connexion instable…')};
+      if(c==='failed'){console.warn('appel: échec, candidats locaux',[...(s.types||[])]);fin('Connexion impossible avec ce réseau',true)}if(c==='disconnected')etat('Connexion instable…')};
     s.local.getTracks().forEach(t=>pc.addTrack(t,s.local));return pc}
   C.appeler=async function(p,video){
     if(C.st){toast('Un appel est déjà en cours.');return}
@@ -173,7 +174,7 @@
     try{s.local=await media(video)}catch(e){C.st=null;vue().classList.remove('open');toast(video?'Autorisez le micro et la caméra pour appeler.':'Autorisez le micro pour appeler.');return}
     if(C.st!==s){s.local.getTracks().forEach(t=>t.stop());return}
     ecran('sortant','Appel en cours…');sonner(true,true);
-    const pc=nouveauPC(s);const off=await pc.createOffer();await pc.setLocalDescription(off);
+    const pc=nouveauPC(s);const off=await pc.createOffer();await pc.setLocalDescription(off);await collecte(pc);if(C.st!==s)return;
     sig(p,{k:'offre',cid:s.cid,video:!!video,sdp:pc.localDescription.sdp});
     s.to=setTimeout(()=>{if(C.st!==s||s.debut)return;fin('Pas de réponse',true)},35000);
   };
@@ -187,7 +188,7 @@
       if(C.st!==s){s.local.getTracks().forEach(t=>t.stop());return}
       const pc=nouveauPC(s);await pc.setRemoteDescription({type:'offer',sdp:s.offre});
       for(const c of s.pend.splice(0))try{await pc.addIceCandidate(c)}catch(e){}
-      const ans=await pc.createAnswer();await pc.setLocalDescription(ans);sig(s.p,{k:'reponse',cid:s.cid,sdp:pc.localDescription.sdp});ecran('en','Connexion…');
+      const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await collecte(pc);if(C.st!==s)return;sig(s.p,{k:'reponse',cid:s.cid,sdp:pc.localDescription.sdp});ecran('en','Connexion…');
       const l=$('#cLoc');if(l&&s.video)l.srcObject=s.local}
   };
   // signaux reçus (appelé par rt.js)

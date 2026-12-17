@@ -1,6 +1,6 @@
 // PronoClub — service worker : l'appli s'ouvre même sans réseau (dernière version connue)
-const CACHE = 'pronoclub-v166';
-const SHELL = ['./', './index.html', './app.css?v=2', './app.js?v=12', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=10','./ai.js?v=8','./plus.js?v=1','./noel.js?v=5','./club-match.js?v=17','./ui.css?v=5','./nuit.css?v=4','./passe.js?v=4','./prem.js?v=7','./google.js?v=3','./compte.js?v=2','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1','./rt.js?v=2','./mpx.js?v=2','./lux.css?v=15','./fonts/inter.woff2','./fonts/sora.woff2','./icons/mark.svg'];
+const CACHE = 'pronoclub-v167';
+const SHELL = ['./', './index.html', './app.css?v=2', './app.js?v=12', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './club.js?v=10','./ai.js?v=8','./plus.js?v=1','./noel.js?v=5','./club-match.js?v=17','./ui.css?v=5','./nuit.css?v=4','./passe.js?v=4','./prem.js?v=7','./google.js?v=3','./compte.js?v=2','./nuit.js?v=1','./ui.js?v=2','./match.js?v=1','./rt.js?v=2','./mpx.js?v=3','./lux.css?v=15','./fonts/inter.woff2','./fonts/sora.woff2','./icons/mark.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
