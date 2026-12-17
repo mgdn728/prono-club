@@ -138,7 +138,19 @@
     return ICE}
   const C={st:null};window.pcCall=C;
   const topic=p=>'pc-mp-'+String(p).toLowerCase();
-  function sig(to,o){try{rtPing&&rtPing(topic(to),Object.assign({from:session.pseudo,call:1},o))}catch(e){}}
+  // les signaux passent par la base (fiable) ET par le direct (plus rapide quand il marche)
+  function sig(to,o){const p=Object.assign({from:session.pseudo,call:1},o);
+    try{rtPing&&rtPing(topic(to),p)}catch(e){}
+    rpc('appel_signal',{p_token:session.token,p_pseudo:to,p_data:p}).catch(e=>{if(o.k==='offre'&&C.st&&/appel_signal|function/.test(e.message||''))etat('Appels pas encore activés')})}
+  // relève des signaux reçus (toutes les 2,5 s, 1 s pendant un appel)
+  let sigApres=0,sigInit=false,sigT=null;const vus=new Set();
+  async function releve(){clearTimeout(sigT);
+    if(session&&document.visibilityState==='visible'){
+      try{const L=await rpc('appel_lire',{p_token:session.token,p_apres:sigApres})||[];
+        for(const r of L){sigApres=Math.max(sigApres,r.id);if(!sigInit)continue;const d=r.data||{};d.from=r.de;window.callSignal(d)}
+        sigInit=true}catch(e){if(/appel_lire|function/.test(e.message||'')){sigT=setTimeout(releve,60000);return}}}
+    sigT=setTimeout(releve,C.st?1000:2500)}
+  setTimeout(releve,3000);
   function estAmi(p){const A=Array.isArray(ui.amis)?ui.amis:[];return A.some(a=>a.statut==='amis'&&a.pseudo.toLowerCase()===String(p).toLowerCase())}
   let ringT=null,ac=null;
   function sonner(on,sortant){clearInterval(ringT);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
@@ -200,7 +212,7 @@
   };
   // signaux reçus (appelé par rt.js)
   window.callSignal=async function(p){
-    const from=String(p.from||''),k=p.k;
+    const from=String(p.from||''),k=p.k,cle=p.cid+'|'+k+'|'+(p.sdp?p.sdp.length:0);if(vus.has(cle))return;vus.add(cle);if(vus.size>200)vus.clear();
     if(k==='offre'){
       if(!session||!estAmi(from)){if(session&&!Array.isArray(ui.amis)){try{await loadAmis()}catch(e){}}if(!estAmi(from))return}
       if(C.st){sig(from,{k:'occupe',cid:p.cid});return}
