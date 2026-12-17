@@ -2174,20 +2174,6 @@ function mgCashBtn(v,lbl){return '<button class="bj-deal mg-cash" data-mgcash="1
 
 /* Crash du ballon */
 const crNow=()=>{const r=MG.run;if(!r||r.g!=='cr')return 1;return Math.max(1,Math.exp(.11*(performance.now()-r.t0)/1000))};
-function crParts(){const r=MG.run&&MG.run.g==='cr'?MG.run:null,last=MG.crHist[0];
-  const hist='<div class="cr-hist">'+MG.crHist.map(x=>'<span class="'+(x.c>=2?'hi':'')+'">'+mgM(x.c)+'</span>').join('')+'</div>';
-  const st='<div class="cr-box" id="crBox"><svg viewBox="0 0 100 60" preserveAspectRatio="none" class="cr-svg"><polyline id="crLine" points="0,60" /></svg><div class="cr-ball" id="crBall">⚽</div><div class="cr-m" id="crM">'+(r?mgM(crNow()):last?(last.ok?mgM(last.m):'💥 '+mgM(last.c)):'×1,00')+'</div>'+
-    (!r&&last?'<div class="cr-sub">'+(last.ok?'Encaissé ! Le ballon a éclaté à '+mgM(last.c):'Le ballon a éclaté…')+'</div>':'')+'</div>';
-  return {stage:hist+st+gFxHtml('cr'),ctl:r?mgCashBtn(r.bet*crNow()):gBetCtl('cr','🚀 Lancer le ballon')}}
-function crStart(){const r0=Math.random(),crash=Math.max(1,Math.floor(.97/(1-r0)*100)/100);
-  const r=mgBegin('cr',{crash:Math.min(crash,1000)});if(!r)return;r.t0=performance.now();r.pts=[];gRefresh();
-  const loop=()=>{if(MG.run!==r)return;const m=crNow(),t=(performance.now()-r.t0)/1000;
-    if(m>=r.crash){r.crashed=1;r.lost=1;MG.crHist.unshift({m:r.crash,ok:0,c:r.crash});MG.crHist=MG.crHist.slice(0,8);bjSnd('lose');const b=$('#crBall');if(b){b.textContent='💥';b.classList.add('boom')}setTimeout(()=>{if(MG.run===r)mgEnd(0)},700);return}
-    const el=$('#crM');if(el)el.textContent=mgM(m);const cb=document.querySelector('.mg-cash');if(cb)cb.textContent='💰 Encaisser · '+nf(Math.floor(r.bet*m))+' 🪙';
-    const x=Math.min(96,t*6),y=Math.max(4,58-Math.log(m)*16);r.pts.push(x.toFixed(1)+','+y.toFixed(1));const pl=$('#crLine');if(pl)pl.setAttribute('points','0,60 '+r.pts.slice(-300).join(' '));
-    const bl=$('#crBall');if(bl){bl.style.left=x+'%';bl.style.top=(y/60*100)+'%'}
-    r.raf=requestAnimationFrame(loop)};
-  r.raf=requestAnimationFrame(loop)}
 
 /* Tir au but express */
 const TB_M=[1.45,2.1,3.1,4.6,7,10.5,16,24,36,55];
@@ -2242,20 +2228,12 @@ function gtMake(){let r=Math.random(),w=null;for(const x of GT_SYM){if(r<x[2]){w
   let cells=w?[w[0],w[0],w[0]].concat(pool.slice(0,6)):pool.slice(0,9);
   for(let i=cells.length-1;i>0;i--){const j=bjRand(i+1);[cells[i],cells[j]]=[cells[j],cells[i]]}
   return{cells,w}}
-function gtParts(){const T=MG.gt;
-  const grid=T?'<div class="gt-t" id="gtT"><div class="gt-h">🎟️ PRONO-TICKET</div><div class="gt-g">'+T.cells.map((c,i)=>'<div class="gt-c'+(T.rev[i]?' rev':'')+(T.done&&T.w&&c===T.w[0]?' win':'')+'" data-gti="'+i+'"><span>'+c+'</span><i></i></div>').join('')+'</div></div>'
-    :'<div class="gt-t idle"><div class="gt-h">🎟️ PRONO-TICKET</div><p>3 symboles identiques = gagné<br>💎 ×50 · 7️⃣ ×20 · ⭐ ×10 · ⚽ ×5 · 🍀 ×2 · 🪙 ×1</p></div>';
-  return {stage:grid+gFxHtml('gt'),ctl:T&&!T.done?'<button class="bj-deal" data-gtall="1">✨ Tout gratter</button><p class="bj-note">Gratte les cases avec le doigt (ou la souris)</p>':gBetCtl('gt','🎟️ Acheter un ticket')}}
 function gtStart(){if(gBusy)return;if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour jouer.');return}
   const bet=bjBet();if(state.coins<bet){toast('Pas assez de pièces');return}const t=gtMake();
   gStart('gt',bet,t.w?Math.floor(bet*t.w[1]):0,{});gBusy=true;MG.gt={...t,rev:Array(9).fill(false),done:false};bjSnd('chip');gRefresh()}
 function gtRev(i){const T=MG.gt;if(!T||T.done||T.rev[i])return;T.rev[i]=true;const el=document.querySelector('[data-gti="'+i+'"]');if(el)el.classList.add('rev');bjSnd('tick');if(T.rev.every(Boolean))gtDone()}
 function gtAll(){const T=MG.gt;if(!T||T.done)return;T.rev.fill(true);gtDone()}
 function gtDone(){const T=MG.gt;T.done=true;setTimeout(()=>{gBusy=false;gFinish();gRefresh()},450)}
-let gtDown=false;
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-gti]');if(!c)return;gtDown=true;gtRev(+c.dataset.gti)});
-document.addEventListener('pointerup',()=>{gtDown=false});
-document.addEventListener('pointermove',e=>{if(!gtDown)return;const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('[data-gti]');if(c)gtRev(+c.dataset.gti)});
 
 /* ---- 12 mini-jeux de plus ---- */
 function mgPre(){if(gBusy||MG.run)return 0;if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour jouer.');return 0}const bet=bjBet();if(state.coins<bet||bet<BJ_MIN){toast('Pas assez de pièces');return 0}return bet}
@@ -2492,6 +2470,64 @@ function chPlay(){const bet=mgPre();if(!bet)return;const sel=MG.chSel;let r=Math
     if(t-gl>.045&&t<.97){gl=t;bjSnd('tick')}
     if(t<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
+/* Gratte-ticket — vraie couche argentée à gratter avec le doigt */
+function gtParts(){const T=MG.gt;
+  const grid=T?'<div class="gt-t gt3" id="gtT"><div class="gt-h">🎟️ PRONO-TICKET <small>N° '+(1e5+bjRand(9e5))+'</small></div><div class="gt-g">'+T.cells.map((c,i)=>'<div class="gt-c'+(T.rev[i]?' rev':'')+(T.done&&T.w&&c===T.w[0]?' win':'')+'" data-gti="'+i+'"><span>'+c+'</span>'+(T.rev[i]?'':'<canvas class="gt-sc" data-gts="'+i+'"></canvas>')+'</div>').join('')+'</div><div class="gt-foot">3 symboles identiques = gagné · 💎×50 7️⃣×20 ⭐×10 ⚽×5 🍀×2 🪙×1</div></div>'
+    :'<div class="gt-t gt3 idle"><div class="gt-h">🎟️ PRONO-TICKET</div><p>3 symboles identiques = gagné<br>💎 ×50 · 7️⃣ ×20 · ⭐ ×10 · ⚽ ×5 · 🍀 ×2 · 🪙 ×1</p></div>';
+  if(T&&!T.done)setTimeout(gtInit,0);
+  return {stage:grid+gFxHtml('gt'),ctl:T&&!T.done?'<button class="bj-deal" data-gtall="1">✨ Tout gratter</button><p class="bj-note">Gratte la couche argentée avec le doigt (ou la souris)</p>':gBetCtl('gt','🎟️ Acheter un ticket')}}
+function gtInit(){document.querySelectorAll('canvas.gt-sc').forEach(cv=>{if(cv.dataset.ok)return;cv.dataset.ok=1;const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.max(10,Math.round(r.width*dpr));cv.height=Math.max(10,Math.round(r.height*dpr));const x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9aa1ad');g.addColorStop(.35,'#e9ecf1');g.addColorStop(.55,'#b9bfc9');g.addColorStop(1,'#eef0f4');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let k=0;k<W*H/30;k++){x.fillStyle='rgba('+(Math.random()<.5?'255,255,255':'60,66,80')+','+(Math.random()*.18)+')';x.fillRect(Math.random()*W,Math.random()*H,1.5*dpr,1.5*dpr)}
+  x.fillStyle='rgba(70,76,90,.55)';x.font='800 '+Math.round(H*.13)+'px Sora,Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('GRATTEZ',W/2,H/2);
+  x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(14,W*.2);cv._n=0})}
+function gtScratch(cv,px,py,from){const x=cv.getContext('2d'),r=cv.getBoundingClientRect(),k=cv.width/r.width,X=(px-r.left)*k,Y=(py-r.top)*k;
+  x.beginPath();if(from){x.moveTo(from[0],from[1]);x.lineTo(X,Y)}else{x.arc(X,Y,x.lineWidth/2,0,7);x.fill();x.moveTo(X,Y)}x.stroke();
+  if(++cv._n%5===0){if(cv._n%10===0)bjSnd('tick');const d=x.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=32){t++;if(d[i]<40)c++}if(c/t>.5)gtRev(+cv.dataset.gts)}
+  return [X,Y]}
+let gtCur=null;
+document.addEventListener('pointerdown',e=>{const cv=e.target.closest&&e.target.closest('canvas.gt-sc');if(!cv)return;e.preventDefault();gtCur={cv,p:gtScratch(cv,e.clientX,e.clientY)}});
+document.addEventListener('pointermove',e=>{if(!gtCur)return;const el=document.elementFromPoint(e.clientX,e.clientY),cv=el&&el.closest&&el.closest('canvas.gt-sc');
+  if(!cv){gtCur.p=null;return}if(cv!==gtCur.cv)gtCur={cv,p:null};gtCur.p=gtScratch(cv,e.clientX,e.clientY,gtCur.p)},{passive:true});
+document.addEventListener('pointerup',()=>{gtCur=null});document.addEventListener('pointercancel',()=>{gtCur=null});
+
+/* Crash du ballon — courbe lumineuse, ciel qui défile, explosion */
+let crCvL=null;
+function crPaint(r,boomT){const cv=document.getElementById('crCv');if(!cv)return;const box=cv.parentElement,dpr=Math.min(2,window.devicePixelRatio||1),W=box.clientWidth,H=box.clientHeight;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const P=r?r.P:[],last=P.length?P[P.length-1]:[0,1],T=Math.max(6,last[0]*1.15),M=Math.max(2,last[1]*1.2);
+  const alt=Math.min(1,Math.log(last[1])/Math.log(50));const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'rgb('+Math.round(10+20*(1-alt))+','+Math.round(18+40*(1-alt))+','+Math.round(60+60*(1-alt))+')');bg.addColorStop(1,'rgb('+Math.round(20+40*(1-alt))+','+Math.round(40+60*(1-alt))+','+Math.round(90+40*(1-alt))+')');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  // étoiles et nuages qui défilent
+  const off=last[0]*26;x.fillStyle='rgba(255,255,255,'+(.25+.6*alt)+')';for(let i=0;i<40;i++){const sx=((i*97.3-off*.4)%W+W)%W,sy=(i*53.7)%(H*.8);x.fillRect(sx,sy,1.4,1.4)}
+  for(let i=0;i<5;i++){const cx=((i*W/4.2-off)%(W*1.3)+W*1.3)%(W*1.3)-W*.15,cy=H*(.25+.13*i)+alt*H*.4;x.fillStyle='rgba(255,255,255,'+(.1*(1-alt))+')';x.beginPath();x.ellipse(cx,cy,W*.12,H*.04,0,0,7);x.ellipse(cx+W*.05,cy-H*.025,W*.07,H*.04,0,0,7);x.fill()}
+  // grille
+  const L=36,B=H-24,X=t=>L+(W-L-12)*(t/T),Y=m=>B-(B-16)*((m-1)/(M-1));
+  x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;x.fillStyle='rgba(255,255,255,.45)';x.font='600 10px Inter,sans-serif';x.textAlign='right';x.textBaseline='middle';
+  const stp=M>20?10:M>8?2:M>4?1:.5;for(let m=1;m<=M;m+=stp){const y=Y(m);x.beginPath();x.moveTo(L,y);x.lineTo(W-8,y);x.stroke();x.fillText('×'+String(m).replace('.',','),L-5,y)}
+  if(P.length>1){x.beginPath();x.moveTo(X(P[0][0]),Y(P[0][1]));for(const p of P)x.lineTo(X(p[0]),Y(p[1]));
+    const fg=x.createLinearGradient(0,B,0,0);fg.addColorStop(0,'rgba(52,227,164,0)');fg.addColorStop(1,boomT!=null?'rgba(255,77,97,.35)':'rgba(52,227,164,.35)');x.save();x.lineTo(X(last[0]),B);x.lineTo(X(P[0][0]),B);x.closePath();x.fillStyle=fg;x.fill();x.restore();
+    x.beginPath();x.moveTo(X(P[0][0]),Y(P[0][1]));for(const p of P)x.lineTo(X(p[0]),Y(p[1]));x.strokeStyle=boomT!=null?'#ff4d61':'#34e3a4';x.lineWidth=3.5;x.shadowColor=x.strokeStyle;x.shadowBlur=14;x.stroke();x.shadowBlur=0}
+  const bx=X(last[0]),by=Y(last[1]);
+  if(boomT==null){if(r&&!r.crashed){for(let i=0;i<10;i++){x.fillStyle='rgba(255,'+(140+i*10)+',60,'+(.5-i*.045)+')';x.beginPath();x.arc(bx-i*4,by+i*2.2,6-i*.45,0,7);x.fill()}}
+    x.save();x.translate(bx,by);x.rotate(last[0]*4);x.font='26px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('⚽',0,0);x.restore()}
+  else{const k=Math.min(1,boomT/700);for(let i=0;i<26;i++){const a=i/26*Math.PI*2,d=k*(30+(i%5)*12);x.fillStyle='rgba(255,'+(120+(i%4)*30)+',60,'+(1-k)+')';x.beginPath();x.arc(bx+Math.cos(a)*d,by+Math.sin(a)*d,4*(1-k)+1,0,7);x.fill()}
+    const fl=x.createRadialGradient(bx,by,0,bx,by,50*(1-k*.5));fl.addColorStop(0,'rgba(255,240,200,'+(1-k)+')');fl.addColorStop(1,'rgba(255,120,60,0)');x.fillStyle=fl;x.beginPath();x.arc(bx,by,50,0,7);x.fill()}}
+function crParts(){const r=MG.run&&MG.run.g==='cr'?MG.run:null,last=MG.crHist[0];
+  const hist='<div class="cr-hist">'+MG.crHist.map(x=>'<span class="'+(x.c>=2?'hi':'')+'">'+mgM(x.c)+'</span>').join('')+'</div>';
+  const st='<div class="cr-box cr3" id="crBox"><canvas id="crCv"></canvas><div class="cr-m" id="crM">'+(r?mgM(crNow()):last?(last.ok?mgM(last.m):'💥 '+mgM(last.c)):'×1,00')+'</div>'+
+    (!r&&last?'<div class="cr-sub">'+(last.ok?'Encaissé ! Le ballon a éclaté à '+mgM(last.c):'Le ballon a éclaté…')+'</div>':'')+'</div>';
+  setTimeout(()=>crPaint(r||crCvL,r||!crCvL||crCvL.ok?null:700),0);
+  return {stage:hist+st+gFxHtml('cr'),ctl:r?mgCashBtn(r.bet*crNow()):gBetCtl('cr','🚀 Lancer le ballon')}}
+function crStart(){const r0=Math.random(),crash=Math.max(1,Math.floor(.97/(1-r0)*100)/100);
+  const r=mgBegin('cr',{crash:Math.min(crash,1000)});if(!r)return;r.t0=performance.now();r.P=[[0,1]];crCvL=null;gRefresh();
+  const loop=()=>{if(MG.run!==r){if(!r.crashed){crCvL={P:r.P,ok:1}}return}const m=crNow(),t=(performance.now()-r.t0)/1000;
+    if(m>=r.crash){r.crashed=1;r.lost=1;r.P.push([t,r.crash]);crCvL={P:r.P,ok:0};MG.crHist.unshift({m:r.crash,ok:0,c:r.crash});MG.crHist=MG.crHist.slice(0,8);bjSnd('lose');
+      const t1=performance.now(),bl=()=>{const d=performance.now()-t1;crPaint(r,d);if(d<700)requestAnimationFrame(bl)};requestAnimationFrame(bl);setTimeout(()=>{if(MG.run===r)mgEnd(0)},750);return}
+    const el=$('#crM');if(el)el.textContent=mgM(m);const cb=document.querySelector('.mg-cash');if(cb)cb.textContent='💰 Encaisser · '+nf(Math.floor(r.bet*m))+' 🪙';
+    r.P.push([t,m]);if(r.P.length>600)r.P.splice(1,1);crPaint(r);r.raf=requestAnimationFrame(loop)};
+  r.raf=requestAnimationFrame(loop)}
+
 /* 6. La Tour */
 const TW_N=8,twM=k=>mgF2(.97*Math.pow(1.5,k));
 function twParts(){const r=MG.run&&MG.run.g==='tw'?MG.run:null,L=r||MG.twL;
@@ -2572,7 +2608,7 @@ async function jpLoad(){if(MG.jpT&&Date.now()-MG.jpT<20000)return;MG.jpT=Date.no
 function jpParts(){jpLoad();const J=MG.jp,L=MG.jpL;
   const pot=J&&J.pot!=null?'<div class="jp-pot"><small>MÉGA-JACKPOT</small><b>'+nf(J.pot)+' 🪙</b>'+(J.gagnant?'<span>Dernier gagnant : '+esc(J.gagnant)+'</span>':'<span>Pas encore gagné : à toi de jouer !</span>')+'</div>':'<div class="jp-pot"><small>MÉGA-JACKPOT</small><b>…</b></div>';
   const reels='<div class="jp-r">'+[0,1,2].map(i=>'<div class="jp-c" id="jpR'+i+'">'+(L?L.r[i]:'👑')+'</div>').join('')+'</div>';
-  return {stage:'<div class="jp-w">'+pot+reels+(L&&L.jp?'<div class="tb-msg ok">👑 JACKPOT ! 👑</div>':'')+'<p class="jp-i">👑👑👑 = le jackpot · 💎×40 · 7️⃣×20 · ⭐×10 · ⚽×5 · 🍀×3 · 2 pareils ×1,5</p></div>'+gFxHtml('jp'),ctl:gBetCtl('jp','👑 Lancer')}}
+  return {stage:'<div class="jp-w'+(gBusy?' run':'')+'">'+pot+reels+(L&&L.jp?'<div class="tb-msg ok">👑 JACKPOT ! 👑</div>':'')+'<p class="jp-i">👑👑👑 = le jackpot · 💎×40 · 7️⃣×20 · ⭐×10 · ⚽×5 · 🍀×3 · 2 pareils ×1,5</p></div>'+gFxHtml('jp'),ctl:gBetCtl('jp','👑 Lancer')}}
 function jpOut(){let r=Math.random();for(const x of JP_W){if(r<x[1])return{m:x[0],r:[x[2],x[2],x[2]]};r-=x[1]}
   if(r<.15){const a=JP_SYM[1+bjRand(5)];let b;do{b=JP_SYM[bjRand(6)]}while(b===a);const arr=[a,a,b];for(let i=2;i>0;i--){const j=bjRand(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return{m:1.5,r:arr}}
   const s=JP_SYM.slice();for(let i=s.length-1;i>0;i--){const j=bjRand(i+1);[s[i],s[j]]=[s[j],s[i]]}return{m:0,r:s.slice(0,3)}}
