@@ -180,7 +180,9 @@
     const v=document.getElementById('callView');if(v){etat(msg||'Appel terminé');setTimeout(()=>{if(!C.st)v.classList.remove('open')},msg?1600:300)}}
   async function media(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
   function collecte(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,3000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
-  function nouveauPC(s,ice){const pc=new RTCPeerConnection({iceServers:ice||ICE});s.pc=pc;s.remote=new MediaStream();
+  function propre(L){return (Array.isArray(L)?L:[]).map(x=>{const u=(Array.isArray(x.urls)?x.urls:[x.urls||x.url]).map(v=>{if(typeof v!=='string')return null;const m=v.trim().match(/^(stuns?|turns?):(?:\/\/)?([^?\s]+)(\?[^\s]*)?$/);if(!m)return null;const parts=m[2].split(':'),h=parts[0].replace(/^(turns?|stuns?):/,''),pt=parts.slice(1).filter(x=>/^\d+$/.test(x)).pop();return h?m[1]+':'+h+(pt?':'+pt:'')+(m[3]||''):null}).filter(Boolean);if(!u.length)return null;const o={urls:u};if(x.username)o.username=String(x.username);if(x.credential)o.credential=String(x.credential);return o}).filter(Boolean)}
+  function creerPC(ice){const L=propre(ice);try{return new RTCPeerConnection({iceServers:L.length?L:ICE})}catch(e){try{rtLog('relais refusé ('+e.message+'), appel sans relais')}catch(_){}return new RTCPeerConnection({iceServers:ICE})}}
+  function nouveauPC(s,ice){const pc=creerPC(ice||ICE);s.pc=pc;s.remote=new MediaStream();
     pc.ontrack=e=>{e.streams[0]?e.streams[0].getTracks().forEach(t=>s.remote.addTrack(t)):s.remote.addTrack(e.track);const r=$('#cRem');if(r&&r.srcObject!==s.remote)r.srcObject=s.remote};
     s.types=new Set();pc.onicecandidate=e=>{if(e.candidate&&e.candidate.type)s.types.add(e.candidate.type)};
     pc.onconnectionstatechange=()=>{const c=pc.connectionState;if(c==='connected'&&!s.debut){s.debut=Date.now();sonner(false);clearTimeout(s.to);s.chrono=setInterval(()=>{const d=Math.floor((Date.now()-s.debut)/1000);etat(String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0'))},1000)}
@@ -195,8 +197,11 @@
     try{s.local=await media(video)}catch(e){C.st=null;vue().classList.remove('open');toast(video?'Autorisez le micro et la caméra pour appeler.':'Autorisez le micro pour appeler.');return}
     if(C.st!==s){s.local.getTracks().forEach(t=>t.stop());return}
     ecran('sortant','Appel en cours…');sonner(true,true);
-    const pc=nouveauPC(s,await iceServers());const off=await pc.createOffer();await pc.setLocalDescription(off);await collecte(pc);if(C.st!==s)return;
-    sig(p,{k:'offre',cid:s.cid,video:!!video,sdp:pc.localDescription.sdp});
+    try{
+      const ice=await iceServers();try{rtLog('relais : '+(ice.length>ICE.length?'oui':'non'))}catch(_){}
+      const pc=nouveauPC(s,ice);const off=await pc.createOffer();await pc.setLocalDescription(off);await collecte(pc);if(C.st!==s)return;
+      sig(p,{k:'offre',cid:s.cid,video:!!video,sdp:pc.localDescription.sdp});
+    }catch(e){try{rtLog('ERREUR appel : '+(e&&e.message||e))}catch(_){}fin('Appel impossible',false);return}
     s.to=setTimeout(()=>{if(C.st!==s||s.debut)return;fin('Pas de réponse',true)},35000);
   };
   C.action=async function(a){const s=C.st;if(!s)return;
@@ -207,7 +212,7 @@
     if(a==='accepter'){sonner(false);ecran('en','Connexion…');
       try{s.local=await media(s.video)}catch(e){sig(s.p,{k:'refus',cid:s.cid});fin(s.video?'Micro ou caméra refusés':'Micro refusé',false);return}
       if(C.st!==s){s.local.getTracks().forEach(t=>t.stop());return}
-      const pc=nouveauPC(s,await iceServers());await pc.setRemoteDescription({type:'offer',sdp:s.offre});
+      let pc;try{pc=nouveauPC(s,await iceServers());await pc.setRemoteDescription({type:'offer',sdp:s.offre})}catch(e){try{rtLog('ERREUR réponse : '+(e&&e.message||e))}catch(_){}sig(s.p,{k:'refus',cid:s.cid});fin('Appel impossible',false);return}
       for(const c of s.pend.splice(0))try{await pc.addIceCandidate(c)}catch(e){}
       const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await collecte(pc);if(C.st!==s)return;sig(s.p,{k:'reponse',cid:s.cid,sdp:pc.localDescription.sdp});ecran('en','Connexion…');
       const l=$('#cLoc');if(l&&s.video)l.srcObject=s.local}
