@@ -142,10 +142,10 @@
   function sig(to,o){const p=Object.assign({from:session.pseudo,call:1},o);
     try{rtPing&&rtPing(topic(to),p)}catch(e){}
     const L=t=>{try{window.rtLog&&rtLog(t)}catch(_){}};
-    rpc('appel_signal',{p_token:session.token,p_pseudo:to,p_data:p}).then(()=>{L('base : '+o.k+' envoyé à '+to);if(o.k==='offre')sonnerAmi(to,o.cid,o.video);if(o.k==='fin'||o.k==='refus')notifStop(to,o.cid)}).catch(e=>{L('base : ERREUR envoi '+o.k+' → '+(e.code||e.message||'?'));if(o.k==='offre'&&C.st&&/appel_signal|function/.test(e.message||''))etat('Appels pas encore activés')})}
+    rpc('appel_signal',{p_token:session.token,p_pseudo:to,p_data:p}).then(()=>{L('base : '+o.k+' envoyé à '+to);if(o.k==='pre')sonnerAmi(to,o.cid,o.video);if(o.k==='fin'||o.k==='refus')notifStop(to,o.cid)}).catch(e=>{L('base : ERREUR envoi '+o.k+' → '+(e.code||e.message||'?'));if(o.k==='offre'&&C.st&&/appel_signal|function/.test(e.message||''))etat('Appels pas encore activés')})}
   // notification qui sonne sur le téléphone de l'ami (même appli fermée)
   async function turnFn(body){try{const r=await fetch(SB_URL+'/functions/v1/turn',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(Object.assign({token:session.token},body))});return await r.json()}catch(e){return null}}
-  function sonnerAmi(to,cid,video){let n=0;const go=async()=>{const s=C.st;if(!s||s.cid!==cid||s.debut)return;const r=await turnFn({action:'sonner',pseudo:to,cid,video:!!video});try{rtLog('notification d\'appel : '+(r&&r.n!=null?r.n+' appareil(s)':(r&&r.error)||'?'))}catch(_){}if(++n<6)setTimeout(go,6000)};go()}
+  function sonnerAmi(to,cid,video){let n=0;const go=async()=>{const s=C.st;if(!s||s.cid!==cid||s.debut)return;const r=await turnFn({action:'sonner',pseudo:to,cid,video:!!video});try{rtLog('notification d\'appel : '+(r&&r.n!=null?r.n+' appareil(s)':(r&&r.error)||'?'))}catch(_){}if(++n<8)setTimeout(go,6000)};go()}
   function notifStop(to,cid){turnFn({action:'stop',pseudo:to,cid})}
   // relève des signaux reçus (toutes les 2,5 s, 1 s pendant un appel)
   let sigApres=0,sigInit=false,sigT=null;const vus=new Set();
@@ -184,7 +184,7 @@
     try{s.pc&&s.pc.close()}catch(e){}try{s.local&&s.local.getTracks().forEach(t=>t.stop())}catch(e){}
     const v=document.getElementById('callView');if(v){etat(msg||'Appel terminé');setTimeout(()=>{if(!C.st)v.classList.remove('open')},msg?1600:300)}}
   async function media(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
-  function collecte(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,3000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
+  function collecte(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,2000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
   function propre(L){return (Array.isArray(L)?L:[]).map(x=>{const u=(Array.isArray(x.urls)?x.urls:[x.urls||x.url]).map(v=>{if(typeof v!=='string')return null;const m=v.trim().match(/^(stuns?|turns?):(?:\/\/)?([^?\s]+)(\?[^\s]*)?$/);if(!m)return null;const parts=m[2].split(':'),h=parts[0].replace(/^(turns?|stuns?):/,''),pt=parts.slice(1).filter(x=>/^\d+$/.test(x)).pop();return h?m[1]+':'+h+(pt?':'+pt:'')+(m[3]||''):null}).filter(Boolean);if(!u.length)return null;const o={urls:u};if(x.username)o.username=String(x.username);if(x.credential)o.credential=String(x.credential);return o}).filter(Boolean)}
   function creerPC(ice){const L=propre(ice);try{return new RTCPeerConnection({iceServers:L.length?L:ICE})}catch(e){try{rtLog('relais refusé ('+e.message+'), appel sans relais')}catch(_){}return new RTCPeerConnection({iceServers:ICE})}}
   function nouveauPC(s,ice){const pc=creerPC(ice||ICE);s.pc=pc;s.remote=new MediaStream();
@@ -198,6 +198,7 @@
     if(!estAmi(p)){toast('Les appels sont réservés à vos amis.');return}
     if(!window.RTCPeerConnection||!navigator.mediaDevices){toast('Votre navigateur ne permet pas les appels.');return}
     const s=C.st={p,video,cid:Math.random().toString(36).slice(2),sortant:true,pend:[]};
+    sig(p,{k:'pre',cid:s.cid,video:!!video});
     ecran('sortant','Accès au '+(video?'micro et à la caméra':'micro')+'…');
     try{s.local=await media(video)}catch(e){C.st=null;vue().classList.remove('open');toast(video?'Autorisez le micro et la caméra pour appeler.':'Autorisez le micro pour appeler.');return}
     if(C.st!==s){s.local.getTracks().forEach(t=>t.stop());return}
@@ -207,7 +208,7 @@
       const pc=nouveauPC(s,ice);const off=await pc.createOffer();await pc.setLocalDescription(off);await collecte(pc);if(C.st!==s)return;
       sig(p,{k:'offre',cid:s.cid,video:!!video,sdp:pc.localDescription.sdp});
     }catch(e){try{rtLog('ERREUR appel : '+(e&&e.message||e))}catch(_){}fin('Appel impossible',false);return}
-    s.to=setTimeout(()=>{if(C.st!==s||s.debut)return;fin('Pas de réponse',true)},35000);
+    s.to=setTimeout(()=>{if(C.st!==s||s.debut)return;fin('Pas de réponse',true)},45000);
   };
   C.action=async function(a){const s=C.st;if(!s)return;
     if(a==='raccrocher'){fin('Appel terminé',true);return}
@@ -233,7 +234,7 @@
       const a=Array.isArray(ui.amis)&&ui.amis.find(x=>x.pseudo.toLowerCase()===from.toLowerCase());if(a)s.p=a.pseudo;
       ecran('entrant',(s.video?'Appel vidéo':'Appel vocal')+' entrant…');sonner(true,false);
       if(voulu&&voulu.cid===p.cid){const ok=voulu.ok;voulu=null;if(ok)setTimeout(()=>{if(C.st===s&&!s.pc)C.action('accepter')},300)}
-      s.to=setTimeout(()=>{if(C.st===s&&!s.pc)fin('Appel manqué',false)},35000);return}
+      s.to=setTimeout(()=>{if(C.st===s&&!s.pc)fin('Appel manqué',false)},45000);return}
     const s=C.st;if(!s||p.cid!==s.cid||from.toLowerCase()!==s.p.toLowerCase())return;
     if(k==='reponse'&&s.sortant&&s.pc){sonner(false);etat('Connexion…');try{await s.pc.setRemoteDescription({type:'answer',sdp:p.sdp});for(const c of s.pend.splice(0))try{await s.pc.addIceCandidate(c)}catch(e){}}catch(e){fin('Connexion impossible',true)}return}
     if(k==='ice'&&p.cand){if(s.pc&&s.pc.remoteDescription)try{await s.pc.addIceCandidate(p.cand)}catch(e){}else s.pend.push(p.cand);return}

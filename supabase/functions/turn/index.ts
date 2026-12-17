@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
       const moi = await joueur("id", data.id), ami = await joueur("pseudo", b.pseudo);
       const cid = String(b.cid || "").slice(0, 40);
       if (!moi || !ami || !cid) return Response.json({ error: "non" }, { status: 400, headers: CORS });
-      const { data: off } = await db.from("appels_signaux").select("id").eq("de_id", moi.id).eq("a_id", ami.id).eq("data->>cid", cid).eq("data->>k", "offre").gte("cree_le", new Date(Date.now() - 60000).toISOString()).limit(1);
+      const { data: off } = await db.from("appels_signaux").select("id").eq("de_id", moi.id).eq("a_id", ami.id).eq("data->>cid", cid).in("data->>k", ["offre", "pre"]).gte("cree_le", new Date(Date.now() - 60000).toISOString()).limit(1);
       if (!off || !off.length) return Response.json({ error: "pas_d_appel" }, { status: 400, headers: CORS });
       if (b.action === "stop") return Response.json({ n: await pousser(ami.id, { type: "appel_fin", cid }, 60) }, { headers: CORS });
       const rk = await signe(cid + "|" + ami.id + "|" + moi.id);
