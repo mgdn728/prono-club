@@ -2848,7 +2848,7 @@ function updateChatBadge(){const n=ui.tab==='chat'?0:chatUnread(),b=document.get
 async function chatPoll(){
   try{const r=await rpc('chat_lire',{p_apres:chat.last});chat.state='ok';
     if(Array.isArray(r)&&r.length){chat.msgs=chat.msgs.concat(r).slice(-200);chat.last=r[r.length-1].id;
-      if(ui.tab==='chat'&&ui.social==='chat'){renderChatList();if(document.visibilityState==='visible')markChatSeen()}}
+      if(ui.tab==='chat'&&ui.social==='chat'){renderChatList();rxLoad();if(document.visibilityState==='visible')markChatSeen()}}
     else if(ui.tab==='chat'&&ui.social==='chat'&&!document.getElementById('chatList').dataset.ready)renderChatList();
   }catch(e){chat.state=/function|404|PGRST/i.test(e.message||'')?'off':'err';if(ui.tab==='chat'&&ui.social==='chat')renderChatList()}
   updateChatBadge();
@@ -2862,7 +2862,7 @@ function chatListHtml(){
   if(!chat.msgs.length)return '<div class="chat-empty">👋 Aucun message pour l\'instant.<br>Lancez la discussion !</div>';
   const me=session&&session.pseudo.toLowerCase();let prev=null;
   return chat.msgs.map(m=>{const mine=m.pseudo.toLowerCase()===me,same=prev&&prev.pseudo===m.pseudo&&(new Date(m.cree_le)-new Date(prev.cree_le))<300000;prev=m;
-    return '<div class="cm'+(mine?' me':'')+(same?' same':'')+'">'+(!mine&&!same?'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pav(m.pseudo,m.deco)+'</span>':'<span class="av-sp"></span>')+'<div class="cb">'+(!same?'<div class="cn">'+(mine?'Vous':'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pname(m.pseudo,m.deco)+'</span>')+' <small>'+chatTime(m.cree_le)+'</small></div>':'')+'<div class="ct">'+mention(m.texte)+'</div></div></div>'}).join('')+(chat.state==='err'?'<div class="chat-empty small">Connexion perdue, nouvelle tentative…</div>':'');
+    return '<div class="cm'+(mine?' me':'')+(same?' same':'')+'" data-cmid="'+m.id+'">'+(!mine&&!same?'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pav(m.pseudo,m.deco)+'</span>':'<span class="av-sp"></span>')+'<div class="cb">'+(!same?'<div class="cn">'+(mine?'Vous':'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pname(m.pseudo,m.deco)+'</span>')+' <small>'+chatTime(m.cree_le)+'</small></div>':'')+'<div class="ct">'+mention(m.texte)+'</div><div class="rx">'+rxHtml(m.id)+'</div></div></div>'}).join('')+(chat.state==='err'?'<div class="chat-empty small">Connexion perdue, nouvelle tentative…</div>':'');
 }
 function renderChatList(){
   const el=document.getElementById('chatList');if(!el)return;
@@ -2930,6 +2930,28 @@ document.addEventListener('keydown',e=>{const b=document.getElementById('acBox')
   else if((e.key==='Enter'||e.key==='Tab')&&i>=0){e.preventDefault();e.stopPropagation();acPick(it[i].dataset.acp)}else if(e.key==='Escape')acClose()},true);
 document.addEventListener('pointerdown',e=>{const it=e.target.closest&&e.target.closest('[data-acp]');if(it){e.preventDefault();acPick(it.dataset.acp);return}if(!e.target.closest||!e.target.closest('#acBox'))setTimeout(()=>{const b=document.getElementById('acBox');if(b&&document.activeElement!==b._inp)acClose()},0)});
 document.addEventListener('submit',()=>acClose(),true);
+/* ---- Réactions sur les messages du chat ---- */
+const RX_E=['👍','😂','🔥','❤️','😮','😢'];chat.rx={};chat.rxOff=false;let rxT=0;
+function rxHtml(id){const L=chat.rx[id]||[];return L.map(r=>'<button class="rx-c'+(r.moi?' moi':'')+'" data-rx="'+id+'|'+r.e+'">'+r.e+'<b>'+r.n+'</b></button>').join('')}
+function rxPaint(ids){(ids||Object.keys(chat.rx)).forEach(id=>{const el=document.querySelector('[data-cmid="'+id+'"] .rx');if(el)el.innerHTML=rxHtml(id)})}
+function rxSet(list,ids){ids.forEach(id=>{chat.rx[id]=[]});(list||[]).forEach(r=>{(chat.rx[r.m]=chat.rx[r.m]||[]).push({e:r.e,n:r.n,moi:!!r.moi})});rxPaint(ids.map(String))}
+async function rxLoad(){if(chat.rxOff||!chat.msgs.length||document.visibilityState!=='visible')return;const ids=chat.msgs.slice(-60).map(m=>m.id);
+  try{const r=await rpc('chat_reactions_lire',{p_token:session?session.token:null,p_ids:ids});rxSet(r,ids)}catch(e){if(/function|404|PGRST/i.test(e.message||''))chat.rxOff=true}}
+async function rxToggle(id,e){if(!session){ui.authMode='signup';openAuth('Créez un compte pour réagir aux messages.');return}
+  rxClose();const L=chat.rx[id]=chat.rx[id]||[],had=L.find(x=>x.moi);// affichage immédiat
+  if(had){had.n--;had.moi=false}if(!had||had.e!==e){const x=L.find(y=>y.e===e);if(x){x.n++;x.moi=true}else L.push({e,n:1,moi:true})}
+  chat.rx[id]=L.filter(x=>x.n>0);rxPaint([String(id)]);bjSnd&&bjSnd('tick');
+  try{const r=await rpc('chat_reagir',{p_token:session.token,p_msg:+id,p_emoji:e});rxSet(r,[+id]);try{window.rtPing&&rtPing('pc-chat',{})}catch(_){}}
+  catch(err){if(/function|404|PGRST/i.test(err.message||'')){chat.rxOff=true;toast('Les réactions ne sont pas encore activées.')}else toast('Impossible de réagir pour le moment.');rxLoad()}}
+function rxClose(){const p=document.getElementById('rxPick');if(p)p.remove()}
+function rxOpen(cm){rxClose();if(chat.rxOff){toast('Les réactions ne sont pas encore activées.');return}const id=cm.dataset.cmid,b=cm.querySelector('.cb');if(!b)return;
+  const p=document.createElement('div');p.id='rxPick';p.className='rx-pick'+(cm.classList.contains('me')?' me':'');const mine=(chat.rx[id]||[]).find(x=>x.moi);
+  p.innerHTML=RX_E.map(e=>'<button class="'+(mine&&mine.e===e?'on':'')+'" data-rxp="'+id+'|'+e+'">'+e+'</button>').join('');b.appendChild(p);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
+document.addEventListener('click',e=>{const t=e.target;
+  const c=t.closest&&t.closest('[data-rx],[data-rxp]');if(c){e.stopPropagation();const v=(c.dataset.rx||c.dataset.rxp).split('|');rxToggle(v[0],v[1]);return}
+  if(document.getElementById('rxPick')&&!(t.closest&&t.closest('#rxPick'))){rxClose();if(!(t.closest&&t.closest('#chatList .cm .cb')))return}
+  const cb=t.closest&&t.closest('#chatList .cm .cb');if(cb&&!t.closest('[data-prof],a,button')){const cm=cb.closest('.cm');if(cm&&cm.dataset.cmid){if(document.getElementById('rxPick')&&document.getElementById('rxPick').parentElement===cb){rxClose();return}rxOpen(cm)}}},true);
+setInterval(()=>{if(ui.tab==='chat'&&ui.social==='chat')rxLoad()},6000);
 /* recherche d'amis par pseudo */
 let amiQt=0;
 async function amiSearch(q){const box=document.getElementById('amiRes');if(!box)return;q=(q||'').trim();ui.amiQ=q;if(!q){box.innerHTML='';return}

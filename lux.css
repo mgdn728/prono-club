@@ -1085,3 +1085,19 @@ html.soc-fs .sitefoot .hab{display:none}
 .am-sr-i{font:500 13px/1.3 Inter,sans-serif;color:var(--text2);padding:6px 4px}
 #view .chat-form .ac-it,.mcx .ac-it,form .ac-it{background:transparent!important;color:var(--text)!important;box-shadow:none!important;border:0!important;border-radius:11px!important;width:100%!important;height:auto!important;min-width:0!important;padding:7px 9px!important;justify-content:flex-start!important;font:500 14px/1.2 Inter,sans-serif!important}
 #view .chat-form .ac-it.on,form .ac-it.on,form .ac-it:hover{background:rgba(108,182,255,.16)!important}
+
+/* Réactions du chat */
+#chatList .cm .cb{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:0}
+.rx:not(:empty){margin-top:6px}
+.rx-c{display:inline-flex;align-items:center;gap:3px;padding:2px 7px 2px 5px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.06);color:var(--text);font:600 12px/1.3 Inter,sans-serif;cursor:pointer}
+.rx-c b{font-weight:700;font-size:11px;color:var(--text2)}
+.rx-c.moi{border-color:#6cb6ff;background:rgba(108,182,255,.18)}.rx-c.moi b{color:#cfe6ff}
+.cm.me .rx{justify-content:flex-end}
+.cm.me .rx-c{background:rgba(0,0,0,.18);border-color:rgba(0,0,0,.15);color:#052a1b}.cm.me .rx-c b{color:#063b26}.cm.me .rx-c.moi{background:rgba(255,255,255,.45);border-color:#fff}
+.rx-pick{position:absolute;bottom:calc(100% + 6px);left:0;z-index:20;display:flex;gap:2px;padding:5px;border-radius:999px;background:#141d36;border:1px solid var(--hair);box-shadow:0 10px 26px rgba(0,0,0,.55);animation:rxIn .18s cubic-bezier(.2,1.4,.4,1)}
+.rx-pick.me{left:auto;right:0}
+.rx-pick button{width:38px;height:38px;border:0;border-radius:50%;background:transparent;font-size:22px;cursor:pointer;transition:transform .12s}
+.rx-pick button:hover,.rx-pick button:active{transform:scale(1.25)}
+.rx-pick button.on{background:rgba(108,182,255,.25)}
+@keyframes rxIn{0%{transform:scale(.6) translateY(8px);opacity:0}100%{transform:none;opacity:1}}

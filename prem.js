@@ -2,7 +2,7 @@
 (function(){
 // Colle ici les 4 liens de paiement Stripe (https://buy.stripe.com/...)
 const LIENS={1:'https://buy.stripe.com/5kQfZg8ej2tZfLr4JE3ZK03',3:'https://buy.stripe.com/8x23cu7af0lRdDjb823ZK04',6:'https://buy.stripe.com/bJe3cucuzecH6aR1xs3ZK05',12:'https://buy.stripe.com/cNi6oGdyDb0v1UB4JE3ZK06'};
-const OFFRES=[{m:1,p:'3,99 €',pm:'3,99 €/mois'},{m:3,p:'10,99 €',pm:'3,66 €/mois',e:'-8 %'},{m:6,p:'19,99 €',pm:'3,33 €/mois',e:'-17 %'},{m:12,p:'35,99 €',pm:'3,00 €/mois',e:'-25 %'}];
+const OFFRES=[{m:1,p:'3,99 €',pm:'3,99 €/mois'},{m:3,p:'10,99 €',pm:'3,66 €/mois',e:'-8 %'},{m:6,p:'19,99 €',pm:'3,33 €/mois',e:'-17 %'},{m:12,p:'35,99 €',pm:'3,00 €/mois',e:'-25 %',best:1}];
 let ref=null;
 if(!SHOP.find(i=>i.id==='t_premium'))SHOP.push({id:'t_premium',sec:'Exclusif',ic:'👑',name:'Titre « Premium »',desc:'Réservé aux abonnés PronoClub Premium.',cost:0,kind:'title',label:'Premium 👑',hidden:true});
 const actif=()=>(state.premiumUntil||0)>Date.now();
@@ -38,10 +38,26 @@ function carte(){
 window.premOffres=()=>offres();
 function offres(){
   if(!session){toast('Connecte-toi d\'abord.');return}
-  const it=o=>'<div class="prem-o" role="button" tabindex="0" data-prem-sel="'+o.m+'">'+
-    '<b>'+o.m+' mois</b>'+(o.e?'<em>'+o.e+'</em>':'')+'<span>'+o.p+'</span><small>'+o.pm+(o.m>1?' · payé en une fois':'')+'</small></div>';
-  popup('<div class="pop-ic big">👑</div><h3>PronoClub Premium</h3><ul class="prem-l"><li>🪙 <b>50 000 pièces offertes chaque jour</b></li><li>💎 <b>20 000 diamants offerts chaque jour</b></li><li>🚫 <b>Zéro publicité</b> sur tout le site</li><li>🔮 Analyse IA poussée de chaque match : score exact, mi-temps, buteurs, les deux marquent, +/− buts, corners, cartons, indice de confiance</li><li>🤖 Assistant IA inclus (30 questions par jour)</li><li>👑 Titre exclusif « Premium »</li></ul><div class="prem-val">Chaque mois : <b>1 500 000 🪙</b> + <b>600 000 💎</b> offerts</div>'+
-    '<div class="prem-os">'+OFFRES.map(it).join('')+'</div><a class="prem-pay" id="premPay" target="_blank" rel="noopener" hidden></a><p class="prem-n">Paiement sécurisé par carte avec Stripe. Pas de renouvellement automatique : tu paies une seule fois pour la durée choisie. Les pièces et les paris restent virtuels. Un souci de paiement ? <a href="mailto:contact@prono-club.fr">contact@prono-club.fr</a></p>');
+  const it=o=>'<div class="prem-o'+(o.best?' best':'')+'" role="button" tabindex="0" data-prem-sel="'+o.m+'">'+
+    (o.best?'<i class="pm2-best">Meilleur prix</i>':'')+'<b>'+o.m+' mois</b>'+(o.e?'<em>'+o.e+'</em>':'')+'<span>'+o.p+'</span><small>'+o.pm+(o.m>1?' · payé en une fois':'')+'</small></div>';
+  const row=(l,f,p)=>'<tr><td>'+l+'</td><td>'+f+'</td><td>'+p+'</td></tr>';
+  popup('<div class="pm2"><div class="pm2-hero"><i class="prem-crown" aria-hidden="true"></i><h3>PronoClub <b>Premium</b></h3><p>Plus de pièces, plus de diamants, des analyses complètes et <b>zéro pub</b>.</p></div>'+
+    '<div class="pm2-val"><div><b>+50 000 🪙</b><small>chaque jour</small></div><div><b>+20 000 💎</b><small>chaque jour</small></div><div><b>0</b><small>publicité</small></div></div>'+
+    '<table class="pm2-t"><thead><tr><th></th><th>Gratuit</th><th>👑 Premium</th></tr></thead><tbody>'+
+      row('Pièces par jour','20 000','<b>70 000</b>')+row('Diamants offerts','—','<b>20 000 / jour</b>')+row('Publicités','Possibles','<b>Aucune</b>')+
+      row('Analyse des matchs','Pronostic simple','<b>Complète</b>')+row('Assistant IA','—','<b>30 questions / jour</b>')+row('Titre « Premium »','—','<b>✓</b>')+'</tbody></table>'+
+    '<div class="pm2-ex"><div class="pm2-ex-h">🔮 Ce que contient l\'analyse complète <span>exemple</span></div>'+
+      '<div class="pm2-ex-g"><div><small>Score exact probable</small><b>2 – 1</b></div><div><small>Mi-temps</small><b>1 – 0</b></div><div><small>Les deux marquent</small><b>Oui · 61 %</b></div><div><small>Plus de 2,5 buts</small><b>58 %</b></div><div><small>Corners</small><b>9 – 11</b></div><div><small>Indice de confiance</small><b>★★★★☆</b></div></div>'+
+      '<p>Chaque match a aussi ses buteurs probables et les cartons attendus. Les chiffres ci-dessus sont un exemple.</p></div>'+
+    '<div class="pm2-month">Sur un mois : <b>1 500 000 🪙</b> + <b>600 000 💎</b> offerts</div>'+
+    '<h4 class="pm2-st">Choisis ta durée</h4><div class="prem-os">'+OFFRES.map(it).join('')+'</div><a class="prem-pay" id="premPay" target="_blank" rel="noopener" hidden></a>'+
+    '<p class="pm2-cheap">Avec 12 mois, ça revient à <b>moins de 0,10 € par jour</b>.</p>'+
+    '<div class="pm2-faq"><details><summary>Est-ce que ça se renouvelle tout seul ?</summary><p>Non. Tu paies une seule fois pour la durée choisie, sans abonnement caché. Rien n\'est prélevé ensuite.</p></details>'+
+      '<details><summary>Quand est-ce que je reçois mes avantages ?</summary><p>Dès que le paiement est validé, en général en moins d\'une minute. Tes pièces et diamants du jour arrivent tout de suite, puis chaque jour à ta connexion.</p></details>'+
+      '<details><summary>Est-ce que je peux gagner de l\'argent ?</summary><p>Non. Les pièces, les diamants et les paris restent virtuels. Premium sert à mieux jouer et à profiter du site sans pub.</p></details>'+
+      '<details><summary>Le paiement est-il sécurisé ?</summary><p>Oui, il se fait par carte sur Stripe, un des services de paiement les plus utilisés au monde. PronoClub ne voit jamais ta carte.</p></details></div>'+
+    '<p class="prem-n">Un souci de paiement ? <a href="mailto:contact@prono-club.fr">contact@prono-club.fr</a></p></div>');
+  setTimeout(()=>{const d=document.querySelector('.prem-o[data-prem-sel="12"]');if(d)d.click()},50);
 }
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-prem-sel]');
@@ -69,7 +85,22 @@ const st=document.createElement('style');st.textContent=`
 .prem-o span{font-size:20px;font-weight:800;color:#E9C46A}.prem-o small{color:var(--muted);font-size:11px}
 .prem-o em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:800;background:#34E3A4;color:#070B16;border-radius:10px;padding:1px 6px}
 .prem-val{margin:0 0 12px;padding:8px;border-radius:10px;background:rgba(52,227,164,.12);color:#34E3A4;font-size:13px}.prem-val b{color:#fff}
-.prem-n{font-size:11px;color:var(--muted);margin-top:10px}`;
+.prem-n{font-size:11px;color:var(--muted);margin-top:10px}
+.pm2{text-align:left}
+.pm2-hero{text-align:center;margin:-4px 0 12px}.pm2-hero .prem-crown{display:inline-block;width:46px;height:46px}
+.pm2-hero h3{margin:6px 0 4px;font:800 22px/1.2 Sora,Inter,sans-serif}.pm2-hero h3 b{color:#E9C46A}.pm2-hero p{margin:0;color:var(--muted);font-size:14px}.pm2-hero p b{color:#fff}
+.pm2-val{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}.pm2-val div{text-align:center;padding:10px 4px;border-radius:12px;background:linear-gradient(160deg,rgba(233,196,106,.16),rgba(233,196,106,.04));border:1px solid rgba(233,196,106,.35)}
+.pm2-val b{display:block;font:800 15px/1.2 Sora,Inter,sans-serif;color:#fff}.pm2-val small{color:var(--muted);font-size:11px}
+.pm2-t{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:13px}.pm2-t th{font-size:11.5px;color:var(--muted);font-weight:700;padding:6px 4px;text-align:center}.pm2-t th:last-child{color:#E9C46A}
+.pm2-t td{padding:7px 4px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}.pm2-t td:first-child{text-align:left;color:#fff;font-weight:600}.pm2-t td:last-child{background:rgba(233,196,106,.07)}.pm2-t td b{color:#E9C46A}
+.pm2-ex{margin:0 0 12px;padding:12px;border-radius:14px;background:#0B1121;border:1px solid var(--line)}.pm2-ex-h{font-weight:800;font-size:13.5px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}.pm2-ex-h span{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 6px;text-transform:uppercase;letter-spacing:.06em}
+.pm2-ex-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pm2-ex-g div{padding:8px 6px;border-radius:10px;background:rgba(255,255,255,.04);text-align:center}.pm2-ex-g small{display:block;font-size:10px;color:var(--muted)}.pm2-ex-g b{font-size:13.5px;color:#34E3A4}
+.pm2-ex p{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.pm2-month{margin:0 0 12px;padding:9px;border-radius:10px;background:rgba(52,227,164,.12);color:#34E3A4;font-size:13px;text-align:center}.pm2-month b{color:#fff}
+.pm2-st{margin:4px 0 8px;font-size:14px}
+.prem-o.best{border-color:rgba(233,196,106,.7)}.pm2-best{position:absolute;top:-9px;left:8px;font-style:normal;font-size:10px;font-weight:800;background:#E9C46A;color:#1a1300;border-radius:8px;padding:2px 7px}
+.pm2-cheap{margin:8px 0 10px;text-align:center;font-size:12.5px;color:var(--muted)}.pm2-cheap b{color:#fff}
+.pm2-faq details{border-top:1px solid var(--line);padding:9px 2px}.pm2-faq summary{cursor:pointer;font-weight:700;font-size:13.5px}.pm2-faq p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}`;
 document.head.appendChild(st);
 let fait=0;const go=()=>{if(session&&!fait){fait=1;charger()}else if(!session)fait=0};
 setInterval(go,2000);setTimeout(go,800);
