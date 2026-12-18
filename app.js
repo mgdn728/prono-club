@@ -1218,7 +1218,7 @@ function mcOpen(key,title){MC.key=key;MC.title=title;MC.msgs=[];MC.last=0;
   mcPoll()}
 function mcHtml(){if(!MC.msgs.length)return '<div class="chat-empty">👋 Aucun message sur ce match.<br>Lance la discussion !</div>';const me=session&&session.pseudo.toLowerCase(),adm=isAdmin();
   return MC.msgs.map(m=>{const mine=m.pseudo.toLowerCase()===me;return '<div class="cm'+(mine?' me':'')+'"><div class="cb"><div class="cn">'+(mine?'Toi':'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+esc(m.pseudo)+'</span>')+' <small>'+hhmm(m.ts)+'</small>'+
-    (!mine&&session?' <button class="mcx-r" data-mcsig="'+m.id+'" title="Signaler">⚠️</button>':'')+(adm?' <button class="mcx-r" data-mcdel="'+m.id+'" title="Supprimer">🗑️</button>':'')+'</div><div class="ct">'+esc(m.texte)+'</div></div></div>'}).join('')}
+    (!mine&&session?' <button class="mcx-r" data-mcsig="'+m.id+'" title="Signaler">⚠️</button>':'')+(adm?' <button class="mcx-r" data-mcdel="'+m.id+'" title="Supprimer">🗑️</button>':'')+'</div><div class="ct">'+mention(m.texte)+'</div></div></div>'}).join('')}
 function mcRender(){const L=document.getElementById('mcxL');if(!L)return false;const atB=L.scrollHeight-L.scrollTop-L.clientHeight<60||!L.dataset.r;L.innerHTML=mcHtml();L.dataset.r='1';if(atB)L.scrollTop=L.scrollHeight;return true}
 async function mcPoll(){clearTimeout(MC.timer);if(!document.getElementById('mcxL')||!$('#popModal').classList.contains('open')){MC.key=null;return}
   try{const r=await rpc('chatm_lire',{p_match:MC.key,p_apres:MC.last});if(Array.isArray(r)&&r.length){MC.msgs=MC.msgs.concat(r).slice(-100);MC.last=r[r.length-1].id}mcRender()}
@@ -2862,7 +2862,7 @@ function chatListHtml(){
   if(!chat.msgs.length)return '<div class="chat-empty">👋 Aucun message pour l\'instant.<br>Lancez la discussion !</div>';
   const me=session&&session.pseudo.toLowerCase();let prev=null;
   return chat.msgs.map(m=>{const mine=m.pseudo.toLowerCase()===me,same=prev&&prev.pseudo===m.pseudo&&(new Date(m.cree_le)-new Date(prev.cree_le))<300000;prev=m;
-    return '<div class="cm'+(mine?' me':'')+(same?' same':'')+'">'+(!mine&&!same?'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pav(m.pseudo,m.deco)+'</span>':'<span class="av-sp"></span>')+'<div class="cb">'+(!same?'<div class="cn">'+(mine?'Vous':'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pname(m.pseudo,m.deco)+'</span>')+' <small>'+chatTime(m.cree_le)+'</small></div>':'')+'<div class="ct">'+esc(m.texte)+'</div></div></div>'}).join('')+(chat.state==='err'?'<div class="chat-empty small">Connexion perdue, nouvelle tentative…</div>':'');
+    return '<div class="cm'+(mine?' me':'')+(same?' same':'')+'">'+(!mine&&!same?'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pav(m.pseudo,m.deco)+'</span>':'<span class="av-sp"></span>')+'<div class="cb">'+(!same?'<div class="cn">'+(mine?'Vous':'<span class="cm-pf" data-prof="'+esc(m.pseudo)+'" role="button" title="Voir le profil">'+pname(m.pseudo,m.deco)+'</span>')+' <small>'+chatTime(m.cree_le)+'</small></div>':'')+'<div class="ct">'+mention(m.texte)+'</div></div></div>'}).join('')+(chat.state==='err'?'<div class="chat-empty small">Connexion perdue, nouvelle tentative…</div>':'');
 }
 function renderChatList(){
   const el=document.getElementById('chatList');if(!el)return;
@@ -2903,6 +2903,44 @@ document.addEventListener('submit',async e=>{
   chat.sending=false;inp.focus();
 });
 document.addEventListener('input',e=>{if(e.target.id==='chatIn')ui.chatDraft=e.target.value});
+/* ---- Mentions @pseudo dans le chat + recherche de joueurs ---- */
+const PSQ={cache:{},t:0};
+async function psSearch(q){q=(q||'').trim();if(!session||!q)return [];const k=q.toLowerCase();if(PSQ.cache[k])return PSQ.cache[k];
+  try{const r=await rpc('joueurs_chercher',{p_token:session.token,p_q:q});PSQ.cache[k]=Array.isArray(r)?r:[];return PSQ.cache[k]}catch(e){return null}}
+function psLocal(q){const s=new Set(),me=(session&&session.pseudo||'').toLowerCase(),add=p=>{if(p&&p.toLowerCase()!==me&&p.toLowerCase().startsWith(q.toLowerCase()))s.add(p)};
+  (chat.msgs||[]).slice().reverse().forEach(m=>add(m.pseudo));(Array.isArray(ui.amis)?ui.amis:[]).forEach(a=>add(a.pseudo));
+  [ui.boards&&ui.boards.week,ui.boards&&ui.boards.all,ui.board].forEach(B=>{if(Array.isArray(B))B.forEach(r=>add(r.pseudo))});return [...s].slice(0,8)}
+function mention(t){const me=(session&&session.pseudo||'').toLowerCase();
+  return esc(t).replace(/(^|[\s(])@([A-Za-z0-9_.\-À-ÖØ-öø-ÿ]{2,24})/g,(a,pre,p)=>pre+'<b class="mention'+(p.toLowerCase()===me?' me':'')+'" data-prof="'+p+'" role="button">@'+p+'</b>')}
+function acTok(inp){const v=inp.value,c=inp.selectionStart==null?v.length:inp.selectionStart,m=/(^|\s)@([^\s@]{0,24})$/.exec(v.slice(0,c));return m?{q:m[2],a:c-m[2].length-1,c}:null}
+function acClose(){const b=document.getElementById('acBox');if(b)b.remove()}
+function acShow(inp,list,tok){let b=document.getElementById('acBox');if(!list.length){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='acBox';b.className='ac-box'}const f=inp.closest('form')||inp.parentElement;if(b.parentElement!==f){f.style.position='relative';f.appendChild(b)}
+  b.innerHTML=list.map((p,i)=>'<button type="button" class="ac-it'+(i?'':' on')+'" data-acp="'+esc(p)+'">'+pav(p)+'<span>'+esc(p).replace(new RegExp('^('+tok.q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<b>$1</b>')+'</span></button>').join('');b._inp=inp}
+async function acUpdate(inp){const tok=acTok(inp);if(!tok){acClose();return}
+  const loc=psLocal(tok.q);acShow(inp,loc,tok);if(!tok.q)return;const id=++PSQ.t;await new Promise(r=>setTimeout(r,180));if(id!==PSQ.t)return;
+  const r=await psSearch(tok.q);if(id!==PSQ.t||!r)return;const t2=acTok(inp);if(!t2||t2.q!==tok.q)return;
+  const all=[...new Set(loc.concat(r.map(x=>x.pseudo)))].slice(0,8);acShow(inp,all,tok)}
+function acPick(p){const b=document.getElementById('acBox'),inp=b&&b._inp;if(!inp)return;const tok=acTok(inp);if(!tok){acClose();return}
+  const v=inp.value,nv=v.slice(0,tok.a)+'@'+p+' '+v.slice(tok.c);inp.value=nv;const pos=tok.a+p.length+2;try{inp.setSelectionRange(pos,pos)}catch(e){}
+  if(inp.id==='chatIn')ui.chatDraft=nv;acClose();inp.focus()}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='chatIn'||t.id==='mcxIn')acUpdate(t);if(t.id==='amiQ')amiSearch(t.value)});
+document.addEventListener('keydown',e=>{const b=document.getElementById('acBox');if(!b||!b._inp||e.target!==b._inp)return;const it=[...b.querySelectorAll('.ac-it')],i=it.findIndex(x=>x.classList.contains('on'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const j=(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,k)=>x.classList.toggle('on',k===j))}
+  else if((e.key==='Enter'||e.key==='Tab')&&i>=0){e.preventDefault();e.stopPropagation();acPick(it[i].dataset.acp)}else if(e.key==='Escape')acClose()},true);
+document.addEventListener('pointerdown',e=>{const it=e.target.closest&&e.target.closest('[data-acp]');if(it){e.preventDefault();acPick(it.dataset.acp);return}if(!e.target.closest||!e.target.closest('#acBox'))setTimeout(()=>{const b=document.getElementById('acBox');if(b&&document.activeElement!==b._inp)acClose()},0)});
+document.addEventListener('submit',()=>acClose(),true);
+/* recherche d'amis par pseudo */
+let amiQt=0;
+async function amiSearch(q){const box=document.getElementById('amiRes');if(!box)return;q=(q||'').trim();ui.amiQ=q;if(!q){box.innerHTML='';return}
+  const id=++amiQt;box.innerHTML='<div class="am-sr-i">Recherche…</div>';await new Promise(r=>setTimeout(r,220));if(id!==amiQt)return;
+  const r=await psSearch(q);if(id!==amiQt)return;
+  if(r==null){box.innerHTML='<div class="am-sr-i">La recherche n\'est pas encore activée.</div>';return}
+  if(!r.length){box.innerHTML='<div class="am-sr-i">Aucun joueur trouvé pour « '+esc(q)+' ».</div>';return}
+  box.innerHTML=r.map(x=>'<div class="am-sr"><span class="am-sr-p" data-prof="'+esc(x.pseudo)+'" role="button">'+pav(x.pseudo)+'<b>'+esc(x.pseudo)+'</b></span>'+
+    (x.ami==='amis'?'<em>Ami ✓</em>':x.ami==='envoyee'?'<em>Demande envoyée</em>':x.ami==='recue'?'<button class="go" data-amiok="'+esc(x.pseudo)+'">Accepter</button>':'<button class="go" data-amiadd="'+esc(x.pseudo)+'">＋ Ajouter</button>')+'</div>').join('')}
+function amiSearchHtml(){return '<div class="am-search"><input id="amiQ" type="search" placeholder="🔎 Chercher un joueur par pseudo…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" value="'+esc(ui.amiQ||'')+'"><div id="amiRes"></div></div>'}
+
 /* Chat : tient dans l'écran (onglets visibles, même clavier ouvert) */
 function chatFit(bottom){
   const L=document.getElementById('chatList');if(!L||ui.tab!=='chat'||ui.social!=='chat')return;
@@ -3355,6 +3393,7 @@ async function amiAction(kind,pseudo,btn){
     if(r==='amis')track('friend');
     toast(r==='amis'?'🤝 Vous êtes maintenant amis avec '+pseudo+' !':r==='envoyee'?'📨 Demande envoyée à '+pseudo:kind==='no'?'Demande refusée':kind==='del'?'C\'est fait':'');
     await loadAmis();
+    PSQ.cache={};if(ui.amiQ&&document.getElementById('amiRes'))amiSearch(ui.amiQ);
   }catch(e){amiErr(e);if(btn)btn.disabled=false}
 }
 async function loadAmis(){
@@ -3375,16 +3414,16 @@ function amiRow(a){
   return '<div class="am-row">'+who+nf(a.diamants||0)+' 💎'+(a.dernier?' · '+chatTime(a.dernier):'')+'</small></span></button><button class="msg" data-mpopen="'+esc(a.pseudo)+'">💬 Message'+(a.non_lus?'<span class="am-nl">'+(a.non_lus>9?'9+':a.non_lus)+'</span>':'')+'</button></div>';
 }
 function renderAmis(){
-  const hero=pageHero('ph-league','🤝','Mes amis','Ajoutez des joueurs en ami depuis leur profil (touchez un pseudo dans le classement), puis discutez en privé.');
+  const hero=pageHero('ph-league','🤝','Mes amis','Cherchez un joueur par son pseudo ou touchez un pseudo dans le classement, puis discutez en privé.');
   if(!session)return hero+'<div class="lg-forms"><p style="margin:0;color:var(--muted)">Connectez-vous pour ajouter des amis et discuter en privé.</p><button class="btn" data-auth="signup">Créer mon compte</button></div>';
   const A=ui.amis;
   if(A==null){loadAmis();return hero+skel('rows',5)}
   if(A==='off')return hero+'<div class="empty">Les amis ne sont pas encore activés.<br><small>Il faut ajouter la partie « amis » dans Supabase.</small></div>';
   if(A==='err')return hero+'<div class="empty">Impossible de charger vos amis pour le moment.</div>';
   const rec=A.filter(a=>a.statut==='recue'),ok=A.filter(a=>a.statut==='amis'),env=A.filter(a=>a.statut==='envoyee');
-  let h=hero;
+  let h=hero+amiSearchHtml();if(ui.amiQ)setTimeout(()=>amiSearch(ui.amiQ),0);
   if(rec.length)h+='<h3 class="day">Demandes reçues ('+rec.length+')</h3><div class="am-list">'+rec.map(amiRow).join('')+'</div>';
-  h+='<h3 class="day">Amis ('+ok.length+')</h3>'+(ok.length?'<div class="am-list">'+ok.map(amiRow).join('')+'</div>':'<div class="am-hint">👋 Pas encore d\'amis.<br>Allez dans le <b>Classement</b>, touchez un pseudo puis <b>« Ajouter en ami »</b>.<br><button class="btn" data-social="board" style="margin-top:12px">Voir le classement</button></div>');
+  h+='<h3 class="day">Amis ('+ok.length+')</h3>'+(ok.length?'<div class="am-list">'+ok.map(amiRow).join('')+'</div>':'<div class="am-hint">👋 Pas encore d\'amis.<br>Cherchez un pseudo juste au-dessus, ou allez dans le <b>Classement</b> et touchez un pseudo.<br><button class="btn" data-social="board" style="margin-top:12px">Voir le classement</button></div>');
   if(env.length)h+='<h3 class="day">Demandes envoyées</h3><div class="am-list">'+env.map(amiRow).join('')+'</div>';
   if(ui.duels===undefined){ui.duels=null;setTimeout(()=>loadDuels(),0)}
   return duelsHtml()+h;
