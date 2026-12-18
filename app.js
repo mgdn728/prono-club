@@ -113,7 +113,8 @@ SHOP.forEach(i=>{i.cost*=3});
 // 2e hausse (11 décembre 2026)
 {const M2={'Pseudo en couleur':50,'⏳ Édition limitée':50,'💠 Collection Ultra Premium':10,'Cadres d\'avatar':50,'Titres':25,'Avatars animés':35};
  SHOP.forEach(i=>{const k=M2[i.sec];if(k&&i.cost>0)i.cost*=k});// le super boost est supprimé : le boost normal prend sa place (même prix)
- const k25=SHOP.findIndex(i=>i.id==='boost25');if(k25>=0)SHOP.splice(k25,1);const bn=SHOP.find(i=>i.id==='boost');if(bn){bn.sec='Avantages';bn.cost=1000000}}
+ const k25=SHOP.findIndex(i=>i.id==='boost25');if(k25>=0)SHOP.splice(k25,1);const bn=SHOP.find(i=>i.id==='boost');if(bn){bn.sec='Avantages';bn.cost=1000000}
+ const ib=SHOP.findIndex(i=>i.id==='boost');SHOP.splice(ib+1,0,{id:'gboost',sec:'Avantages',ic:'🎟️',name:'Ticket jeux +10 %',desc:'Dans un mini-jeu, active-le avant un tour : si tu gagnes, ton gain est augmenté de 10 % (bonus max 100 000 pièces). Un ticket = un tour.',cost:250000,cur:'c',kind:'inv'})}
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
@@ -1857,7 +1858,7 @@ function renderBJ(){
   else{const bet=bjBet(),ok=state.coins>=BJ_MIN;
     ctl='<div class="bj-ctl"><div class="bj-mise"><small>Votre mise</small><b>'+nf(bet)+'</b><small>pièces</small></div><div class="bj-chips">'+BJ_CHIPS.map(v=>'<button class="chip c'+v+(v===bet?' sel':'')+'" data-bjchip="'+v+'"'+(state.coins<v?' disabled':'')+'><span>'+(v>=1e6?(v/1e6)+'M':v>=1000?(v/1000)+'K':v)+'</span></button>').join('')+'</div>'+
     '<div class="bj-row"><button class="bj-mini" data-bjset="less">− 500</button><button class="bj-mini" data-bjset="more">+ 500</button><button class="bj-mini" data-bjset="half">½</button><button class="bj-mini" data-bjset="dbl">×2</button><button class="bj-mini" data-bjset="'+BJ_MAX+'">Max</button></div>'+
-    '<button class="bj-deal" data-bj="deal"'+(ok?'':' disabled')+'>'+(c?'Rejouer':'Distribuer')+' · '+nf(bet)+' 🪙</button>'+(ok?'':'<p class="bj-note">Pas assez de pièces : revenez demain pour '+nf(DAILY)+' pièces.</p>')+'</div>'}
+    gtkHtml()+'<button class="bj-deal" data-bj="deal"'+(ok?'':' disabled')+'>'+(c?'Rejouer':'Distribuer')+' · '+nf(bet)+' 🪙</button>'+(ok?'':'<p class="bj-note">Pas assez de pièces : revenez demain pour '+nf(DAILY)+' pièces.</p>')+'</div>'}
   if(bjFull)return {stage:table,ctl};
   return '<div class="bj-wrap"><div class="bj-top"><div class="bj-h"><b>🃏 Blackjack</b><small>Mise de '+BJ_MIN+' à '+nf(BJ_MAX)+' pièces · gagné = mise × 2</small></div><button class="bj-snd" data-bjsnd="1" title="Son">'+(bjSndOn()?'🔊':'🔇')+'</button></div>'+
     bjSeg()+'<div class="bj-info"><div><b>'+nf(state.coins)+'</b><small>pièces</small></div><div><b>'+(b.n||0)+'</b><small>parties aujourd\'hui</small></div><div><b><em class="g">'+(b.w||0)+'</em> – <em class="r">'+(b.l||0)+'</em></b><small>gagnées – perdues</small></div></div>'+
@@ -1886,7 +1887,7 @@ function bjSettle(res,why){
   const b=bjS(),c=b.cur;if(!c||c.st==='done')return;
   c.st='done';c.res=res;c.why=why||'';
   const T=state.bjt=state.bjt||{n:0,w:0,l:0,p:0};T.n++;if(res==='win'||res==='bj')T.w++;else if(res==='push')T.p++;else T.l++;
-  if(res==='win'||res==='bj'){state.coins+=c.bet*2;b.w=(b.w||0)+1}
+  if(res==='win'||res==='bj'){c.tkb=c.tk?gtkBonus(c.bet*2,c.bet):0;state.coins+=c.bet*2+c.tkb;b.w=(b.w||0)+1;if(c.tkb)setTimeout(()=>toast('🎟️ Ticket : +'+nf(c.tkb)+' pièces en plus'),900)}
   else if(res==='push')state.coins+=c.bet;
   else b.l=(b.l||0)+1;
   b.bet=Math.min(Math.max(c.bet/(c.dbl?2:1),BJ_MIN),BJ_MAX);
@@ -1909,7 +1910,7 @@ function bjAction(a){
     const bet=bjBet();
     if(state.coins<bet){toast('Pas assez de pièces');return}
     state.coins-=bet;b.n=(b.n||0)+1;b.bet=bet;bjSeen=new Set();bjReveal=false;bjFx='';
-    b.cur={bet,dbl:false,st:'play',p:[bjCard(),bjCard()],d:[bjCard(),bjCard()]};
+    b.cur={tk:gtkUse(),bet,dbl:false,st:'play',p:[bjCard(),bjCard()],d:[bjCard(),bjCard()]};
     save();bjBusy=true;bjSnd('chip');bjRender();
     const w=document.querySelector('.bj-wrap');if(w&&w.scrollIntoView)try{w.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
     setTimeout(()=>{bjBusy=false;const c=bjS().cur;if(!c)return;
@@ -1935,21 +1936,28 @@ let gBusy=false,gFx=null;
 function gGame(){if(!ui.game)ui.game=lsGet('pc_game')||'bj';if(!GAMES.some(g=>g.id===ui.game&&g.id!=='po'))ui.game='bj';return ui.game}
 function gSt(g){state.gst=state.gst||{};return state.gst[g]=state.gst[g]||{n:0,w:0,best:0}}
 function gCoins(){const c=$('#gmCoins');if(c)c.textContent=nf(state.coins);renderHeader()}
-function gStart(g,bet,win,extra){state.coins-=bet;state.gpend={g,bet,win,extra:extra||null};gSt(g).n++;save();gCoins()}
+const GTK_PCT=.1,GTK_CAP=100000;
+function gtkUse(){if(ui.gTk&&(state.inv.gboost||0)>0){state.inv.gboost--;ui.gTk=false;return 1}ui.gTk=false;return 0}
+function gtkBonus(win,bet){return win>bet?Math.min(GTK_CAP,Math.floor(win*GTK_PCT)):0}
+function gtkHtml(){if(!session)return '';const n=state.inv.gboost||0,dis=(gBusy||bjBusy)?' disabled':'';
+  if(n>0)return '<button class="gtk'+(ui.gTk?' on':'')+'" data-gtk="1"'+dis+'><i>🎟️</i><span>'+(ui.gTk?'Ticket +10 % activé pour ce tour':'Utiliser un ticket +10 % pour ce tour')+'</span><b>'+(ui.gTk?'✓':'×'+n)+'</b></button>';
+  return '<button class="gtk buy" data-buy="gboost"'+(state.coins<250000?' disabled':'')+dis+'><i>🎟️</i><span>Ticket +10 % sur le prochain gain</span><b>250 000 🪙</b></button>'}
+function gStart(g,bet,win,extra){state.coins-=bet;state.gpend={g,bet,win,extra:extra||null,tk:gtkUse()};gSt(g).n++;save();gCoins()}
 function gFinish(quiet){const p=state.gpend;if(!p)return null;state.gpend=null;
+  if(p.tk){p.tkb=gtkBonus(p.win,p.bet);p.win+=p.tkb}
   if(p.win>0){state.coins+=p.win;const S=gSt(p.g);if(p.win>p.bet)S.w++;S.best=Math.max(S.best||0,p.win-p.bet)}
   save();gCoins();
   track('game',{g:p.g,win:p.win>p.bet});if(p.g==='sl'&&p.extra&&p.extra.res&&p.extra.res[0]===p.extra.res[1]&&p.extra.res[1]===p.extra.res[2])unlockBadge('slot');
-  if(!quiet){const k=p.win>p.bet?'win':p.win===p.bet?'push':'lose';gFx={g:p.g,k,bet:p.bet,win:p.win};if(k==='win')winFx();bjSnd(k);try{if(navigator.vibrate)navigator.vibrate(k==='lose'?[60,40,60]:k==='push'?20:[30,30,30,30,120])}catch(e){}}
+  if(!quiet){const k=p.win>p.bet?'win':p.win===p.bet?'push':'lose';gFx={g:p.g,k,bet:p.bet,win:p.win,tkb:p.tkb||0,tk:p.tk};if(k==='win')winFx();bjSnd(k);try{if(navigator.vibrate)navigator.vibrate(k==='lose'?[60,40,60]:k==='push'?20:[30,30,30,30,120])}catch(e){}}
   return p}
 setInterval(()=>{if(state&&state.gpend&&!gBusy)gFinish(true)},4000);
 function gFxHtml(g){const f=gFx&&gFx.g===g?gFx:null;if(!f)return '';gFx=null;
   const t=f.k==='win'?['Gagné !','+'+nf(f.win)+' pièces','win']:f.k==='push'?['Remboursé','Mise rendue','push']:[f.win>0?'Presque…':'Perdu',f.win>0?'+'+nf(f.win)+' pièces':'−'+nf(f.bet)+' pièces','lose'];
-  return '<div class="gm-res"><div class="bj-res '+t[2]+' pop"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'+(f.k==='win'?'<div class="bj-coins gm-coins">'+'<i>🪙</i>'.repeat(f.win>=f.bet*5?14:9)+'</div>':'')+'</div>'}
+  return '<div class="gm-res"><div class="bj-res '+t[2]+' pop"><b>'+t[0]+'</b><span>'+t[1]+'</span>'+(f.tkb?'<em class="gtk-fx">🎟️ dont +'+nf(f.tkb)+' grâce au ticket</em>':f.tk?'<em class="gtk-fx">🎟️ ticket utilisé</em>':'')+'</div>'+(f.k==='win'?'<div class="bj-coins gm-coins">'+'<i>🪙</i>'.repeat(f.win>=f.bet*5?14:9)+'</div>':'')+'</div>'}
 function gBetCtl(act,label){
   if(!session)return '<div class="gmv-bet"><button class="bj-deal" data-auth="signup">Créer mon compte pour jouer</button></div>';
   const bet=bjBet(),ok=state.coins>=BJ_MIN;
-  return '<div class="gmv-bet"><div class="bj-chips">'+BJ_CHIPS.map(v=>'<button class="chip c'+v+(v===bet?' sel':'')+'" data-bjchip="'+v+'"'+(state.coins<v||gBusy?' disabled':'')+'><span>'+(v>=1e6?(v/1e6)+'M':v>=1000?(v/1000)+'K':v)+'</span></button>').join('')+'</div>'+
+  return '<div class="gmv-bet">'+gtkHtml()+'<div class="bj-chips">'+BJ_CHIPS.map(v=>'<button class="chip c'+v+(v===bet?' sel':'')+'" data-bjchip="'+v+'"'+(state.coins<v||gBusy?' disabled':'')+'><span>'+(v>=1e6?(v/1e6)+'M':v>=1000?(v/1000)+'K':v)+'</span></button>').join('')+'</div>'+
     (ok?'<button class="bj-deal" data-gplay="'+act+'"'+(gBusy?' disabled':'')+'>'+(gBusy?'…':label+' · '+nf(bet)+' 🪙')+'</button>':'<p class="bj-note">Pas assez de pièces : revenez demain pour '+nf(DAILY)+' pièces.</p>')+'</div>'}
 function gRefresh(){if(ui.gmOpen)gmRender();else if(ui.tab==='bj'){renderView();renderHeader()}}
 
@@ -3684,6 +3692,7 @@ document.addEventListener('click',e=>{
   if(d.gmhelp){const G=GAMES.find(x=>x.id===d.gmhelp);popup('<div class="pop-ic big">'+G.ic+'</div><h3>'+G.n+' : les règles</h3><p>'+GM_HELP[d.gmhelp]+'</p><p style="font-size:12px;color:var(--muted)">Mise de '+BJ_MIN+' à '+nf(BJ_MAX)+' pièces. Jeu gratuit, sans argent réel.</p><div class="pop-btns"><button class="pbtn" data-popclose="1">Compris</button></div>');return}
   if(d.rlnum){if(!gBusy)rlNumPop();return}
   if(d.rl){if(gBusy)return;ui.rlSel=d.rl;bjSnd('chip');if(d.rl[0]==='n'&&$('#popModal').classList.contains('open'))closePop();gRefresh();return}
+  if(d.gtk){if(gBusy||bjBusy)return;ui.gTk=!ui.gTk;bjSnd('chip');if(ui.gmOpen)gRefresh();else renderView();return}
   if(d.gplay){const g=d.gplay;if(g==='rl')rlSpin();else if(g==='sl')slSpin();else if(g==='pl')plDrop();else if(g==='cr')crStart();else if(g==='tb')tbStart();else if(g==='mn')mnStart();else if(g==='gt')gtStart();else if(MG_PLAY[g])MG_PLAY[g]();return}
   if(d.dex){if(gBusy)return;MG.deX=+d.dex;MG.deL=null;bjSnd('chip');gRefresh();return}
   if(d.hl){hlGuess(d.hl==='1');return}
@@ -3787,11 +3796,11 @@ document.addEventListener('click',e=>{
     const i=SHOP.find(x=>x.id===d.buy);if(!i||i.hidden||(i.cur==='c'?state.coins:state.diamonds)<i.cost||(i.limited&&!limNow().includes(i.id))||(EQUIP[i.kind]&&state.owned.includes(i.id)))return;
     if(i.cur==='c')state.coins-=i.cost;else{state.diamonds-=i.cost;state.spent=(state.spent||0)+i.cost}
     if(i.kind==='coins'){state.coins+=i.val;toast('🪙 +'+nf(i.val)+' pièces ajoutées')}
-    else if(i.kind==='inv'){state.inv[i.id]=(state.inv[i.id]||0)+1;toast(i.ic+' '+i.name+(i.id==='spin'?' : va sur la roue pour l\'utiliser':i.id==='chestx'?' : va sur le coffre pour l\'ouvrir':' : disponible dans votre coupon'))}
+    else if(i.kind==='inv'){state.inv[i.id]=(state.inv[i.id]||0)+1;toast(i.ic+' '+i.name+(i.id==='spin'?' : va sur la roue pour l\'utiliser':i.id==='chestx'?' : va sur le coffre pour l\'ouvrir':i.id==='gboost'?' : active-le dans un mini-jeu avant de jouer':' : disponible dans votre coupon'))}
     else if(i.kind==='vip'){buyVip()}
     else if(i.kind==='mystery'){save();openMystery();renderAll();return}
     else{state.owned.push(i.id);state[EQUIP[i.kind]]=eqVal(i);toast(i.ic+' '+i.name+' débloqué !');if(i.kind==='fx')winFx(i.cls)}
-    save();renderAll();return;
+    save();renderAll();if(ui.gmOpen)gRefresh();return;
   }
   if(d.equip){
     const i=SHOP.find(x=>x.id===d.equip);
