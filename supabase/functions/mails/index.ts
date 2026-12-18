@@ -136,6 +136,13 @@ function mailReset(u: any) {
 ${bouton("Choisir un nouveau mot de passe", lien)}
 <p style="font-size:13px;color:#8fa0c0">Ce lien marche pendant 1 heure et une seule fois. Si tu n'as rien demandé, ignore simplement cet e-mail : ton mot de passe ne change pas.</p>`, null, false) };
 }
+function mailCode(u: any) {
+  return { sujet: u.code + " est ton code PronoClub", html: gabarit("Code de vérification", `
+<h1 style="font-size:22px;color:#fff;margin:6px 0 10px">Vérifie ton adresse e-mail ✉️</h1>
+<p>Bonjour ${esc(u.pseudo)}, voici ton code pour activer ton compte PronoClub :</p>
+<p style="text-align:center;margin:22px 0"><span style="display:inline-block;font-size:34px;font-weight:800;letter-spacing:10px;color:#0A0F1F;background:#3DFF8F;padding:14px 22px;border-radius:14px">${esc(u.code)}</span></p>
+<p style="font-size:13px;color:#8fa0c0">Ce code marche pendant 15 minutes. Si tu n'as pas créé de compte PronoClub, ignore simplement cet e-mail.</p>`, null, false) };
+}
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 
 Deno.serve(async (req) => {
@@ -144,6 +151,13 @@ Deno.serve(async (req) => {
   const ct = req.headers.get("content-type") || "";
   if (!req.headers.get("x-cle") && ct.includes("json")) {
     const b = await req.json().catch(() => ({}));
+    if (b && typeof b.code === "string" && /^[0-9a-f-]{36}$/i.test(b.code)) {
+      const { data, error } = await db.rpc("email_code_creer", { p_token: b.code, p_email: typeof b.email === "string" ? b.email.slice(0, 120) : null });
+      if (error) return Response.json({ ok: false, err: (String(error.message || "").match(/[a-z_]{4,20}/) || ["erreur"])[0] }, { headers: CORS });
+      try { await envoyer(data.email, data.pseudo, mailCode(data), null); }
+      catch (e) { console.error("code", String(e)); return Response.json({ ok: false, err: "envoi" }, { headers: CORS }); }
+      return Response.json({ ok: true, email: data.email }, { headers: CORS });
+    }
     if (b && typeof b.reset === "string" && b.reset.length < 130) {
       try {
         const { data } = await db.rpc("mdp_demande", { p_email: b.reset });
