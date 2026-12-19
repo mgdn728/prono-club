@@ -3,6 +3,7 @@ Sert à ne jamais refaire le même format deux jours de suite et à savoir quels
 
 | Date | Format | Pronos annoncés | Musique |
 |---|---|---|---|
+| 2026-12-19 | Publicité de marque 30 s (stade de nuit, logo doré, 8 fonctions sur vrais écrans, « Et si tu rejoignais l’aventure ? », prono-club.fr + lien en bio) — source dans `pub/` | aucun | 90 bpm, ré mineur, épique (taïkos, cuivres, chœur, cordes) |
 | 2026-12-18 | Débat : « Samedi 18h30, une seule télé. Tu zappes sur quoi ? » (Liverpool – Tottenham, Leipzig – Dortmund, Milan – Como, Roma – Juventus), télé et zapping, télécommande 1/2/3, coupon Liverpool – Tottenham | aucun | 112,5 bpm, fa mineur, synthwave-funk (basse synthé, arpège, bruits de zapping, bips de télécommande) |
 | 2026-12-17 | Actualité : « Lundi, il est menuisier. Samedi, son équipe joue contre le PSG » (Milizac – PSG, Majadahonda, Calais 2000), cartes métiers, 1 500 pièces, coupon Pontarlier – Saint-Étienne | aucun | 120 bpm en 6/8, gigue bretonne en la dorien (enclume, bombarde, harpe, toms) |
 | 2026-12-16 | Quiz et défis : « Trouve le joueur » en 3 indices (Vardy, Griezmann), maillots sous les projecteurs, défi du jour | aucun | 100 bpm, mi mineur, stade et suspense (tic-tac, cuivres, 808) |
