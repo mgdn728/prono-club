@@ -1,10 +1,10 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (vendredi 18 décembre 2026 : débat « Samedi 18h30, une seule télé », Liverpool – Tottenham /
-  Leipzig – Dortmund / Milan – Como puis Roma – Juventus), 32,5 s à 112,5 bpm : télé dans un salon sombre, chaînes 1-2-3 avec neige
-  de zapping, télécommande aux boutons 1/2/3, vrais écrans recadrés (`c2.png` liste avec cote touchée, `c3.png` coupon), logo `icon-512.png`,
-  polices `anton.woff2` et `sora.woff2`. Musique : `musique-zapping.m4a` (faite par `musique-zapping.py`), à renommer `musique.m4a`
-  à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (samedi 19 décembre 2026 : humour « Le combiné de ton pote », 14 matchs « c'est safe », perdu à la 90+4'),
+  34,5 s à 132 bpm : ticket de caisse qui s'imprime sous un projecteur (lignes génériques, sans vraies équipes), compteur 13/14,
+  électrocardiogramme « cœur du pote », tampon PERDU, 3 excuses, puis vrais écrans recadrés (`k1.png` combiné du jour, `k2.png` coupon
+  en mode Combiné), logo `icon-512.png`, polices `anton.woff2` et `sora.woff2`. Musique : `musique-combine.m4a` (faite par
+  `musique-combine.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
 - `modele-classique.html` : ancien format noir & or en 5 scènes (accroche, bilan, match du jour, combiné, appel à l'action), avec `musique.m4a`.

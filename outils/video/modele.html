@@ -6,159 +6,168 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F;color:#f
 .A{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:1px}
 .or{background:linear-gradient(180deg,#FFF0C2 0%,#E9BE62 30%,#B8832B 54%,#F3D68C 62%,#C9943A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .g{color:#D9A441}
-#room{position:absolute;inset:0;background:
- radial-gradient(ellipse 900px 700px at 50% 36%,rgba(217,164,65,var(--gl,.0)),transparent 70%),
- linear-gradient(180deg,#07080c 0%,#0b0d13 52%,#12110d 53%,#080A0F 100%)}
-#floor{position:absolute;left:0;right:0;top:1095px;height:905px;background:repeating-linear-gradient(90deg,rgba(217,164,65,.05) 0 2px,transparent 2px 180px);transform:perspective(600px) rotateX(58deg);transform-origin:50% 0;opacity:.8}
-#wm{position:absolute;top:96px;left:0;right:0;text-align:center;font-size:38px;font-weight:800;letter-spacing:2px;z-index:20}#wm b{color:#D9A441}
-#tv{position:absolute;left:90px;top:330px;width:900px;height:580px;transform-origin:50% 0;z-index:5}
-#bez{position:absolute;inset:0;border-radius:34px;background:linear-gradient(160deg,#23242a,#0c0d11 60%);box-shadow:0 0 0 3px #D9A44166,0 40px 80px rgba(0,0,0,.8),0 0 120px rgba(217,164,65,var(--gl2,0))}
-#scr{position:absolute;left:24px;top:24px;right:24px;bottom:24px;border-radius:18px;overflow:hidden;background:#050608}
-#tvst{position:absolute;left:390px;top:580px;width:120px;height:50px;background:linear-gradient(#1a1b20,#0c0d11);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
-#ch{position:absolute;inset:0}
-#nz{position:absolute;inset:0;width:100%;height:100%;opacity:0;mix-blend-mode:screen}
-#line{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:#fff;box-shadow:0 0 40px #fff;opacity:0}
-#refl{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 35%);pointer-events:none}
-#osd{position:absolute;right:34px;top:22px;font-family:monospace;font-size:46px;font-weight:900;color:#D9A441;text-shadow:0 0 12px rgba(217,164,65,.8)}
-.chn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.lg{font-size:34px;letter-spacing:8px;color:#D9A441;font-weight:800;margin-bottom:14px}
-.tm{font-family:Anton;text-transform:uppercase;font-size:104px;line-height:1.02}
-.vs{font-family:Anton;font-size:44px;color:#D9A441;margin:2px 0}
-.hr{margin-top:20px;font-size:38px;font-weight:700;color:#ddd;padding:8px 26px;border:2px solid #D9A44188;border-radius:40px}
-.cap{position:absolute;left:60px;right:60px;text-align:center}
-.s{position:absolute;inset:0;display:none;z-index:8}
+#bg{position:absolute;inset:0;background:#080A0F}
+#cone{position:absolute;left:-200px;right:-200px;top:-100px;height:1900px;background:radial-gradient(ellipse 560px 1300px at 50% 0%,rgba(217,164,65,.16),rgba(217,164,65,.04) 55%,transparent 75%)}
+#table{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(180deg,rgba(40,30,14,0),rgba(40,30,14,.55) 40%,#14100a);}
+#red{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1100px at 50% 50%,rgba(200,30,40,.32),transparent 70%);opacity:0}
+#dust{position:absolute;inset:0}
+#dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:#F3D68C;opacity:.35;filter:blur(1px)}
+#wm{position:absolute;top:70px;left:70px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;letter-spacing:2px;z-index:30}
+#wm img{width:58px;height:58px;border-radius:14px}#wm b{color:#D9A441}
+/* coeur */
+#ecg{position:absolute;right:60px;top:56px;width:480px;height:110px;z-index:30;border-radius:22px;background:rgba(8,10,15,.75);box-shadow:0 0 0 2px #D9A44155}
+#ecg canvas{position:absolute;left:14px;top:12px;width:250px;height:86px}
+#bpm{position:absolute;right:18px;top:12px;text-align:right;font-family:Anton;font-size:52px;line-height:1;color:#fff}
+#bpm small{display:block;font-family:Sora;font-size:19px;font-weight:700;color:#D9A441;letter-spacing:1px;margin-top:6px}
+/* ticket */
+#slot{position:absolute;left:150px;width:780px;top:250px;height:34px;border-radius:17px;background:linear-gradient(#1f2027,#0b0c10);box-shadow:0 0 0 3px #D9A441,0 20px 40px rgba(0,0,0,.8);z-index:12}
+#clip{position:absolute;left:180px;width:720px;top:267px;height:1060px;overflow:hidden;z-index:10}
+#paper{position:absolute;left:0;width:720px;top:0;background:#F4F1E8;color:#15161a;font-family:'Courier New',monospace;font-weight:700;padding:30px 40px 40px;box-shadow:0 30px 60px rgba(0,0,0,.7);
+ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent calc(100% - 22px));}
+#paper:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:conic-gradient(from 135deg at 50% 0,#F4F1E8 90deg,transparent 0) 0 0/40px 22px repeat-x}
+.ph{text-align:center;border-bottom:3px dashed #888;padding-bottom:18px;margin-bottom:10px}
+.ph b{display:block;font-family:Anton;font-weight:400;font-size:56px;letter-spacing:2px}
+.ph span{font-size:26px;color:#444}
+.ln{display:flex;align-items:center;height:80px;border-bottom:2px dotted #bbb;font-size:32px;gap:12px;white-space:nowrap}
+.ln em{font-style:normal;color:#777;width:52px}
+.ln p{flex:1}
+.ln u{text-decoration:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Sora;font-size:36px;color:#fff;transform:scale(0)}
+.ln u.ok{background:#1aa35a}.ln u.ko{background:#d42a36}
+.ln .mn{font-family:Anton;font-weight:400;font-size:40px;color:#d42a36;width:150px;text-align:right}
+#stamp{position:absolute;left:250px;top:760px;z-index:14;font-family:Anton;font-size:190px;color:#e02c3a;border:14px solid #e02c3a;border-radius:24px;padding:0 40px;transform:rotate(-14deg) scale(0);opacity:0;mix-blend-mode:normal;text-shadow:0 0 30px rgba(224,44,58,.5);background:rgba(244,241,232,.06)}
+#count{position:absolute;left:0;right:0;top:1360px;z-index:15;font-family:Anton;font-size:130px;line-height:1;text-align:center;opacity:0}
+#count small{display:block;font-family:Sora;font-size:28px;color:#D9A441;letter-spacing:2px}
+.cap{position:absolute;left:60px;right:60px;text-align:center;z-index:20}
 .big{font-family:Anton;text-transform:uppercase;font-size:118px;line-height:1.04}
-.mid{font-size:52px;line-height:1.25;font-weight:700}
-.sm{font-size:40px;line-height:1.3;font-weight:600;color:#cfd2d8}
-#rem{position:absolute;left:300px;top:1090px;width:480px;height:520px;border-radius:120px 120px 60px 60px;background:linear-gradient(170deg,#2a2b31,#101115 60%);box-shadow:0 0 0 3px #D9A44155,0 40px 80px rgba(0,0,0,.8)}
-.bt{position:absolute;left:60px;width:360px;height:120px;border-radius:60px;background:#0b0c10;border:4px solid #D9A44188;display:flex;align-items:center;gap:26px;padding-left:30px}
-.bt i{font-style:normal;font-family:Anton;font-size:70px;width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,#F6DE9C,#D9A441 50%,#B57F28);color:#080A0F;display:flex;align-items:center;justify-content:center;line-height:1}
-.bt span{font-size:31px;line-height:1.2;font-weight:700;text-align:left}
-#led{position:absolute;left:225px;top:30px;width:30px;height:30px;border-radius:50%;background:#D9A441;box-shadow:0 0 30px #D9A441}
-.shot{position:absolute;left:90px;width:900px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 3px #D9A441,0 50px 90px rgba(0,0,0,.85)}
+.mid{font-size:54px;line-height:1.25;font-weight:800}
+.sm{font-size:36px;line-height:1.35;font-weight:600;color:#cfd2d8}
+.band{background:rgba(8,10,15,.86);border-radius:28px;padding:22px 30px;box-shadow:0 0 0 2px #D9A44144}
+.s{position:absolute;inset:0;display:none;z-index:20}
+.ex{position:absolute;left:90px;right:90px;border-radius:30px;padding:30px 40px;background:linear-gradient(160deg,#17181e,#0d0e12);box-shadow:0 0 0 3px #D9A44177,0 30px 60px rgba(0,0,0,.7);font-size:54px;font-weight:800;display:flex;gap:30px;align-items:center}
+.ex i{font-style:normal;font-family:Anton;font-size:84px;color:#D9A441;line-height:1}
+.shot{position:absolute;border-radius:30px;overflow:hidden;box-shadow:0 0 0 4px #D9A441,0 50px 90px rgba(0,0,0,.85)}
 .shot img{display:block;width:100%}
-#rip{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;border:8px solid #D9A441;opacity:0}
-#fin{background:radial-gradient(ellipse 800px 900px at 50% 40%,#1b160b,#080A0F 70%)}
+#ring{position:absolute;border:8px solid #F3D68C;border-radius:30px;box-shadow:0 0 40px #D9A441;opacity:0}
+#sweep{position:absolute;inset:-200px;z-index:40;background:linear-gradient(100deg,transparent 30%,#F3D68C 45%,#D9A441 50%,#8a5f1c 55%,transparent 70%);opacity:0;pointer-events:none}
+#crum{position:absolute;z-index:11}
 </style></head><body>
-<div id="room"></div><div id="floor"></div>
-<div id="wm">PRONO<b>CLUB</b></div>
-<div id="tv"><div id="bez"></div><div id="tvst"></div>
- <div id="scr"><div id="ch"></div><canvas id="nz" width="213" height="133"></canvas><div id="line"></div><div id="osd"></div><div id="refl"></div></div>
-</div>
+<div id="bg"><div id="cone"></div><div id="table"></div><div id="red"></div><div id="dust"></div></div>
+<div id="wm"><img src="icon-512.png">PRONO<b>CLUB</b></div>
+<div id="ecg"><canvas id="cv" width="500" height="172"></canvas><div id="bpm">72<small>CŒUR DU POTE</small></div></div>
+
+<div id="slot"></div>
+<div id="clip"><div id="paper">
+ <div class="ph"><b>COMBINÉ · 14 MATCHS</b><span>Mise : 500 pièces · Cote : énorme</span></div>
+ <div id="lines"></div>
+</div></div>
+<div id="stamp">PERDU</div>
+<div id="count"><span id="cn">0/14</span><small>MATCHS VALIDÉS</small></div>
 
 <!-- S1 accroche -->
 <div class="s" id="s1">
- <div class="cap big" data-a=".05" data-fx="up" style="top:1100px">Samedi, 18h30.</div>
- <div class="cap mid" data-a="1.0" data-fx="up" style="top:1250px">2 gros matchs <span class="g">en même temps</span>.</div>
- <div class="cap big or" data-a="2.13" data-fx="pop" style="top:1400px;font-size:150px">1 seule télé.</div>
+ <div class="cap A" data-a="0" data-fx="up" style="top:760px;font-size:74px;color:#fff">Ton pote, samedi 14h :</div>
+ <div class="cap big or" data-a=".3" data-fx="pop" style="top:880px;font-size:150px;line-height:1.02">« 14 matchs.<br>c'est safe. »</div>
+ <div class="cap sm" data-a="2.2" data-fx="up" style="top:1240px">(on connaît tous ce pote)</div>
 </div>
-<!-- S2 chaîne 1 -->
+<!-- S2 impression -->
 <div class="s" id="s2">
- <div class="cap A" data-a=".1" data-fx="left" style="top:1060px;font-size:64px;color:#D9A441">Chaîne 1</div>
- <div class="cap mid" data-a=".45" data-fx="up" style="top:1160px">Liverpool reçoit Tottenham<br>à Anfield.</div>
- <div class="cap sm" data-a="1.3" data-fx="up" style="top:1340px">Premier League · coup d'envoi 18h30</div>
+ <div class="cap mid band" data-a="0" data-o="3.2" data-fx="up" style="top:1700px">Ça passe…</div>
+ <div class="cap mid band" data-a="3.2" data-o="6.3" data-fx="up" style="top:1700px">Ça passe <span class="g">encore</span>…</div>
+ <div class="cap mid band" data-a="6.3" data-fx="up" style="top:1700px">Il prépare déjà<br>la capture d'écran 📸</div>
 </div>
-<!-- S3 chaîne 2 -->
+<!-- S3 drame -->
 <div class="s" id="s3">
- <div class="cap A" data-a=".1" data-fx="left" style="top:1060px;font-size:64px;color:#D9A441">Chaîne 2</div>
- <div class="cap mid" data-a=".45" data-fx="up" style="top:1160px">Dortmund, <span class="g">1er de Bundesliga</span>,<br>va chez Leipzig, 5e.</div>
- <div class="cap sm" data-a="1.3" data-fx="up" style="top:1340px">Bundesliga · coup d'envoi 18h30</div>
+ <div class="cap mid band" data-a="0" data-o="1.82" data-fx="up" style="top:1700px">Dernier match.<br><span class="g">3e division, 23h.</span></div>
+ <div class="cap big band" data-a="1.82" data-fx="pop" style="top:1680px;font-size:96px;color:#ff5a64">Perdu à la 90+4'.</div>
 </div>
-<!-- S4 chaîne 3 -->
+<!-- S4 excuses -->
 <div class="s" id="s4">
- <div class="cap A" data-a=".1" data-fx="left" style="top:1060px;font-size:64px;color:#D9A441">Chaîne 3</div>
- <div class="cap mid" data-a=".45" data-fx="up" style="top:1160px">Et Milan (3e) – Como (5e)<br><span class="g">a commencé à 18h00.</span></div>
- <div class="cap sm" data-a="1.3" data-fx="up" style="top:1340px">Serie A · coup d'envoi 18h00</div>
+ <div class="cap A" data-a=".05" data-fx="up" style="top:560px;font-size:84px">Ses excuses,<br><span class="g">dans l'ordre :</span></div>
+ <div class="ex" data-a=".35" data-fx="left" style="top:820px"><i>1</i>« C'est l'arbitre. »</div>
+ <div class="ex" data-a="1.82" data-fx="left" style="top:1040px"><i>2</i>« Le terrain était impraticable. »</div>
+ <div class="ex" data-a="3.64" data-fx="left" style="top:1310px"><i>3</i>« Je l'avais pas vraiment joué. »</div>
 </div>
-<!-- S5 20h45 -->
+<!-- S5 combiné du jour -->
 <div class="s" id="s5">
- <div class="cap big" data-a=".1" data-fx="pop" style="top:1090px">Et à 20h45…</div>
- <div class="cap mid" data-a=".6" data-fx="up" style="top:1250px">Roma – Juventus.</div>
- <div class="cap mid or" data-a="1.3" data-fx="up" style="top:1360px;font-size:60px">Ta soirée est déjà prise.</div>
+ <div class="cap A" data-a=".1" data-fx="up" style="top:250px;font-size:80px;line-height:1.05">Sur PronoClub,<br><span class="or">le combiné du jour :</span></div>
+ <div class="cap mid" data-a=".55" data-fx="up" style="top:470px">3 favoris choisis pour toi.<br><span class="g">Pas 14.</span></div>
+ <div class="shot" id="k1" data-a=".9" data-fx="zoom" style="left:90px;top:720px;width:900px"><img src="k1.png"></div>
+ <div id="ring" style="left:150px;top:1280px;width:790px;height:132px"></div>
+ <div class="cap sm" data-a="1.6" data-fx="up" style="top:1520px;font-size:32px;color:#e6e8ec">Vraie appli · matchs du dimanche 20 décembre<br>Cotes indicatives</div>
 </div>
-<!-- S6 débat -->
+<!-- S6 coupon -->
 <div class="s" id="s6">
- <div class="cap big" data-a=".1" data-fx="pop" style="top:790px;font-size:120px">Tu zappes<br><span class="or">sur quoi ?</span></div>
- <div id="rem" data-a=".5" data-fx="rise"><div id="led"></div>
-  <div class="bt" style="top:90px"><i>1</i><span>Liverpool<br>Tottenham</span></div>
-  <div class="bt" style="top:230px"><i>2</i><span>Leipzig<br>Dortmund</span></div>
-  <div class="bt" style="top:370px"><i>3</i><span>Milan<br>Como</span></div>
- </div>
- <div class="cap" data-a="1.6" data-fx="up" style="top:1640px;left:20px;right:20px"><div style="display:inline-block;background:#080A0Fee;border:3px solid #D9A441;border-radius:24px;padding:20px 30px;font-size:44px;line-height:1.3">Réponds <span class="g">1, 2 ou 3</span> en commentaire<br><span style="font-size:36px;color:#cfd2d8">et tague celui qui garde la télécommande</span></div></div>
+ <div class="shot" id="k2" data-a="0" data-fx="rise" style="left:170px;top:420px;width:740px"><img src="k2.png"></div>
+ <div class="cap mid band" data-a=".5" data-fx="up" style="top:250px;font-size:50px">Tu mises des <span class="g">pièces gratuites</span>.</div>
+ <div class="cap mid band" data-a="1.7" data-fx="up" style="top:1650px;font-size:48px">Raté ? Tu perds des pièces,<br><span class="g">jamais ton argent.</span></div>
 </div>
-<!-- S7 appli -->
+<!-- S7 fin -->
 <div class="s" id="s7">
- <div class="cap mid" data-a=".05" data-fx="up" style="top:230px;font-size:50px">Tu ne peux en regarder qu'un…</div>
- <div class="cap A or" data-a=".6" data-fx="pop" style="top:300px;font-size:68px">mais tu peux pronostiquer les 3</div>
- <div class="shot" id="sh2" data-a=".9" data-fx="up" style="top:500px"><img src="c2.png"><div id="rip"></div></div>
- <div class="shot" id="sh3" style="top:440px;left:140px;width:800px;opacity:0"><img src="c3.png"></div>
- <div class="cap sm" data-a="1.3" data-fx="up" style="top:1590px;color:#fff">Pièces virtuelles gratuites · vraie appli</div>
+ <div class="cap" data-a=".05" data-fx="pop" style="top:330px"><img src="icon-512.png" style="width:220px;height:220px;border-radius:50px;box-shadow:0 0 0 4px #D9A441,0 0 80px rgba(217,164,65,.5)"></div>
+ <div class="cap A" data-a=".4" data-fx="up" style="top:640px;font-size:86px;line-height:1.08">Identifie le pote<br><span class="or">aux combinés<br>à 14 matchs</span> 👇</div>
+ <div class="cap big or" data-a="1.5" data-fx="pop" style="top:1130px;font-size:120px">prono-club.fr</div>
+ <div class="cap mid" data-a="1.9" data-fx="up" style="top:1290px">Lien en bio</div>
+ <div class="cap sm" data-a="2.4" data-fx="up" style="top:1440px">Jeu gratuit · aucun argent réel<br>Cotes et pronostics indicatifs</div>
 </div>
-<!-- S8 fin -->
-<div class="s" id="fin" style="z-index:30">
- <img src="icon-512.png" data-a=".05" data-fx="pop" style="position:absolute;left:390px;top:420px;width:300px;height:300px;border-radius:66px;box-shadow:0 0 0 4px #D9A441,0 0 120px rgba(217,164,65,.45)">
- <div class="cap A or" data-a=".35" data-fx="up" style="top:800px;font-size:124px">prono-club.fr</div>
- <div class="cap mid" data-a=".7" data-fx="up" style="top:980px">Lien en bio</div>
- <div class="cap sm" data-a="1.1" data-fx="up" style="top:1120px">Jeu gratuit · aucun argent réel<br>Ton choix : 1, 2 ou 3 ? 👇</div>
-</div>
+<div id="sweep"></div>
 <script>
-const B=60/112.5, D=+(61*B).toFixed(3);
-const S=[0,6*B,14*B,22*B,30*B,35*B,45*B,54*B,D]; // s1..s5 TV, s6 débat, s7 appli, fin
-const ids=['s1','s2','s3','s4','s5','s6','s7','fin'];
-const CH=[
- '<div class="chn"><div style="font-family:monospace;font-size:200px;font-weight:900;color:#D9A441;text-shadow:0 0 40px rgba(217,164,65,.7)">18:30</div><div class="lg" style="margin-top:6px">SAMEDI 19 DÉCEMBRE</div></div>',
- '<div class="chn"><div class="lg">PREMIER LEAGUE</div><div class="tm">Liverpool</div><div class="vs">—</div><div class="tm or">Tottenham</div><div class="hr">18h30 · Anfield</div></div>',
- '<div class="chn"><div class="lg">BUNDESLIGA</div><div class="tm">Leipzig</div><div class="vs">—</div><div class="tm or">Dortmund</div><div class="hr">18h30 · 5e contre 1er</div></div>',
- '<div class="chn"><div class="lg">SERIE A</div><div class="tm">Milan</div><div class="vs">—</div><div class="tm or">Como</div><div class="hr">depuis 18h00 · 3e contre 5e</div></div>',
- '<div class="chn"><div class="lg">SERIE A · 20H45</div><div class="tm">Roma</div><div class="vs">—</div><div class="tm or">Juventus</div><div class="hr">et ça continue…</div></div>',
- '<div class="chn" style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:0 20px;gap:12px"><div><div class="lg" style="font-size:24px;letter-spacing:3px">CH 1</div><div class="tm" style="font-size:52px">Liverpool<br><span class="or">Tottenham</span></div></div><div><div class="lg" style="font-size:24px;letter-spacing:3px">CH 2</div><div class="tm" style="font-size:52px">Leipzig<br><span class="or">Dortmund</span></div></div><div><div class="lg" style="font-size:24px;letter-spacing:3px">CH 3</div><div class="tm" style="font-size:52px">Milan<br><span class="or">Como</span></div></div></div>'];
-const OSD=['','CH 1','CH 2','CH 3','CH 3','CH 1·2·3'];
-const $=i=>document.getElementById(i);
-// bruit pré-calculé (déterministe)
-const nz=$('nz'),cx=nz.getContext('2d'),NZ=[];let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-for(let k=0;k<6;k++){const im=cx.createImageData(213,133);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255|0;im.data[i]=v;im.data[i+1]=v*.92|0;im.data[i+2]=v*.75|0;im.data[i+3]=255}NZ.push(im)}
-const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),bk=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-let curCh=-1;
-function fx(el,u){const k=el.dataset.fx;const a=+el.dataset.a;const p=(u-a)/.45;const o=cl(p*1.6);
- if(k=='up')el.style.transform=`translateY(${(1-eo(p))*60}px)`;
- else if(k=='left')el.style.transform=`translateX(${(1-eo(p))*-120}px)`;
- else if(k=='pop')el.style.transform=`scale(${.4+.6*bk(p)})`;
- else if(k=='rise')el.style.transform=`translateY(${(1-eo(p/1.3))*700}px)`;
- el.style.opacity=o}
+const D=34.5,B=60/132,BAR=4*B;
+const T=[0,2*BAR,7*BAR,9*BAR,12*BAR,14*BAR,16*BAR,D]; // s1..s7
+const LN=["Le favori gagne chez lui","Plus de 1,5 but","Les 2 équipes marquent","Le leader gagne","Victoire à l'extérieur","Moins de 4,5 buts","Derby : pas de nul","But en 1re mi-temps","Le promu ne gagne pas","Plus de 2,5 buts","Le favori gagne encore","Le favori ne perd pas","Le match de 21h","3e division, 23h"];
+const tick=i=>T[1]+.35+i*.66; // 13 premiers
+const LOSS=T[2]+BAR;           // 14,55 s
+document.getElementById('lines').innerHTML=LN.map((x,i)=>`<div class="ln"><em>${String(i+1).padStart(2,'0')}</em><p>${x}</p>${i==13?'<span class="mn" id="mn"></span>':''}<u class="${i==13?'ko':'ok'}">${i==13?'✕':'✓'}</u></div>`).join('');
+const dust=document.getElementById('dust');const DP=[];for(let i=0;i<34;i++){const e=document.createElement('i');dust.appendChild(e);DP.push([Math.random()*1080,Math.random()*1920,.3+Math.random()*.9,Math.random()*6,e])}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function fx(el,p,k){const e=ease(p);el.style.opacity=cl(p*1.6);
+ if(k=='up')el.style.transform=`translateY(${(1-e)*60}px)`;else if(k=='left')el.style.transform=`translateX(${(1-e)*-160}px)`;
+ else if(k=='pop')el.style.transform=`scale(${.6+.4*back(p)})`;else if(k=='zoom')el.style.transform=`scale(${.85+.15*e}) rotate(${(1-e)*-3}deg)`;
+ else if(k=='rise')el.style.transform=`translateY(${(1-e)*400}px)`;}
+const cv=$('cv'),cx=cv.getContext('2d');
+function bpmAt(t){if(t<T[1])return 72+t*3;if(t<T[2])return 82+(t-T[1])/(T[2]-T[1])*58;if(t<LOSS)return 140+(t-T[2])/(LOSS-T[2])*55;if(t<T[3])return 195;if(t<T[4])return 195-(t-T[3])/(T[4]-T[3])*80;return 110}
+let PH=0;
+function ecg(t){cx.clearRect(0,0,500,172);cx.lineWidth=5;cx.strokeStyle=t>=LOSS&&t<T[4]?'#ff4d5a':'#D9A441';cx.shadowColor=cx.strokeStyle;cx.shadowBlur=12;cx.beginPath();
+ const b=bpmAt(t),per=60/b;for(let x=0;x<=500;x+=3){const tt=t-(500-x)/500*2.2;const ph=((tt%per)+per)%per/per;let y=0;
+  if(ph<.08)y=Math.sin(ph/.08*Math.PI)*8;else if(ph>.16&&ph<.19)y=-12;else if(ph>.19&&ph<.23)y=70*Math.sin((ph-.19)/.04*Math.PI);else if(ph>.23&&ph<.26)y=-22;else if(ph>.4&&ph<.55)y=Math.sin((ph-.4)/.15*Math.PI)*12;
+  const Y=96-y*(b>170?1.15:1);x?cx.lineTo(x,Y):cx.moveTo(x,Y)}cx.stroke();
+ $('bpm').firstChild.nodeValue=Math.round(b);}
 function render(t){
- let i=0;while(i<ids.length-1&&t>=S[i+1])i++;
- ids.forEach((d,k)=>$(d).style.display=k==i?'block':'none');
- const u=t-S[i];
- $(ids[i]).querySelectorAll('[data-a]').forEach(e=>fx(e,u));
- // télé
- const tv=$('tv');
- if(i<=5){tv.style.display='block';
-  const c=i; if(c!=curCh){$('ch').innerHTML=CH[c];curCh=c}
-  $('osd').textContent=OSD[c];
-  let sc=1,ty=0;
-  if(i==0){sc=1.0}
-  if(i==5){const p=eo(u/.6);sc=1-.28*p;ty=-60*p}
-  tv.style.transform=`translate(0,${ty}px) scale(${sc})`;
-  // allumage
-  const on=cl((t-.05)/.35);
-  $('line').style.opacity=i==0&&t<.45?(t<.05?0:1-cl((t-.25)/.2)):0;
-  $('line').style.transform=`scaleY(${i==0?Math.max(.05,cl((t-.15)/.15)*90):1}) scaleX(${i==0?cl((t-.05)/.12):1})`;
-  $('ch').style.opacity=i==0?cl((t-.25)/.2):1;
-  // zap : bruit au changement de chaîne
-  let z=0;for(let k=1;k<=5;k++){const d=t-S[k];if(d>-.12&&d<.22)z=Math.max(z,1-Math.abs(d-.04)/.18)}
-  nz.style.opacity=cl(z);if(z>0)cx.putImageData(NZ[(t*30|0)%6],0,0);
-  $('ch').style.transform=z>0?`translateX(${(rnd()-.5)*60*z}px) skewX(${(rnd()-.5)*12*z}deg)`:'none';
-  const gl=i==0?.18*on:.22+.06*Math.sin(t*9);document.getElementById('room').style.setProperty('--gl',gl);$('bez').style.setProperty('--gl2',gl*1.3);
- } else {tv.style.display='none';$('room').style.setProperty('--gl',.12)}
- // télécommande : boutons qui s'allument sur le temps
- if(i==5){const bs=document.querySelectorAll('.bt');const n=Math.floor((u-1.07)/B);
-  bs.forEach((b,k)=>{const on=u>1.07&&n%3==k;b.style.borderColor=on?'#FFE7A6':'#D9A44188';b.style.background=on?'#2a2210':'#0b0c10';b.style.transform=on?'scale(1.05)':'none';b.style.boxShadow=on?'0 0 50px rgba(217,164,65,.6)':'none'});
-  $('led').style.opacity=.4+.6*((u/B)%1<.3)}
- // appli
- if(i==6){const r=$('rip');const tp=2.0;r.style.left='620px';r.style.top=(560*1)+'px';
-  const q=(u-tp)/.5;r.style.opacity=q>0&&q<1?1-q:0;r.style.transform=`scale(${.3+q})`;
-  const s3=cl((u-2.9)/.4);$('sh3').style.opacity=s3;$('sh3').style.transform=`translateY(${(1-eo((u-2.9)/.5))*500}px)`;
-  if(u>2.9)$('sh2').style.opacity=1-s3}
+ // fond
+ for(const[x,y,s,o,e]of DP){e.style.transform=`translate(${x+Math.sin(t*.5+o)*30}px,${((y-t*40*s)%1920+1920)%1920}px)`}
+ $('cone').style.opacity=t<T[4]?1:.7;
+ const shake=t>LOSS&&t<LOSS+.5?(1-(t-LOSS)/.5)*22:0;document.body.style.transform=shake?`translate(${Math.sin(t*90)*shake}px,${Math.cos(t*70)*shake}px)`:'';
+ $('red').style.opacity=t>=LOSS&&t<T[4]?cl((t-LOSS)*4)*(t>T[3]?.6:1):0;
+ // coeur
+ const showE=t<T[4];$('ecg').style.opacity=showE?1:0;if(showE)ecg(t);
+ // ticket
+ const tk=t<T[4]+.6;['slot','clip'].forEach(i=>$(i).style.display=tk?'block':'none');
+ let nLines=t<T[1]?0:Math.min(14,Math.floor((t-T[1])/.66)+1);if(t>=T[2])nLines=14;
+ const printed=t<.6?0:Math.min(1,(t-.6)/.5);
+ const head=130,lh=80,h=head+30+nLines*lh+50;const ph=printed*(head+60)+(nLines?nLines*lh:0);
+ const P=$('paper');P.style.height=(t<T[1]?printed*(head+70):h)+'px';
+ const visH=t<T[1]?0:Math.max(0,h-1060);const lift=t<T[1]?0:Math.min(visH,visH);P.style.top=(-lift)+'px';
+ const ls=document.querySelectorAll('.ln');ls.forEach((e,i)=>{e.style.visibility=i<nLines?'visible':'hidden';const u=e.querySelector('u');
+  const tt=i<13?tick(i)+.42:LOSS;u.style.transform=`scale(${t>=tt?back((t-tt)/.25):0})`});
+ const mn=$('mn');if(mn){let m='';if(t>=T[2]+.3){const k=(t-T[2]-.3)/(LOSS-T[2]-.3);const mins=["85'","86'","87'","88'","89'","90'","90+1'","90+2'","90+3'","90+4'"];m=mins[Math.min(9,Math.floor(cl(k)*9.99))]}mn.textContent=m}
+ // tampon
+ const st=$('stamp');if(t>=LOSS&&t<T[3]){const p=(t-LOSS)/.22;st.style.opacity=1;st.style.transform=`rotate(-14deg) scale(${p<1?2.4-1.4*ease(p):1})`}else st.style.opacity=0;
+ // ticket froissé pendant les excuses
+ if(t>=T[3]&&tk){const p=ease((t-T[3])/.5);$('clip').style.transform=`translate(${p*230}px,${p*900}px) scale(${1-.7*p}) rotate(${p*18}deg)`;$('clip').style.filter=`grayscale(${p}) brightness(${1-.55*p})`;$('slot').style.opacity=1-p;
+  if(t>T[4]-.1){const q=cl((t-T[4]+.1)/.5);$('clip').style.opacity=1-q}else $('clip').style.opacity=1}
+ else{$('clip').style.transform='';$('clip').style.filter='';$('slot').style.opacity=1;$('clip').style.opacity=1}
+ // compteur
+ const c=$('count');const done=t<T[1]?0:Math.min(13,[...Array(13).keys()].filter(i=>t>=tick(i)+.42).length);
+ if(t>=T[1]+.5&&t<T[3]){c.style.opacity=1;const lost=t>=LOSS;$('cn').textContent=(lost?'13':done)+'/14';$('cn').style.color=lost?'#ff5a64':done==13?'#F3D68C':'#fff';
+  const bp=done>0&&t-tick(done-1)-.42<.2?1.12:1;c.style.transform=`scale(${bp})`;}else c.style.opacity=0;
+ // scènes
+ for(let k=1;k<=7;k++){const s=$('s'+k),a=T[k-1],b=T[k];const on=t>=a&&t<b;s.style.display=on?'block':'none';if(!on)continue;const lt=t-a;
+  s.querySelectorAll('[data-a]').forEach(e=>{const st=+e.dataset.a,o=e.dataset.o;if(lt<st||(o&&lt>=+o)){e.style.opacity=0;return}fx(e,(lt-st)/.4,e.dataset.fx)})}
+ // anneau sur la cote du combiné
+ const r=$('ring');if(t>=T[4]+1.7&&t<T[5]){const p=(t-T[4]-1.7);r.style.opacity=.5+.5*Math.sin(p*7)}else r.style.opacity=0;
+ // balayage doré entre les scènes
+ let sw=0;for(const x of[T[4],T[6]]){const d=t-x;if(d>-.25&&d<.25)sw=1-Math.abs(d)/.25}
+ const S=$('sweep');S.style.opacity=sw*.9;S.style.transform=`translateX(${(t%1)*0}px)`;
 }
 render(0);
 </script></body></html>
