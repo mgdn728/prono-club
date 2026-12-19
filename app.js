@@ -3614,15 +3614,18 @@ function landingClose(){const el=$('#landing');if(el)el.classList.remove('open')
   let seen=null;try{seen=sessionStorage.getItem('pc_land')}catch(e){}
   // nombre de visites (une par session de navigation)
   let nv=+lsGet('pc_nv')||0;if(!seen){nv++;lsSet('pc_nv',String(nv))}
-  if(!standalone()&&!seen&&nv>=3&&!lsGet('pc_land_vu')&&lsGet('pc_installed')!=='1'){lsSet('pc_land_vu','1');landingOpen()}
+  // lien de la bio Instagram (prono-club.fr/?app) ou ouverture depuis Instagram/TikTok : la fenêtre d'installation s'ouvre tout de suite
+  const q0=new URLSearchParams(window.__q0||location.search),force=q0.has('app')||q0.has('installer')||q0.get('utm_source')==='instagram',fromSocial=inApp&&!seen;
+  if(!standalone()&&lsGet('pc_installed')!=='1'&&(force||fromSocial)){lsSet('pc_land_vu','1');landingOpen()}
+  else if(!standalone()&&!seen&&nv>=3&&!lsGet('pc_land_vu')&&lsGet('pc_installed')!=='1'){lsSet('pc_land_vu','1');landingOpen()}
   el.addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='lSkip'){landingClose();return}
-    if(t.dataset.lcopy){copyText(location.href.split('#')[0]);return}
+    if(t.dataset.lcopy){copyText(location.origin+location.pathname+'?app');return}
     if(t.id==='lInstall'){
       if(lsGet('pc_installed')==='1'){landingClose();return}
       if(deferredPrompt&&!inApp){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{deferredPrompt=null;if(r&&r.outcome==='accepted'){lsSet('pc_installed','1');landingRender()}}).catch(()=>{});return}
-      if(inApp&&isAndroid){const u=location.href.split('#')[0].replace(/^https?:\/\//,'');location.href='intent://'+u+'#Intent;scheme=https;package=com.android.chrome;end'}
+      if(inApp&&isAndroid){location.href='intent://'+location.host+location.pathname+'?app#Intent;scheme=https;package=com.android.chrome;end'}
       const h=$('#lHelp');h.innerHTML=landingHelp();h.classList.add('open');h.scrollIntoView({behavior:'smooth',block:'center'});return}
   });
 })();
