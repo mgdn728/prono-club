@@ -1101,3 +1101,4 @@ html.soc-fs .sitefoot .hab{display:none}
 .rx-pick button:hover,.rx-pick button:active{transform:scale(1.25)}
 .rx-pick button.on{background:rgba(108,182,255,.25)}
 @keyframes rxIn{0%{transform:scale(.6) translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.lvw-n{font:800 46px/1 Sora,Inter,sans-serif;color:#34E3A4;text-align:center;margin:8px 0 4px;text-shadow:0 0 18px rgba(52,227,164,.45)}

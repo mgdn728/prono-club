@@ -582,14 +582,17 @@ async function liveMaj() {
   const now = new Date().toISOString();
   const old = new Map<string, any>();
   for (let i = 0; i < rows.length; i += 200) {
-    const { data } = await db.from("live_ev").select("id,st,s,o,chg,det,clk").in("id", rows.slice(i, i + 200).map((r) => r.id));
+    const { data } = await db.from("live_ev").select("id,st,s,o,chg,chgs,det,clk").in("id", rows.slice(i, i + 200).map((r) => r.id));
     for (const d of data || []) old.set(d.id, d);
   }
   const up: any[] = [];
   for (const r of rows) {
     const p = old.get(r.id);
     const sc = JSON.stringify(r.s), chg = !p || JSON.stringify(p.s) !== sc;
-    const row = { ...r, o: r.o || p?.o || null, chg: chg && p && r.st === "in" ? now : (p?.chg || now), maj: now };
+    const nouv = chg && p && r.st === "in";
+    // historique des changements de score (sert à annuler les paris placés juste avant qu'on voie un but)
+    const chgs = nouv ? [...(Array.isArray(p?.chgs) ? p.chgs : []), now].slice(-30) : (p?.chgs || []);
+    const row = { ...r, o: r.o || p?.o || null, chg: nouv ? now : (p?.chg || now), chgs, maj: now };
     if (!p || chg || p.st !== r.st || p.clk !== r.clk || p.det !== r.det || r.st === "in" || (r.o && !p.o)) up.push(row);
   }
   for (let i = 0; i < up.length; i += 200) {
@@ -977,6 +980,8 @@ Deno.serve(async (req) => {
   if (corps && corps.live) {
     let n = 0;
     try { n = await liveMaj(); } catch (e) { console.error("live", e); }
+    // deuxième mise à jour 10 s plus tard : scores rafraîchis toutes les 10 s sans doubler les appels
+    if (!corps.une) { await new Promise((r) => setTimeout(r, 9500)); try { n += await liveMaj(); } catch (e) { console.error("live2", e); } }
     return new Response(JSON.stringify({ ok: true, live: n }), { headers: { "Content-Type": "application/json" } });
   }
   let pub = await cfg("vapid_public"), priv = await cfg("vapid_private");

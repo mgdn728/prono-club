@@ -676,6 +676,10 @@ function daily(){
   return ch;
 }
 // un pari « vainqueur du set » est réglé dès que ce set est terminé (le set suivant a commencé)
+// anti-triche : le flux du direct a du retard sur la télé. Un pari placé moins de 2 min avant qu'on voie un but est annulé (mise rendue)
+const LATE_MS=120e3;
+function lateEv(m,s){if(!s.lt||!m||!m.lv||LKIND[m.sp]!=='g')return false;const L=Array.isArray(m.lv.chgs)&&m.lv.chgs.length?m.lv.chgs:[m.lv.chg];
+  return L.some(t=>{const v=typeof t==='number'?t:Date.parse(t);return v>s.lt&&v<=s.lt+LATE_MS})}
 function selDone(m,s){if(!m)return null;const st=status(m);if(st==='fini'||st==='annule')return 'end';
   if(m.L&&s.mk==='set'&&m.lv&&m.lv.st==='in'){const n=+String(s.opt).split('_')[0],ls=m.lv.ls||[];if(n&&ls.length>n)return 'early'}return null}
 function settle(){
@@ -689,11 +693,12 @@ function settle(){
     b.sels.forEach((s,i)=>{const m=ms[i];
       if(dn[i]==='early'){allVoid=false;const o=getOpt(m,s.mk,s.opt);if(!(o&&o.fn(0,0,{ls:m.lv.ls})))won=false;else odds*=s.odds;return}
       if(status(m)==='annule'){s.void=true;return}
+      if(lateEv(m,s)){s.void=true;s.late=1;return}
       allVoid=false;const o=getOpt(m,s.mk,s.opt);
       if(!(o&&o.fn(m.s[0],m.s[1],m.s[2])))won=false;else odds*=s.odds});
     if(b.boost)odds*=b.boost===true?1.1:Math.min(1.25,+b.boost||1);
     const PC=b.pay==='c';
-    if(allVoid){b.status='void';b.payout=b.stake;if(PC)state.coins+=b.stake;else state.diamonds+=b.stake;toast('↩️ Match annulé : mise rendue ('+nf(b.stake)+' '+bcur(b)+')')}
+    if(allVoid){b.status='void';b.payout=b.stake;if(PC)state.coins+=b.stake;else state.diamonds+=b.stake;toast(b.sels.some(s=>s.late)?'↩️ Pari annulé : un but a été marqué au moment du pari. Mise rendue ('+nf(b.stake)+' '+bcur(b)+')':'↩️ Match annulé : mise rendue ('+nf(b.stake)+' '+bcur(b)+')')}
     else if(won&&PC){
       b.odds=Math.round(odds*100)/100;b.status='won';b.payout=Math.round(b.stake*b.odds);state.coins+=b.payout;
       state.stats.won++;state.stats.best=Math.max(state.stats.best,b.odds);
@@ -765,9 +770,22 @@ function slipCalc(){
   if(!err&&sels.length&&(ui.mode==='simple'?sels.some(s=>!(Math.floor(+ui.stakes[selKey(s)]||0)>0)):!(total>0)))err='Indiquez une mise pour chaque pari.';
   return{sels,single,boostOn,b25On,bm,shieldOn,total,gain,err,combiOdds,groups};
 }
+// paris en direct : validation après quelques secondes, on revérifie le score (comme les vrais bookmakers)
+let lvWait=false;
 function placeBets(){
+  const c=slipCalc();if(c.err||!c.sels.length||lvWait)return;
+  const lv=c.sels.filter(s=>s.m.L&&s.m.lv&&s.m.lv.st==='in');if(!lv.length)return placeBetsNow();
+  const sc0=lv.map(s=>JSON.stringify(s.m.lv.s)+'|'+s.m.lv.chg),ids=lv.map(s=>s.m.id);lvWait=true;let n=6;
+  popup('<div class="pop-ic big">⏳</div><h3>Validation du pari en direct…</h3><p>On vérifie qu\'il ne s\'est rien passé dans le match.</p><div class="lvw-n" id="lvwN">'+n+'</div>');
+  const tk=setInterval(()=>{n--;const e=document.getElementById('lvwN');if(e)e.textContent=Math.max(0,n)},1000);
+  setTimeout(async()=>{liveLast=0;await liveLoad();clearInterval(tk);lvWait=false;
+    const c2=slipCalc(),bad=c2.err||ids.some((id,i)=>{const m=LV[id];return !m||!m.lv||JSON.stringify(m.lv.s)+'|'+m.lv.chg!==sc0[i]||!liveOpen(m)});
+    try{popQ.length=0}catch(e){}closePop();
+    if(bad){toast('⚠️ Il s\'est passé quelque chose dans le match : pari refusé, aucune pièce retirée.');renderAll();return}
+    placeBetsNow()},6000)}
+function placeBetsNow(){
   const c=slipCalc();if(c.err||!c.sels.length)return;
-  const snap=s=>({matchId:s.matchId,mk:s.mk,opt:s.opt,odds:s.odds,sp:s.m.sp,bo:s.bo?1:undefined,match:s.m.home+' – '+s.m.away,market:mkTitle(marketOf(s.m,s.mk),s.m),pick:getOpt(s.m,s.mk,s.opt).label,comp:s.m.flag+' '+s.m.comp,ko:s.m.ko,live:s.m.L?(s.m.lv.s||[0,0]).join('-')+' · '+liveClock(s.m.lv):undefined});
+  const snap=s=>({matchId:s.matchId,mk:s.mk,opt:s.opt,odds:s.odds,sp:s.m.sp,bo:s.bo?1:undefined,match:s.m.home+' – '+s.m.away,market:mkTitle(marketOf(s.m,s.mk),s.m),pick:getOpt(s.m,s.mk,s.opt).label,comp:s.m.flag+' '+s.m.comp,ko:s.m.ko,live:s.m.L?(s.m.lv.s||[0,0]).join('-')+' · '+liveClock(s.m.lv):undefined,lt:s.m.L&&s.m.lv.st==='in'?lnow():undefined});
   const ex=evVal('dia'),PC=ui.pay==='c',base={placedAt:Date.now(),status:'pending',boost:c.b25On?1.1:c.boostOn,shield:c.shieldOn,evx:ex>1&&!PC?ex:undefined,pay:PC?'c':undefined};
   if(c.sels.some(s=>s.bo))state.boostDay=today();
   if(ui.mode==='simple'){
@@ -2682,7 +2700,7 @@ async function liveLoad(){
   const focused=document.activeElement&&document.activeElement.matches('input,textarea');
   renderHeader();cashTick();if(!focused){if(ui.tab==='live')renderView();if(ui.slip.some(x=>String(x.matchId).startsWith('L:')))renderSlip()}
 }
-setInterval(()=>{if(document.visibilityState!=='visible')return;const t=ui.tab==='live'||(ui.tab==='paris'&&liveNeed().size>0)?10000:liveNeed().size>0?15000:60000;if(Date.now()-liveLast>=t)liveLoad()},2000);
+setInterval(()=>{if(document.visibilityState!=='visible')return;const t=ui.tab==='live'||(ui.tab==='paris'&&liveNeed().size>0)||ui.slip.some(x=>String(x.matchId).startsWith('L:'))?4000:liveNeed().size>0?5000:60000;if(Date.now()-liveLast>=t)liveLoad()},2000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(ui.tab==='live'||liveNeed().size))liveLoad()});
 setInterval(()=>{const e=document.getElementById('lvUpd');if(e&&liveLast)e.textContent='Mis à jour il y a '+Math.max(0,Math.round((Date.now()-liveLast)/1000))+' s'},1000);
 const LCLK=[[/Halftime|HT$/i,'Mi-temps'],[/End of (\d)\w* Quarter/i,'Fin QT $1'],[/End of (\d)\w* Period/i,'Fin P$1'],[/End of (\d)\w* Half/i,'Fin MT $1'],[/(\d)\w* Quarter/i,'QT $1'],[/(\d)\w* Period/i,'P$1'],[/(\d)\w* Half/i,'MT $1'],[/(\d)\w* Set/i,'Set $1'],[/OT/,'Prol.'],[/Top (\d+)\w*/i,'Haut $1e'],[/Bot (\d+)\w*/i,'Bas $1e'],[/Mid (\d+)\w*/i,'Mi-$1e'],[/End (\d+)\w*/i,'Fin $1e'],[/Final/i,'Terminé'],[/Delayed/i,'Retardé']];
