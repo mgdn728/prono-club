@@ -83,7 +83,7 @@ function renderGames(){
     (cat==='all'&&fav.length?'<div class="gx-h">⭐ Tes jeux préférés</div><div class="gx-row">'+fav.slice(0,6).map(x=>gxTile(x)).join('')+'</div><div class="gx-h">Tous les jeux · '+GAMES.length+'</div>':'')+
     '<div class="gx-grid">'+(L.length?L.map(x=>gxTile(x)).join(''):'<p class="bj-note">Aucun jeu ici pour le moment.</p>')+'</div>'+
     tournoiCard()+'<button class="gm-board" data-bjview="board">🏆 Classement du blackjack</button>'+
-    '<p class="bj-rules">Les jeux se jouent avec vos pièces (mise de '+BJ_MIN+' à '+nf(BJ_MAX)+'). Jeux gratuits, sans argent réel. Chaque jeu redistribue en moyenne entre 92 et 97 % des mises.</p></div>'}
+    '<p class="bj-rules">Les jeux se jouent avec vos pièces (mise de '+BJ_MIN+' à '+nf(BJ_MAX)+'). Jeux gratuits, sans argent réel. En moyenne, chaque jeu redistribue entre 92 et 99 % des mises.</p></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gcat]');if(!b)return;e.stopPropagation();ui.gcat=b.dataset.gcat;bjSnd('chip');renderView()},true);
 
 /* ---------- enregistrement des nouveaux jeux ---------- */

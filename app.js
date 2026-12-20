@@ -1997,7 +1997,7 @@ const GM_HELP={
   rl:'Roulette européenne (0 à 36). Touchez une case du tapis pour choisir votre pari, puis lancez la bille. Rouge/Noir, Pair/Impair, 1-18/19-36 : <b>×2</b>. Douzaine ou colonne (2:1) : <b>×3</b>. Numéro exact : <b>×36</b>. Le 0 fait perdre tous les paris sauf « numéro 0 ».',
   sl:'Alignez 3 symboles identiques sur la ligne rouge :<br>7️⃣7️⃣7️⃣ ×150 · 💎💎💎 ×60 · ⭐⭐⭐ ×30 · 🔔🔔🔔 ×20<br>🍉🍉🍉 ×12 · 🍋🍋🍋 ×10 · 🍒🍒🍒 ×8<br>2 symboles identiques : ×1,4.',
   cr:'Le ballon monte et le multiplicateur grimpe : ×1,5… ×2… ×10… Il peut <b>éclater à tout moment</b>. Touchez <b>Encaisser</b> avant l\'explosion pour gagner votre mise × le multiplicateur. S\'il éclate avant, la mise est perdue. Si vous quittez le jeu pendant le vol, la mise est perdue.',
-  tb:'Choisissez un coin (gauche, milieu ou droite) : le gardien plonge au hasard. But = votre gain grimpe (×1,45 puis ×2,1, ×3,1, ×4,6, ×7… jusqu\'à ×55 au 10e but). Arrêt = tout est perdu. Encaissez quand vous voulez.',
+  tb:'Choisissez un coin (gauche, milieu ou droite) : le gardien plonge au hasard. But = votre gain grimpe (×1,44 puis ×2,16, ×3,24, ×4,86, ×7,29… jusqu\'à ×55,35 au 10e but). Arrêt = tout est perdu. Encaissez quand vous voulez.',
   mn:'Une grille de 25 cases cache des mines (1, 3, 5 ou 10, à vous de choisir). Chaque case sûre fait monter le gain. Encaissez quand vous voulez : une mine et tout est perdu. Plus il y a de mines, plus ça monte vite.',
   gt:'Grattez les 9 cases du ticket. 3 symboles identiques = gagné :<br>💎 ×50 · 7️⃣ ×20 · ⭐ ×10 · ⚽ ×5 · 🍀 ×2 · 🪙 ×1 (mise rendue).',
   de:'Choisis ta limite (moins de 10, 25, 50, 75 ou 90) puis lance le dé (0 à 100). S\'il fait moins que ta limite, tu gagnes. Plus la limite est basse, plus le gain est gros (jusqu\'à <b>×9,7</b>).',
@@ -2009,7 +2009,7 @@ const GM_HELP={
   kn:'Choisis de 1 à 10 numéros sur 40. 10 boules sont tirées. Plus tu as de bons numéros, plus tu gagnes : le tableau sous la grille montre les gains.',
   jg:'Le curseur bouge sur la barre : touche « Jongler » quand il est dans la <b>zone verte</b>. Chaque jongle réussi multiplie ton gain par 1,5. Mais entre deux jongles, le multiplicateur <b>baisse vite</b> : s\'il tombe à 0, c\'est perdu. S\'il est passé sous ×1, le jongle suivant le remet à ×1 (et il reste stable à ×1 jusqu\'au prochain jongle). Raté = tout est perdu. Encaisse quand tu veux.',
   lf:'Le curseur bouge sur la barre : touche « Tirer » quand il est dans la <b>zone verte</b>. Chaque panier multiplie ton gain par 1,6. Mais entre deux tirs, le multiplicateur <b>baisse vite</b> : s\'il tombe à 0, c\'est perdu. S\'il est passé sous ×1, le panier suivant le remet à ×1 (et il reste stable à ×1 jusqu\'au prochain panier). Raté = tout est perdu. Encaisse quand tu veux.',
-  bn:'La balle est sous un gobelet. Les gobelets se mélangent : suis-la des yeux et touche le bon gobelet pour gagner <b>×2,8</b>.',
+  bn:'La balle est cachée sous un des 3 gobelets, puis les gobelets sont mélangés. Touche le bon gobelet pour gagner <b>×2,9</b> ta mise (1 chance sur 3).',
   bc:'Parie sur la main qui sera la plus proche de 9 : <b>Joueur ×2</b>, <b>Banquier ×1,95</b> ou <b>Égalité ×9</b>. Les figures et les 10 valent 0. En cas d\'égalité, les paris Joueur et Banquier sont remboursés.',
   jp:'À chaque partie, 2 % de la mise de tous les joueurs vont dans le <b>Méga-jackpot</b>. 👑👑👑 fait gagner tout le jackpot ! Les autres combinaisons : 💎×40, 7️⃣×20, ⭐×10, ⚽×5, 🍀×3, 2 symboles pareils ×1,5.',
   pl:'La bille tombe au hasard à gauche ou à droite sur chaque clou. Les bords rapportent le plus (jusqu\'à <b>×16</b>), le milieu rapporte moins que la mise (×0,5).'};
@@ -2203,7 +2203,7 @@ function mgCashBtn(v,lbl){return '<button class="bj-deal mg-cash" data-mgcash="1
 const crNow=()=>{const r=MG.run;if(!r||r.g!=='cr')return 1;return Math.max(1,Math.exp(.11*(performance.now()-r.t0)/1000))};
 
 /* Tir au but express */
-const TB_M=[1.45,2.1,3.1,4.6,7,10.5,16,24,36,55];
+const TB_M=[1.44,2.16,3.24,4.86,7.29,10.93,16.4,24.6,36.9,55.35];
 /* 12 zones : 4 colonnes × 3 lignes ; le gardien arrête 1 tir sur 3 (même chance partout) */
 const TBX=[21,40.5,59.5,79],TBY=[25,41.5,58];
 function tbPos(z){return {x:TBX[z%4],y:TBY[Math.floor(z/4)],c:z%4,r:Math.floor(z/4)}}
@@ -2474,15 +2474,15 @@ function plDrop(){
 
 /* Bonneteau — vrais gobelets sur un tapis, mélangés en profondeur */
 function bnParts(){const r=MG.run&&MG.run.g==='bn'?MG.run:null,L=r||MG.bnL,pos=L?L.pos:[0,1,2],ph=r?r.ph:L?'end':'idle';
-  const cups=[0,1,2].map(c=>'<button class="bn-cup bn3'+(ph==='show'||ph==='end'?' up':'')+(L&&L.pick===c?' pk':'')+'" id="bnC'+c+'" data-bnc="'+c+'" style="left:'+(pos[c]*33.3+16.6)+'%"><i class="bn3-sh"></i>'+(c===1?'<i class="bn3-ball"></i>':'')+'<div class="bn3-cup"><i></i></div></button>').join('');
-  const msg=ph==='pick'?'Où est la balle ?':ph==='shuffle'?'Ça mélange…':ph==='show'?'Regarde bien la balle !':'';
+  const cups=[0,1,2].map(c=>'<button class="bn-cup bn3'+(ph==='end'?' up':'')+(L&&L.pick===c?' pk':'')+'" id="bnC'+c+'" data-bnc="'+c+'" style="left:'+(pos[c]*33.3+16.6)+'%"><i class="bn3-sh"></i>'+(ph==='end'&&L&&L.ball===c?'<i class="bn3-ball"></i>':'')+'<div class="bn3-cup"><i></i></div></button>').join('');
+  const msg=ph==='pick'?'Où est la balle ?':ph==='shuffle'?'Ça mélange…':ph==='show'?'La balle est cachée sous un des 3 gobelets…':'';
   return {stage:'<div class="bn-w"><div class="bn-t bn3-t">'+cups+'</div><div class="hl-m">'+msg+'</div></div>'+gFxHtml('bn'),ctl:r?'<p class="bj-note">'+(ph==='pick'?'Touche un gobelet · gain '+mgM(BN_M):'…')+'</p>':gBetCtl('bn','🥤 Jouer')}}
 function bnPlay(){const r=mgBegin('bn',{pos:[0,1,2],ph:'show'});if(!r)return;r.cash=()=>null;MG.bnL=null;gRefresh();
   let i=0;const N=11;const sw=()=>{if(MG.run!==r)return;if(i>=N){r.ph='pick';gRefresh();return}
     const a=bjRand(3),b=(a+1+bjRand(2))%3,ca=r.pos.indexOf(a),cb=r.pos.indexOf(b);r.pos[ca]=b;r.pos[cb]=a;const d=Math.max(.17,.32-i*.014);
     [ca,cb].forEach((c,k)=>{const e=$('#bnC'+c);if(!e)return;e.style.transition='left '+d+'s cubic-bezier(.45,0,.55,1),transform '+d+'s ease-in-out';e.style.left=(r.pos[c]*33.3+16.6)+'%';e.style.zIndex=k?1:3;e.style.transform='translateX(-50%) translateY('+(k?-10:8)+'px) scale('+(k?.88:1.1)+')';setTimeout(()=>{e.style.transform='translateX(-50%)'},d*500)});
     bjSnd('tick');i++;setTimeout(sw,d*1000+20)};
-  setTimeout(()=>{if(MG.run!==r)return;r.ph='shuffle';gRefresh();setTimeout(sw,380)},1100)}
+  setTimeout(()=>{if(MG.run!==r)return;r.ph='shuffle';gRefresh();setTimeout(sw,380)},700)}
 
 /* Course de chevaux — piste en gazon, foule, poussière et galop */
 function chParts(){const L=MG.chL,sel=MG.chSel,run=gBusy&&MG.chRun;
@@ -2610,8 +2610,8 @@ function tmTap(){const r=MG.run;if(!r||!TM[r.g])return;const g=r.g,ok=Math.abs(r
   mgSetWin(r.bet*r.m);if(r.n>=TM[g].max){mgEnd(r.bet*r.m);return}gRefresh()}
 
 /* 9. Bonneteau */
-const BN_M=2.8;
-function bnPick(c){const r=MG.run;if(!r||r.g!=='bn'||r.ph!=='pick')return;r.pick=c;MG.bnL=r;const ok=c===1;bjSnd(ok?'win':'lose');mgEnd(ok?r.bet*BN_M:0)}
+const BN_M=2.9;
+function bnPick(c){const r=MG.run;if(!r||r.g!=='bn'||r.ph!=='pick')return;const ok=bjRand(3)===0;r.ball=ok?c:[0,1,2].filter(x=>x!==c)[bjRand(2)];r.pick=c;MG.bnL=r;bjSnd(ok?'win':'lose');mgEnd(ok?r.bet*BN_M:0)}
 
 /* 10. Baccarat */
 const BC_B={J:['Joueur',2],B:['Banquier',1.95],E:['Égalité',9]};
@@ -2637,7 +2637,7 @@ function jpParts(){jpLoad();const J=MG.jp,L=MG.jpL;
   const reels='<div class="jp-r">'+[0,1,2].map(i=>'<div class="jp-c" id="jpR'+i+'">'+(L?L.r[i]:'👑')+'</div>').join('')+'</div>';
   return {stage:'<div class="jp-w'+(gBusy?' run':'')+'">'+pot+reels+(L&&L.jp?'<div class="tb-msg ok">👑 JACKPOT ! 👑</div>':'')+'<p class="jp-i">👑👑👑 = le jackpot · 💎×40 · 7️⃣×20 · ⭐×10 · ⚽×5 · 🍀×3 · 2 pareils ×1,5</p></div>'+gFxHtml('jp'),ctl:gBetCtl('jp','👑 Lancer')}}
 function jpOut(){let r=Math.random();for(const x of JP_W){if(r<x[1])return{m:x[0],r:[x[2],x[2],x[2]]};r-=x[1]}
-  if(r<.15){const a=JP_SYM[1+bjRand(5)];let b;do{b=JP_SYM[bjRand(6)]}while(b===a);const arr=[a,a,b];for(let i=2;i>0;i--){const j=bjRand(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return{m:1.5,r:arr}}
+  if(r<.2){const a=JP_SYM[1+bjRand(5)];let b;do{b=JP_SYM[bjRand(6)]}while(b===a);const arr=[a,a,b];for(let i=2;i>0;i--){const j=bjRand(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return{m:1.5,r:arr}}
   const s=JP_SYM.slice();for(let i=s.length-1;i>0;i--){const j=bjRand(i+1);[s[i],s[j]]=[s[j],s[i]]}return{m:0,r:s.slice(0,3)}}
 async function jpPlay(){const bet=mgPre();if(!bet)return;const o=jpOut();gStart('jp',bet,Math.floor(bet*o.m),null);gBusy=true;MG.jpL=null;bjSnd('chip');gRefresh();
   const spin=setInterval(()=>{[0,1,2].forEach(i=>{const e=$('#jpR'+i);if(e&&!e.dataset.stop)e.textContent=JP_SYM[bjRand(6)]})},70);
