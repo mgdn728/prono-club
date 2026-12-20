@@ -145,7 +145,7 @@ async function regler(prefs: Map<number, Record<string, boolean>>) {
         msgs.push(`🎉 ${quoi} : gagné ! +${b.payout} 💎`);
       } else {
         b.status = "lost"; b.payout = 0; e.stats.lost++;
-        if (b.shield) { b.refund = b.stake; if (PC) addCoins(b.stake); else e.diamonds = (e.diamonds || 0) + b.stake; }
+        if (b.shield) { const rf = Math.min(b.stake, 100000); b.refund = rf; if (PC) addCoins(rf); else e.diamonds = (e.diamonds || 0) + rf; }
         msgs.push(`❌ ${quoi} : perdu${b.shield ? " (assuré : mise rendue)" : ""}`);
       }
       b.settledAt = Date.now(); b.server = true; ch = true;

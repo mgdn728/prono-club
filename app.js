@@ -45,7 +45,7 @@ const SHOP=[
  {id:'spin',sec:'Avantages',ic:'🎡',name:'Tour de roue en plus',desc:'Un tour de roue de la fortune en plus, quand tu veux.',cost:4500,kind:'inv'},
  {id:'chestx',sec:'Avantages',ic:'🧰',name:'Coffre en plus',desc:'Ouvre un 2e coffre du jour (jackpot de 100 000 pièces possible).',cost:7500,kind:'inv'},
  {id:'boost',sec:'Bonus',ic:'🚀',name:'Boost de cote +10 %',desc:'À utiliser sur un pari : sa cote est multipliée par 1,10.',cost:4500,kind:'inv'},
- {id:'shield',sec:'Bonus',ic:'🛡️',name:'Assurance',desc:'Si le pari assuré est perdu, la mise vous est rendue en diamants.',cost:7000,kind:'inv'},
+ {id:'shield',sec:'Bonus',ic:'🛡️',name:'Assurance',desc:'Si le pari assuré est perdu, la mise vous est rendue (jusqu\'à 100 000).',cost:7000,kind:'inv'},
  {id:'nx_gold',sec:'Pseudo en couleur',ic:'✨',name:'Pseudo doré',desc:'Votre pseudo brille en or dans le chat et les classements.',cost:50000,kind:'name',cls:'nx-gold'},
  {id:'nx_neon',sec:'Pseudo en couleur',ic:'💡',name:'Pseudo néon',desc:'Un pseudo bleu électrique qui se voit de loin.',cost:100000,kind:'name',cls:'nx-neon'},
  {id:'nx_fire',sec:'Pseudo en couleur',ic:'🔥',name:'Pseudo de feu',desc:'Un dégradé rouge, orange et jaune.',cost:250000,kind:'name',cls:'nx-fire'},
@@ -114,6 +114,8 @@ SHOP.forEach(i=>{i.cost*=3});
 {const M2={'Pseudo en couleur':50,'⏳ Édition limitée':50,'💠 Collection Ultra Premium':10,'Cadres d\'avatar':50,'Titres':25,'Avatars animés':35};
  SHOP.forEach(i=>{const k=M2[i.sec];if(k&&i.cost>0)i.cost*=k});// le super boost est supprimé : le boost normal prend sa place (même prix)
  const k25=SHOP.findIndex(i=>i.id==='boost25');if(k25>=0)SHOP.splice(k25,1);const bn=SHOP.find(i=>i.id==='boost');if(bn){bn.sec='Avantages';bn.cost=1000000}
+ // pièces et assurance de nouveau achetables (20 déc. 2026) : prix revus, assurance plafonnée
+ {const fix={c250:20000,c1000:70000,shield:40000};SHOP.forEach(i=>{if(fix[i.id])i.cost=fix[i.id]})}
  const ib=SHOP.findIndex(i=>i.id==='boost');SHOP.splice(ib+1,0,{id:'gboost',sec:'Avantages',ic:'🎟️',name:'Ticket jeux +10 %',desc:'Dans un mini-jeu, active-le avant un tour : si tu gagnes, ton gain est augmenté de 10 % (bonus max 100 000 pièces). Un ticket = un tour.',cost:250000,cur:'c',kind:'inv'})}
 
 /* ---------- Outils ---------- */
@@ -715,7 +717,7 @@ function settle(){
       if(session){if(!winOffer)setTimeout(offerShare,2500);winOffer=b.id}
     }else{
       b.status='lost';b.payout=0;state.stats.lost++;
-      if(b.shield){b.refund=b.stake;if(PC)state.coins+=b.stake;else state.diamonds+=b.stake;toast('🛡️ Pari perdu, mais assuré : +'+nf(b.stake)+' '+bcur(b))}
+      if(b.shield){const rf=Math.min(b.stake,100000);b.refund=rf;if(PC)state.coins+=rf;else state.diamonds+=rf;toast('🛡️ Pari perdu, mais assuré : +'+nf(rf)+' '+bcur(b))}
     }
     b.settledAt=Date.now();ch=true;
   }
