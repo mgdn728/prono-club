@@ -6,168 +6,113 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F;color:#f
 .A{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:1px}
 .or{background:linear-gradient(180deg,#FFF0C2 0%,#E9BE62 30%,#B8832B 54%,#F3D68C 62%,#C9943A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .g{color:#D9A441}
-#bg{position:absolute;inset:0;background:#080A0F}
-#cone{position:absolute;left:-200px;right:-200px;top:-100px;height:1900px;background:radial-gradient(ellipse 560px 1300px at 50% 0%,rgba(217,164,65,.16),rgba(217,164,65,.04) 55%,transparent 75%)}
-#table{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(180deg,rgba(40,30,14,0),rgba(40,30,14,.55) 40%,#14100a);}
-#red{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1100px at 50% 50%,rgba(200,30,40,.32),transparent 70%);opacity:0}
-#dust{position:absolute;inset:0}
-#dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:#F3D68C;opacity:.35;filter:blur(1px)}
-#wm{position:absolute;top:70px;left:70px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;letter-spacing:2px;z-index:30}
-#wm img{width:58px;height:58px;border-radius:14px}#wm b{color:#D9A441}
-/* coeur */
-#ecg{position:absolute;right:60px;top:56px;width:480px;height:110px;z-index:30;border-radius:22px;background:rgba(8,10,15,.75);box-shadow:0 0 0 2px #D9A44155}
-#ecg canvas{position:absolute;left:14px;top:12px;width:250px;height:86px}
-#bpm{position:absolute;right:18px;top:12px;text-align:right;font-family:Anton;font-size:52px;line-height:1;color:#fff}
-#bpm small{display:block;font-family:Sora;font-size:19px;font-weight:700;color:#D9A441;letter-spacing:1px;margin-top:6px}
-/* ticket */
-#slot{position:absolute;left:150px;width:780px;top:250px;height:34px;border-radius:17px;background:linear-gradient(#1f2027,#0b0c10);box-shadow:0 0 0 3px #D9A441,0 20px 40px rgba(0,0,0,.8);z-index:12}
-#clip{position:absolute;left:180px;width:720px;top:267px;height:1060px;overflow:hidden;z-index:10}
-#paper{position:absolute;left:0;width:720px;top:0;background:#F4F1E8;color:#15161a;font-family:'Courier New',monospace;font-weight:700;padding:30px 40px 40px;box-shadow:0 30px 60px rgba(0,0,0,.7);
- -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent calc(100% - 22px));}
-#paper:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:conic-gradient(from 135deg at 50% 0,#F4F1E8 90deg,transparent 0) 0 0/40px 22px repeat-x}
-.ph{text-align:center;border-bottom:3px dashed #888;padding-bottom:18px;margin-bottom:10px}
-.ph b{display:block;font-family:Anton;font-weight:400;font-size:56px;letter-spacing:2px}
-.ph span{font-size:26px;color:#444}
-.ln{display:flex;align-items:center;height:80px;border-bottom:2px dotted #bbb;font-size:32px;gap:12px;white-space:nowrap}
-.ln em{font-style:normal;color:#777;width:52px}
-.ln p{flex:1}
-.ln u{text-decoration:none;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Sora;font-size:36px;color:#fff;transform:scale(0)}
-.ln u.ok{background:#1aa35a}.ln u.ko{background:#d42a36}
-.ln .mn{font-family:Anton;font-weight:400;font-size:40px;color:#d42a36;width:150px;text-align:right}
-#stamp{position:absolute;left:250px;top:760px;z-index:14;font-family:Anton;font-size:190px;color:#e02c3a;border:14px solid #e02c3a;border-radius:24px;padding:0 40px;transform:rotate(-14deg) scale(0);opacity:0;mix-blend-mode:normal;text-shadow:0 0 30px rgba(224,44,58,.5);background:rgba(244,241,232,.06)}
-#count{position:absolute;left:0;right:0;top:1360px;z-index:15;font-family:Anton;font-size:130px;line-height:1;text-align:center;opacity:0}
-#count small{display:block;font-family:Sora;font-size:28px;color:#D9A441;letter-spacing:2px}
-.cap{position:absolute;left:60px;right:60px;text-align:center;z-index:20}
-.big{font-family:Anton;text-transform:uppercase;font-size:118px;line-height:1.04}
-.mid{font-size:54px;line-height:1.25;font-weight:800}
+#bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#0b0d13,#080A0F 60%,#0d0b07)}
+#pc{position:absolute;left:50%;top:50%;font-family:Anton;font-size:2100px;line-height:1;color:transparent;-webkit-text-stroke:6px rgba(217,164,65,.09);transform:translate(-50%,-52%)}
+#rays{position:absolute;inset:-400px;background:repeating-linear-gradient(115deg,rgba(217,164,65,.045) 0 60px,transparent 60px 260px)}
+#glow{position:absolute;left:-200px;right:-200px;top:-300px;height:1400px;background:radial-gradient(ellipse 700px 600px at 50% 40%,rgba(217,164,65,.14),transparent 70%)}
+#wm{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font-size:32px;font-weight:800;letter-spacing:2px;z-index:30}
+#wm img{width:54px;height:54px;border-radius:13px}#wm b{color:#D9A441}
+.s{position:absolute;inset:0;display:none;z-index:10}
+.cap{position:absolute;left:60px;right:60px;text-align:center}
+.tag{display:inline-block;font-size:32px;font-weight:700;color:#080A0F;background:#D9A441;border-radius:40px;padding:8px 26px;letter-spacing:1px}
+.tm{font-family:Anton;text-transform:uppercase;font-size:96px;line-height:1.02}
+.pct{font-family:Anton;font-size:250px;line-height:1}
+.mid{font-size:52px;line-height:1.25;font-weight:800}
 .sm{font-size:36px;line-height:1.35;font-weight:600;color:#cfd2d8}
-.band{background:rgba(8,10,15,.86);border-radius:28px;padding:22px 30px;box-shadow:0 0 0 2px #D9A44144}
-.s{position:absolute;inset:0;display:none;z-index:20}
-.ex{position:absolute;left:90px;right:90px;border-radius:30px;padding:30px 40px;background:linear-gradient(160deg,#17181e,#0d0e12);box-shadow:0 0 0 3px #D9A44177,0 30px 60px rgba(0,0,0,.7);font-size:54px;font-weight:800;display:flex;gap:30px;align-items:center}
-.ex i{font-style:normal;font-family:Anton;font-size:84px;color:#D9A441;line-height:1}
-.shot{position:absolute;border-radius:30px;overflow:hidden;box-shadow:0 0 0 4px #D9A441,0 50px 90px rgba(0,0,0,.85)}
+.balls{position:absolute;left:115px;width:850px;display:grid;grid-template-columns:repeat(5,150px);gap:24px 25px;justify-content:center}
+.b{width:150px;height:150px;border-radius:50%;border:5px solid rgba(217,164,65,.35);position:relative;transform:scale(0)}
+.b.on{background:radial-gradient(circle at 35% 30%,#FFF0C2,#E9BE62 35%,#B8832B 75%,#7a5416);border-color:#F3D68C;box-shadow:0 0 30px rgba(217,164,65,.45)}
+.b.off{background:#101218;border-color:#5a2a2e}
+.b.off:after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px;color:#ff5a64;font-family:Sora;font-weight:800}
+.shot{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 0 0 4px #D9A441,0 40px 80px rgba(0,0,0,.85)}
 .shot img{display:block;width:100%}
-#ring{position:absolute;border:8px solid #F3D68C;border-radius:30px;box-shadow:0 0 40px #D9A441;opacity:0}
-#sweep{position:absolute;inset:-200px;z-index:40;background:linear-gradient(100deg,transparent 30%,#F3D68C 45%,#D9A441 50%,#8a5f1c 55%,transparent 70%);opacity:0;pointer-events:none}
-#crum{position:absolute;z-index:11}
+.bar3{position:absolute;bottom:0;width:220px;border-radius:24px 24px 0 0}
+.bl{position:absolute;width:220px;text-align:center}
+#wipe{position:absolute;left:0;right:0;height:2600px;top:-2600px;z-index:40;background:linear-gradient(180deg,transparent,#D9A441 46%,#F3D68C 50%,#D9A441 54%,transparent)}
 </style></head><body>
-<div id="bg"><div id="cone"></div><div id="table"></div><div id="red"></div><div id="dust"></div></div>
+<div id="bg"><div id="rays"></div><div id="glow"></div><div id="pc">%</div></div>
 <div id="wm"><img src="icon-512.png">PRONO<b>CLUB</b></div>
-<div id="ecg"><canvas id="cv" width="500" height="172"></canvas><div id="bpm">72<small>CŒUR DU POTE</small></div></div>
-
-<div id="slot"></div>
-<div id="clip"><div id="paper">
- <div class="ph"><b>COMBINÉ · 14 MATCHS</b><span>Mise : 500 pièces · Cote : énorme</span></div>
- <div id="lines"></div>
-</div></div>
-<div id="stamp">PERDU</div>
-<div id="count"><span id="cn">0/14</span><small>MATCHS VALIDÉS</small></div>
 
 <!-- S1 accroche -->
 <div class="s" id="s1">
- <div class="cap A" data-a="0" data-fx="up" style="top:760px;font-size:74px;color:#fff">Ton pote, samedi 14h :</div>
- <div class="cap big or" data-a=".3" data-fx="pop" style="top:880px;font-size:150px;line-height:1.02">« 14 matchs.<br>c'est safe. »</div>
- <div class="cap sm" data-a="2.2" data-fx="up" style="top:1240px">(on connaît tous ce pote)</div>
+ <div class="cap pct or" id="h69" style="top:420px;font-size:380px">69 %</div>
+ <div class="cap A" data-a="1.1" data-fx="pop" style="top:850px;font-size:150px">≠ 100 %</div>
+ <div class="cap mid" data-a="2.4" data-fx="up" style="top:1150px">Les gros favoris du dimanche<br><span class="g">peuvent tomber.</span></div>
+ <div class="cap sm" data-a="3.6" data-fx="up" style="top:1390px">3 matchs de cet après-midi,<br>chiffres à l'appui.</div>
 </div>
-<!-- S2 impression -->
+<!-- S2 Brighton -->
 <div class="s" id="s2">
- <div class="cap mid band" data-a="0" data-o="3.2" data-fx="up" style="top:1700px">Ça passe…</div>
- <div class="cap mid band" data-a="3.2" data-o="6.3" data-fx="up" style="top:1700px">Ça passe <span class="g">encore</span>…</div>
- <div class="cap mid band" data-a="6.3" data-fx="up" style="top:1700px">Il prépare déjà<br>la capture d'écran 📸</div>
+ <div class="cap" data-a="0" data-fx="up" style="top:190px"><span class="tag">15h · Premier League</span></div>
+ <div class="cap tm" data-a=".1" data-fx="up" style="top:280px">Brighton – Ipswich</div>
+ <div class="cap" data-a=".35" data-fx="pop" style="top:400px"><span class="pct or" id="p2">72 %</span></div>
+ <div class="cap sm" data-a=".5" data-fx="up" style="top:650px">de chances pour Brighton, selon les cotes</div>
+ <div class="balls" id="g2" style="top:740px"></div>
+ <div class="cap mid" data-a="2.6" data-fx="up" style="top:1100px">Presque <span style="color:#ff5a64">3 fois sur 10</span>,<br>ça ne passe pas.</div>
+ <div class="shot" data-a="1.0" data-fx="rise" style="left:250px;top:1330px;width:580px"><img src="m_bri.png"></div>
 </div>
-<!-- S3 drame -->
+<!-- S3 Arsenal -->
 <div class="s" id="s3">
- <div class="cap mid band" data-a="0" data-o="1.82" data-fx="up" style="top:1700px">Dernier match.<br><span class="g">3e division, 23h.</span></div>
- <div class="cap big band" data-a="1.82" data-fx="pop" style="top:1680px;font-size:96px;color:#ff5a64">Perdu à la 90+4'.</div>
+ <div class="cap" data-a="0" data-fx="up" style="top:190px"><span class="tag">17h30 · Premier League</span></div>
+ <div class="cap tm" data-a=".1" data-fx="up" style="top:280px;font-size:86px">Arsenal – Man United</div>
+ <div class="cap" data-a=".35" data-fx="pop" style="top:400px"><span class="pct or" id="p3">69 %</span></div>
+ <div class="cap sm" data-a=".5" data-fx="up" style="top:650px">de chances pour Arsenal, selon les cotes</div>
+ <div class="balls" id="g3" style="top:740px"></div>
+ <div class="cap mid" data-a="2.6" data-fx="up" style="top:1100px"><span style="color:#ff5a64">3 fois sur 10</span> : nul<br>ou victoire de United.</div>
+ <div class="shot" data-a="1.0" data-fx="rise" style="left:140px;top:1340px;width:800px"><img src="m_ars.png"></div>
 </div>
-<!-- S4 excuses -->
+<!-- S4 Atalanta Napoli -->
 <div class="s" id="s4">
- <div class="cap A" data-a=".05" data-fx="up" style="top:560px;font-size:84px">Ses excuses,<br><span class="g">dans l'ordre :</span></div>
- <div class="ex" data-a=".35" data-fx="left" style="top:820px"><i>1</i>« C'est l'arbitre. »</div>
- <div class="ex" data-a="1.82" data-fx="left" style="top:1040px"><i>2</i>« Le terrain était impraticable. »</div>
- <div class="ex" data-a="3.64" data-fx="left" style="top:1310px"><i>3</i>« Je l'avais pas vraiment joué. »</div>
+ <div class="cap" data-a="0" data-fx="up" style="top:190px"><span class="tag">20h45 · Serie A</span></div>
+ <div class="cap tm" data-a=".1" data-fx="up" style="top:280px">Atalanta – Napoli</div>
+ <div class="cap mid" data-a=".4" data-fx="up" style="top:420px">Le match <span class="g">le plus serré</span> du jour</div>
+ <div id="chart" style="position:absolute;left:120px;width:840px;top:560px;height:620px">
+  <div class="bar3" id="c1" style="left:20px;background:linear-gradient(#F3D68C,#B8832B)"></div>
+  <div class="bar3" id="c2" style="left:310px;background:linear-gradient(#8a8f9c,#454955)"></div>
+  <div class="bar3" id="c3" style="left:600px;background:linear-gradient(#F3D68C,#B8832B)"></div>
+  <div class="bl A" id="v1" style="left:20px;font-size:84px">39 %</div><div class="bl A" id="v2" style="left:310px;font-size:84px">25 %</div><div class="bl A" id="v3" style="left:600px;font-size:84px">36 %</div>
+ </div>
+ <div style="position:absolute;left:140px;width:840px;top:1200px;display:flex;font-size:38px;font-weight:800">
+  <div style="width:290px;text-align:center">Atalanta</div><div style="width:290px;text-align:center;color:#aab">Nul</div><div style="width:290px;text-align:center">Napoli</div></div>
+ <div class="cap mid" data-a="2.9" data-fx="up" style="top:1330px;background:rgba(8,10,15,.85);border-radius:28px;padding:24px;box-shadow:0 0 0 3px #D9A441">Notre prono : <span class="g">Atalanta ou nul</span><br><span style="font-size:36px;color:#cfd2d8">(double chance · 39 % + 25 % ≈ 64 %)</span></div>
 </div>
-<!-- S5 combiné du jour -->
+<!-- S5 appli -->
 <div class="s" id="s5">
- <div class="cap A" data-a=".1" data-fx="up" style="top:250px;font-size:80px;line-height:1.05">Sur PronoClub,<br><span class="or">le combiné du jour :</span></div>
- <div class="cap mid" data-a=".55" data-fx="up" style="top:470px">3 favoris choisis pour toi.<br><span class="g">Pas 14.</span></div>
- <div class="shot" id="k1" data-a=".9" data-fx="zoom" style="left:90px;top:720px;width:900px"><img src="k1.png"></div>
- <div id="ring" style="left:150px;top:1280px;width:790px;height:132px"></div>
- <div class="cap sm" data-a="1.6" data-fx="up" style="top:1520px;font-size:32px;color:#e6e8ec">Vraie appli · matchs du dimanche 20 décembre<br>Cotes indicatives</div>
+ <div class="cap mid" data-a="0" data-fx="up" style="top:200px">Ton prono, toi ?<br><span class="g">Joue-le avec des pièces gratuites.</span></div>
+ <div class="shot" data-a=".15" data-fx="rise" style="left:170px;top:440px;width:740px"><img src="m_coupon.png"></div>
+ <div class="cap sm" data-a="1.2" data-fx="up" style="top:1470px;color:#fff">Vraie appli · aucun argent réel</div>
 </div>
-<!-- S6 coupon -->
+<!-- S6 question + fin -->
 <div class="s" id="s6">
- <div class="shot" id="k2" data-a="0" data-fx="rise" style="left:170px;top:420px;width:740px"><img src="k2.png"></div>
- <div class="cap mid band" data-a=".5" data-fx="up" style="top:250px;font-size:50px">Tu mises des <span class="g">pièces gratuites</span>.</div>
- <div class="cap mid band" data-a="1.7" data-fx="up" style="top:1650px;font-size:48px">Raté ? Tu perds des pièces,<br><span class="g">jamais ton argent.</span></div>
+ <div class="cap A" data-a="0" data-fx="pop" style="top:250px;font-size:96px;line-height:1.05">Quel favori<br><span class="or">tombe aujourd'hui ?</span></div>
+ <div class="cap mid" data-a=".6" data-fx="up" style="top:540px">Brighton, Arsenal…<br>ou aucun ? 👇</div>
+ <div class="cap" data-a="1.8" data-fx="pop" style="top:820px"><img src="icon-512.png" style="width:170px;height:170px;border-radius:40px;box-shadow:0 0 0 4px #D9A441,0 0 70px rgba(217,164,65,.5)"></div>
+ <div class="cap A or" data-a="2.2" data-fx="pop" style="top:1030px;font-size:120px">prono-club.fr</div>
+ <div class="cap mid" data-a="2.6" data-fx="up" style="top:1200px">Lien en bio</div>
+ <div class="cap sm" data-a="3.0" data-fx="up" style="top:1340px">Jeu gratuit · aucun argent réel<br>Pronostics indicatifs, pas des certitudes</div>
 </div>
-<!-- S7 fin -->
-<div class="s" id="s7">
- <div class="cap" data-a=".05" data-fx="pop" style="top:330px"><img src="icon-512.png" style="width:220px;height:220px;border-radius:50px;box-shadow:0 0 0 4px #D9A441,0 0 80px rgba(217,164,65,.5)"></div>
- <div class="cap A" data-a=".4" data-fx="up" style="top:640px;font-size:86px;line-height:1.08">Identifie le pote<br><span class="or">aux combinés<br>à 14 matchs</span> 👇</div>
- <div class="cap big or" data-a="1.5" data-fx="pop" style="top:1130px;font-size:120px">prono-club.fr</div>
- <div class="cap mid" data-a="1.9" data-fx="up" style="top:1290px">Lien en bio</div>
- <div class="cap sm" data-a="2.4" data-fx="up" style="top:1440px">Jeu gratuit · aucun argent réel<br>Cotes et pronostics indicatifs</div>
-</div>
-<div id="sweep"></div>
+<div id="wipe"></div>
 <script>
-const D=34.5,B=60/132,BAR=4*B;
-const T=[0,2*BAR,7*BAR,9*BAR,12*BAR,14*BAR,16*BAR,D]; // s1..s7
-const LN=["Le favori gagne chez lui","Plus de 1,5 but","Les 2 équipes marquent","Le leader gagne","Victoire à l'extérieur","Moins de 4,5 buts","Derby : pas de nul","But en 1re mi-temps","Le promu ne gagne pas","Plus de 2,5 buts","Le favori gagne encore","Le favori ne perd pas","Le match de 21h","3e division, 23h"];
-const tick=i=>T[1]+.35+i*.66; // 13 premiers
-const LOSS=T[2]+BAR;           // 14,55 s
-document.getElementById('lines').innerHTML=LN.map((x,i)=>`<div class="ln"><em>${String(i+1).padStart(2,'0')}</em><p>${x}</p>${i==13?'<span class="mn" id="mn"></span>':''}<u class="${i==13?'ko':'ok'}">${i==13?'✕':'✓'}</u></div>`).join('');
-const dust=document.getElementById('dust');const DP=[];for(let i=0;i<34;i++){const e=document.createElement('i');dust.appendChild(e);DP.push([Math.random()*1080,Math.random()*1920,.3+Math.random()*.9,Math.random()*6,e])}
-const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const B=60/86,BAR=4*B,D=12*BAR;
+const T=[0,2*BAR,4*BAR,6*BAR,8*BAR,9.5*BAR,D];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const $=id=>document.getElementById(id);
+for(const g of['g2','g3'])$(g).innerHTML=Array.from({length:10},(_,i)=>`<div class="b ${i<7?'on':'off'}"></div>`).join('');
 function fx(el,p,k){const e=ease(p);el.style.opacity=cl(p*1.6);
- if(k=='up')el.style.transform=`translateY(${(1-e)*60}px)`;else if(k=='left')el.style.transform=`translateX(${(1-e)*-160}px)`;
- else if(k=='pop')el.style.transform=`scale(${.6+.4*back(p)})`;else if(k=='zoom')el.style.transform=`scale(${.85+.15*e}) rotate(${(1-e)*-3}deg)`;
- else if(k=='rise')el.style.transform=`translateY(${(1-e)*400}px)`;}
-const cv=$('cv'),cx=cv.getContext('2d');
-function bpmAt(t){if(t<T[1])return 72+t*3;if(t<T[2])return 82+(t-T[1])/(T[2]-T[1])*58;if(t<LOSS)return 140+(t-T[2])/(LOSS-T[2])*55;if(t<T[3])return 195;if(t<T[4])return 195-(t-T[3])/(T[4]-T[3])*80;return 110}
-let PH=0;
-function ecg(t){cx.clearRect(0,0,500,172);cx.lineWidth=5;cx.strokeStyle=t>=LOSS&&t<T[4]?'#ff4d5a':'#D9A441';cx.shadowColor=cx.strokeStyle;cx.shadowBlur=12;cx.beginPath();
- const b=bpmAt(t),per=60/b;for(let x=0;x<=500;x+=3){const tt=t-(500-x)/500*2.2;const ph=((tt%per)+per)%per/per;let y=0;
-  if(ph<.08)y=Math.sin(ph/.08*Math.PI)*8;else if(ph>.16&&ph<.19)y=-12;else if(ph>.19&&ph<.23)y=70*Math.sin((ph-.19)/.04*Math.PI);else if(ph>.23&&ph<.26)y=-22;else if(ph>.4&&ph<.55)y=Math.sin((ph-.4)/.15*Math.PI)*12;
-  const Y=96-y*(b>170?1.15:1);x?cx.lineTo(x,Y):cx.moveTo(x,Y)}cx.stroke();
- $('bpm').firstChild.nodeValue=Math.round(b);}
+ if(k=='up')el.style.transform=`translateY(${(1-e)*60}px)`;else if(k=='pop')el.style.transform=`scale(${.6+.4*back(p)})`;else if(k=='rise')el.style.transform=`translateY(${(1-e)*300}px)`;}
+function count(el,t0,t,v,dur=.8){const p=ease((t-t0)/dur);el.textContent=Math.round(v*p)+' %'}
 function render(t){
- // fond
- for(const[x,y,s,o,e]of DP){e.style.transform=`translate(${x+Math.sin(t*.5+o)*30}px,${((y-t*40*s)%1920+1920)%1920}px)`}
- $('cone').style.opacity=t<T[4]?1:.7;
- const shake=t>LOSS&&t<LOSS+.5?(1-(t-LOSS)/.5)*22:0;document.body.style.transform=shake?`translate(${Math.sin(t*90)*shake}px,${Math.cos(t*70)*shake}px)`:'';
- $('red').style.opacity=t>=LOSS&&t<T[4]?cl((t-LOSS)*4)*(t>T[3]?.6:1):0;
- // coeur
- const showE=t<T[4];$('ecg').style.opacity=showE?1:0;if(showE)ecg(t);
- // ticket
- const tk=t<T[4]+.6;['slot','clip'].forEach(i=>$(i).style.display=tk?'block':'none');
- let nLines=t<T[1]?0:Math.min(14,Math.floor((t-T[1])/.66)+1);if(t>=T[2])nLines=14;
- const printed=t<.6?0:Math.min(1,(t-.6)/.5);
- const head=130,lh=80,h=head+30+nLines*lh+50;const ph=printed*(head+60)+(nLines?nLines*lh:0);
- const P=$('paper');P.style.height=(t<T[1]?printed*(head+70):h)+'px';
- const visH=t<T[1]?0:Math.max(0,h-1060);const lift=t<T[1]?0:Math.min(visH,visH);P.style.top=(-lift)+'px';
- const ls=document.querySelectorAll('.ln');ls.forEach((e,i)=>{e.style.visibility=i<nLines?'visible':'hidden';const u=e.querySelector('u');
-  const tt=i<13?tick(i)+.42:LOSS;u.style.transform=`scale(${t>=tt?back((t-tt)/.25):0})`});
- const mn=$('mn');if(mn){let m='';if(t>=T[2]+.3){const k=(t-T[2]-.3)/(LOSS-T[2]-.3);const mins=["85'","86'","87'","88'","89'","90'","90+1'","90+2'","90+3'","90+4'"];m=mins[Math.min(9,Math.floor(cl(k)*9.99))]}mn.textContent=m}
- // tampon
- const st=$('stamp');if(t>=LOSS&&t<T[3]){const p=(t-LOSS)/.22;st.style.opacity=1;st.style.transform=`rotate(-14deg) scale(${p<1?2.4-1.4*ease(p):1})`}else st.style.opacity=0;
- // ticket froissé pendant les excuses
- if(t>=T[3]&&tk){const p=ease((t-T[3])/.5);$('clip').style.transform=`translate(${p*230}px,${p*900}px) scale(${1-.7*p}) rotate(${p*18}deg)`;$('clip').style.filter=`grayscale(${p}) brightness(${1-.55*p})`;$('slot').style.opacity=1-p;
-  if(t>T[4]-.1){const q=cl((t-T[4]+.1)/.5);$('clip').style.opacity=1-q}else $('clip').style.opacity=1}
- else{$('clip').style.transform='';$('clip').style.filter='';$('slot').style.opacity=1;$('clip').style.opacity=1}
- // compteur
- const c=$('count');const done=t<T[1]?0:Math.min(13,[...Array(13).keys()].filter(i=>t>=tick(i)+.42).length);
- if(t>=T[1]+.5&&t<T[3]){c.style.opacity=1;const lost=t>=LOSS;$('cn').textContent=(lost?'13':done)+'/14';$('cn').style.color=lost?'#ff5a64':done==13?'#F3D68C':'#fff';
-  const bp=done>0&&t-tick(done-1)-.42<.2?1.12:1;c.style.transform=`scale(${bp})`;}else c.style.opacity=0;
- // scènes
- for(let k=1;k<=7;k++){const s=$('s'+k),a=T[k-1],b=T[k];const on=t>=a&&t<b;s.style.display=on?'block':'none';if(!on)continue;const lt=t-a;
-  s.querySelectorAll('[data-a]').forEach(e=>{const st=+e.dataset.a,o=e.dataset.o;if(lt<st||(o&&lt>=+o)){e.style.opacity=0;return}fx(e,(lt-st)/.4,e.dataset.fx)})}
- // anneau sur la cote du combiné
- const r=$('ring');if(t>=T[4]+1.7&&t<T[5]){const p=(t-T[4]-1.7);r.style.opacity=.5+.5*Math.sin(p*7)}else r.style.opacity=0;
- // balayage doré entre les scènes
- let sw=0;for(const x of[T[4],T[6]]){const d=t-x;if(d>-.25&&d<.25)sw=1-Math.abs(d)/.25}
- const S=$('sweep');S.style.opacity=sw*.9;S.style.transform=`translateX(${(t%1)*0}px)`;
+ $('pc').style.transform=`translate(-50%,-52%) rotate(${Math.sin(t*.2)*8}deg) scale(${1+.03*Math.sin(t*.5)})`;
+ $('rays').style.transform=`translateX(${(t*30)%260}px)`;
+ for(let k=1;k<=6;k++){const s=$('s'+k),a=T[k-1],b=T[k],on=t>=a&&t<b;s.style.display=on?'block':'none';if(!on)continue;const lt=t-a;
+  s.querySelectorAll('[data-a]').forEach(e=>{const st=+e.dataset.a;if(lt<st){e.style.opacity=0;return}fx(e,(lt-st)/.45,e.dataset.fx)})}
+
+ if(t>=T[1]&&t<T[2]){count($('p2'),T[1]+.35,t,72);balls('g2',t-T[1])}
+ if(t>=T[2]&&t<T[3]){count($('p3'),T[2]+.35,t,69);balls('g3',t-T[2])}
+ if(t>=T[3]&&t<T[4]){const lt=t-T[3];[[39,'c1','v1',0],[25,'c2','v2',.25],[36,'c3','v3',.5]].forEach(([v,c,l,d])=>{const p=ease((lt-.9-d)/.9);const h=v/39*470*p;$(c).style.height=h+'px';$(l).style.bottom=(h+16)+'px';$(l).style.opacity=p;$(l).textContent=Math.round(v*p)+' %'})}
+ // volet doré entre scènes
+ let w=-1;for(const x of T.slice(1,6)){const d=t-x;if(d>-.3&&d<.3)w=(d+.3)/.6}
+ $('wipe').style.top=w<0?'-2600px':(-2600+w*(1920+2600))+'px';
 }
+function balls(g,lt){[...$(g).children].forEach((e,i)=>{const st=.9+i*.16+(i>=7?.25:0);e.style.transform=`scale(${lt>st?back((lt-st)/.3):0})`})}
 render(0);
 </script></body></html>

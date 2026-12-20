@@ -1,10 +1,11 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (samedi 19 décembre 2026 : humour « Le combiné de ton pote », 14 matchs « c'est safe », perdu à la 90+4'),
-  34,5 s à 132 bpm : ticket de caisse qui s'imprime sous un projecteur (lignes génériques, sans vraies équipes), compteur 13/14,
-  électrocardiogramme « cœur du pote », tampon PERDU, 3 excuses, puis vrais écrans recadrés (`k1.png` combiné du jour, `k2.png` coupon
-  en mode Combiné), logo `icon-512.png`, polices `anton.woff2` et `sora.woff2`. Musique : `musique-combine.m4a` (faite par
-  `musique-combine.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (dimanche 20 décembre 2026, vidéo de midi : pronostics « 69 % ≠ 100 % », Brighton – Ipswich 72 %,
+  Arsenal – Man United 69 %, Atalanta – Napoli 39/25/36), 33,5 s à 86 bpm : grand « % » doré en fond, rayons obliques, 10 boules
+  (dorées / croix rouges) par match, barres de probabilité, volet doré entre les scènes, vrais écrans recadrés (`m_bri.png`, `m_ars.png`,
+  `m_coupon.png`), logo `icon-512.png`, polices `anton.woff2` et `sora.woff2`. Musique : `musique-probas.m4a` (faite par
+  `musique-probas.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
 - `modele-classique.html` : ancien format noir & or en 5 scènes (accroche, bilan, match du jour, combiné, appel à l'action), avec `musique.m4a`.
