@@ -691,6 +691,9 @@ function settle(){
     if(b.status!=='pending')continue;
     const ms=b.sels.map(s=>findMatch(s.matchId));
     const dn=b.sels.map((s,i)=>selDone(ms[i],s));
+    if(b.sels.some((s,i)=>lateEv(ms[i],s))){ // but marqué juste après le pari : pari annulé tout de suite, mise rendue
+      b.sels.forEach((s,i)=>{if(lateEv(ms[i],s)){s.void=true;s.late=1}});b.status='void';b.payout=b.stake;if(b.pay==='c')state.coins+=b.stake;else state.diamonds+=b.stake;
+      toast('↩️ Pari annulé : un but a été marqué au moment du pari. Mise rendue ('+nf(b.stake)+' '+bcur(b)+')');ch=true;continue}
     if(dn.some(x=>!x))continue;
     let won=true,odds=1,allVoid=true;
     b.sels.forEach((s,i)=>{const m=ms[i];

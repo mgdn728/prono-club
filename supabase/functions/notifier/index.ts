@@ -110,6 +110,20 @@ async function regler(prefs: Map<number, Record<string, boolean>>) {
       if (b.status !== "pending" || !Array.isArray(b.sels) || !b.sels.length) continue;
       const ms: any[] = [];
       for (const s of b.sels) ms.push(await match(String(s.matchId)));
+      // but détecté moins de 2 min après le pari en direct : pari annulé tout de suite, mise rendue (anti-triche)
+      const lateGoal = (m: any, s: any) => {
+        if (!s.lt || !m || !m.lv || !["foot", "hockey"].includes(m.sp)) return false;
+        const L = Array.isArray(m.lv.chgs) && m.lv.chgs.length ? m.lv.chgs : [m.lv.chg];
+        return L.some((t: any) => { const v = typeof t === "number" ? t : Date.parse(t); return v > s.lt && v <= s.lt + 120e3; });
+      };
+      if (b.sels.some((s: any, i: number) => lateGoal(ms[i], s))) {
+        b.sels.forEach((s: any, i: number) => { if (lateGoal(ms[i], s)) { s.void = true; s.late = 1; } });
+        const PC0 = b.pay === "c";
+        b.status = "void"; b.payout = b.stake;
+        if (PC0) e.coins = (Number(e.coins) || 0) + b.stake; else e.diamonds = (e.diamonds || 0) + b.stake;
+        msgs.push(`↩️ ${b.sels.length > 1 ? "Ton combiné" : (b.sels[0].match || "Ton pari")} : annulé, un but a été marqué au moment du pari. Mise rendue`);
+        ch = true; continue;
+      }
       if (ms.some((m) => !m || (!m.s && !m.x))) continue;
       let won = true, odds = 1, allVoid = true;
       b.sels.forEach((s: any, i: number) => {
