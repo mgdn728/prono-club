@@ -76,7 +76,8 @@ function renderGames(){
   if(ui.bjView==='board')return '<div class="gm-wrap"><button class="back" data-bjview="play">← Mini-jeux</button></div>'+renderBjBoard();
   const cat=ui.gcat||'all',st=state.gst||{},fav=GAMES.filter(x=>st[x.id]&&st[x.id].n>0).sort((a,b)=>st[b.id].n-st[a.id].n);
   let L=GAMES;if(cat==='new')L=GAMES.filter(x=>GXM[x.id]&&GXM[x.id].n);else if(cat==='fav')L=fav;else if(cat!=='all')L=GAMES.filter(x=>GXM[x.id]&&GXM[x.id].c===cat);
-  const hero='<button class="gx-hero" data-game="vs"><div class="gx-hero-art"><i>⚽</i><i>🏆</i><i>🥇</i><i>⚽</i></div><div class="gx-hero-tx"><em>NOUVEAU</em><b>Golden Goal</b><span>Machine à sous 5 rouleaux · 10 lignes · tours gratuits ×2 · jusqu\'à ×5 000</span><u>Jouer maintenant ›</u></div></button>';
+  const HZ=window.GX_HERO&&GAMES.some(x=>x.id===window.GX_HERO.id)?window.GX_HERO:{id:'vs',cls:'',art:['⚽','🏆','🥇','⚽'],n:'Golden Goal',s:'Machine à sous 5 rouleaux · 10 lignes · tours gratuits ×2 · jusqu\'à ×5 000'};
+  const hero='<button class="gx-hero '+(HZ.cls||'')+'" data-game="'+HZ.id+'"><div class="gx-hero-art">'+HZ.art.map(e=>'<i>'+e+'</i>').join('')+'</div><div class="gx-hero-tx"><em>NOUVEAU</em><b>'+HZ.n+'</b><span>'+HZ.s+'</span><u>Jouer maintenant ›</u></div></button>';
   return (window.clubBanner?clubBanner():'')+survBanner(true)+'<div class="gm-wrap gx"><div class="gm-title"><b>🎰 Casino PronoClub</b><span>🪙 '+nf(state.coins)+' pièces</span></div>'+hero+
     '<div class="gx-cats" role="tablist">'+GX_CAT.filter(c=>c[0]!=='fav'||fav.length).map(c=>'<button class="'+(c[0]===cat?'on':'')+'" data-gcat="'+c[0]+'">'+c[1]+(c[0]==='new'?' <i>'+GAMES.filter(x=>GXM[x.id]&&GXM[x.id].n).length+'</i>':'')+'</button>').join('')+'</div>'+
     (cat==='all'&&fav.length?'<div class="gx-h">⭐ Tes jeux préférés</div><div class="gx-row">'+fav.slice(0,6).map(x=>gxTile(x)).join('')+'</div><div class="gx-h">Tous les jeux · '+GAMES.length+'</div>':'')+
@@ -421,7 +422,7 @@ function drStep(){const r=MG.run;if(!r||r.g!=='dr'||DRX.anim||r.lost)return;cons
       if(r.k>=N){DRX.anim={type:'goal',fromX:drStand(g,N),t0:performance.now(),dur:1900,cb:()=>{DRX.done={k:N,ok:1,goal:1};mgEnd(r.bet*drMult(r.lv,N))}};setTimeout(()=>snd2('kick'),700);setTimeout(()=>{snd2('crowd');snd2('big')},1000);gRefresh()}
       else gRefresh()}};
     setTimeout(()=>bjSnd('tick'),300)}
-  else{r.lost=1;DRX.anim={type:'ko',j:g0+1,fromX:drStand(g,g0),t0:performance.now(),dur:1350,cb:()=>{DRX.done={k:g0,j:g0+1,ok:0};mgEnd(0)}};
+  else{r.lost=1;mgSetWin(0);DRX.anim={type:'ko',j:g0+1,fromX:drStand(g,g0),t0:performance.now(),dur:1350,cb:()=>{DRX.done={k:g0,j:g0+1,ok:0};mgEnd(0)}};
     setTimeout(()=>{snd2('thud');snd2('whistle');jxVib([80,40,80])},520);setTimeout(()=>snd2('oh'),700)}
   gRefresh()}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-drlv],[data-drgo]');if(!t)return;e.stopPropagation();
