@@ -65,7 +65,7 @@ const GXM={
   bj:{c:'card',a:['#063b26','#1fbf75'],i:['🃏','♠️','♥️'],t:'×2'},bc:{c:'card',a:['#0b3a2a','#c9a24a'],i:['🎴','♦️','♣️'],t:'×9'},hl:{c:'card',a:['#10284a','#5aa2ff'],i:['🃏','⬆️','⬇️'],t:'Série'},vp:{c:'card',n:1,a:['#0d1d4a','#7b6cff'],i:['🂡','♠️','♦️'],t:'×250'},po:{c:'card',a:['#1d1d2b','#8b93a8'],i:['♠️','♥️','🤝'],t:'1 contre 1'},
   rl:{c:'table',a:['#0a4d32','#c8102e'],i:['🎡','🔴','⚫'],t:'×36'},sb:{c:'table',n:1,a:['#5c0b16','#f4c542'],i:['🎲','🎲','🎲'],t:'×68'},rf:{c:'table',a:['#241552','#ffcf3a'],i:['🎡','✨','💰'],t:'×20'},de:{c:'table',a:['#0b4f3a','#7ee0b5'],i:['🎲','📈','✨'],t:'×9,7'},pf:{c:'table',a:['#1d3557','#e9c46a'],i:['🪙','✨','🔁'],t:'×1,94'},
   tb:{c:'foot',a:['#0d5b2e','#9be15d'],i:['🥅','⚽','🧤'],t:'×55'},cf:{c:'foot',n:1,a:['#0b3d1f','#34e3a4'],i:['⚽','🧱','🥅'],t:'×5,3'},dr:{c:'foot',n:1,a:['#123a6b','#34e3a4'],i:['🏃','⚽','🛡️'],t:'×245'},cr:{c:'foot',a:['#0b1430','#ff8a3d'],i:['🚀','⚽','📈'],t:'Sans limite'},
-  pl:{c:'inst',a:['#13234a','#ff5a6e'],i:['🔻','⚪','✨'],t:'×16'},mn:{c:'inst',a:['#1b2a44','#34e3a4'],i:['💣','💎','💥'],t:'×1 000+'},tw:{c:'inst',a:['#1b2440','#e9c46a'],i:['🗼','💎','💀'],t:'×24'},bn:{c:'inst',a:['#0a5537','#ff5a6e'],i:['🥤','🟡','👀'],t:'×2,8'},
+  pl:{c:'inst',a:['#13234a','#ff5a6e'],i:['🔻','⚪','✨'],t:'×150'},mn:{c:'inst',a:['#1b2a44','#34e3a4'],i:['💣','💎','💥'],t:'×1 000+'},tw:{c:'inst',a:['#1b2440','#e9c46a'],i:['🗼','💎','💀'],t:'×24'},bn:{c:'inst',a:['#0a5537','#ff5a6e'],i:['🥤','🟡','👀'],t:'×2,8'},
   ch:{c:'inst',a:['#2a5e24','#f4d0a4'],i:['🏇','🏆','🏁'],t:'×19'},gt:{c:'inst',a:['#f08a24','#ffe27a'],i:['🎟️','✨','💎'],t:'×50'},kn:{c:'inst',a:['#2a1e4a','#ffc43d'],i:['🎯','🔵','🟡'],t:'×1 000'}};
 const GX_CAT=[['all','Tous'],['new','Nouveautés'],['fav','Mes jeux'],['slot','Machines à sous'],['card','Cartes'],['table','Table'],['foot','Foot'],['inst','Instantanés']];
 function gxTile(x,big){const m=GXM[x.id]||{a:['#1b2440','#34e3a4'],i:[x.ic,'✨','🎮']};
@@ -515,7 +515,7 @@ c.fillStyle='#05070f';c.fillRect(0,bt,W,gl-bt);c.fillStyle='#34e3a4';c.font='800
   // texte du résultat
   const res=A&&t>A.hit+.05?A:(!A&&last?last:null);
   if(res){const af=res.path?res.path.after:res.after,txt=res.ok?'BUT !':{barre:'SUR LA BARRE !',cote:'À CÔTÉ !',mur:'DANS LE MUR !',arret:'ARRÊTÉ !'}[af]||'RATÉ !',a=A?Math.min(1,(t-A.hit)/.2):1;
-    const fs=Math.round(Math.min(W*.09,Wv*.1)),ty=G.hy+.73*Wv,bd=c.createLinearGradient(0,ty-fs,0,ty+fs);bd.addColorStop(0,'rgba(5,8,20,0)');bd.addColorStop(.5,'rgba(5,8,20,.5)');bd.addColorStop(1,'rgba(5,8,20,0)');
+    const fs=Math.round(Math.min(W*.09,Wv*.1)),ty=Math.max(fs*.95,G.hy+.03*Wv),bd=c.createLinearGradient(0,ty-fs,0,ty+fs);bd.addColorStop(0,'rgba(5,8,20,0)');bd.addColorStop(.5,'rgba(5,8,20,.5)');bd.addColorStop(1,'rgba(5,8,20,0)');
     c.globalAlpha=a;c.fillStyle=bd;c.fillRect(0,ty-fs,W,fs*2);c.font='900 '+fs+'px Sora,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=5;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText(txt,W/2,ty);c.fillStyle=res.ok?'#ffd166':'#ff5a6e';c.fillText(txt,W/2,ty);c.textAlign='left';c.globalAlpha=1}
   if(A&&t>=2.4){CFX.last={ok:A.ok,after:A.path.after,kdir:A.kdir,tx:A.path.tx,rest:[bx,by,bz]};CFX.anim=null}
   CFX.raf=requestAnimationFrame(cfFrame)}
@@ -536,6 +536,41 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 jxAdd('tb',{id:'cf',ic:'⚽',n:'Coup franc',s:'Choisis ton tir · contourne le mur · jusqu\'à ×5,3'});
 GM_HELP.cf='<b>Coup franc</b> : choisis où tirer, puis frappe. Plus le tir est difficile, plus il rapporte :<br>'+Object.values(CF_Z).map(z=>'<b>'+z[0]+'</b> : '+Math.round(z[1]*100)+' % de réussite, gain '+mgM(z[2])).join('<br>')+'<br>Le ballon peut finir dans le mur, sur la barre, à côté ou dans les gants du gardien. Redistribution moyenne : environ 95 %.';
 MG_PLAY.cf=cfPlay;
+
+/* ---------- Améliorations des jeux existants ---------- */
+/* Crash : encaissement automatique (comme les vrais jeux crash) + écran plus grand */
+const CR_AUTO=[0,1.5,2,3,5,10];
+MG.crAuto=(()=>{try{const v=+localStorage.getItem('pc_crauto');return CR_AUTO.includes(v)?v:0}catch(e){return 0}})();
+const _crParts=crParts;crParts=function(){const o=_crParts(),r=MG.run&&MG.run.g==='cr'?MG.run:null;
+  if(!r)o.ctl='<div class="cr-auto"><span>🤖 Encaisser à</span>'+CR_AUTO.map(v=>'<button class="'+(MG.crAuto===v?'on':'')+'" data-crauto="'+v+'"'+(gBusy?' disabled':'')+'>'+(v?'×'+String(v).replace('.',','):'Non')+'</button>').join('')+'</div>'+o.ctl;
+  else if(MG.crAuto)o.ctl='<p class="bj-note cr-autoon">🤖 Encaissement auto à <b>'+mgM(MG.crAuto)+'</b></p>'+o.ctl;
+  return o};
+const _crStart=crStart;crStart=function(){const a=MG.crAuto||0;
+  if(a){let mine=null;const w=()=>{const r=MG.run;if(!mine){if(r&&r.g==='cr'&&!r.crashed)mine=r;else return}
+      if(MG.run!==mine||mine.crashed)return;
+      if(a<mine.crash&&crNow()>=a){cancelAnimationFrame(mine.raf);mine.P.push([(performance.now()-mine.t0)/1000,a]);crCvL={P:mine.P,ok:1};
+        MG.crHist.unshift({m:a,ok:1,c:mine.crash});MG.crHist=MG.crHist.slice(0,8);mgEnd(mine.bet*a);return}
+      requestAnimationFrame(w)};
+    requestAnimationFrame(w)}/* enregistré avant la boucle du jeu : passe toujours en premier */
+  return _crStart.apply(this,arguments)};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-crauto]');if(!t)return;e.stopPropagation();if(gBusy||MG.run)return;
+  MG.crAuto=+t.dataset.crauto;try{localStorage.setItem('pc_crauto',String(MG.crAuto))}catch(_){}bjSnd('chip');gRefresh()},true);
+GM_HELP.cr+='<br><br><b>Encaissement auto</b> : choisis un multiplicateur avant de lancer (par exemple ×2). Dès qu\'il est atteint, tes gains sont encaissés tout seuls, même si tu ne touches à rien.';
+/* Encaisser : jamais au-delà du point d'explosion (clic entre deux images) ; Plus haut/plus bas garde la dernière carte affichée */
+const _mgCash=mgCash;mgCash=function(q){const r=MG.run;
+  if(r&&r.g==='cr'&&!q&&!r.crashed&&crNow()>=r.crash)return;
+  if(r&&r.g==='hl'&&!q)MG.hlL=r;
+  return _mgCash.apply(this,arguments)};
+
+/* Plinko : 3 niveaux de risque (redistribution 96,6 à 97,4 %) */
+const PL_RISK={f:['Faible',[8,3,1.4,1.3,1.1,1,.5,1,1.1,1.3,1.4,3,8]],m:['Moyen',[16,6,3,1.5,1.2,.7,.5,.7,1.2,1.5,3,6,16]],e:['Élevé',[150,22,8,2,.7,.2,.2,.2,.7,2,8,22,150]]};
+function plSetRisk(k){if(!PL_RISK[k])k='m';MG.plRisk=k;PL_MULT.splice(0,PL_MULT.length,...PL_RISK[k][1])}
+plSetRisk((()=>{try{return localStorage.getItem('pc_plrisk')||'m'}catch(e){return 'm'}})());
+const _plParts=plParts;plParts=function(){const o=_plParts();
+  o.ctl='<div class="pl-risk"><span>Risque</span>'+Object.keys(PL_RISK).map(k=>'<button class="'+(MG.plRisk===k?'on ':'')+'r-'+k+'" data-plrisk="'+k+'"'+(gBusy?' disabled':'')+'><b>'+PL_RISK[k][0]+'</b><small>max ×'+PL_RISK[k][1][0]+'</small></button>').join('')+'</div>'+o.ctl;return o};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-plrisk]');if(!t)return;e.stopPropagation();if(gBusy)return;
+  plSetRisk(t.dataset.plrisk);try{localStorage.setItem('pc_plrisk',MG.plRisk)}catch(_){}bjSnd('chip');gRefresh()},true);
+GM_HELP.pl='La bille tombe au hasard à gauche ou à droite sur chaque clou, puis finit dans une case du bas. Les bords rapportent le plus, le milieu rapporte moins que la mise.<br><br>Choisis ton <b>niveau de risque</b> :<br><b>Faible</b> : gains réguliers, jusqu\'à ×8.<br><b>Moyen</b> : jusqu\'à ×16.<br><b>Élevé</b> : le milieu rapporte très peu (×0,2), mais les bords rapportent jusqu\'à <b>×150</b>.<br>Redistribution moyenne : environ 97 %.';
 
 /* si l'onglet Jeux est déjà affiché au chargement, on redessine avec le nouveau menu */
 try{if(typeof ui!=='undefined'&&ui.tab==='bj'&&!ui.gmOpen)renderView()}catch(e){}
