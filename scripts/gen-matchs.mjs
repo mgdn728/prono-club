@@ -36,7 +36,7 @@ const pickV = (arr, seed) => arr[seed % arr.length];
 const SPORT = { foot: 'Football', basket: 'Basketball', hockey: 'Hockey sur glace', rugby: 'Rugby', tennis: 'Tennis' };
 const COMP = [[/ligue des champions|champions league/i, 'pronostics-ligue-des-champions.html', 'Ligue des champions'], [/^ligue 1/i, 'pronostics-ligue-1.html', 'Ligue 1'],
   [/premier league/i, 'pronostics-premier-league.html', 'Premier League'], [/liga|laliga/i, 'pronostics-liga.html', 'Liga'], [/serie a/i, 'pronostics-serie-a.html', 'Serie A'],
-  [/bundesliga/i, 'pronostics-bundesliga.html', 'Bundesliga'], [/nba/i, 'pronostics-nba.html', 'NBA'], [/nhl/i, 'pronostics-nhl.html', 'NHL'], [/atp|wta|tennis/i, 'pronostics-tennis.html', 'tennis']];
+  [/bundesliga/i, 'pronostics-bundesliga.html', 'Bundesliga'], [/nba/i, 'pronostics-nba.html', 'NBA'], [/nhl/i, 'pronostics-nhl.html', 'NHL'], [/nhl|khl|shl|liiga|magnus|ahl|hockey/i, 'pronostic-hockey.html', 'hockey'], [/atp|wta|tennis/i, 'pronostics-tennis.html', 'tennis']];
 const EXACT = { 'pronostics-ligue-1.html': ['Ligue 1'], 'pronostics-ligue-des-champions.html': ['Ligue des champions'], 'pronostics-premier-league.html': ['Premier League'],
   'pronostics-liga.html': ['Liga'], 'pronostics-serie-a.html': ['Serie A'], 'pronostics-bundesliga.html': ['Bundesliga'], 'pronostics-nba.html': ['NBA'] };
 const inComp = (x, c) => { c = String(c || '').trim(); const e = EXACT[x[1]]; if (e) return e.includes(c); if (x[1] === 'pronostics-nhl.html') return /^NHL/.test(c); return x[0].test(c) };
@@ -177,9 +177,10 @@ function updateComp(cp, all) {
   if (s.includes('<!--AUTO-->')) s = s.replace(/<!--AUTO-->[\s\S]*?<!--\/AUTO-->/, sec);
   else { const i = s.indexOf('</p>', s.indexOf('class="btn"')); if (i < 0) return false; s = s.slice(0, i + 4) + '\n' + sec + s.slice(i + 4) }
   const SEO = {
+    'pronostic-hockey.html': ['Pronostic hockey sur glace gratuit du jour — PronoClub', 'Pronostic hockey gratuit : les prochains matchs avec leurs cotes et notre prono, les grands championnats et notre méthode (gardien, fatigue, power-play, cage vide). Sans argent réel.', 'Pronostic hockey sur glace gratuit'],
     'pronostics-nhl.html': ['Pronostic NHL et hockey gratuit du jour — PronoClub', 'Pronostic NHL et hockey sur glace gratuit : les prochains matchs avec leurs cotes, notre prono et nos conseils, mis à jour chaque jour. Sans argent réel.', 'Pronostic NHL et hockey sur glace'],
     'pronostics-ligue-1.html': ['Pronostic Ligue 1 gratuit : nos pronos du jour — PronoClub', 'Pronostic Ligue 1 gratuit : chaque prochain match avec ses cotes, notre prono et la probabilité de chaque issue, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue 1 gratuit'],
-    'pronostics-ligue-des-champions.html': ['Pronostic Ligue des champions gratuit — PronoClub', 'Pronostic Ligue des champions et Champions League gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue des champions'] }[cp[1]];
+    'pronostics-ligue-des-champions.html': ['Pronostic Ligue des champions (Champions League) gratuit — PronoClub', 'Pronostic Ligue des champions et Champions League gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Sans argent réel.', 'Pronostic Ligue des champions (Champions League)'] }[cp[1]];
   const T = SEO ? SEO[0] : `Pronostic ${esc(name)} gratuit du jour — PronoClub`,
     D = SEO ? SEO[1] : `Pronostic ${esc(name)} gratuit : les prochains matchs avec leurs cotes et notre prono, mis à jour chaque jour. Pariez entre amis sur PronoClub, sans argent réel.`,
     H = SEO ? SEO[2] : `Pronostic ${esc(name)}`;
