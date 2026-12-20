@@ -6,7 +6,7 @@
 const CK_LV=[['Facile',.92,20],['Moyen',.84,18],['Difficile',.72,16],['Extrême',.58,13]];
 const ckMult=(lv,k)=>k<=0?1:Math.floor(.97/Math.pow(CK_LV[lv][1],k)*100)/100;
 const ckFmt=m=>'×'+(m>=100?nf(Math.floor(m)):m>=10?m.toFixed(1).replace('.',','):m.toFixed(2).replace('.',','));
-const CK_W=2.3,CK_ZB=-2.15,CK_HOP=.42,CK_SP=-34,CK_CAM={y:9.5,z:9.5,a:.73};
+const CK_W=2.3,CK_ZB=-3.3,CK_HOP=.42,CK_SP=-34,CK_CAM={y:9.5,z:9.5,a:.73};
 const CKX={lv:1,raf:0,t:0,last:0,camX:null,init:0,cars:[],bars:{},lanes:{},feath:[],dust:[],conf:[],skids:[],pend:null,runRef:null,shake:-9,pop:null,deadLane:0,
   ch:{x:-1.75,lane:0,st:'idle',t0:0,from:0,to:0}};
 try{const v=localStorage.getItem('pc_cklv');if(v!=null&&v!==''&&+v>=0&&+v<CK_LV.length)CKX.lv=+v|0}catch(e){}
