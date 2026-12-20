@@ -347,7 +347,7 @@ function jxStands(w,h){w=Math.max(40,Math.round(w));h=Math.max(12,Math.round(h))
     for(let i=0;i<4;i++){const lx=w*(.12+i*.26),ly=roof*.5,g=x.createRadialGradient(lx,ly,1,lx,ly,Math.min(90,h*.35));g.addColorStop(0,'rgba(255,255,240,.55)');g.addColorStop(.25,'rgba(255,255,230,.14)');g.addColorStop(1,'rgba(255,255,230,0)');
       x.fillStyle=g;x.fillRect(lx-100,0,200,Math.min(100,h*.4));x.fillStyle='#fffdf0';for(let k=-2;k<=2;k++){x.fillRect(lx+k*5-1.8,ly-2.2,3.6,4.4)}}}
   return {c,w,h}}
-function drGeo(W,H,N){const u=Math.min(H*.9,W*.8,440)/250,G=H-34*u-Math.max(0,(H-250*u)*.4),x0=70*u,gap=150*u;return {W,H,u,G,x0,gap,N,gx:x0+N*gap+120*u}}
+function drGeo(W,H,N){const u=Math.min(H*.75,W*.85,440)/250,G=H-34*u-Math.max(0,(H-250*u)*.5),x0=70*u,gap=150*u;return {W,H,u,G,x0,gap,N,gx:x0+N*gap+120*u}}
 function drFrame(now){DRX.raf=0;const cv=document.getElementById('drCv');if(!cv||!ui.gmOpen)return;
   const box=cv.parentElement,W=Math.max(260,box.clientWidth),H=Math.max(200,box.clientHeight),c=jxFit(cv,W,H);
   const r=MG.run&&MG.run.g==='dr'?MG.run:null,lv=r?r.lv:DRX.lv,N=DR_LV[lv][2],g=drGeo(W,H,N),u=g.u;
