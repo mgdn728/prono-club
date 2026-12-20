@@ -87,7 +87,7 @@
   <p class="hab-lead">PronoClub est un jeu de pronostics sportifs <b>100 % gratuit</b>. Tu paries sur les vrais matchs du jour (football, basket, hockey, tennis…) avec des <b>pièces virtuelles</b> offertes chaque jour. Il n'y a jamais d'argent réel à miser, ni à gagner en pariant : le but est de s'amuser, de progresser dans l'analyse des matchs et de se mesurer à ses amis.</p>
   <div class="hab-g">
    <div><h2>Comment ça marche ?</h2>
-   <p>Chaque jour, tu reçois 20 000 pièces. Tu choisis un ou plusieurs matchs, tu sélectionnes ton pronostic (victoire, match nul, nombre de buts…) et tu valides ton coupon. Les cotes affichées viennent des vrais marchés : plus un résultat est improbable, plus il rapporte. Quand le match est terminé, le résultat est vérifié automatiquement et tes gains sont ajoutés à ton solde.</p></div>
+   <p>Chaque jour, tu reçois 20 000 pièces (elles s'accumulent jusqu'à 100 000 si tu ne les joues pas). Tu choisis un ou plusieurs matchs, tu sélectionnes ton pronostic (victoire, match nul, nombre de buts…) et tu valides ton coupon. Les cotes affichées viennent des vrais marchés : plus un résultat est improbable, plus il rapporte. Quand le match est terminé, le résultat est vérifié automatiquement et tes gains sont ajoutés à ton solde.</p></div>
    <div><h2>Pièces, diamants et classements</h2>
    <p>Si ton pronostic est bon, tu reçois ta mise multipliée par la cote en <b>diamants</b> (500 pièces à 1,50 = 750 diamants). Les diamants servent dans la boutique à débloquer des thèmes, des effets et des badges pour personnaliser ton profil. Les meilleurs joueurs apparaissent dans le classement du mois, et chaque joueur a une note de réputation calculée sur ses vrais résultats : taux de réussite, difficulté des pronostics et régularité.</p></div>
    <div><h2>Jouer entre amis</h2>
@@ -129,7 +129,7 @@
 <div class="pfv" id="profView" role="dialog" aria-modal="true" aria-label="Profil du joueur"><div class="pf-wrap" id="profBox"></div></div>
 <div class="modal pop" id="popModal"><div class="popbox" id="popBox"></div></div>
 
-<script src="app.js?v=23" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=9" defer></script>
+<script src="app.js?v=24" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=9" defer></script>
 <script>/* « Mon Club » chargé juste après l'affichage (appli plus rapide au démarrage) */
 (function(){function go(){if(window.__clubLd)return;window.__clubLd=1;const s=document.createElement('script');s.src='club.js?v=10';s.onload=function(){try{if(['matchs','club','bj'].includes(ui.tab))renderView()}catch(e){}};document.body.appendChild(s)}
  window.loadClub=go;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="club"],[data-clopen]'))go()},true);

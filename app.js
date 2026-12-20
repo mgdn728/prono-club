@@ -12,7 +12,7 @@ window.skel=skel;
 /* ---------- Configuration ---------- */
 const SB_URL='https://akxsucplmrdrbsmhdmvj.supabase.co';
 const SB_KEY='sb_publishable_y0r-6RnFOCPZffZJSCxvQg_whwl47yx';
-const DAILY=20000;
+const DAILY=20000,DAILY_CAP=100000; // les pièces du jour s'accumulent jusqu'à 100 000 (les gains, eux, ne sont pas plafonnés)
 
 const MARKETS=[
  {key:'1x2',title:'Résultat du match',opts:m=>[{id:'1',label:m.home,fn:(h,a)=>h>a},{id:'N',label:'Match nul',fn:(h,a)=>h==a},{id:'2',label:m.away,fn:(h,a)=>h<a}]},
@@ -659,10 +659,11 @@ function daily(){
       setTimeout(()=>popup('<div class="pop-ic big">⏳</div><h3>Tu étais absent '+nd+' jours</h3><p>Après 5 jours sans venir, les pièces repartent de zéro'+(lost>0?' (tu avais '+nf(lost)+' pièces)':'')+'.</p><p>Voici tes <b>'+nf(DAILY)+' pièces</b> du jour. Reviens chaque jour pour ne plus rien perdre ! 🔥</p><div class="pop-btns"><button class="pbtn" data-popclose="1">C\'est parti</button></div>'),900);
       ch=true;
     }else{
-    nd=Math.max(1,Math.min(7,nd));const add=DAILY*nd;
-    state.day=today();state.coins=(Number(state.coins)||0)+add;
+    nd=Math.max(1,Math.min(7,nd));const c0=Number(state.coins)||0,full=DAILY*nd,add=Math.max(0,Math.min(full,DAILY_CAP-c0));
+    state.day=today();state.coins=c0+add;
     if(state.bets.length>300)state.bets=state.bets.slice(-300);
-    toast('☀️ +'+nf(add)+' pièces'+(nd>1?' ('+nd+' jours)':'')+' ! Tu as maintenant '+nf(state.coins)+' pièces');
+    if(add>0)toast('☀️ +'+nf(add)+' pièces'+(nd>1?' ('+nd+' jours)':'')+(add<full?' (plafond de '+nf(DAILY_CAP)+' atteint)':'')+' ! Tu as maintenant '+nf(state.coins)+' pièces');
+    else toast('☀️ Tu as déjà '+nf(c0)+' pièces : les pièces du jour reprennent quand tu repasses sous '+nf(DAILY_CAP)+'.');
     ch=true;
     }
   }
@@ -2651,7 +2652,7 @@ function bjResume(){const c=state.bj&&state.bj.cur;if(!c)return;c.d.concat(c.p).
 function dashHtml(){
   const n=session&&state.streak?state.streak.n:0;
   return '<div class="dash">'+
-   '<div class="tile t-coin"><div class="ti">🪙</div><b>'+nf(state.coins)+' pièces</b><span>'+nf(DAILY)+' de plus dans '+untilMidnight()+'</span></div>'+
+   '<div class="tile t-coin"><div class="ti">🪙</div><b>'+nf(state.coins)+' pièces</b><span>'+(state.coins>=DAILY_CAP?'Pièces du jour en pause (plafond '+nf(DAILY_CAP)+')':nf(Math.min(DAILY,DAILY_CAP-state.coins))+' de plus dans '+untilMidnight())+'</span></div>'+
    '<button class="tile t-bell" data-notifs="1"><div class="ti">🔔</div><b>Notifications</b><span>'+(notifOn()?'Activées ✓':'Résultats, défis, série…')+'</span></button>'+
    '<button class="tile t-fire" data-streak="1"><div class="ti">🔥</div><b>Série : '+n+' jour'+(n>1?'s':'')+'</b><span>'+(session?'Demain : +'+nf(streakBonus(n+1))+' pièces':'Bonus chaque jour')+'</span></button>'+
    '<button class="tile t-gift" data-invite="1"><div class="ti">🎁</div><b>Invite 3 amis</b><span>'+(session&&(ui.filleuls||0)>=INV_GOAL?'Cadre exclusif débloqué ✓':'Cadre exclusif · '+Math.min(ui.filleuls||0,INV_GOAL)+'/'+INV_GOAL)+'</span></button>'+
@@ -2829,7 +2830,7 @@ function renderShop(){
 }
 function renderRules(){
   return '<div class="rules"><a class="guide-cta" href="guides.html">📚 <b>Nouveau : les guides</b> · cotes, types de paris, paris en direct, conseils <em>›</em></a><h3>Comment ça marche ?</h3><ul>'+
-  '<li>Chaque jour, vous recevez <b>'+nf(DAILY)+' pièces 🪙 en plus</b>. Les pièces se gardent d\'un jour à l\'autre : vous pouvez les économiser (si vous ratez 2 à 4 jours, ils sont rattrapés). ⚠️ <b>Après 5 jours ou plus sans venir, votre solde de pièces repart de zéro</b> (vous recevez seulement les pièces du jour).</li>'+
+  '<li>Chaque jour, vous recevez <b>'+nf(DAILY)+' pièces 🪙 en plus</b>. Les pièces se gardent d\'un jour à l\'autre : vous pouvez les économiser (si vous ratez 2 à 4 jours, ils sont rattrapés). Les pièces du jour s\'accumulent <b>jusqu\'à '+nf(DAILY_CAP)+' pièces</b> : au-dessus, vous n\'en recevez plus tant que vous ne redescendez pas sous ce plafond. Les pièces gagnées (jeux, bonus, cadeaux) ne sont pas plafonnées. ⚠️ <b>Après 5 jours ou plus sans venir, votre solde de pièces repart de zéro</b> (vous recevez seulement les pièces du jour).</li>'+
   '<li>Les matchs proposés sont les <b>vrais matchs</b> du jour et du lendemain. Choisissez un match, un marché (résultat, les deux équipes marquent, nombre de buts, score exact…) et une cote.</li>'+
   '<li>Si votre pari est gagnant, vous recevez <b>mise × cote</b> en <b>diamants 💎</b>. Exemple : 500 pièces à 1,50 = <b>750 💎</b>.</li>'+
   '<li><b>⚽ Mon Club</b> : crée ton club (onglet Jeux ou carte de l\'accueil), ouvre des packs de joueurs, entraîne-les et affronte les clubs des autres joueurs dans des matchs animés que tu peux jouer toi-même (téléphone sur le côté, joystick + Passe / Lob / Tir / Tacle, +25 % de pièces). Victoire 3 pts, nul 1 pt ; en cas d\'égalité à 90\' en match joué ou regardé : tirs au but (gagnés 2 pts, perdus 1 pt) : 30 pts pour monter de division, jusqu\'à la Ligue des Légendes. 5 matchs d\'énergie, +1 toutes les 20 min. Un pack gratuit chaque jour. Dans la <b>Boutique</b> du club : de l\'énergie et des joueurs à acheter avec tes pièces (plus le joueur est fort, plus il est cher).</li><li>🏆 <b>Coupe du week-end</b> (Mon Club) : chaque samedi et dimanche, 4 matchs à élimination directe sans énergie. Le vainqueur gagne 100 000 pièces, 10 000 💎 et un pack Légende.</li><li>💱 <b>Marché des transferts</b> : vends tes remplaçants aux autres joueurs (tu reçois 95 % du prix) ou achète les leurs.</li><li>🧟 <b>Le Survivant</b> (onglet Jeux) : inscription gratuite du lundi au mercredi, puis chaque jour tu choisis une équipe de foot qui doit gagner (une équipe ne sert qu\'une fois). Nul, défaite ou oubli : éliminé. Les survivants se partagent la cagnotte.</li><li>🧩 <b>Combiné du jour</b> : 3 favoris choisis chaque jour, à ajouter au coupon en un clic.</li><li>💬 <b>Chat du match</b> : discute d\'un match avec tous les joueurs. Les liens, les réseaux sociaux et les numéros sont bloqués ; ⚠️ pour signaler un message.</li>'+
