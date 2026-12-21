@@ -257,3 +257,12 @@
 .lb-ch button{padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:800 12.5px/1 Inter,sans-serif;cursor:pointer}
 .lb-ch button.on{background:#4cc9f0;color:#04121f;border-color:#4cc9f0}.lb-ch button:disabled{opacity:.5}
 .lb-in{display:flex;align-items:center;gap:5px;font:700 11.5px/1 Inter,sans-serif;color:#9aa6c2}.lb-in input{width:78px;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font:800 13px/1 Inter,sans-serif}
+
+/* Andar Bahar : cartes entières et lisibles */
+.ab-pile{flex-wrap:wrap;gap:5px;overflow:visible;min-height:60px}
+.ab-k{width:38px;height:54px;flex:none;border-radius:6px;background:linear-gradient(180deg,#fff,#eef0f3);box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#15171c}
+.ab-k b{font:900 19px/1 Sora,Inter,sans-serif}.ab-k i{font-style:normal;font-size:16px;line-height:1}
+.ab-k.red{color:#d62839}
+.ab-k.hit{box-shadow:0 0 0 3px #ffd166,0 0 16px rgba(255,209,102,.75);transform:translateY(-3px)}
+.ab-k.deal{animation:mvPop .35s both}
+.ab-more{font:800 12px/54px Inter,sans-serif;font-style:normal;color:rgba(255,255,255,.65);padding-right:2px}

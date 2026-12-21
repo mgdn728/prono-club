@@ -26,9 +26,10 @@ function dtPlay(){const bet=mgPre();if(!bet)return;const d=rCard(),t=rCard(),res
    Andar ×1,86 → 96,7 % ; Bahar ×2,02 → 97 %. */
 const AB_B={A:['Andar',1.86],B:['Bahar',2.02]};
 MG.abSel='A';MG.abH=[];
+const abCard=(c,cls,st)=>'<div class="ab-k'+(c.s===1||c.s===2?' red':'')+(cls?' '+cls:'')+'"'+(st?' style="'+st+'"':'')+'><b>'+CARD_V[c.v-1]+'</b><i>'+CARD_S[c.s]+'</i></div>';
 function abParts(){const L=MG.abL,sel=MG.abSel,busy=gBusy;
-  const row=k=>{let cs='';if(L){const mine=L.seq.map((c,i)=>[c,i]).filter(x=>(x[1]%2===0)===(k==='A')),show=mine.slice(-24);
-      cs=show.map(([c,i])=>cardHtml(c,'ab-c'+(i===L.seq.length-1?' hit':'')+(busy?' deal" style="animation-delay:'+(.55+i*L.dd).toFixed(2)+'s':''))).join('')}
+  const row=k=>{let cs='';if(L){const mine=L.seq.map((c,i)=>[c,i]).filter(x=>(x[1]%2===0)===(k==='A')),show=mine.slice(-12),hid=mine.length-show.length;
+      cs=(hid>0?'<em class="ab-more">+'+hid+'</em>':'')+show.map(([c,i])=>abCard(c,(i===L.seq.length-1?'hit':'')+(busy?' deal':''),busy?'animation-delay:'+(.55+i*L.dd).toFixed(2)+'s':'')).join('')}
     const w=L&&!busy&&L.res===k;
     return '<div class="ab-row ab-'+k+(w?' win':'')+'"><div class="ab-lb"><b>'+AB_B[k][0]+'</b><small>'+mgM(AB_B[k][1])+'</small></div><div class="ab-pile">'+(cs||'<span>—</span>')+'</div></div>'};
   const jk=L?cardHtml(L.j,'ab-j'+(busy?' deal':'')):'<div class="hl-c back ab-j">?</div>';
