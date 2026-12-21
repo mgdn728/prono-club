@@ -1,11 +1,13 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (lundi 21 décembre 2026, vidéo de midi : débat « 5 choix impossibles pour un vrai fan de foot »), 41,2 s à 134 bpm :
-  écran coupé en deux par une ligne dorée en biais (sens alterné à chaque dilemme), pièce « OU » qui tombe en tournant, cadre doré
-  qui passe de 1 à 2 (hésitation), bulle « Tu choisis quoi ? », volets en diagonale ; puis vraie carte « À la une » de l'appli
-  (`a1_card.png`, `a2_card.png` cote touchée, `a2_coupon.png`) pour Chelsea – Aston Villa ; fin « Tes 5 réponses en commentaire ».
-  Les dilemmes sont dans le tableau `Q` du script. Logo `icon-512.png`, polices `anton.woff2` et `sora.woff2`.
-  Musique : `musique-dilemmes.m4a` (faite par `musique-dilemmes.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (lundi 21 décembre 2026, vidéo du soir : actualité « Le tableau du week-end »), 38,4 s à 122 bpm :
+  tableau d'affichage de gare (volets qui claquent, cases noires, chiffres dorés) sur une plaque rivetée ; accroche « CE WEEK-END / 4 SCORES »,
+  4 résultats (noms + gros score qui se fige + légende, compteur 1/4), bilan « ET NOUS ? » (3 pronos de dimanche midi, coches, tampon
+  « 3 SUR 3 »), vraie liste des matchs du soir de l'appli (`liste.png`, cadre doré sur Chelsea – Aston Villa) avec cases « ? - ? »,
+  fin logo + prono-club.fr. Les résultats sont dans le tableau `RES`, le bilan dans `BR` ; la fonction `mk()` crée une rangée de volets.
+  Logo `icon-512.png`, polices `anton.woff2` et `sora.woff2`.
+  Musique : `musique-tableau.m4a` (faite par `musique-tableau.py` avec les temps `tableau-temps.json` exportés de la page : variable `FLAPS`),
+  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).

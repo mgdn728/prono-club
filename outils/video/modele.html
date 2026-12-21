@@ -4,194 +4,196 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F;color:#fff;font-family:Sora,sans-serif;font-weight:700}
 .abs{position:absolute}
-#wm{left:48px;top:62px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;z-index:20}
-#wm img{width:58px;height:58px;border-radius:14px}#wm b{color:#D9A441}
-#cnt{right:52px;top:70px;font-size:34px;font-weight:800;letter-spacing:4px;color:#D9A441;z-index:20}
+#bg{inset:0;background:
+ radial-gradient(ellipse 900px 520px at 50% -80px,rgba(217,164,65,.20),transparent 70%),
+ radial-gradient(ellipse 700px 500px at 50% 2050px,rgba(217,164,65,.12),transparent 70%),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 3px,transparent 3px 54px),#080A0F}
+#plate{left:28px;right:28px;top:170px;bottom:150px;border-radius:34px;background:linear-gradient(180deg,#10131A,#0B0D12);
+ border:2px solid #1E222C;box-shadow:inset 0 0 0 8px #0B0D12,inset 0 0 0 10px rgba(217,164,65,.18),0 30px 90px rgba(0,0,0,.7)}
+.rv{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6b6150,#1b1914);box-shadow:0 1px 2px #000}
+#wm{left:48px;top:58px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;z-index:20}
+#wm img{width:60px;height:60px;border-radius:14px}#wm b{color:#D9A441}
+#cnt{right:54px;top:72px;font-size:32px;font-weight:800;letter-spacing:4px;color:#D9A441;z-index:20}
 #cnt span{color:#fff}
-/* accroche */
-#hook{inset:0}
-#hk1,#hk2,#hk3,#stk{left:0;width:1080px;text-align:center}
-#hk1{top:520px;font-family:Anton;font-size:170px;line-height:1;letter-spacing:2px}
-#hk2{top:700px;font-family:Anton;font-size:200px;line-height:1;color:#D9A441;letter-spacing:4px;text-shadow:0 0 60px rgba(217,164,65,.45)}
-#hk3{top:950px;font-size:52px;font-weight:700;color:#e8e8ee}
-#stk{top:1130px}
-#stk div{display:inline-block;padding:26px 44px;border:5px solid #fff;border-radius:18px;font-size:46px;font-weight:800;background:#C8322B;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.hl{left:-200px;width:1500px;height:6px;background:linear-gradient(90deg,transparent,#D9A441,transparent);top:960px}
-/* dilemmes */
-.dl{inset:0;overflow:hidden}
-.half{inset:0}
-.half.a{background:linear-gradient(170deg,#161B28 0%,#0E121B 70%)}
-.half.b{background:radial-gradient(circle at 70% 80%,#2A2010 0%,#0B0C10 60%)}
-.stripes{inset:0;opacity:.09;background:repeating-linear-gradient(115deg,#D9A441 0 2px,transparent 2px 46px)}
-.dots{inset:0;opacity:.13;background-image:radial-gradient(#D9A441 2px,transparent 2.5px);background-size:38px 38px}
-.big{font-family:Anton;font-size:520px;line-height:1;color:transparent;-webkit-text-stroke:4px rgba(217,164,65,.28)}
-.txt{width:900px;left:90px;font-size:84px;line-height:1.14;font-weight:800;letter-spacing:-1px}
-.txt em{font-style:normal;color:#D9A441}
-.tag{font-size:30px;letter-spacing:8px;color:#D9A441;font-weight:800;margin-bottom:22px;display:block}
-.frame{border:8px solid #D9A441;box-shadow:inset 0 0 120px rgba(217,164,65,.35),0 0 50px rgba(217,164,65,.5)}
-.line{left:-100px;width:1280px;height:10px;background:#D9A441;box-shadow:0 0 40px #D9A441,0 0 12px #fff}
-.coin{width:230px;height:230px;border-radius:50%;left:425px;top:845px;background:radial-gradient(circle at 35% 30%,#FBE3A3,#D9A441 50%,#8F6118);display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:110px;color:#080A0F;box-shadow:0 0 0 8px #080A0F,0 0 0 12px #D9A441,0 20px 70px rgba(0,0,0,.8);z-index:5}
-.ask{left:0;width:1080px;text-align:center;z-index:6}
-.ask div{display:inline-block;background:#fff;color:#080A0F;font-size:40px;font-weight:800;padding:16px 34px;border-radius:50px}
-/* appli */
-#app{inset:0;background:radial-gradient(ellipse at 50% 35%,#1A2030,#080A0F 70%)}
-#ap1{left:0;width:1080px;text-align:center;top:250px;font-size:44px;color:#D9A441;letter-spacing:6px;font-weight:800}
-#ap2{left:0;width:1080px;text-align:center;top:320px;font-family:Anton;font-size:120px;line-height:1.08}
-#ap2 em{font-style:normal;color:#D9A441}
-#card{left:104px;top:660px;width:872px;height:664px;border-radius:44px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.8),0 0 0 4px rgba(217,164,65,.6)}
-#card img{position:absolute;left:0;top:0;width:872px;height:664px}
-#tap{width:150px;height:150px;border-radius:50%;border:8px solid #fff;left:150px;top:1120px;opacity:0}
-#coup{left:68px;top:1390px;width:944px;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#coup img{display:block;width:944px}
-#ap3{left:0;width:1080px;text-align:center;top:1560px;font-size:32px;color:#aab3c4;line-height:1.45}
-/* fin */
-#end{inset:0;background:#080A0F}
-#endbg{inset:0;background:conic-gradient(from 0deg at 50% 40%,#080A0F,#1b1608,#080A0F,#13100a,#080A0F)}
-#logo{left:420px;top:250px;width:240px;height:240px;border-radius:54px;box-shadow:0 0 80px rgba(217,164,65,.5)}
-#e1{left:0;width:1080px;text-align:center;top:560px;font-family:Anton;font-size:104px;line-height:1.08}
-#e1 em{font-style:normal;color:#D9A441}
-#e2{left:140px;width:800px;top:820px;text-align:center;padding:30px;border:4px dashed #D9A441;border-radius:28px;font-family:Anton;font-size:96px;letter-spacing:10px;color:#fff}
-#e2 small{display:block;font-family:Sora;font-size:30px;letter-spacing:2px;color:#D9A441;margin-bottom:6px}
-#e3{left:0;width:1080px;text-align:center;top:1080px;font-size:46px;line-height:1.3}
-#e4{left:0;width:1080px;text-align:center;top:1270px;font-family:Anton;font-size:96px;color:#D9A441}
-#e5{left:0;width:1080px;text-align:center;top:1390px;font-size:44px}
-#e6{left:0;width:1080px;text-align:center;top:1480px;font-size:30px;color:#aab3c4}
-#flash{inset:0;background:#fff;opacity:0;z-index:30;pointer-events:none}
+/* volets du tableau */
+.row{display:flex;gap:var(--g);justify-content:center;left:0;width:1080px}
+.t{position:relative;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.09);
+ background:linear-gradient(180deg,#1C2029 0%,#171A22 49.5%,#0B0C10 49.5%,#0B0C10 50.5%,#14171E 50.5%,#101319 100%);
+ box-shadow:0 6px 14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;
+ font-family:Anton;font-size:var(--f);line-height:var(--h);text-align:center;color:var(--c,#F3EAD3)}
+.t::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.85)}
+.t i{font-style:normal;display:block;transform-origin:50% 50%}
+.t.e{background:linear-gradient(180deg,#121419 0%,#101217 49.5%,#08090C 49.5%,#08090C 50.5%,#0E1015 50.5%,#0C0E13 100%)}
+.gold{--c:#E7B655}
+.gold .t i{text-shadow:0 0 24px rgba(217,164,65,.35)}
+.sec{inset:0;display:none}
+.cap{left:90px;width:900px;text-align:center;font-size:62px;line-height:1.22;font-weight:800;letter-spacing:-.5px}
+.cap em{font-style:normal;color:#D9A441}
+.lab{left:0;width:1080px;text-align:center;font-size:30px;letter-spacing:9px;color:#D9A441;font-weight:800}
+.sm{left:90px;width:900px;text-align:center;font-size:36px;color:#A9ADB8;font-weight:600}
+.ck{width:74px;height:66px;border-radius:12px;background:#1FAF6A;color:#fff;font-size:46px;line-height:66px;text-align:center;font-weight:900;box-shadow:0 0 30px rgba(31,175,106,.5)}
+#stamp{left:0;width:1080px;text-align:center;top:1160px}
+#stamp div{display:inline-block;font-family:Anton;font-size:170px;line-height:1;color:#080A0F;background:#D9A441;padding:20px 60px;border-radius:24px;
+ box-shadow:0 0 90px rgba(217,164,65,.55),0 30px 60px rgba(0,0,0,.6)}
+#phone{left:220px;top:420px;width:640px;height:775px;border-radius:44px;overflow:hidden;border:9px solid #1d2028;box-shadow:0 0 0 2px rgba(217,164,65,.55),0 40px 100px rgba(0,0,0,.8)}
+#phone img{width:622px;display:block}
+#ring{border:6px solid #D9A441;border-radius:26px;box-shadow:0 0 40px rgba(217,164,65,.7),inset 0 0 30px rgba(217,164,65,.25)}
 </style></head><body>
+<div id="bg" class="abs"></div>
+<div id="plate" class="abs"></div>
+<div class="rv abs" style="left:52px;top:194px"></div><div class="rv abs" style="right:52px;top:194px"></div>
+<div class="rv abs" style="left:52px;bottom:174px"></div><div class="rv abs" style="right:52px;bottom:174px"></div>
 <div id="wm" class="abs"><img src="icon-512.png"><span>Prono<b>Club</b></span></div>
 <div id="cnt" class="abs"></div>
 
-<div id="hook" class="abs">
- <div class="hl abs" id="hl"></div>
- <div id="hk1" class="abs">5 CHOIX</div>
- <div id="hk2" class="abs">IMPOSSIBLES</div>
- <div id="hk3" class="abs">pour un vrai fan de foot</div>
- <div id="stk" class="abs"><div>Interdit de répondre « les deux »</div></div>
-</div>
-<div id="dls"></div>
-
-<div id="app" class="abs">
- <div id="ap1" class="abs">DERNIER DILEMME… EN VRAI</div>
- <div id="ap2" class="abs">CE SOIR 21H<br><em>CHELSEA</em> OU <em>VILLA</em> ?</div>
- <div id="card" class="abs"><img id="c1" src="a1_card.png"><img id="c2" src="a2_card.png"></div>
- <div id="tap" class="abs"></div>
- <div id="coup" class="abs"><img src="a2_coupon.png"></div>
- <div id="ap3" class="abs">Vraie appli PronoClub · cotes du site, proches des bookmakers<br>Tu joues avec des pièces virtuelles, jamais avec ton argent</div>
+<!-- accroche -->
+<div id="s0" class="sec abs">
+ <div class="lab abs" style="top:430px">TABLEAU DU WEEK-END · 19-20 DÉC.</div>
+ <div id="h1" class="row abs" style="top:560px;--w:84px;--h:120px;--f:92px;--g:6px"></div>
+ <div id="h2" class="row abs gold" style="top:720px;--w:110px;--h:172px;--f:138px;--g:8px"></div>
+ <div id="h3" class="cap abs" style="top:960px">… et à chaque fois,<br><em>quelqu'un a très mal dormi.</em></div>
+ <div id="h4" class="row abs" style="top:1240px;--w:52px;--h:76px;--f:56px;--g:5px"></div>
+ <div id="h5" class="sm abs" style="top:1370px">Les 4 en détail 👇</div>
 </div>
 
-<div id="end" class="abs">
- <div id="endbg" class="abs"></div>
- <img id="logo" class="abs" src="icon-512.png">
- <div id="e1" class="abs">TES 5 RÉPONSES<br><em>EN COMMENTAIRE</em></div>
- <div id="e2" class="abs"><small>EXEMPLE</small>1-2-2-1-2</div>
- <div id="e3" class="abs">Et identifie le pote<br>qui répondrait tout l'inverse</div>
- <div id="e4" class="abs">prono-club.fr</div>
- <div id="e5" class="abs">Lien en bio</div>
- <div id="e6" class="abs">Jeu gratuit · aucun argent réel · cotes indicatives</div>
+<!-- résultats -->
+<div id="s1" class="sec abs">
+ <div id="lg" class="lab abs" style="top:360px"></div>
+ <div id="nh" class="row abs" style="top:450px;--w:86px;--h:122px;--f:94px;--g:6px"></div>
+ <div id="sc" class="row abs gold" style="top:610px;--w:240px;--h:340px;--f:280px;--g:16px"></div>
+ <div id="na" class="row abs" style="top:980px;--w:86px;--h:122px;--f:94px;--g:6px"></div>
+ <div id="cp" class="cap abs" style="top:1210px"></div>
 </div>
-<div id="flash" class="abs"></div>
+
+<!-- bilan -->
+<div id="s2" class="sec abs">
+ <div id="b0" class="row abs gold" style="top:330px;--w:96px;--h:140px;--f:110px;--g:7px"></div>
+ <div id="b1" class="cap abs" style="top:520px;font-size:50px">Dimanche midi, sur ce compte,<br>on avait annoncé :</div>
+ <div id="brows"></div>
+ <div id="stamp" class="abs"><div>3 SUR 3</div></div>
+ <div id="b9" class="sm abs" style="top:1430px">Ça ne passe pas à chaque fois :<br>nos pronostics restent <span style="color:#fff">indicatifs</span>.</div>
+</div>
+
+<!-- appli -->
+<div id="s3" class="sec abs">
+ <div id="a0" class="row abs gold" style="top:250px;--w:62px;--h:96px;--f:74px;--g:5px"></div>
+ <div id="phone" class="abs"><img src="liste.png"></div>
+ <div id="ring" class="abs"></div>
+ <div id="a1" class="cap abs" style="top:1240px;font-size:52px">Chelsea – Aston Villa · <em>21h</em></div>
+ <div id="a2" class="row abs gold" style="top:1330px;--w:110px;--h:156px;--f:128px;--g:10px"></div>
+ <div id="a3" class="cap abs" style="top:1520px;font-size:58px">Ton <em>score exact</em> ?<br>En commentaire 👇</div>
+</div>
+
+<!-- fin -->
+<div id="s4" class="sec abs">
+ <img id="e0" class="abs" src="icon-512.png" style="left:420px;top:520px;width:240px;height:240px;border-radius:52px;box-shadow:0 0 80px rgba(217,164,65,.35)">
+ <div id="e1" class="row abs" style="top:840px;--w:86px;--h:124px;--f:96px;--g:6px"></div>
+ <div id="e2" class="abs" style="left:0;width:1080px;text-align:center;top:1040px;font-family:Anton;font-size:128px;color:#D9A441;text-shadow:0 0 50px rgba(217,164,65,.4)">prono-club.fr</div>
+ <div id="e3" class="cap abs" style="top:1240px;font-size:60px">Lien en bio</div>
+ <div id="e4" class="sm abs" style="top:1360px;font-size:38px;color:#D8DAE0">Jeu gratuit · pièces virtuelles<br>Aucun argent réel · pronostics indicatifs</div>
+</div>
 <script>
-const BAR=4*60/134, BT=BAR/4;
-const T0=2*BAR, DL=3*BAR, TA=T0+5*DL, TE=TA+3*BAR, D=+(TE+3*BAR).toFixed(2);
-const Q=[
- ["Gagner la <em>Coupe du monde</em>… sans jouer une seule minute","Perdre la finale… en marquant <em>un triplé</em>"],
- ["Ton club gagne la <em>Ligue des champions</em>… puis descend en D2","<em>10 ans</em> tranquilles… au milieu du classement"],
- ["Une <em>frappe de mule</em>","Un <em>dribble</em> que personne n'arrête"],
- ["La <em>star</em> d'une équipe qui perd tout","<em>Remplaçant</em> dans l'équipe qui gagne tout"],
- ["Ton pote te <em>chambre</em> pendant 1 an","Tu portes le <em>maillot de son club</em> pendant 1 semaine"]];
-// géométrie du séparateur (alternance / et \)
-const G=[[1080,820],[820,1080],[1060,840],[840,1060],[1080,820]];
-const dls=document.getElementById('dls');
-Q.forEach((q,i)=>{const [yl,yr]=G[i];
- dls.insertAdjacentHTML('beforeend',`<div class="dl abs" id="d${i}">
- <div class="half a abs" id="ha${i}" style="clip-path:polygon(0 0,1080px 0,1080px ${yr}px,0 ${yl}px)"><div class="stripes abs"></div>
-   <div class="big abs" style="left:${i%2?640:-20}px;top:150px">1</div>
-   <div class="frame abs" id="fa${i}" style="inset:0;clip-path:inherit"></div>
-   <div class="txt abs" id="ta${i}" style="top:340px"><span class="tag">CHOIX 1</span>${q[0]}</div></div>
- <div class="half b abs" id="hb${i}" style="clip-path:polygon(0 ${yl}px,1080px ${yr}px,1080px 1920px,0 1920px)"><div class="dots abs"></div>
-   <div class="big abs" style="left:${i%2?-20:640}px;top:1060px">2</div>
-   <div class="frame abs" id="fb${i}" style="inset:0"></div>
-   <div class="txt abs" id="tb${i}" style="top:1180px"><span class="tag">CHOIX 2</span>${q[1]}</div></div>
- <div class="line abs" id="ln${i}" style="top:${(yl+yr)/2-5}px;transform:rotate(${Math.atan2(yr-yl,1080)*180/Math.PI}deg)"></div>
- <div class="coin abs" id="co${i}">OU</div>
- <div class="ask abs" id="as${i}" style="top:${(yl+yr)/2+150}px"><div>${i==4?'Identifie ce pote !':'Tu choisis quoi ?'}</div></div>
- </div>`)});
+const B=60/122,BAR=4*B;
+const T1=2*BAR,R=[T1,T1+2.5*BAR,T1+5*BAR,T1+7.5*BAR],TB=T1+10*BAR,TA=TB+3*BAR,TE=TA+2.5*BAR,D=+(TE+2*BAR).toFixed(2);
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
 const eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-function S(id,st){const e=$(id);for(const k in st)e.style[k]=st[k]}
+function S(id,st){const e=typeof id=='string'?$(id):id;for(const k in st)e.style[k]=st[k]}
+const CH='ABCDEFGHIJKLMNOPRSTUVZ0123456789-?';
+function h(a,b){let x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)}
+// rangée de volets : n cases, programme [[temps,texte],...]
+const ROWS=[];
+function mk(id,n,prog,o={}){const el=$(id);el.innerHTML='';const ts=[];
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='t';d.innerHTML='<i></i>';el.appendChild(d);ts.push(d)}
+ const r={el,ts,n,prog,st:o.st||.045,dur:o.dur||.32,uid:ROWS.length+1};ROWS.push(r);return r}
+function pad(s,n){s=s.toUpperCase();const k=Math.floor((n-s.length)/2);return (' '.repeat(Math.max(0,k))+s).padEnd(n,' ').slice(0,n)}
+function rowAt(r,t){
+ let cur=null,ci=-1;for(let k=0;k<r.prog.length;k++)if(t>=r.prog[k][0]){cur=r.prog[k];ci=k}
+ r.ts.forEach((d,i)=>{let c=' ',fl=false;
+  if(cur){const tx=pad(cur[1],r.n),prev=ci>0?pad(r.prog[ci-1][1],r.n):' '.repeat(r.n);
+   const s0=cur[0]+i*r.st,s1=s0+r.dur;
+   if(tx[i]==' '&&prev[i]==' '){c=' '}
+   else if(t<s0){c=prev[i]}
+   else if(t<s1){c=CH[Math.floor(h(r.uid*31+i,Math.floor(t*26))*CH.length)];fl=true}
+   else c=tx[i]}
+  const ii=d.firstChild;if(ii.textContent!==c)ii.textContent=c;
+  d.classList.toggle('e',c==' ');
+  ii.style.transform=fl?`scaleY(${.55+.45*Math.abs(Math.cos(t*80+i))})`:'none';})}
+// ---- contenu (résultats vérifiés : voir sources) ----
+const RES=[
+ ['SERIE A · SAMEDI 19 DÉC.','AS ROMA','0-3','JUVENTUS',"Battue <em>chez elle</em>,<br>à l'Olimpico.<br>Buts de <em>Kolo Muani</em>, <em>Woltemade</em> et <em>Conceição</em>."],
+ ['BUNDESLIGA · SAMEDI 19 DÉC.','RB LEIPZIG','2-0','DORTMUND',"Dortmund a fini le match <em>à 9</em>.<br><em>Doublé de Nkunku.</em>"],
+ ['PREMIER LEAGUE · SAMEDI 19 DÉC.','BRENTFORD','1-4','NEWCASTLE',"Brentford menait <em>1-0</em>…<br>Puis gardien <em>expulsé</em> et<br>doublé de <em>Harvey Barnes</em>."],
+ ['SERIE A · DIMANCHE 20 DÉC.','ATALANTA','2-2','NAPOLI',"Menée <em>deux fois</em>,<br>l'Atalanta est revenue<br><em>deux fois</em>."]];
+mk('h1',11,[[-.25,'CE WEEK-END']],{st:.03});
+mk('h2',8,[[.35,'4 SCORES']],{st:.05,dur:.4});
+mk('h4',15,[[2.0,'0-3 2-0 1-4 2-2']],{st:.035});
+mk('nh',10,RES.map((x,k)=>[R[k]+.05,x[1]]));
+mk('sc',3,RES.map((x,k)=>[R[k]+.4,x[2]]),{st:.12,dur:.5});
+mk('na',10,RES.map((x,k)=>[R[k]+.2,x[3]]));
+mk('b0',9,[[TB+.05,'ET NOUS ?']],{st:.05});
+const BR=[['BRIGHTON GAGNE','4-0','contre Ipswich'],['ARSENAL GAGNE','3-2','contre Manchester United'],['ATALANTA OU NUL','2-2','contre Napoli']];
+let bh='';BR.forEach((x,k)=>{const y=700+k*140;
+ bh+=`<div id="bl${k}" class="row abs" style="top:${y}px;left:-130px;--w:44px;--h:68px;--f:50px;--g:4px"></div>
+ <div id="bs${k}" class="row abs gold" style="top:${y}px;left:323px;--w:46px;--h:68px;--f:52px;--g:4px"></div>
+ <div id="bc${k}" class="ck abs" style="left:956px;top:${y+1}px">✓</div>
+ <div id="bt${k}" class="abs" style="left:0;width:1080px;text-align:center;top:${y+74}px;font-size:30px;color:#8C909B;font-weight:600">${x[2]}</div>`});
+$('brows').innerHTML=bh;
+BR.forEach((x,k)=>{const t0=TB+1.1+k*.55;mk('bl'+k,15,[[t0,x[0]]],{st:.025,dur:.25});mk('bs'+k,3,[[t0+.35,x[1]]],{st:.06})});
+mk('a0',14,[[TA+.05,'CE SOIR, À TOI']],{st:.035});
+const QP=[];for(let k=0;k<7;k++)QP.push([TA+1.0+k*.7,'?-?']);
+mk('a2',3,QP,{st:.08,dur:.35});
+mk('e1',10,[[TE+.35,'PRONO CLUB']],{st:.045});
+// temps des claquements (pour la musique)
+window.FLAPS=ROWS.flatMap(r=>r.prog.map(p=>[+p[0].toFixed(3),r.n]));
 function render(t){
- // compteur
- const k=Math.floor((t-T0)/DL);
- $('cnt').innerHTML=(t>=T0&&t<TA)?`DILEMME <span>${k+1}/5</span>`:'';
- $('cnt').style.opacity=(t>=T0&&t<TA)?1:0;
- $('wm').style.opacity=t<TE?.92:0;
+ for(const r of ROWS)rowAt(r,t);
+ const sc=t<T1?0:t<TB?1:t<TA?2:t<TE?3:4;
+ ['s0','s1','s2','s3','s4'].forEach((s,k)=>$(s).style.display=k==sc?'block':'none');
+ S('wm',{opacity:sc<4?.95:0});
+ const k=sc==1?Math.min(3,Math.floor((t-T1)/(2.5*BAR))):-1;
+ $('cnt').innerHTML=sc==1?`SCORE <span>${k+1}/4</span>`:'';
  // accroche
- const hv=t<T0+.3;$('hook').style.display=hv?'block':'none';
- if(hv){
-  const s1=eb((t-.05)/.35),s2=eb((t-BT*2)/.35);
-  S('hk1',{transform:`scale(${2.4-1.4*s1})`,opacity:cl(s1*3)});
-  S('hk2',{transform:`scale(${2.6-1.6*s2}) rotate(${(1-s2)*-6}deg)`,opacity:cl(s2*3)});
-  const sh=t>BT*2&&t<BT*2+.3?Math.sin(t*90)*14*(1-(t-BT*2)/.3):0;
-  $('hook').style.transform=`translate(${sh}px,0)`;
-  S('hk3',{opacity:eo((t-BT*3)/.4),transform:`translateY(${(1-eo((t-BT*3)/.4))*40}px)`});
-  const s3=eb((t-BT*5)/.3);
-  S('stk',{opacity:cl(s3*3),transform:`scale(${1.8-.8*s3}) rotate(${-4+ (1-s3)*-10}deg)`});
-  $('hl').style.transform=`scaleX(${eo((t-BT*2)/.5)})`;$('hl').style.opacity=.9;
-  // sortie : l'écran se coupe en deux
-  const o=eo((t-T0+.25)/.5);
-  $('hook').style.clipPath=`polygon(0 0,1080px 0,1080px ${960-960*o}px,0 ${960-960*o}px,0 ${960+960*o}px,1080px ${960+960*o}px,1080px 1920px,0 1920px)`;
+ if(sc==0){
+  S('h3',{opacity:eo((t-1.05)/.4),transform:`translateY(${(1-eo((t-1.05)/.4))*40}px)`});
+  S('h5',{opacity:eo((t-2.9)/.4)});
+  const z=1+.04*Math.max(0,1-(t-.35-.4)/.3)*(t>.75?1:0);
+  $('h2').style.transform=`scale(${t>.75?1+.08*Math.exp(-(t-.75)*7):1})`;
  }
- // dilemmes
- for(let i=0;i<5;i++){
-  const u=t-(T0+i*DL), e=$('d'+i);
-  if(u<-.05||u>DL+.35){e.style.display='none';continue}
-  e.style.display='block';
-  // entrée : volet diagonal depuis la droite (gauche pour les impairs), sortie symétrique
-  const inn=eo(u/.4), out=eo((u-DL+.05)/.4), dir=i%2?-1:1;
-  e.style.transform=`translateX(${dir*(1-inn)*1100 - dir*out*1100}px)`;
-  e.style.zIndex=10+i;
-  const a=eo((u-.15)/.45), b=eo((u-BT*3)/.45);
-  S('ta'+i,{opacity:a,transform:`translateX(${(1-a)*-120}px)`});
-  S('tb'+i,{opacity:b,transform:`translateX(${(1-b)*120}px)`});
-  const c=eb((u-BT*2)/.3);
-  S('co'+i,{opacity:cl(c*4),transform:`scale(${u<BT*2?0:2.2-1.2*c}) rotate(${(1-c)*180}deg)`});
-  S('ln'+i,{opacity:.4+.6*cl((u-BT*2)/.1)});
-  // hésitation : le cadre doré passe de 1 à 2 sur chaque temps (de la 2e mesure jusqu'à 2 temps avant la fin)
-  let fa=0,fb=0;
-  const hz=u-BAR; if(hz>=0&&u<DL-BT*2){const n=Math.floor(hz/(BT/ (hz>BAR?2:1)));const ph=(hz%(BT/(hz>BAR?2:1)))/(BT/(hz>BAR?2:1));const on=1-ph*.6;(n%2?fb=on:fa=on)}
-  $('fa'+i).style.opacity=fa;$('fb'+i).style.opacity=fb;
-  const as=eb((u-BAR*2+BT)/.35);
-  S('as'+i,{opacity:cl(as*3),transform:`scale(${u<BAR*2-BT?0:.4+.6*as})`});
+ if(sc==1){
+  const s=R[k],e=k<3?R[k+1]:TB;const x=RES[k];
+  if($('lg').textContent!==x[0])$('lg').textContent=x[0];
+  S('lg',{opacity:eo((t-s)/.3)*cl((e-t)/.2)});
+  if($('cp').dataset.k!=k){$('cp').innerHTML=x[4];$('cp').dataset.k=k}
+  const c=eo((t-s-1.15)/.4);
+  S('cp',{opacity:c*cl((e-t-.05)/.22),transform:`translateY(${(1-c)*50}px)`});
+  const pu=t-s-.9;$('sc').style.transform=`scale(${pu>0?1+.06*Math.exp(-pu*8):1})`;
  }
- // appli
- const av=t>=TA-.3&&t<TE+.3; $('app').style.display=av?'block':'none';
- if(av){const u=t-TA;
-  $('app').style.opacity=cl((u+.3)/.3)*(1-cl((u-3*BAR)/.3));
-  S('ap1',{opacity:eo(u/.3)});
-  const h=eb((u-BT)/.4);S('ap2',{opacity:cl(h*3),transform:`scale(${1.5-.5*h})`});
-  const cd=eo((u-BT*3)/.5);S('card',{opacity:cd,transform:`translateY(${(1-cd)*200}px) rotate(${(1-cd)*4}deg)`});
-  const tt=u-BAR*1.75; // toucher la cote 1
-  $('c2').style.opacity=tt>0?1:0;
-  S('tap',{opacity:tt>-.15&&tt<.45?1-cl(tt/.45):0,transform:`scale(${.6+cl((tt+.15)/.6)*1.2})`});
-  const cp=eb((u-BAR*2)/.4);S('coup',{opacity:cl(cp*3),transform:`translateY(${(1-cp)*160}px)`});
-  S('ap3',{opacity:eo((u-BAR*2.2)/.4)});
+ if(sc==2){
+  S('b1',{opacity:eo((t-TB-.5)/.4)});
+  BR.forEach((x,i)=>{const t0=TB+1.1+i*.55+.85;const v=eb((t-t0)/.3);
+   S('bc'+i,{opacity:cl(v*3),transform:`scale(${t<t0?0:.3+.7*v})`});
+   S('bt'+i,{opacity:eo((t-t0+.2)/.3)})});
+  const ts=TB+3.25,v=eb((t-ts)/.35);
+  S('stamp',{opacity:cl(v*3),transform:`scale(${t<ts?3:2.2-1.2*v}) rotate(${-6+(1-v)*-12}deg)`});
+  S('b9',{opacity:eo((t-ts-.7)/.4)});
  }
- // fin
- const ev=t>=TE-.05;$('end').style.display=ev?'block':'none';
- if(ev){const u=t-TE;
-  $('endbg').style.transform=`rotate(${u*8}deg) scale(1.6)`;
-  const l=eb(u/.4);S('logo',{opacity:cl(l*3),transform:`scale(${.3+.7*l})`});
-  const a=eo((u-BT)/.4);S('e1',{opacity:a,transform:`translateY(${(1-a)*50}px)`});
-  const b=eb((u-BT*3)/.35);S('e2',{opacity:cl(b*3),transform:`scale(${1.4-.4*b}) rotate(${(1-b)*-5}deg)`});
-  S('e3',{opacity:eo((u-BT*5)/.4)});
-  const c=eb((u-BT*7)/.35);S('e4',{opacity:cl(c*3),transform:`scale(${1.5-.5*c})`});
-  S('e5',{opacity:eo((u-BT*8)/.4)});S('e6',{opacity:eo((u-BT*9)/.4)});
+ if(sc==3){
+  const u=eo((t-TA-.3)/.6);
+  S('phone',{opacity:u,transform:`translateY(${(1-u)*160}px)`});
+  // carte Chelsea : y 710-1080 sur 900 px -> x0,691
+  const sk=622/900,y0=420+9+710*sk-8,y1=420+9+1080*sk+8;
+  const r=eo((t-TA-.9)/.35),pl=.5+.5*Math.sin((t-TA)*7);
+  S('ring',{left:(220+9+30*sk-8)+'px',top:y0+(1-u)*160+'px',width:(840*sk+16)+'px',height:(y1-y0)+'px',opacity:r*(.75+.25*pl),transform:`scale(${1.15-.15*r})`});
+  S('a1',{opacity:eo((t-TA-.8)/.4)});
+  S('a3',{opacity:eo((t-TA-1.5)/.4),transform:`translateY(${(1-eo((t-TA-1.5)/.4))*40}px)`});
  }
- // flashs calés sur les coups forts
- let f=0;for(const x of [BT*2,T0,TA,TE])f=Math.max(f,x<=t?.55*(1-cl((t-x)/.18)):0);
- $('flash').style.opacity=f;
+ if(sc==4){
+  const v=eb((t-TE)/.4);S('e0',{opacity:cl(v*3),transform:`scale(${.4+.6*v})`});
+  S('e2',{opacity:eo((t-TE-.9)/.4),transform:`scale(${1.15-.15*eo((t-TE-.9)/.4)})`});
+  S('e3',{opacity:eo((t-TE-1.3)/.4)});S('e4',{opacity:eo((t-TE-1.6)/.4)});
+ }
 }
 render(0);
 </script></body></html>
