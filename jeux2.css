@@ -266,3 +266,57 @@
 .ab-k.hit{box-shadow:0 0 0 3px #ffd166,0 0 16px rgba(255,209,102,.75);transform:translateY(-3px)}
 .ab-k.deal{animation:mvPop .35s both}
 .ab-more{font:800 12px/54px Inter,sans-serif;font-style:normal;color:rgba(255,255,255,.65);padding-right:2px}
+/* Chat pro : appui long, panneau du bas, réponses, jours */
+#chatList .cm .cb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;position:relative}
+#chatList .cm .ct{transition:transform .18s ease,filter .18s ease}
+#chatList .cm.hold .ct{transform:scale(.97)}
+#chatList .cm.press .ct{transform:scale(1.02);filter:brightness(1.15);box-shadow:0 0 0 2px var(--acc-line)!important}
+#chatList .cm.flash .ct{animation:cmFlash 1.4s ease}
+@keyframes cmFlash{0%,100%{box-shadow:none}20%,60%{box-shadow:0 0 0 3px #ffd166}}
+.cm-day{align-self:center;margin:10px 0 4px}
+.cm-day span{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(14,21,41,.92);border:1px solid var(--hair2);font:700 11.5px/1 Inter,sans-serif;color:var(--text2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cm-q{display:flex;flex-direction:column;gap:1px;margin:-1px 0 6px;padding:5px 9px;border-left:3px solid #6cb6ff;border-radius:8px;background:rgba(0,0,0,.22);cursor:pointer;max-width:100%}
+.cm-q b{font:800 12px/1.2 Inter,sans-serif;color:#6cb6ff}.cm-q span{font:500 12.5px/1.3 Inter,sans-serif;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm.me .cm-q{border-left-color:rgba(0,0,0,.45);background:rgba(0,0,0,.14)}.cm.me .cm-q b{color:inherit}.cm.me .cm-q span{color:inherit;opacity:.8}
+.cm.del .ct{opacity:.65}.cm-delt{font-style:italic}
+.cm-more{position:absolute;top:50%;right:-30px;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text2);font:900 14px/1 Inter,sans-serif;cursor:pointer;opacity:0;transition:opacity .15s}
+.cm.me .cm-more{right:auto;left:-30px}
+@media (hover:hover){#chatList .cm:hover .cm-more{opacity:1}}
+@media (hover:none){.cm-more{display:none}}
+.cm-heart{position:absolute;left:50%;top:40%;font-style:normal;font-size:38px;pointer-events:none;animation:cmHeart .9s ease forwards;z-index:3}
+@keyframes cmHeart{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{transform:translate(-50%,-50%) scale(1.25);opacity:1}60%{transform:translate(-50%,-60%) scale(1);opacity:1}100%{transform:translate(-50%,-110%) scale(.9);opacity:0}}
+.cm-new{position:relative;align-self:center;margin:-46px auto 8px;display:block;z-index:3;padding:8px 14px;border-radius:999px;border:0;background:var(--grad-acc);color:var(--acc-ink);font:800 12.5px/1 Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer}
+.chat-form{flex-wrap:wrap}
+.cm-rebar{flex:1 0 100%;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:rgba(108,182,255,.1);border-left:3px solid #6cb6ff}
+.cm-rebar i{font-style:normal}.cm-rebar div{flex:1;min-width:0;display:flex;flex-direction:column}.cm-rebar b{font:800 12px/1.2 Inter,sans-serif;color:#6cb6ff}
+.cm-rebar span{font:500 12.5px/1.3 Inter,sans-serif;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-rebar button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text);cursor:pointer}
+.cm-tray{flex:1 0 100%;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.cm-tray::-webkit-scrollbar{display:none}
+.cm-tray button{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;font-size:23px;cursor:pointer}
+.cm-tray button:active{background:rgba(255,255,255,.1)}
+.cm-eb{flex:none;width:44px;border:0;border-radius:50%;background:rgba(255,255,255,.06);font-size:21px;cursor:pointer}
+.chat-form input{min-width:0}
+.cm-sh{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;justify-content:flex-end}
+.cm-sh-bg{position:absolute;inset:0;background:rgba(3,6,14,.55);opacity:0;transition:opacity .22s}
+.cm-sh-p{position:relative;width:min(100%,560px);margin:0 auto;background:#151d33;border-radius:24px 24px 0 0;padding:8px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-height:85vh;overflow-y:auto}
+.cm-sh.on .cm-sh-bg{opacity:1}.cm-sh.on .cm-sh-p{transform:none}
+.cm-sh-h{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:2px auto 12px}
+.cm-sh-m{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:12px}
+.cm-sh-m b{font:800 12px/1.2 Inter,sans-serif;color:var(--muted)}.cm-sh-m span{font:500 14px/1.4 Inter,sans-serif;color:var(--text);overflow-wrap:anywhere}
+.cm-sh-rx{display:flex;justify-content:space-between;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--hair2)}
+.cm-sh-rx button,.cm-sh-more button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.07);font-size:25px;line-height:1;cursor:pointer;transition:transform .12s,background .12s}
+.cm-sh-rx button:active,.cm-sh-more button:active{transform:scale(1.2)}
+.cm-sh-rx button.on,.cm-sh-more button.on{background:rgba(108,182,255,.28);box-shadow:inset 0 0 0 2px #6cb6ff}
+.cm-sh-rx .pl{font:300 26px/1 Inter,sans-serif;color:var(--text2)}
+.cm-sh-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;padding:12px 0;border-bottom:1px solid var(--hair2);justify-items:center}
+.cm-sh-more[hidden]{display:none}
+.cm-sh-l{display:flex;flex-direction:column;padding-top:6px}
+.cm-a{display:flex;align-items:center;gap:16px;width:100%;min-height:52px;padding:0 10px;border:0;border-radius:14px;background:none;color:var(--text);font:700 15.5px/1.2 Inter,sans-serif;text-align:left;cursor:pointer}
+.cm-a i{width:26px;text-align:center;font-style:normal;font-size:20px;font-weight:900;color:var(--text2)}
+.cm-a:active,.cm-a:hover{background:rgba(255,255,255,.06)}
+.cm-a.bad{color:#ff7a8a}
+
+#view #chatForm .cm-tray button,#chatForm .cm-tray button{flex:none!important;background:none!important;box-shadow:none!important;width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:10px!important;font-size:23px!important;color:inherit!important}
+#view #chatForm .cm-eb,#chatForm .cm-eb{flex:none!important;border-radius:50%!important;background:rgba(255,255,255,.07)!important;box-shadow:none!important;width:44px!important;min-width:44px!important;padding:0!important;font-size:21px!important;color:inherit!important}
+#view #chatForm .cm-rebar button,#chatForm .cm-rebar button{flex:none!important;min-height:0!important;max-height:28px!important;align-self:center!important;border-radius:50%!important;background:rgba(255,255,255,.1)!important;box-shadow:none!important;width:28px!important;height:28px!important;min-width:0!important;padding:0!important;color:var(--text)!important;font-size:13px!important}
