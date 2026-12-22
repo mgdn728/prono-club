@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Sora;src:url(sora.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05060A}
+#st{position:absolute;inset:0;overflow:hidden;background:#05060A}
+#cam{position:absolute;inset:0}
+canvas{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0}
+.A{font-family:Anton;font-weight:400;text-transform:uppercase}
+.au{background:linear-gradient(100deg,#9A6A1E 0%,#E9BE62 20%,#FFF3C8 34%,#D9A441 48%,#B8832B 62%,#F6DC94 78%,#9A6A1E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{position:absolute;left:0;right:0;text-align:center;color:#F4F1EA;line-height:1}
+.w.au{color:transparent}
+/* hook */
+.hk{font-size:150px;letter-spacing:1px}
+/* logo */
+#lg{position:absolute;left:50%;top:640px;width:300px;height:300px;margin-left:-150px;border-radius:70px;box-shadow:0 0 0 5px #D9A441,0 0 160px rgba(217,164,65,.55)}
+#lgt{top:1010px;font-size:170px;letter-spacing:4px}
+#lgs{top:1220px;font:600 48px Sora;color:rgba(255,255,255,.8);letter-spacing:2px}
+#sweep{position:absolute;left:0;right:0;top:980px;height:240px;pointer-events:none;mix-blend-mode:screen;
+ background:linear-gradient(100deg,transparent 40%,rgba(255,246,220,.85) 50%,transparent 60%);background-size:300% 100%}
+/* features */
+#top{position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;align-items:center;gap:16px;font:700 26px Sora;color:rgba(255,255,255,.75);letter-spacing:8px}
+#top img{width:52px;height:52px;border-radius:13px}
+#seg{position:absolute;left:150px;right:150px;top:150px;display:flex;gap:12px}
+#seg i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+#seg i b{position:absolute;left:0;top:0;bottom:0;width:0;background:#D9A441}
+.ft{position:absolute;inset:0;opacity:0}
+.num{position:absolute;left:0;right:0;top:215px;text-align:center;font:700 30px Sora;color:#D9A441;letter-spacing:8px}
+.hd{position:absolute;left:30px;right:30px;top:265px;text-align:center;font-size:128px;line-height:1.04;color:#F4F1EA}
+.sb{position:absolute;left:70px;right:70px;top:560px;text-align:center;font:500 38px/1.3 Sora;color:rgba(255,255,255,.72)}
+.cw{position:absolute;left:50%;width:900px;margin-left:-450px;perspective:2200px}
+.card{position:relative;width:900px;margin:0 auto;border-radius:38px;overflow:hidden;background:#0a0d16;
+ box-shadow:0 0 0 3px rgba(217,164,65,.85),0 60px 120px rgba(0,0,0,.85),0 0 140px rgba(217,164,65,.16);transform-style:preserve-3d}
+.card img{display:block;width:100%}
+.refl{position:relative;margin:24px auto 0;width:900px;height:200px;transform:scaleY(-1);opacity:.18;overflow:hidden;border-radius:38px;
+ -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%)}
+.refl img{position:absolute;left:0;bottom:0;display:block;width:100%}
+#ring{position:absolute;border:6px solid #FFE3A0;border-radius:40px;box-shadow:0 0 40px rgba(255,210,120,.9),inset 0 0 20px rgba(255,210,120,.5)}
+/* break + drop */
+#q{top:860px;font-size:130px}
+#coin{position:absolute;left:50%;top:520px;width:560px;height:560px;margin-left:-280px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff3c8 0%,#f0c45f 22%,#c18f34 55%,#6b4a12 100%);
+ box-shadow:0 0 0 14px #8f6620,0 0 0 22px #D9A441,0 0 180px rgba(217,164,65,.6);display:flex;align-items:center;justify-content:center}
+#coin span{font:400 280px Anton;color:#2a1d06;text-shadow:0 4px 0 rgba(255,240,200,.5)}
+#ms{top:1190px;font-size:120px}
+#l1{top:1400px;font:700 56px Sora;color:#F4F1EA}
+#l2{top:1490px;font:700 56px Sora}
+/* fin */
+#c1{top:300px;font-size:150px}
+#c2{top:470px;font-size:120px}
+#c3{top:640px;font-size:110px}
+#lg2{position:absolute;left:50%;top:860px;width:210px;height:210px;margin-left:-105px;border-radius:50px;box-shadow:0 0 0 4px #D9A441,0 0 120px rgba(217,164,65,.45)}
+#url{top:1120px;font-size:136px;letter-spacing:2px}
+#pill{position:absolute;left:50%;top:1310px;transform:translateX(-50%);white-space:nowrap;font:800 44px Sora;color:#080A0F;background:#D9A441;border-radius:70px;padding:20px 56px}
+#leg{top:1470px;font:600 30px Sora;color:rgba(255,255,255,.6);letter-spacing:1px}
+#flash{position:absolute;inset:0;background:#FFF6DD;opacity:0;pointer-events:none}
+#flare{position:absolute;left:-200px;right:-200px;height:8px;border-radius:8px;opacity:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,214,130,.9) 40%,#fff 50%,rgba(255,214,130,.9) 60%,transparent);filter:blur(2px);
+ box-shadow:0 0 60px 20px rgba(217,164,65,.35)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 1150px at 50% 50%,transparent 55%,rgba(0,0,0,.8))}
+#grain{position:absolute;inset:0;opacity:.035;pointer-events:none}
+</style></head><body><div id="st"><div id="cam">
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<div class="sc" id="s1">
+  <div class="w A hk" id="k1" style="top:560px">Tout le monde</div>
+  <div class="w A hk" id="k2" style="top:730px">a un avis</div>
+  <div class="w A hk au" id="k3" style="top:900px">sur le foot.</div>
+  <div class="w A hk" id="k4" style="top:700px;font-size:190px">Ici,</div>
+  <div class="w A hk au" id="k5" style="top:910px;font-size:170px">tu le prouves.</div>
+</div>
+
+<div class="sc" id="s2">
+  <img id="lg" src="icon-512.png">
+  <div class="w A au" id="lgt">PronoClub</div>
+  
+  <div class="w" id="lgs">Le jeu de pronos 100 % gratuit</div>
+</div>
+
+<div class="sc" id="s3">
+  <div id="top"><img src="icon-512.png">PRONOCLUB</div>
+  <div id="seg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="ft" id="f0"><div class="num">01</div><div class="hd A"><span class="au">20 000</span> pièces</div><div class="sb">offertes chaque jour pour jouer</div>
+    <div class="cw" style="top:780px"><div class="card"><img src="f1.png"><div id="ring"></div></div><div class="refl"><img src="f1.png"></div></div></div>
+  <div class="ft" id="f1"><div class="num">02</div><div class="hd A">Tous les <span class="au">matchs</span></div><div class="sb">Premier League, Liga, Serie A, NBA, tennis…</div>
+    <div class="cw" style="top:650px"><div class="card" style="height:950px"><img id="strip" src="c_strip.png" style="position:absolute;left:0;top:0"></div></div></div>
+  <div class="ft" id="f2"><div class="num">03</div><div class="hd A">Chaque match<br><span class="au">à la loupe</span></div><div class="sb">direct, compos, stats, face-à-face</div>
+    <div class="cw" style="top:740px"><div class="card"><img src="f3.png"></div><div class="refl"><img src="f3.png"></div></div></div>
+  <div class="ft" id="f3"><div class="num">04</div><div class="hd A">Défis & <span class="au">événements</span></div><div class="sb">défi, cote boostée, combiné du jour…</div>
+    <div class="cw" style="top:760px"><div class="card"><img src="f4.png"></div><div class="refl"><img src="f4.png"></div></div></div>
+  <div class="ft" id="f4"><div class="num">05</div><div class="hd A">Classements<br>& <span class="au">tournois</span></div><div class="sb">avec des pièces et des diamants virtuels</div>
+    <div class="cw" style="top:660px"><div class="card" style="width:820px"><img src="noel-tournoi.png"></div></div></div>
+  <div class="ft" id="f5"><div class="num">06</div><div class="hd A">Un bilan<br><span class="au">100 % public</span></div><div class="sb">les pronos réussis… et les ratés aussi</div>
+    <div class="cw" style="top:650px"><div class="card" style="width:760px"><img src="f6.png"></div></div></div>
+</div>
+
+<div class="sc" id="s4">
+  <div class="w A" id="q">Et le plus fou ?</div>
+</div>
+
+<div class="sc" id="s5">
+  <div id="coin"><span>0 €</span></div>
+  <div class="w A" id="ms">misé. <span class="au">Jamais.</span></div>
+  <div class="w" id="l1">Juste le foot.</div>
+  <div class="w au" id="l2">Et le droit de chambrer tes potes.</div>
+</div>
+
+<div class="sc" id="s6">
+  <div class="w A" id="c1">Envoie ça</div>
+  <div class="w A au" id="c2">à ton groupe</div>
+  <div class="w A" id="c3">de foot 👇</div>
+  <img id="lg2" src="icon-512.png">
+  <div class="w A au" id="url">prono-club.fr</div>
+  <div id="pill">Lien en bio</div>
+  <div class="w" id="leg">Jeu gratuit · aucun argent réel · pronostics indicatifs</div>
+</div>
+<div id="flare"></div>
+</div>
+<div id="flash"></div><div id="vig"></div><canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+</div>
+<script>
+const B=60/130,D=50*B;
+const T={k2:2*B,k3:4*B,k4:6*B,k5:7*B,S2:8*B,S3:12*B,FD:3*B,S4:30*B,S5:32*B,L1:36*B,L2:37*B,S6:40*B,LOGO:44*B,URL:45*B,PILL:45.5*B,LEG:46*B};
+const HITS=[[0,1],[2*B,.6],[4*B,.8],[6*B,.7],[7*B,1],[8*B,1],[12*B,.7],[15*B,.5],[18*B,.5],[21*B,.5],[24*B,.5],[27*B,.5],[30*B,.4],[32*B,1],[36*B,.5],[40*B,.8],[44*B,.7]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function show(el,t,a,b,fi=.12,fo=.12){el.style.opacity=Math.min(eo((t-a)/fi),1-eo((t-(b-fo))/fo))}
+function slam(el,t,a,s0=1.7){const p=pr(t,a,.16);el.style.opacity=t<a?0:eo(p*1.4);el.style.transform=`scale(${s0-(s0-1)*eo(p)})`;
+  const ch=Math.max(0,1-(t-a)/.25)*(t>=a);el.style.textShadow=ch?`${-10*ch}px 0 rgba(255,40,60,${.7*ch}),${10*ch}px 0 rgba(40,160,255,${.7*ch})`:'none'}
+// fond : sol en perspective doré + poussière
+const cv=$('bg'),g=cv.getContext('2d');let R=7;const rnd=()=>(R=(R*16807)%2147483647)/2147483647;
+const P=[...Array(110)].map(()=>({x:rnd()*1080,y:rnd()*1920,z:.3+rnd(),p:rnd()*6.28}));
+function hitAmt(t){let a=0;for(const[h,v]of HITS){const d=t-h;if(d>=0&&d<.6)a=Math.max(a,v*Math.exp(-d*7))}return a}
+function bg(t,mode){
+  g.fillStyle='#05060A';g.fillRect(0,0,1080,1920);
+  const hz=mode===2?1180:1250,h=hitAmt(t);
+  // halo
+  let gr=g.createRadialGradient(540,hz,0,540,hz,900);gr.addColorStop(0,`rgba(217,164,65,${.20+.25*h})`);gr.addColorStop(.5,'rgba(217,164,65,.05)');gr.addColorStop(1,'rgba(217,164,65,0)');
+  g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+  // lignes du sol
+  g.lineWidth=2;
+  for(let i=-14;i<=14;i++){const x=540+i*170;g.strokeStyle=`rgba(217,164,65,${.10+.06*h})`;g.beginPath();g.moveTo(540+i*8,hz);g.lineTo(x*3-1080,1920+600);g.stroke()}
+  const sp=(t*1.4)%1;
+  for(let k=0;k<14;k++){const z=(k+1-sp)/14;const y=hz+Math.pow(z,2.4)*900;if(y>1920)continue;g.strokeStyle=`rgba(217,164,65,${(.05+.18*z)*(1+h)})`;g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.stroke()}
+  // ligne d'horizon
+  gr=g.createLinearGradient(0,0,1080,0);gr.addColorStop(0,'rgba(217,164,65,0)');gr.addColorStop(.5,`rgba(255,226,160,${.5+.5*h})`);gr.addColorStop(1,'rgba(217,164,65,0)');
+  g.fillStyle=gr;g.fillRect(0,hz-1.5,1080,3);
+  // faisceaux depuis le haut
+  for(let k=0;k<3;k++){const a=Math.sin(t*.4+k*2.1)*.25,x=200+k*340;g.save();g.translate(x,-100);g.rotate(a);
+    gr=g.createLinearGradient(0,0,0,1700);gr.addColorStop(0,`rgba(255,230,170,${.07+.05*h})`);gr.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=gr;
+    g.beginPath();g.moveTo(-20,0);g.lineTo(20,0);g.lineTo(220,1700);g.lineTo(-220,1700);g.fill();g.restore()}
+  for(const q of P){const y=(q.y-t*60*q.z+1920*4)%1920,x=q.x+Math.sin(t*.7+q.p)*20;g.fillStyle=`rgba(243,208,124,${.25*q.z})`;g.beginPath();g.arc(x,y,2.2*q.z,0,6.28);g.fill()}
+}
+const gc=$('grain').getContext('2d'),gi=gc.createImageData(540,960);
+function grain(t){let s=Math.floor(t*30)*7919+1;for(let i=0;i<gi.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s>>23;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255}gc.putImageData(gi,0,0)}
+function render(t){
+  const mode=t<T.S3?1:t<T.S4?2:3;bg(t,mode);grain(t);
+  const h=hitAmt(t);
+  $('flash').style.opacity=.55*Math.pow(h,2);
+  $('cam').style.transform=`translate(${Math.sin(t*97)*14*h}px,${Math.cos(t*83)*10*h}px) scale(${1+.02*h})`;
+  const fl=$('flare');fl.style.opacity=h;fl.style.top=(mode===2?1180:1250)+'px';fl.style.transform=`scaleX(${.6+.6*h})`;
+  // 1. accroche
+  show($('s1'),t,-1,T.S2,.01,.08);
+  slam($('k1'),t,0,1.35);slam($('k2'),t,T.k2);slam($('k3'),t,T.k3);
+  const out=pr(t,T.k4-.06,.08);['k1','k2','k3'].forEach(k=>{if(t>T.k4-.06)$(k).style.opacity=1-out});
+  slam($('k4'),t,T.k4,2);slam($('k5'),t,T.k5,1.9);
+  $('k3').style.backgroundPosition=`${100-60*pr(t,T.k3,1)}% 0`;$('k5').style.backgroundPosition=`${100-80*pr(t,T.k5,.5)}% 0`;
+  // 2. logo
+  show($('s2'),t,T.S2,T.S3,.05,.15);
+  const lp=pr(t,T.S2,.45);$('lg').style.transform=`scale(${eb(lp)}) rotate(${-25*(1-eo(lp))}deg)`;
+  const tp=pr(t,T.S2+.15,.4);$('lgt').style.opacity=eo(tp);$('lgt').style.letterSpacing=(4+40*(1-eo(tp)))+'px';
+  $('lgt').style.backgroundPosition=`${100*eio(pr(t,T.S2+.3,1.2))}% 0`;
+  $('lgs').style.opacity=eo(pr(t,T.S2+.75,.35));$('lgs').style.transform=`translateY(${30*(1-eo(pr(t,T.S2+.75,.35)))}px)`;
+  // 3. fonctions
+  show($('s3'),t,T.S3,T.S4,.1,.15);
+  const segs=document.querySelectorAll('#seg b');
+  for(let i=0;i<6;i++){
+    const a=T.S3+i*T.FD,b=a+T.FD,el=$('f'+i);segs[i].style.width=(100*pr(t,a,T.FD))+'%';
+    if(t<a-.05||t>b+.05){el.style.opacity=0;continue}el.style.opacity=1;
+    const pin=pr(t,a,.32),pout=pr(t,b-.2,.2),hold=pr(t,a,T.FD);
+    const cw=el.querySelector('.cw'),hd=el.querySelector('.hd'),sb=el.querySelector('.sb'),nm=el.querySelector('.num');
+    const x=1100*(1-eo(pin))-1100*eio(pout),ry=-40*(1-eo(pin))+40*eio(pout)+(-6+12*hold);
+    cw.style.transform=`translateX(${x}px) rotateY(${ry}deg) scale(${.92+.08*eo(pin)+.03*hold})`;
+    cw.style.filter=`blur(${18*(1-eo(pin))+18*eio(pout)}px)`;
+    hd.style.clipPath=`inset(-60px -60px ${100*(1-eo(pr(t,a+.03,.22)))}% -60px)`;hd.style.transform=`translateY(${40*(1-eo(pr(t,a+.03,.22)))}px)`;
+    hd.style.opacity=1-pout;sb.style.opacity=eo(pr(t,a+.2,.22))*(1-pout);nm.style.opacity=(1-pout);
+    const au=el.querySelector('.au');if(au)au.style.backgroundPosition=`${100-80*hold}% 0`;
+  }
+  // bague dorée sur le compteur de pièces
+  const r=$('ring'),s=1,rp=pr(t,T.S3+.35,.3);Object.assign(r.style,{left:(236*s)+'px',top:(22*s)+'px',width:(382*s)+'px',height:(96*s)+'px'});
+  r.style.opacity=eo(rp)*(.7+.3*Math.sin(t*14));r.style.transform=`scale(${1.4-.4*eo(rp)})`;
+  // défilement de la liste des matchs
+  $('strip').style.transform=`translateY(${-(2809-950)*eio(pr(t,T.S3+T.FD+.2,T.FD-.3))}px)`;
+  // 4. question
+  show($('s4'),t,T.S4,T.S5,.06,.06);
+  const qq=pr(t,T.S4,.2);$('q').style.transform=`scale(${(1.5-.5*eo(qq))*(1+.04*Math.sin((t-T.S4)*Math.PI*2/B))})`;$('q').style.opacity=eo(qq);
+  // 5. zéro euro
+  show($('s5'),t,T.S5,T.S6,.02,.15);
+  const cp=pr(t,T.S5,.55);const sh=pr(t,T.L1-.1,.35);
+  $('coin').style.transform=`translateY(${-160*eio(sh)}px) scale(${(.3+.7*eb(cp))*(1-.35*eio(sh))}) rotateY(${720*(1-eo(cp))}deg)`;
+  slam($('ms'),t,T.S5+.25,1.5);$('ms').style.transform+=` translateY(${-300*eio(sh)}px) scale(${1-.25*eio(sh)})`;
+  const l1=pr(t,T.L1,.3),l2=pr(t,T.L2,.3);
+  $('l1').style.opacity=eo(l1);$('l1').style.transform=`translateY(${-300*eio(sh)+40*(1-eo(l1))}px)`;
+  $('l2').style.opacity=eo(l2);$('l2').style.transform=`translateY(${-300*eio(sh)+40*(1-eo(l2))}px)`;$('l2').style.backgroundPosition=`${100-80*pr(t,T.L2,1.5)}% 0`;
+  // 6. fin
+  show($('s6'),t,T.S6,D+1,.05,.1);
+  slam($('c1'),t,T.S6,1.6);slam($('c2'),t,T.S6+B,1.6);slam($('c3'),t,T.S6+2*B,1.6);
+  const lg=pr(t,T.LOGO,.4);$('lg2').style.transform=`scale(${eb(lg)}) rotate(${-120*(1-eo(lg))}deg)`;$('lg2').style.opacity=eo(lg);
+  const u=pr(t,T.URL,.35);$('url').style.opacity=eo(u);$('url').style.transform=`translateY(${50*(1-eo(u))}px)`;$('url').style.backgroundPosition=`${100-80*pr(t,T.URL,2)}% 0`;
+  const pl=pr(t,T.PILL,.3);$('pill').style.opacity=eo(pl);$('pill').style.transform=`translateX(-50%) scale(${eb(pl)*(1+.03*Math.sin((t-T.PILL)*Math.PI*2/B))})`;
+  $('leg').style.opacity=eo(pr(t,T.LEG,.35));
+}
+render(0);
+</script></body></html>
