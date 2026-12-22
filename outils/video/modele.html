@@ -1,199 +1,212 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
 @font-face{font-family:Anton;src:url(anton.woff2)}
-@font-face{font-family:Sora;src:url(sora.woff2);font-weight:100 900}
+@font-face{font-family:Sora;src:url(sora.woff2)}
+@font-face{font-family:Crim;src:url(crimson.ttf)}
+@font-face{font-family:Crim;font-style:italic;src:url(crimson-i.ttf)}
+@font-face{font-family:CrimSB;font-style:italic;src:url(crimson-sbi.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F;color:#fff;font-family:Sora,sans-serif;font-weight:700}
-.abs{position:absolute}
-#bg{inset:0;background:
- radial-gradient(ellipse 900px 520px at 50% -80px,rgba(217,164,65,.20),transparent 70%),
- radial-gradient(ellipse 700px 500px at 50% 2050px,rgba(217,164,65,.12),transparent 70%),
- repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 3px,transparent 3px 54px),#080A0F}
-#plate{left:28px;right:28px;top:170px;bottom:150px;border-radius:34px;background:linear-gradient(180deg,#10131A,#0B0D12);
- border:2px solid #1E222C;box-shadow:inset 0 0 0 8px #0B0D12,inset 0 0 0 10px rgba(217,164,65,.18),0 30px 90px rgba(0,0,0,.7)}
-.rv{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6b6150,#1b1914);box-shadow:0 1px 2px #000}
-#wm{left:48px;top:58px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;z-index:20}
-#wm img{width:60px;height:60px;border-radius:14px}#wm b{color:#D9A441}
-#cnt{right:54px;top:72px;font-size:32px;font-weight:800;letter-spacing:4px;color:#D9A441;z-index:20}
-#cnt span{color:#fff}
-/* volets du tableau */
-.row{display:flex;gap:var(--g);justify-content:center;left:0;width:1080px}
-.t{position:relative;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.09);
- background:linear-gradient(180deg,#1C2029 0%,#171A22 49.5%,#0B0C10 49.5%,#0B0C10 50.5%,#14171E 50.5%,#101319 100%);
- box-shadow:0 6px 14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;
- font-family:Anton;font-size:var(--f);line-height:var(--h);text-align:center;color:var(--c,#F3EAD3)}
-.t::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.85)}
-.t i{font-style:normal;display:block;transform-origin:50% 50%}
-.t.e{background:linear-gradient(180deg,#121419 0%,#101217 49.5%,#08090C 49.5%,#08090C 50.5%,#0E1015 50.5%,#0C0E13 100%)}
-.gold{--c:#E7B655}
-.gold .t i{text-shadow:0 0 24px rgba(217,164,65,.35)}
-.sec{inset:0;display:none}
-.cap{left:90px;width:900px;text-align:center;font-size:62px;line-height:1.22;font-weight:800;letter-spacing:-.5px}
-.cap em{font-style:normal;color:#D9A441}
-.lab{left:0;width:1080px;text-align:center;font-size:30px;letter-spacing:9px;color:#D9A441;font-weight:800}
-.sm{left:90px;width:900px;text-align:center;font-size:36px;color:#A9ADB8;font-weight:600}
-.ck{width:74px;height:66px;border-radius:12px;background:#1FAF6A;color:#fff;font-size:46px;line-height:66px;text-align:center;font-weight:900;box-shadow:0 0 30px rgba(31,175,106,.5)}
-#stamp{left:0;width:1080px;text-align:center;top:1160px}
-#stamp div{display:inline-block;font-family:Anton;font-size:170px;line-height:1;color:#080A0F;background:#D9A441;padding:20px 60px;border-radius:24px;
- box-shadow:0 0 90px rgba(217,164,65,.55),0 30px 60px rgba(0,0,0,.6)}
-#phone{left:220px;top:420px;width:640px;height:775px;border-radius:44px;overflow:hidden;border:9px solid #1d2028;box-shadow:0 0 0 2px rgba(217,164,65,.55),0 40px 100px rgba(0,0,0,.8)}
-#phone img{width:622px;display:block}
-#ring{border:6px solid #D9A441;border-radius:26px;box-shadow:0 0 40px rgba(217,164,65,.7),inset 0 0 30px rgba(217,164,65,.25)}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F}
+#st{position:absolute;inset:0;overflow:hidden;
+ background:radial-gradient(ellipse 80% 55% at 50% 45%,#1a160e 0%,#0d0e12 55%,#060709 100%)}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay}
+.gold{color:#D9A441}
+/* livre */
+#book{position:absolute;left:70px;top:190px;width:940px;height:1500px;perspective:2600px}
+.sheet{position:absolute;inset:0;border-radius:6px 18px 18px 6px;overflow:hidden;
+ background:linear-gradient(90deg,#07080b 0,#12151d 5%,#10131a 60%,#0c0e14 100%);
+ box-shadow:0 40px 90px rgba(0,0,0,.75),inset 0 0 0 2px rgba(217,164,65,.22),inset 18px 0 30px rgba(0,0,0,.6);
+ transform-origin:0 50%;backface-visibility:hidden}
+.edge{position:absolute;right:-14px;top:14px;bottom:14px;width:14px;border-radius:0 6px 6px 0;
+ background:repeating-linear-gradient(180deg,#b8862e 0 2px,#e8c372 2px 3px,#8f6620 3px 5px)}
+.rh{position:absolute;top:56px;left:90px;right:70px;display:flex;justify-content:space-between;
+ font:600 24px Sora;letter-spacing:6px;color:rgba(217,164,65,.75);text-transform:uppercase;border-bottom:2px solid rgba(217,164,65,.35);padding-bottom:18px}
+.tab{position:absolute;right:0;width:92px;height:120px;border-radius:14px 0 0 14px;background:linear-gradient(90deg,#c18f34,#e9c26f);
+ color:#080A0F;font:400 64px Anton;display:flex;align-items:center;justify-content:center;box-shadow:-6px 0 18px rgba(0,0,0,.5)}
+.body{position:absolute;left:90px;right:120px;top:200px}
+.num{font:600 26px Sora;color:rgba(255,255,255,.45);letter-spacing:4px;margin-bottom:30px}
+.hw{font:400 168px/1.02 Anton;color:#D9A441;text-transform:uppercase;letter-spacing:1px;
+ text-shadow:0 2px 0 #7a5718,0 0 40px rgba(217,164,65,.25);transform-origin:0 80%}
+.ph{font:italic 46px Crim;color:rgba(255,255,255,.6);margin-top:22px}
+.ph b{font:600 28px Sora;font-style:normal;color:#080A0F;background:#D9A441;border-radius:8px;padding:4px 14px;margin-left:16px;vertical-align:6px;letter-spacing:2px}
+.def{font:400 80px/1.2 Crim;color:#F4F1EA;margin-top:70px}
+.def i{font-style:italic}
+.n{font:700 46px Sora;color:#D9A441;margin-right:14px;vertical-align:6px}
+.pun{position:relative;display:inline;font:italic 90px/1.28 CrimSB;color:#fff;padding:0 6px;
+ background:linear-gradient(90deg,rgba(217,164,65,.42),rgba(217,164,65,.42)) no-repeat 0 85%/var(--hl,0%) 48%;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pwrap{margin-top:70px}
+.foot{position:absolute;bottom:50px;left:90px;right:70px;display:flex;justify-content:space-between;align-items:center;
+ font:600 21px Sora;color:rgba(255,255,255,.4);letter-spacing:2px;border-top:2px solid rgba(217,164,65,.25);padding-top:22px}
+.foot span{display:flex;align-items:center;gap:14px}
+.foot img{width:40px;height:40px;border-radius:10px}
+.caret{display:inline-block;width:5px;height:60px;background:#D9A441;vertical-align:-8px;margin-left:4px}
+/* couverture */
+#cover{position:absolute;inset:0;border-radius:6px 18px 18px 6px;transform-origin:0 50%;backface-visibility:hidden;
+ background:radial-gradient(ellipse at 40% 30%,#1b1d24,#0b0c10 70%);
+ box-shadow:0 40px 90px rgba(0,0,0,.8),inset 22px 0 30px rgba(0,0,0,.7)}
+#cover .fr{position:absolute;inset:44px;border:3px solid #D9A441;border-radius:10px}
+#cover .fr2{position:absolute;inset:60px;border:1px solid rgba(217,164,65,.5);border-radius:6px}
+#cv{position:absolute;left:0;right:0;top:200px;text-align:center}
+.ct1{font:600 34px Sora;letter-spacing:14px;color:rgba(217,164,65,.9)}
+.ct2{font:400 108px/1 Anton;color:#F4F1EA;margin-top:46px;letter-spacing:2px}
+.ct3{font:400 150px/.95 Anton;margin-top:10px;
+ background:linear-gradient(180deg,#f7dc93 0%,#D9A441 45%,#8f6620 100%);-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 0 #3d2c0c)}
+.orn{width:300px;height:3px;background:#D9A441;margin:44px auto;position:relative}
+.orn:after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;background:#D9A441;transform:translate(-50%,-50%) rotate(45deg)}
+.ct4{font:italic 54px/1.25 Crim;color:rgba(255,255,255,.85);padding:0 120px}
+.ct5{position:absolute;bottom:120px;left:0;right:0;text-align:center;font:600 28px Sora;letter-spacing:8px;color:rgba(217,164,65,.8);display:flex;justify-content:center;align-items:center;gap:18px}
+.ct5 img{width:56px;height:56px;border-radius:14px}
+/* tampon */
+#stamp{position:absolute;left:470px;top:1190px;width:640px;margin-left:-320px;padding:26px 20px;text-align:center;
+ border:8px solid #D9A441;border-radius:16px;color:#D9A441;font:400 66px/1.05 Anton;letter-spacing:2px;
+ box-shadow:0 0 0 4px #080A0F inset;transform:rotate(-7deg);opacity:0;background:rgba(8,10,15,.6)}
+#stamp small{display:block;font:600 26px Sora;letter-spacing:8px;margin-bottom:8px}
+/* hautbas */
+#top{position:absolute;left:0;right:0;top:56px;text-align:center;font:700 40px Sora;color:#fff;letter-spacing:1px}
+/* appli */
+#app{position:absolute;inset:0;opacity:0}
+#aT{position:absolute;left:70px;right:70px;top:120px}
+.aT1{font:400 110px/1 Anton;color:#F4F1EA}
+.aT1 em{font-style:normal;color:#D9A441}
+.aT2{font:italic 50px/1.2 Crim;color:rgba(255,255,255,.75);margin-top:22px}
+#plate{position:absolute;left:150px;top:520px;width:780px;padding:22px;background:#0f1219;border:3px solid #D9A441;border-radius:20px;
+ box-shadow:0 40px 80px rgba(0,0,0,.7)}
+#plate .im{position:relative;width:736px;height:994px;overflow:hidden;border-radius:12px}
+#plate img{width:736px;display:block}
+#hl{position:absolute;left:12px;top:654px;width:712px;height:74px;border:5px solid #D9A441;border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,0);opacity:0}
+#fig{position:absolute;left:150px;width:780px;top:1580px;text-align:center;font:italic 44px/1.25 Crim;color:rgba(255,255,255,.8)}
+#fig b{font:600 26px Sora;font-style:normal;color:#D9A441;letter-spacing:4px;display:block;margin-bottom:8px}
+#small{position:absolute;bottom:60px;left:0;right:0;text-align:center;font:600 26px Sora;color:rgba(255,255,255,.45);letter-spacing:2px}
+/* fin */
+#end{position:absolute;inset:0;opacity:0}
+.e1{position:absolute;left:80px;right:80px;top:250px;text-align:center}
+.e1 .a{font:400 104px/1.02 Anton;color:#F4F1EA}
+.e1 .a em{font-style:normal;color:#D9A441}
+.e1 .b{font:italic 58px/1.25 Crim;color:rgba(255,255,255,.85);margin-top:50px}
+.e1 .b b{font-style:normal;font-weight:400;color:#D9A441}
+.blank{display:inline-block;width:420px;border-bottom:4px dashed #D9A441;height:50px;vertical-align:-6px}
+.e2{position:absolute;left:0;right:0;top:1170px;text-align:center}
+.e2 img{width:190px;height:190px;border-radius:44px;box-shadow:0 0 0 4px #D9A441,0 20px 60px rgba(217,164,65,.25)}
+.e2 .u{font:400 108px Anton;color:#D9A441;margin-top:40px;letter-spacing:2px}
+.e2 .l{font:700 44px Sora;color:#fff;margin-top:10px}
+.e2 .s{font:600 30px Sora;color:rgba(255,255,255,.6);margin-top:34px;letter-spacing:1px}
 </style></head><body>
-<div id="bg" class="abs"></div>
-<div id="plate" class="abs"></div>
-<div class="rv abs" style="left:52px;top:194px"></div><div class="rv abs" style="right:52px;top:194px"></div>
-<div class="rv abs" style="left:52px;bottom:174px"></div><div class="rv abs" style="right:52px;bottom:174px"></div>
-<div id="wm" class="abs"><img src="icon-512.png"><span>Prono<b>Club</b></span></div>
-<div id="cnt" class="abs"></div>
-
-<!-- accroche -->
-<div id="s0" class="sec abs">
- <div class="lab abs" style="top:430px">TABLEAU DU WEEK-END · 19-20 DÉC.</div>
- <div id="h1" class="row abs" style="top:560px;--w:84px;--h:120px;--f:92px;--g:6px"></div>
- <div id="h2" class="row abs gold" style="top:720px;--w:110px;--h:172px;--f:138px;--g:8px"></div>
- <div id="h3" class="cap abs" style="top:960px">… et à chaque fois,<br><em>quelqu'un a très mal dormi.</em></div>
- <div id="h4" class="row abs" style="top:1240px;--w:52px;--h:76px;--f:56px;--g:5px"></div>
- <div id="h5" class="sm abs" style="top:1370px">Les 4 en détail 👇</div>
+<div id="st">
+<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .85  0 0 0 0 .65  0 0 0 0 .3  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div id="top"></div>
+<div id="book">
+ <div class="edge"></div>
+ <div class="sheet" id="pA"></div>
+ <div class="sheet" id="pB"></div>
+ <div id="cover"><div class="fr"></div><div class="fr2"></div>
+  <div id="cv"><div class="ct1">ÉDITION 2026</div><div class="ct2">DICTIONNAIRE<br>DU SUPPORTER</div><div class="ct3">DE MAUVAISE<br>FOI</div>
+  <div class="orn"></div><div class="ct4">Ton pote parle cette langue couramment.</div></div>
+  <div class="ct5"><img src="icon-512.png">ÉDITIONS PRONOCLUB</div>
+ </div>
+ <div id="stamp"><small>CONTRAIRE</small>MAUVAISE FOI</div>
 </div>
-
-<!-- résultats -->
-<div id="s1" class="sec abs">
- <div id="lg" class="lab abs" style="top:360px"></div>
- <div id="nh" class="row abs" style="top:450px;--w:86px;--h:122px;--f:94px;--g:6px"></div>
- <div id="sc" class="row abs gold" style="top:610px;--w:240px;--h:340px;--f:280px;--g:16px"></div>
- <div id="na" class="row abs" style="top:980px;--w:86px;--h:122px;--f:94px;--g:6px"></div>
- <div id="cp" class="cap abs" style="top:1210px"></div>
+<div id="app">
+ <div id="aT"><div class="aT1">SUR PRONOCLUB,<br>TON PRONO, C'EST <em>AVANT</em>.</div>
+ <div class="aT2">Match commencé ? Trop tard pour changer d'avis.</div></div>
+ <div id="plate"><div class="im"><img src="coupon-sporting.png"><div id="hl"></div></div></div>
+ <div id="fig"><b>FIG. 1 · LA VRAIE APPLI</b>Les diamants gagnés font ton classement.<br>Lui, il n'a aucune mauvaise foi.</div>
+ <div id="small">Sporting – Estoril, ce soir 21h45 · cotes indicatives · jeu gratuit</div>
 </div>
-
-<!-- bilan -->
-<div id="s2" class="sec abs">
- <div id="b0" class="row abs gold" style="top:330px;--w:96px;--h:140px;--f:110px;--g:7px"></div>
- <div id="b1" class="cap abs" style="top:520px;font-size:50px">Dimanche midi, sur ce compte,<br>on avait annoncé :</div>
- <div id="brows"></div>
- <div id="stamp" class="abs"><div>3 SUR 3</div></div>
- <div id="b9" class="sm abs" style="top:1430px">Ça ne passe pas à chaque fois :<br>nos pronostics restent <span style="color:#fff">indicatifs</span>.</div>
+<div id="end">
+ <div class="e1"><div class="a">IDENTIFIE TON POTE<br>LE PLUS DE<br><em>MAUVAISE FOI</em></div>
+ <div class="b">et écris ta définition en commentaire :<br><b>« ________ »</b> <span style="font-size:40px">n.</span> <span class="blank"></span></div></div>
+ <div class="e2"><img src="icon-512.png"><div class="u">PRONO-CLUB.FR</div><div class="l">lien en bio</div>
+ <div class="s">Jeu gratuit · aucun argent réel · pièces virtuelles</div></div>
 </div>
-
-<!-- appli -->
-<div id="s3" class="sec abs">
- <div id="a0" class="row abs gold" style="top:250px;--w:62px;--h:96px;--f:74px;--g:5px"></div>
- <div id="phone" class="abs"><img src="liste.png"></div>
- <div id="ring" class="abs"></div>
- <div id="a1" class="cap abs" style="top:1240px;font-size:52px">Chelsea – Aston Villa · <em>21h</em></div>
- <div id="a2" class="row abs gold" style="top:1330px;--w:110px;--h:156px;--f:128px;--g:10px"></div>
- <div id="a3" class="cap abs" style="top:1520px;font-size:58px">Ton <em>score exact</em> ?<br>En commentaire 👇</div>
-</div>
-
-<!-- fin -->
-<div id="s4" class="sec abs">
- <img id="e0" class="abs" src="icon-512.png" style="left:420px;top:520px;width:240px;height:240px;border-radius:52px;box-shadow:0 0 80px rgba(217,164,65,.35)">
- <div id="e1" class="row abs" style="top:840px;--w:86px;--h:124px;--f:96px;--g:6px"></div>
- <div id="e2" class="abs" style="left:0;width:1080px;text-align:center;top:1040px;font-family:Anton;font-size:128px;color:#D9A441;text-shadow:0 0 50px rgba(217,164,65,.4)">prono-club.fr</div>
- <div id="e3" class="cap abs" style="top:1240px;font-size:60px">Lien en bio</div>
- <div id="e4" class="sm abs" style="top:1360px;font-size:38px;color:#D8DAE0">Jeu gratuit · pièces virtuelles<br>Aucun argent réel · pronostics indicatifs</div>
 </div>
 <script>
-const B=60/122,BAR=4*B;
-const T1=2*BAR,R=[T1,T1+2.5*BAR,T1+5*BAR,T1+7.5*BAR],TB=T1+10*BAR,TA=TB+3*BAR,TE=TA+2.5*BAR,D=+(TE+2*BAR).toFixed(2);
+const B=60/144, BAR=4*B, D=38.4;
+const E0=2*BAR; // 3.333
+const ENT=[
+ {hw:'Arbitre',ph:'[aʁ.bitʁ]',cl:'N. M.',tab:'A',d:'Seul responsable de toutes nos défaites.',p:'Jamais de nos victoires.'},
+ {hw:'Hors-jeu',ph:'[ɔʁ.ʒø]',cl:'N. M.',tab:'H',d:'Contre nous : <i>« Scandale, il est 3 mètres derrière ! »</i>',p:'Pour nous : « Même ligne, on laisse jouer. »'},
+ {k:130,hw:'« On a dominé »',ph:'[ɔ̃.na.dɔ.mi.ne]',cl:'LOC.',tab:'O',d:'Phrase prononcée après une défaite 3-0.',p:'Syn. : « On a eu le ballon. »'},
+ {k:130,hw:'« Je l\'avais dit »',ph:'[ʒə.la.vɛ.di]',cl:'LOC.',tab:'J',d:'Toujours prononcé après le match.',p:'Jamais avant.'},
+ {hw:'Pronostic',ph:'[pʁɔ.nɔs.tik]',cl:'N. M.',tab:'P',d:'Avis donné <i>avant</i> le coup d\'envoi.',p:'Après, trop tard pour changer d\'avis.'},
+];
+const ES=i=>E0+i*3*BAR;           // début de chaque définition (5 s)
+const PUN=5*B;                     // chute à +2,08 s
+const FL=.36;                      // durée du tournage de page
+const T_APP=E0+15*BAR;             // 28.333
+const T_END=T_APP+3*BAR;           // 33.333
+const tabTop=[260,420,580,740,900];
+function plain(h){const x=document.createElement('div');x.innerHTML=h;return x.textContent}
+function pageHTML(i,t){ // t = temps local dans la définition
+ const e=ENT[i];
+ const hwS=Math.min(1,Math.max(0,(t-.02)/.22)), hwK=1+.18*(1-ease(hwS));
+ const dTxt=plain(e.d), nC=Math.floor(Math.min(1,Math.max(0,(t-.45)/1.05))*dTxt.length);
+ let defHTML=e.d; if(nC<dTxt.length){defHTML=esc(dTxt.slice(0,nC))+(t>.4?'<span class="caret"></span>':'')}
+ const pT=t-PUN, pO=pT<0?0:Math.min(1,pT/.12), hl=pT<0?0:Math.min(100,ease(Math.min(1,pT/.45))*100);
+ const pK=pT<0?1:1+.12*Math.exp(-pT*9)*Math.cos(pT*30);
+ const h=ENT.length;
+ return `<div class="rh"><span>${e.hw.replace(/[«»]/g,'').trim()}</span><span>p. ${i*7+12}</span></div>
+ <div class="tab" style="top:${tabTop[i]}px">${e.tab}</div>
+ <div class="body"><div class="num">DÉFINITION ${i+1} / ${h}</div>
+ <div class="hw" style="opacity:${hwS};transform:scale(${hwK});${e.k?"font-size:"+e.k+"px":""}">${e.hw}</div>
+ <div class="ph" style="opacity:${Math.min(1,Math.max(0,(t-.2)/.2))}">${e.ph}<b>${e.cl}</b></div>
+ <div class="def"><span class="n">1.</span>${defHTML}</div>
+ <div class="pwrap" style="opacity:${pO};transform:scale(${pK});transform-origin:0 50%"><span class="n">2.</span><span class="pun" style="--hl:${hl}%">${e.p}</span></div></div>
+ <div class="foot"><span><img src="icon-512.png">DICTIONNAIRE DU SUPPORTER DE MAUVAISE FOI</span><span>${e.tab}</span></div>`;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function ease(x){return 1-Math.pow(1-x,3)}
 const $=id=>document.getElementById(id);
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const eo=x=>1-Math.pow(1-cl(x),3);
-const eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-function S(id,st){const e=typeof id=='string'?$(id):id;for(const k in st)e.style[k]=st[k]}
-const CH='ABCDEFGHIJKLMNOPRSTUVZ0123456789-?';
-function h(a,b){let x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)}
-// rangée de volets : n cases, programme [[temps,texte],...]
-const ROWS=[];
-function mk(id,n,prog,o={}){const el=$(id);el.innerHTML='';const ts=[];
- for(let i=0;i<n;i++){const d=document.createElement('div');d.className='t';d.innerHTML='<i></i>';el.appendChild(d);ts.push(d)}
- const r={el,ts,n,prog,st:o.st||.045,dur:o.dur||.32,uid:ROWS.length+1};ROWS.push(r);return r}
-function pad(s,n){s=s.toUpperCase();const k=Math.floor((n-s.length)/2);return (' '.repeat(Math.max(0,k))+s).padEnd(n,' ').slice(0,n)}
-function rowAt(r,t){
- let cur=null,ci=-1;for(let k=0;k<r.prog.length;k++)if(t>=r.prog[k][0]){cur=r.prog[k];ci=k}
- r.ts.forEach((d,i)=>{let c=' ',fl=false;
-  if(cur){const tx=pad(cur[1],r.n),prev=ci>0?pad(r.prog[ci-1][1],r.n):' '.repeat(r.n);
-   const s0=cur[0]+i*r.st,s1=s0+r.dur;
-   if(tx[i]==' '&&prev[i]==' '){c=' '}
-   else if(t<s0){c=prev[i]}
-   else if(t<s1){c=CH[Math.floor(h(r.uid*31+i,Math.floor(t*26))*CH.length)];fl=true}
-   else c=tx[i]}
-  const ii=d.firstChild;if(ii.textContent!==c)ii.textContent=c;
-  d.classList.toggle('e',c==' ');
-  ii.style.transform=fl?`scaleY(${.55+.45*Math.abs(Math.cos(t*80+i))})`:'none';})}
-// ---- contenu (résultats vérifiés : voir sources) ----
-const RES=[
- ['SERIE A · SAMEDI 19 DÉC.','AS ROMA','0-3','JUVENTUS',"Battue <em>chez elle</em>,<br>à l'Olimpico.<br>Buts de <em>Kolo Muani</em>, <em>Woltemade</em> et <em>Conceição</em>."],
- ['BUNDESLIGA · SAMEDI 19 DÉC.','RB LEIPZIG','2-0','DORTMUND',"Dortmund a fini le match <em>à 9</em>.<br><em>Doublé de Nkunku.</em>"],
- ['PREMIER LEAGUE · SAMEDI 19 DÉC.','BRENTFORD','1-4','NEWCASTLE',"Brentford menait <em>1-0</em>…<br>Puis gardien <em>expulsé</em> et<br>doublé de <em>Harvey Barnes</em>."],
- ['SERIE A · DIMANCHE 20 DÉC.','ATALANTA','2-2','NAPOLI',"Menée <em>deux fois</em>,<br>l'Atalanta est revenue<br><em>deux fois</em>."]];
-mk('h1',11,[[-.25,'CE WEEK-END']],{st:.03});
-mk('h2',8,[[.35,'4 SCORES']],{st:.05,dur:.4});
-mk('h4',15,[[2.0,'0-3 2-0 1-4 2-2']],{st:.035});
-mk('nh',10,RES.map((x,k)=>[R[k]+.05,x[1]]));
-mk('sc',3,RES.map((x,k)=>[R[k]+.4,x[2]]),{st:.12,dur:.5});
-mk('na',10,RES.map((x,k)=>[R[k]+.2,x[3]]));
-mk('b0',9,[[TB+.05,'ET NOUS ?']],{st:.05});
-const BR=[['BRIGHTON GAGNE','4-0','contre Ipswich'],['ARSENAL GAGNE','3-2','contre Manchester United'],['ATALANTA OU NUL','2-2','contre Napoli']];
-let bh='';BR.forEach((x,k)=>{const y=700+k*140;
- bh+=`<div id="bl${k}" class="row abs" style="top:${y}px;left:-130px;--w:44px;--h:68px;--f:50px;--g:4px"></div>
- <div id="bs${k}" class="row abs gold" style="top:${y}px;left:323px;--w:46px;--h:68px;--f:52px;--g:4px"></div>
- <div id="bc${k}" class="ck abs" style="left:956px;top:${y+1}px">✓</div>
- <div id="bt${k}" class="abs" style="left:0;width:1080px;text-align:center;top:${y+74}px;font-size:30px;color:#8C909B;font-weight:600">${x[2]}</div>`});
-$('brows').innerHTML=bh;
-BR.forEach((x,k)=>{const t0=TB+1.1+k*.55;mk('bl'+k,15,[[t0,x[0]]],{st:.025,dur:.25});mk('bs'+k,3,[[t0+.35,x[1]]],{st:.06})});
-mk('a0',14,[[TA+.05,'CE SOIR, À TOI']],{st:.035});
-const QP=[];for(let k=0;k<7;k++)QP.push([TA+1.0+k*.7,'?-?']);
-mk('a2',3,QP,{st:.08,dur:.35});
-mk('e1',10,[[TE+.35,'PRONO CLUB']],{st:.045});
-// temps des claquements (pour la musique)
-window.FLAPS=ROWS.flatMap(r=>r.prog.map(p=>[+p[0].toFixed(3),r.n]));
 function render(t){
- for(const r of ROWS)rowAt(r,t);
- const sc=t<T1?0:t<TB?1:t<TA?2:t<TE?3:4;
- ['s0','s1','s2','s3','s4'].forEach((s,k)=>$(s).style.display=k==sc?'block':'none');
- S('wm',{opacity:sc<4?.95:0});
- const k=sc==1?Math.min(3,Math.floor((t-T1)/(2.5*BAR))):-1;
- $('cnt').innerHTML=sc==1?`SCORE <span>${k+1}/4</span>`:'';
- // accroche
- if(sc==0){
-  S('h3',{opacity:eo((t-1.05)/.4),transform:`translateY(${(1-eo((t-1.05)/.4))*40}px)`});
-  S('h5',{opacity:eo((t-2.9)/.4)});
-  const z=1+.04*Math.max(0,1-(t-.35-.4)/.3)*(t>.75?1:0);
-  $('h2').style.transform=`scale(${t>.75?1+.08*Math.exp(-(t-.75)*7):1})`;
+ const cover=$('cover'),pA=$('pA'),pB=$('pB'),book=$('book'),top=$('top'),stamp=$('stamp');
+ // couverture : visible dès la 1re image, s'ouvre à 2,95 s
+ const cO=Math.min(1,Math.max(0,(t-2.95)/.38));
+ cover.style.display=cO>=1?'none':'block';
+ cover.style.transform=`rotateY(${-178*ease(cO)}deg)`;
+ const ctK=1+.04*Math.max(0,1-t/2.9); $('cv').style.transform=`scale(${1.04-ctK+1})`;
+ top.innerHTML=t<E0?'':'';
+ // pages
+ let i=-1; for(let k=0;k<ENT.length;k++) if(t>=ES(k)-(k?FL:0)) i=k;
+ const inBook=t<T_APP+.4;
+ book.style.display=inBook?'block':'none';
+ if(i<0){ pA.innerHTML=pageHTML(0,0); pA.style.transform='none'; pB.style.display='none'; }
+ else{
+  const loc=t-ES(i);
+  if(loc<0){ // tournage : page i-1 (dessus) se retourne vers la gauche, page i dessous
+   const f=ease(1-(-loc)/FL); pA.innerHTML=pageHTML(i,0); pA.style.transform='none';
+   pB.style.display='block'; pB.innerHTML=pageHTML(i-1,ES(i)-ES(i-1)-FL); pB.style.transform=`rotateY(${-175*f}deg)`;
+   pB.style.filter=`brightness(${1-.6*f})`;
+  } else { pA.innerHTML=pageHTML(i,loc); pA.style.transform='none'; pB.style.display='none'; }
  }
- if(sc==1){
-  const s=R[k],e=k<3?R[k+1]:TB;const x=RES[k];
-  if($('lg').textContent!==x[0])$('lg').textContent=x[0];
-  S('lg',{opacity:eo((t-s)/.3)*cl((e-t)/.2)});
-  if($('cp').dataset.k!=k){$('cp').innerHTML=x[4];$('cp').dataset.k=k}
-  const c=eo((t-s-1.15)/.4);
-  S('cp',{opacity:c*cl((e-t-.05)/.22),transform:`translateY(${(1-c)*50}px)`});
-  const pu=t-s-.9;$('sc').style.transform=`scale(${pu>0?1+.06*Math.exp(-pu*8):1})`;
- }
- if(sc==2){
-  S('b1',{opacity:eo((t-TB-.5)/.4)});
-  BR.forEach((x,i)=>{const t0=TB+1.1+i*.55+.85;const v=eb((t-t0)/.3);
-   S('bc'+i,{opacity:cl(v*3),transform:`scale(${t<t0?0:.3+.7*v})`});
-   S('bt'+i,{opacity:eo((t-t0+.2)/.3)})});
-  const ts=TB+3.25,v=eb((t-ts)/.35);
-  S('stamp',{opacity:cl(v*3),transform:`scale(${t<ts?3:2.2-1.2*v}) rotate(${-6+(1-v)*-12}deg)`});
-  S('b9',{opacity:eo((t-ts-.7)/.4)});
- }
- if(sc==3){
-  const u=eo((t-TA-.3)/.6);
-  S('phone',{opacity:u,transform:`translateY(${(1-u)*160}px)`});
-  // carte Chelsea : y 710-1080 sur 900 px -> x0,691
-  const sk=622/900,y0=420+9+710*sk-8,y1=420+9+1080*sk+8;
-  const r=eo((t-TA-.9)/.35),pl=.5+.5*Math.sin((t-TA)*7);
-  S('ring',{left:(220+9+30*sk-8)+'px',top:y0+(1-u)*160+'px',width:(840*sk+16)+'px',height:(y1-y0)+'px',opacity:r*(.75+.25*pl),transform:`scale(${1.15-.15*r})`});
-  S('a1',{opacity:eo((t-TA-.8)/.4)});
-  S('a3',{opacity:eo((t-TA-1.5)/.4),transform:`translateY(${(1-eo((t-TA-1.5)/.4))*40}px)`});
- }
- if(sc==4){
-  const v=eb((t-TE)/.4);S('e0',{opacity:cl(v*3),transform:`scale(${.4+.6*v})`});
-  S('e2',{opacity:eo((t-TE-.9)/.4),transform:`scale(${1.15-.15*eo((t-TE-.9)/.4)})`});
-  S('e3',{opacity:eo((t-TE-1.3)/.4)});S('e4',{opacity:eo((t-TE-1.6)/.4)});
- }
+ // tampon PRONOSTIC
+ const tS=ES(4)+7*B, sT=t-tS;
+ if(sT<0){stamp.style.opacity=0}
+ else{const k=sT<.14?2.4-1.4*(sT/.14):1+.05*Math.exp(-sT*10)*Math.cos(sT*40);stamp.style.opacity=Math.min(1,sT/.08);stamp.style.transform=`rotate(-7deg) scale(${k})`}
+ // secousse au tampon
+ const sh=sT>0&&sT<.25?(1-sT/.25)*10:0; book.style.transform=`translate(${sh*Math.sin(t*90)}px,${sh*Math.cos(t*77)}px)`;
+ // sortie du livre vers l'appli
+ const oX=Math.min(1,Math.max(0,(t-(T_APP-.35))/.4));
+ book.style.opacity=1-oX; if(oX>0) book.style.transform+=` scale(${1-.12*oX})`;
+ // appli
+ const app=$('app'), aO=Math.min(1,Math.max(0,(t-T_APP-.05)/.35)), aX=Math.min(1,Math.max(0,(t-T_END+.3)/.35));
+ app.style.opacity=aO*(1-aX);
+ const pl=$('plate'), pIn=ease(Math.min(1,Math.max(0,(t-T_APP-.15)/.5)));
+ pl.style.transform=`translateY(${(1-pIn)*500}px) rotate(${(1-pIn)*-6+1.2}deg)`;
+ $('aT').style.transform=`translateY(${(1-ease(aO))*-40}px)`;
+ const hT=t-(T_APP+2*BAR-B); $('hl').style.opacity=hT<0?0:Math.min(1,hT/.15);
+ $('hl').style.transform=`scale(${hT<0?1.2:1+.2*Math.exp(-hT*8)})`;
+ $('fig').style.opacity=Math.min(1,Math.max(0,(t-T_APP-.9)/.3));
+ $('small').style.opacity=Math.min(1,Math.max(0,(t-T_APP-1.2)/.3));
+ // fin
+ const en=$('end'), eO=Math.min(1,Math.max(0,(t-T_END)/.35));
+ en.style.opacity=eO;
+ const e1=en.querySelector('.e1'), e2=en.querySelector('.e2'), bb=en.querySelector('.b');
+ e1.style.transform=`translateY(${(1-ease(eO))*60}px)`;
+ bb.style.opacity=Math.min(1,Math.max(0,(t-T_END-.9)/.3));
+ const g=ease(Math.min(1,Math.max(0,(t-T_END-2*B*2)/.45)));
+ e2.style.opacity=g; e2.style.transform=`scale(${.85+.15*g})`;
 }
 render(0);
 </script></body></html>

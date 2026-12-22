@@ -1,12 +1,12 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (lundi 21 décembre 2026, vidéo du soir : actualité « Le tableau du week-end »), 38,4 s à 122 bpm :
-  tableau d'affichage de gare (volets qui claquent, cases noires, chiffres dorés) sur une plaque rivetée ; accroche « CE WEEK-END / 4 SCORES »,
-  4 résultats (noms + gros score qui se fige + légende, compteur 1/4), bilan « ET NOUS ? » (3 pronos de dimanche midi, coches, tampon
-  « 3 SUR 3 »), vraie liste des matchs du soir de l'appli (`liste.png`, cadre doré sur Chelsea – Aston Villa) avec cases « ? - ? »,
-  fin logo + prono-club.fr. Les résultats sont dans le tableau `RES`, le bilan dans `BR` ; la fonction `mk()` crée une rangée de volets.
-  Logo `icon-512.png`, polices `anton.woff2` et `sora.woff2`.
-  Musique : `musique-tableau.m4a` (faite par `musique-tableau.py` avec les temps `tableau-temps.json` exportés de la page : variable `FLAPS`),
+- `modele.html` : dernière vidéo (mardi 22 décembre 2026, vidéo de midi : humour « Le dictionnaire du supporter de mauvaise foi »), 38,4 s à 144 bpm :
+  livre noir et or (couverture dorée qui s'ouvre, pages tournées en 3D, onglets-lettres dorés), 4 définitions drôles (tableau `ENT` :
+  mot, phonétique, définition tapée puis chute surlignée en or à +5 temps), 5e définition « PRONOSTIC » + tampon « CONTRAIRE : MAUVAISE FOI »,
+  vrai coupon de l'appli en planche « Fig. 1 » (`coupon-sporting.png`, cadre doré sur « Les diamants comptent pour le classement »),
+  fin « Identifie ton pote le plus de mauvaise foi » + ta définition en commentaire, logo + prono-club.fr.
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson.ttf`, `crimson-i.ttf`, `crimson-sbi.ttf` (Crimson Text, définitions).
+  Musique : `musique-dico.m4a` (faite par `musique-dico.py`, temps recalculés depuis B, E0, ES de la page),
   à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
