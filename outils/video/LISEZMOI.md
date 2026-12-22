@@ -1,13 +1,12 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (mardi 22 décembre 2026, vidéo de midi : humour « Le dictionnaire du supporter de mauvaise foi »), 38,4 s à 144 bpm :
-  livre noir et or (couverture dorée qui s'ouvre, pages tournées en 3D, onglets-lettres dorés), 4 définitions drôles (tableau `ENT` :
-  mot, phonétique, définition tapée puis chute surlignée en or à +5 temps), 5e définition « PRONOSTIC » + tampon « CONTRAIRE : MAUVAISE FOI »,
-  vrai coupon de l'appli en planche « Fig. 1 » (`coupon-sporting.png`, cadre doré sur « Les diamants comptent pour le classement »),
-  fin « Identifie ton pote le plus de mauvaise foi » + ta définition en commentaire, logo + prono-club.fr.
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson.ttf`, `crimson-i.ttf`, `crimson-sbi.ttf` (Crimson Text, définitions).
-  Musique : `musique-dico.m4a` (faite par `musique-dico.py`, temps recalculés depuis B, E0, ES de la page),
-  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (mardi 22 décembre 2026, vidéo du soir : promotion « Le Tournoi de Noël »), 30 s à 140 bpm :
+  nuit noire, neige dorée et guirlande qui clignote sur le temps (canvas), accroche en 2 temps (« Ton pote dit qu'il est le meilleur en pronos »
+  puis claque « Il a jusqu'au 31 décembre pour le prouver »), 3 boules de Noël qui tombent avec les règles du tournoi, podium de 3 cadeaux
+  qui s'ouvrent (3e, 2e, 1er) avec les vrais lots, vrais écrans de l'onglet 🎄 Noël (`noel-onglet.png`, cadre doré sur la carte du tournoi)
+  puis la vraie fenêtre du tournoi (`noel-tournoi.png`), fin « Identifie le pote qui va finir dernier » + logo + prono-club.fr.
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Temps calés sur B=60/140 (S2, S3, S4, S5 en mesures).
+  Musique : `musique-noel.m4a` (faite par `musique-noel.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
