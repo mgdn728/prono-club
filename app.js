@@ -621,7 +621,7 @@ async function loadBoard(){
 
 /* --- Matchs : fichiers fixtures/AAAA-MM-JJ.json publiés avec le site --- */
 async function loadFixtures(){
-  const days=new Set([addDays(today(),-1),today(),addDays(today(),1)]);
+  const days=new Set([addDays(today(),-1),today(),addDays(today(),1),addDays(today(),2)]);
   for(const b of state.bets)if(b.status==='pending')for(const s of b.sels)if(!String(s.matchId).startsWith('L:'))days.add(s.matchId.split('_')[0]);
   for(const d of state.defis||[])if(d.status==='pending')days.add(d.matchId.split('_')[0]);
   let changed=false;const v=Math.floor(Date.now()/60000);
@@ -1767,7 +1767,7 @@ function matchCard(m){
   return html+'</article>';
 }
 function visibleMatches(){
-  const t=today(),days=[t,addDays(t,1)];
+  const t=today(),days=[t,addDays(t,1),addDays(t,2)]; // aujourd'hui, demain et après-demain
   let all=[];for(const d of days)all=all.concat(FIX[d]||[]);
   // on cache les matchs terminés depuis plus de 12 h
   return all.filter(m=>!(m.s&&Date.now()>m.ko+12*3600e3));
