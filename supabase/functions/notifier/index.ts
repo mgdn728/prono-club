@@ -731,7 +731,7 @@ const PRE: [string, string, string, string][] = [
   ["rugby/270559", "rugby", "Top 14", "🇫🇷"], ["rugby/180659", "rugby", "Six Nations", "🌍"], ["rugby/271937", "rugby", "Champions Cup", "🇪🇺"], ["rugby/289234", "rugby", "Test-match", "🌍"],
   ["rugby/272073", "rugby", "Challenge Cup", "🇪🇺"], ["rugby/267979", "rugby", "Premiership", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"], ["rugby/270557", "rugby", "United Rugby Championship", "🌍"],
 ];
-const CAP: Record<string, number> = { foot: 25, basket: 10, hockey: 8, tennis: 12, rugby: 8 };
+const CAP: Record<string, number> = { foot: 40, basket: 15, hockey: 12, tennis: 16, rugby: 10 };
 const cote = (p: number) => Math.min(60, Math.max(1.02, Math.floor(100 / (p * 1.06)) / 100));
 function preCotes(sp: string, c: any, H: any, A: any) {
   if (sp === "tennis") {
@@ -896,7 +896,7 @@ async function grilleMaj() {
 }
 
 async function progAuto() {
-  const now = paris(), days = [now.day, addDays(now.day, 1), addDays(now.day, 2)], prev = addDays(now.day, -1);
+  const now = paris(), days = [now.day, addDays(now.day, 1), addDays(now.day, 2), addDays(now.day, 3)], prev = addDays(now.day, -1); // aujourd'hui + les 3 jours suivants
   const ymd = (d: string) => d.replace(/-/g, "");
   const dates = [prev, ...days].map(ymd);
   const { data: rows } = await db.from("fix_auto").select("day,data").in("day", [prev, ...days]);
