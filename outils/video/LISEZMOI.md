@@ -1,12 +1,13 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (mardi 22 décembre 2026, vidéo du soir : promotion « Le Tournoi de Noël »), 30 s à 140 bpm :
-  nuit noire, neige dorée et guirlande qui clignote sur le temps (canvas), accroche en 2 temps (« Ton pote dit qu'il est le meilleur en pronos »
-  puis claque « Il a jusqu'au 31 décembre pour le prouver »), 3 boules de Noël qui tombent avec les règles du tournoi, podium de 3 cadeaux
-  qui s'ouvrent (3e, 2e, 1er) avec les vrais lots, vrais écrans de l'onglet 🎄 Noël (`noel-onglet.png`, cadre doré sur la carte du tournoi)
-  puis la vraie fenêtre du tournoi (`noel-tournoi.png`), fin « Identifie le pote qui va finir dernier » + logo + prono-club.fr.
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Temps calés sur B=60/140 (S2, S3, S4, S5 en mesures).
-  Musique : `musique-noel.m4a` (faite par `musique-noel.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (mercredi 23 décembre 2026, vidéo du soir : quiz « Trouve le club : dossiers secrets »), 48,75 s à 96 bpm :
+  bureau noir sous une lampe dorée, poussières, accroche « TROUVE / LE CLUB » + « 3 dossiers secrets. 3 indices chacun. » + barème 3/2/1 pts,
+  3 dossiers (OM, Liverpool, Athletic Club) : chaque indice est caché sous des bandes noires qu'un scanner efface, texte tapé à la machine
+  (police Courier Prime `cp400.woff2`/`cp700.woff2`), badge de points 3→2→1, barre de temps, puis tampon « IDENTIFIÉ » + nom du club + anecdote,
+  « TON SCORE SUR 9 ? » (barème drôle), commentaire + identifie un pote, vrais écrans de la présentation de l'appli (`tuto1.png` Bienvenue,
+  `tuto5.png` Avec tes potes, pris en touchant « Comment ça marche » sur l'accueil), fin logo + prono-club.fr. Les textes sont dans `DOS` (en haut du script).
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Temps : accroche 0-5, dossier k à 5+10k (indices +0/+2,5/+5, tampon +7,5), score 35, appli 40, fin 45.
+  Musique : `musique-dossiers.m4a` (faite par `musique-dossiers.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
