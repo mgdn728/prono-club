@@ -155,7 +155,7 @@ begin
       select count(*) into vivants_avant from public.surv_joueur sj where sj.saison = ss.id and sj.vivant and sj.inscrit_le <= d;
       if vivants_avant = 0 then continue; end if;
       create temp table if not exists _morts (joueur_id bigint, raison text) on commit drop;
-      delete from _morts;
+      delete from _morts where true;
       insert into _morts select sj.joueur_id, case when c.joueur_id is null then 'oubli' else c.equipe end
         from public.surv_joueur sj left join public.surv_choix c on c.saison = sj.saison and c.joueur_id = sj.joueur_id and c.jour = d
        where sj.saison = ss.id and sj.vivant and sj.inscrit_le <= d and (c.joueur_id is null or c.res = 'x');
