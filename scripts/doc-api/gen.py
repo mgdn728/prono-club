@@ -16,7 +16,7 @@ for n,a in [('google_connexion',''),('google_email','p_token uuid'),('google_ins
     F[n]={'n':n,'args':a,'ret':'json','errs':['google']+(['google_deja'] if n in('google_inscription','google_relier') else []),'auth':True}
 def messages():
     out={}
-    for p in sorted(glob.glob(str(RACINE/'*.js'))):
+    for p in sorted(glob.glob(str(RACINE/'*.js')))+sorted(glob.glob(str(RACINE/'js'/'*.js'))):
         t=open(p,encoding='utf-8',errors='ignore').read()
         for m in re.finditer(r"const ([A-Z_]*ERR[A-Z_]*)=\{",t):
             i=m.end();depth=1;j=i;q=None
@@ -33,7 +33,7 @@ def messages():
     return out
 def appels():
     out={}
-    for p in sorted(glob.glob(str(RACINE/'*.js'))):
+    for p in sorted(glob.glob(str(RACINE/'*.js')))+sorted(glob.glob(str(RACINE/'js'/'*.js'))):
         t=open(p,encoding='utf-8',errors='ignore').read()
         for n in set(re.findall(r"rpc\(\s*['\"]([a-z_0-9]+)['\"]",t)): out.setdefault(n,[]).append(pathlib.Path(p).name)
     return out

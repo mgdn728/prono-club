@@ -1,5 +1,5 @@
 // Notifications « Mes paris en direct » : logique de la fonction serveur (supabase/functions/notifier/directs.ts),
-// avec le vrai moteur de l'appli (extrait de app.js comme le fait le serveur) et une base simulée.
+// avec le vrai moteur de l'appli (extrait des fichiers js/ comme le fait le serveur) et une base simulée.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,7 +7,10 @@ import { directs } from "../supabase/functions/notifier/directs.ts";
 
 const R = new URL("..", import.meta.url).pathname;
 function moteurAppli() {
-  const html = fs.readFileSync(R + "app.js", "utf8") + "\n" + fs.readFileSync(R + "index.html", "utf8");
+  // comme le serveur : les scripts js/… chargés par index.html, dans l'ordre
+  const page = fs.readFileSync(R + "index.html", "utf8");
+  const srcs = [...page.matchAll(/<script src="((?:js\/)?[\w.-]+\.js)(?:\?v=\d+)?"/g)].map((m) => m[1]).filter((f) => f === "app.js" || f.startsWith("js/"));
+  const html = srcs.map((f) => fs.readFileSync(R + f, "utf8")).join("\n") + "\n" + page;
   const cut = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("extraction " + a); return html.slice(i, j); };
   const src = cut("function pois(", "\n") + "\n" + cut("function weekId(", "\n") + "\n" + cut("const MARKETS=", "\nconst DEFI_GAIN") + "\n" +
     cut("/* ---------- Sports et marchés", "function findMatch") + "\nreturn {FIX,build,SPORTS,weekId,liveBuild};";

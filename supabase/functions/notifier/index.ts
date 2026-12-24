@@ -64,7 +64,12 @@ async function moteur() {
   if (engine && Date.now() - engineT < 3600e3) return engine;
   // le code de l'appli est dans app.js (avant : dans index.html) : on lit les deux pour ne plus jamais casser
   const lire = async (f: string) => { try { const r = await fetch(SITE + f + "?t=" + Date.now()); return r.ok ? await r.text() : ""; } catch (_) { return ""; } };
-  const html = (await lire("app.js")) + "\n" + (await lire("index.html"));
+  // le code est découpé en fichiers js/… (avant : un seul app.js) : on lit, dans l'ordre, les scripts que charge index.html
+  const page = await lire("index.html");
+  const srcs = [...page.matchAll(/<script src="((?:js\/)?[\w.-]+\.js)(?:\?v=\d+)?"/g)].map((m) => m[1]).filter((f) => f === "app.js" || f.startsWith("js/"));
+  let code = "";
+  for (const f of srcs) code += (await lire(f)) + "\n";
+  const html = code + "\n" + (srcs.includes("app.js") ? "" : await lire("app.js")) + "\n" + page;
   const cut = (a: string, b: string) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("extraction " + a); return html.slice(i, j); };
   const src = cut("function pois(", "\n") + "\n" + cut("function weekId(", "\n") + "\n" + cut("const MARKETS=", "\nconst DEFI_GAIN") + "\n" +
     cut("/* ---------- Sports et marchés", "function findMatch") + "\nreturn {FIX,build,SPORTS,weekId,liveBuild};";

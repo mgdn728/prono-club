@@ -9,7 +9,7 @@ from conftest import RACINE
 
 INDEX = (RACINE / "index.html").read_text(encoding="utf-8")
 SW = (RACINE / "sw.js").read_text(encoding="utf-8")
-JS = sorted(p for p in RACINE.glob("*.js"))
+JS = sorted(list(RACINE.glob("*.js")) + list(RACINE.glob("js/*.js")))
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js absent")
@@ -46,7 +46,7 @@ def test_nom_du_cache():
 
 def test_pas_de_cle_secrete():
     """Seule la clé publique Supabase peut apparaître dans le site."""
-    for f in list(RACINE.glob("*.js")) + [RACINE / "index.html"]:
+    for f in JS + [RACINE / "index.html"]:
         txt = f.read_text(encoding="utf-8", errors="ignore")
         assert "service_role" not in txt, f"« service_role » trouvé dans {f.name}"
         assert not re.search(r"sb_secret_[A-Za-z0-9_-]{10,}", txt), f"clé secrète Supabase dans {f.name}"
@@ -60,8 +60,29 @@ def test_api_documentee():
     doc = json.loads((RACINE / "docs" / "api.json").read_text(encoding="utf-8"))
     noms = {f["nom"] for r in doc["rubriques"] for f in r["fonctions"]}
     appels = set()
-    for f in RACINE.glob("*.js"):
+    for f in JS:
         appels |= set(re.findall(r"rpc\(\s*['\"]([a-z_0-9]+)['\"]", f.read_text(encoding="utf-8", errors="ignore")))
     manquantes = sorted(appels - noms)
     assert not manquantes, f"fonctions appelées par l'appli mais absentes de la documentation : {manquantes}"
     assert (RACINE / "api.html").exists() and (RACINE / "docs" / "API.md").exists()
+
+
+def test_ordre_des_fichiers_js():
+    """Le code de l'appli est découpé en fichiers js/ chargés dans l'ordre. Le code exécuté au chargement d'un fichier
+    ne doit pas appeler une fonction déclarée seulement dans un fichier suivant (elle n'existerait pas encore)."""
+    fichiers = re.findall(r'<script src="(js/[\w.-]+\.js)', INDEX)
+    assert fichiers == sorted(fichiers) and len(fichiers) >= 2, fichiers
+    decl = {}
+    for k, f in enumerate(fichiers):
+        for n in re.findall(r"^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)", (RACINE / f).read_text(encoding="utf-8"), re.M):
+            decl.setdefault(n, k)
+    problemes = []
+    for k, f in enumerate(fichiers):
+        for i, l in enumerate((RACINE / f).read_text(encoding="utf-8").split("\n"), 1):
+            if not l or l[0] in " \t}/)*" or re.match(r"(async\s+)?function\b|class\b", l):
+                continue
+            for n in set(re.findall(r"\b([A-Za-z_$][\w$]*)\s*\(", l)) | set(re.findall(r"=\s*([A-Za-z_$][\w$]*)\s*[;,)]", l)):
+                avant = l[: l.find(n)]
+                if n in decl and decl[n] > k and "=>" not in avant and "function" not in avant:
+                    problemes.append(f"{f}:{i} appelle {n} (déclarée dans {fichiers[decl[n]]})")
+    assert not problemes, problemes
