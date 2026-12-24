@@ -1,13 +1,14 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (mercredi 23 décembre 2026, vidéo du soir : quiz « Trouve le club : dossiers secrets »), 48,75 s à 96 bpm :
-  bureau noir sous une lampe dorée, poussières, accroche « TROUVE / LE CLUB » + « 3 dossiers secrets. 3 indices chacun. » + barème 3/2/1 pts,
-  3 dossiers (OM, Liverpool, Athletic Club) : chaque indice est caché sous des bandes noires qu'un scanner efface, texte tapé à la machine
-  (police Courier Prime `cp400.woff2`/`cp700.woff2`), badge de points 3→2→1, barre de temps, puis tampon « IDENTIFIÉ » + nom du club + anecdote,
-  « TON SCORE SUR 9 ? » (barème drôle), commentaire + identifie un pote, vrais écrans de la présentation de l'appli (`tuto1.png` Bienvenue,
-  `tuto5.png` Avec tes potes, pris en touchant « Comment ça marche » sur l'accueil), fin logo + prono-club.fr. Les textes sont dans `DOS` (en haut du script).
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Temps : accroche 0-5, dossier k à 5+10k (indices +0/+2,5/+5, tampon +7,5), score 35, appli 40, fin 45.
-  Musique : `musique-dossiers.m4a` (faite par `musique-dossiers.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (jeudi 24 décembre 2026, vidéo de midi : humour « Ce soir, à table… », le repas de Noël du fan de foot), 37,5 s, valse 3/4 à 168 bpm :
+  nappe noire vue du dessus, chemin de table doré, bougies qui vacillent, brins de sapin ; accroche « CE SOIR, À TABLE » + « il y aura forcément… » + « Lequel est dans ta famille ? »,
+  5 invités (tonton, mamie, cousin, beau-frère, toi) : la caméra glisse d'une assiette à l'autre, nom en Anton doré, phrase « servie » dans l'assiette (Crimson italique
+  `crimson-sbi.ttf`), étiquette « SPÉCIALITÉ » ; bascule « Bref. Chacun a raison. / Sauf que cette année… / ON VÉRIFIE. » (éclair doré), vrais écrans de l'appli
+  `l1.png` (Social → Ligues entre potes, sans compte) et `h1.png` (accueil : 20 000 pièces offertes) dans un téléphone avec cadre doré, « TA FAMILLE, C'EST LE N° COMBIEN ? »
+  + ronds 1-5, « Envoie ça au groupe de la famille », fin logo + prono-club.fr. Textes dans `INV` (en haut du script). Temps en mesures B=1,071 s : accroche 0-3B,
+  invité k à 3B+4Bk (nom +0, phrase +B, spécialité +2B), bascule 23B, appli 25B, appel 29B, fin 32B, D=35B.
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-sbi.ttf`. Musique : `musique-reveillon.m4a` (faite par `musique-reveillon.py`),
+  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
