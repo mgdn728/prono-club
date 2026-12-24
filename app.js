@@ -2905,7 +2905,7 @@ function renderSocial(){
   const nA=amiCount();const seg='<div class="seg social">'+b('chat','💬 Chat')+b('fil','📣 Fil')+b('experts','⭐ Experts')+b('board','🏆 Classement')+b('amis','🤝 Amis<span class="sb" id="amiBadge"'+(nA?'':' style="display:none"')+'>'+(nA>9?'9+':nA)+'</span>')+b('ligues','👥 Ligues')+'</div>';
   const follow='<div class="follow"><b>📲 Suis-nous</b>'+
     '<a class="ig" href="https://www.instagram.com/pronoclub_" target="_blank" rel="noopener">📸 Instagram</a>'+
-    '<a class="tt" href="https://www.tiktok.com/@pronoclub_" target="_blank" rel="noopener">🎵 TikTok</a></div>';
+    '<a class="dc" href="https://discord.gg/A2NCTC9xw" target="_blank" rel="noopener">💬 Discord</a></div>';
   if(ui.social==='fil')return seg+renderFil();
   if(ui.social==='experts')return seg+(window.plusExperts?plusExperts():'');
   if(ui.social==='board')return seg+follow+renderBoard();
