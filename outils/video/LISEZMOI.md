@@ -1,14 +1,15 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (jeudi 24 décembre 2026, vidéo de midi : humour « Ce soir, à table… », le repas de Noël du fan de foot), 37,5 s, valse 3/4 à 168 bpm :
-  nappe noire vue du dessus, chemin de table doré, bougies qui vacillent, brins de sapin ; accroche « CE SOIR, À TABLE » + « il y aura forcément… » + « Lequel est dans ta famille ? »,
-  5 invités (tonton, mamie, cousin, beau-frère, toi) : la caméra glisse d'une assiette à l'autre, nom en Anton doré, phrase « servie » dans l'assiette (Crimson italique
-  `crimson-sbi.ttf`), étiquette « SPÉCIALITÉ » ; bascule « Bref. Chacun a raison. / Sauf que cette année… / ON VÉRIFIE. » (éclair doré), vrais écrans de l'appli
-  `l1.png` (Social → Ligues entre potes, sans compte) et `h1.png` (accueil : 20 000 pièces offertes) dans un téléphone avec cadre doré, « TA FAMILLE, C'EST LE N° COMBIEN ? »
-  + ronds 1-5, « Envoie ça au groupe de la famille », fin logo + prono-club.fr. Textes dans `INV` (en haut du script). Temps en mesures B=1,071 s : accroche 0-3B,
-  invité k à 3B+4Bk (nom +0, phrase +B, spécialité +2B), bascule 23B, appli 25B, appel 29B, fin 32B, D=35B.
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-sbi.ttf`. Musique : `musique-reveillon.m4a` (faite par `musique-reveillon.py`),
-  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`.
+- `modele.html` : dernière vidéo (jeudi 24 décembre 2026, vidéo du soir : actualité/records « Boxing Day 1963 »), 43,4 s, beat anglais années 60 à 116 bpm :
+  style vieilles actualités de cinéma (faisceau de projecteur, grain sur canvas, scintillement, rayures, léger tremblement) ; accroche « 26 DÉCEMBRE 1963 »
+  + « 10 MATCHS. 66 BUTS. », pellicule verticale (perforations) qui avance image par image : un score par image (`FR`), compteur de buts en bas,
+  « 66 BUTS EN UNE JOURNÉE », rembobinage ◀◀ « DEUX JOURS PLUS TARD… », matchs retour avec l'ancien score barré (`RET`), « AU FOOT, RIEN N'EST ÉCRIT. »,
+  vrai écran `bilan.png` (page bilan-pronostics.html, encadré 924 / 620 surligné) dans un téléphone doré, « 620 réussis / 304 ratés », appel
+  « Combien de buts au total ? » sur les 7 matchs de Premier League du 26/12/2026, fin logo + prono-club.fr. Temps en mesures BAR=2,069 s :
+  accroche 0-1,9, pellicule 2-7 (arrêts `STOP`), total 7, rembobinage 8, retours 9-12 (`RSTOP`), moralité 12, appli 13,6, appel 16, fin 19, D=21 mesures.
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-i.ttf`. Musique : `musique-boxing.m4a` (faite par `musique-boxing.py`),
+  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Le grain gonfle le fichier : réencoder
+  (`-crf 24 -preset medium -maxrate 3.6M -bufsize 7M`) pour rester vers 20 Mo.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
