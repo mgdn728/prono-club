@@ -1741,7 +1741,7 @@ function matchCard(m){
   const st=status(m),closed=st!=='avenir',res=st==='fini'?m.s:null,three=SPORTS[m.sp].three;
   const mks=marketsOf(m),first=mks[0];
   const quick=first.opts(m).map(o=>oddBtn(m,first.key,o,closed,res,three?o.id:(o.id==='1'?'1':'2'))).join('');
-  const nb=mks.slice(1).reduce((n,k)=>n+k.opts(m).filter(o=>oddsOf(m,k.key,o.id)!=null).length,0);
+  const nb=m._nb!=null&&!m.L?m._nb:(m._nb=mks.slice(1).reduce((n,k)=>n+k.opts(m).filter(o=>oddsOf(m,k.key,o.id)!=null).length,0));
   const sc=(i)=>res?(m.sp==='mma'?(res[i]>res[1-i]?'<b class="sc win">✓ '+({KO:'KO',SUB:'Soum.',DEC:'Déc.'}[res[2]]||'')+'</b>':''):'<b class="sc'+(res[i]>res[1-i]?' win':'')+'">'+res[i]+'</b>'):'';
   const myBets=state.bets.some(b=>b.status==='pending'&&b.sels.some(s=>s.matchId===m.id));
   let html='<article class="mc'+(ui.open===m.id?' open':'')+'" style="--sc:'+SPORTS[m.sp].col+'">'+
@@ -1836,7 +1836,7 @@ function renderMatches(){
 }
 let sportsX=0;
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('sports'))sportsX=t.scrollLeft},true);
-function sportsKeep(){const s=document.querySelector('#view .sports');if(s&&Math.abs(s.scrollLeft-sportsX)>1)s.scrollLeft=sportsX}
+function sportsKeep(){if(!sportsX)return;const s=document.querySelector('#view .sports');if(s&&Math.abs(s.scrollLeft-sportsX)>1)s.scrollLeft=sportsX}
 function guestBanner(){
   if(session)return'';const par=lsGet('pc_parrain');
   return '<div class="guest gw"><div><b>🎁 '+nf(DAILY)+' pièces offertes, sans argent réel</b><span>Touche une cote pour faire ton premier prono'+(par?' · <b>'+nf(PARRAIN_BONUS)+' pièces en plus</b> offertes par '+esc(par):'')+'.</span></div><div class="gw-b"><button data-auth="signup">Créer mon compte</button><button class="gw-h" data-tutoopen="1">❓ Comment ça marche</button></div></div>';
@@ -2740,7 +2740,7 @@ function liveCard(m){
   const three=first.key==='1x2',ops=first.opts(m);
   h+='<div class="mc-o'+(three?'':' two')+'">'+ops.map(o=>liveBtn(m,first.key,o,three?o.id:(o.id==='1'?'1':'2'))).join('')+'</div>';
   if(susp)h+='<div class="lv-susp">⏸ Paris suspendus quelques secondes (action en cours)</div>';
-  const nb=mks.slice(1).reduce((n,k)=>n+k.opts(m).filter(o=>oddsOf(m,k.key,o.id)!=null).length,0);
+  const nb=m._nb!=null&&!m.L?m._nb:(m._nb=mks.slice(1).reduce((n,k)=>n+k.opts(m).filter(o=>oddsOf(m,k.key,o.id)!=null).length,0));
   h+='<div class="mc-act">'+'<button class="mc-fi" data-fiche="'+m.id+'">Fiche du match ›</button>'+(open&&nb?'<button class="mc-m" data-open="'+m.id+'">'+(ui.open===m.id?'Masquer les paris ▲':'+'+nb+' paris en direct ▼')+'</button>':'')+'</div>';
   if(open&&ui.open===m.id)h+='<div class="markets">'+mks.slice(1).map(k=>{const btns=k.opts(m).map(o=>liveBtn(m,k.key,o)).join('');return btns?'<div class="mk"><h4>'+esc(mkTitle(k,m))+'</h4><div class="opts'+(k.key==='cs'?' cs':'')+'">'+btns+'</div></div>':''}).join('')+'</div>';
   return h+'</article>';
