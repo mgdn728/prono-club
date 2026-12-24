@@ -7,7 +7,7 @@
    "fonctions": [
     {
      "nom": "inscription",
-     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
+     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
      "parametres": [
       {
        "nom": "p_pseudo",

@@ -29,7 +29,7 @@ curl -X POST 'https://akxsucplmrdrbsmhdmvj.supabase.co/rest/v1/rpc/connexion2' \
 
 ### `inscription`
 
-Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».
+Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».
 
 - Paramètres : `p_pseudo` (text), `p_mdp` (text), `p_parrain` (text, défaut NULL)
 - Retour : `json`

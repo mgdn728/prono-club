@@ -1,7 +1,7 @@
 # Descriptions des fonctions publiques de PronoClub, par rubrique. (nom: description)
 CATS = [
  ("Compte et session", {
-  "inscription": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
+  "inscription": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
   "inscription_email": "Comme inscription, avec une adresse e-mail (et l'accord pour les e-mails PronoClub).",
   "connexion": "Connexion par pseudo. Après 8 échecs en 15 minutes, le pseudo est bloqué 15 minutes (HTTP 429). Mauvais identifiants : HTTP 400.",
   "connexion2": "Connexion par pseudo ou par e-mail (utilisée par l'appli). Mêmes règles que connexion.",

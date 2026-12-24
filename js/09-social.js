@@ -542,7 +542,7 @@ function statsPilotage(T){
       '<div class="st-t"><i>🚫</i><b>'+nf(F.n7||0)+'</b><span>comptes suspendus sur 7 jours</span></div><div class="st-t"><i>⏸️</i><b>'+nf(B.length)+'</b><span>suspendus en ce moment</span></div></div>'+
       (B.length?'<div class="st-tw"><table class="st-tb"><tr><th>Quand</th><th>Compte suspendu</th><th>Parrain</th><th>Vu</th><th></th></tr>'+B.map(x=>{const d=new Date(x.le);
         return '<tr><td>'+z(d.getDate())+'/'+z(d.getMonth()+1)+' '+hhmm(d.getTime())+'</td><td>'+esc(x.pseudo||'?')+'</td><td>'+esc(x.parrain||'?')+'</td><td>'+(x.moment==='validation'?'aux 3 paris':'à l\'inscription')+'</td><td><button type="button" class="st-deban" data-debannir="'+esc(x.pseudo||'')+'">Lever la suspension</button></td></tr>'}).join('')+'</table></div>':'<p class="st-n">Aucun compte suspendu.</p>')+
-      '<p class="st-n">Un compte est suspendu quand il est parrainé depuis la même connexion internet que son parrain (vue dans les 7 derniers jours). Une même famille, un même lycée ou un même wifi peuvent aussi le déclencher : « Lever la suspension » rend le compte et le parrainage.</p>'}
+      '<p class="st-n">Un compte est suspendu quand il est parrainé depuis la même connexion internet que son parrain (vue dans les 7 derniers jours). Une connexion utilisée par plus de 10 comptes (lycée, réseau mobile) est ignorée. Une même famille ou un même wifi peuvent aussi le déclencher : « Lever la suspension » rend le compte et le parrainage.</p>'}
   const ok=(b,txt)=>'<div class="st-s '+(b?'ok':'ko')+'"><i>'+(b?'✅':'⚠️')+'</i><span>'+txt+'</span></div>';
   const pm=H.programme_maj?(Date.now()-Date.parse(H.programme_maj))/36e5:99;
   h+='<h4 class="st-h">🩺 Santé du serveur</h4>'+

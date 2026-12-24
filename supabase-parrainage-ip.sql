@@ -13,10 +13,12 @@
 --   * Compte suspendu : connexion, connexion Google, mot de passe oublié, chargement et sauvegarde répondent « banni ».
 --   * L'admin voit les comptes suspendus dans le tableau de bord et peut lever la suspension (admin_debannir) :
 --     le compte revient et le parrainage reprend normalement (pas de nouvelle suspension pour la même IP).
+--   * Connexion partagée par plus de 10 comptes en 7 jours (wifi d'un lycée, réseau mobile…) : ignorée, pas de suspension.
 --   * Pas rétroactif : les connexions d'avant le 24/12/2026 ne sont pas connues.
 --
 -- Migrations appliquées : parrainage_ip_socle, parrainage_ip_retirer_diag (fonction de diagnostic temporaire supprimée),
--- parrainage_ip_faux_parrainages (ce fichier, partie 2). La migration a été appliquée dans un seul bloc avec un essai complet
+-- parrainage_ip_faux_parrainages (partie 2), parrainage_ip_ignorer_ip_partagees (partie 3), menage_empreintes_ip_30_jours
+-- (effacement chaque nuit, voir supabase-menage-donnees.sql). La migration a été appliquée dans un seul bloc avec un essai complet
 -- sur des comptes de test annulés aussitôt (tests/sql/essai-parrainage-ip.sql) : si un résultat avait été faux, rien n'aurait été appliqué.
 
 -- ===== Partie 1 : socle (migration parrainage_ip_socle) =====
@@ -492,3 +494,37 @@ begin
   ) into r;
   return r;
 end $function$;
+
+-- ===== Partie 3 : connexions partagées ignorées (migration parrainage_ip_ignorer_ip_partagees) =====
+-- Une connexion vue sur plus de 10 comptes en 7 jours n'est plus une preuve (wifi d'un lycée, réseau mobile partagé…).
+create or replace function public.ip_partagee(p_hash text)
+ returns boolean
+ language sql
+ stable security definer
+ set search_path to 'public'
+as $function$
+  select (select count(distinct joueur_id) from public.connexions_ip where ip_hash = p_hash and vu_le > now() - interval '7 days') > 10
+$function$;
+revoke execute on function public.ip_partagee(text) from anon, authenticated, public;
+
+create or replace function public.meme_ip(p_a bigint, p_b bigint)
+ returns boolean
+ language sql
+ stable security definer
+ set search_path to 'public'
+as $function$
+  select exists (
+    select 1 from public.connexions_ip a
+      join public.connexions_ip b on b.ip_hash = a.ip_hash
+     where a.joueur_id = p_a and b.joueur_id = p_b
+       and a.vu_le > now() - interval '7 days' and b.vu_le > now() - interval '7 days'
+       and not public.ip_partagee(a.ip_hash))
+$function$;
+revoke execute on function public.meme_ip(bigint, bigint) from anon, authenticated, public;
+
+-- inscription : même corps que la partie 2, avec en plus « and not public.ip_partagee(e) » dans le contrôle du parrain :
+--    if par_id is not null and e is not null and exists (
+--         select 1 from public.connexions_ip where joueur_id = par_id and ip_hash = e and vu_le > now() - interval '7 days')
+--       and not public.ip_partagee(e) then
+--      fraude := true;
+--    end if;
