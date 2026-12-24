@@ -25,7 +25,7 @@ html.px-lock,html.px-lock body{overflow:hidden!important;overscroll-behavior:non
 /* pile de cartes */
 .px-stack{position:relative;flex:1;min-height:300px;margin:10px 0 6px}
 .px-card{position:absolute;inset:0;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;padding:16px 16px 14px;
-  background:linear-gradient(160deg,hsl(var(--h1) 55% 22%) 0%,#101831 45%,hsl(var(--h2) 55% 20%) 100%);
+  --k1:hsl(var(--h1) 70% 45%);--k2:hsl(var(--h2) 70% 45%);background:linear-gradient(160deg,color-mix(in srgb,var(--k1) 42%,#0b1226) 0%,#101831 48%,color-mix(in srgb,var(--k2) 42%,#0b1226) 100%);
   border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);
   transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;cursor:grab;--sa:0}
 .px-card.drag{transition:none;cursor:grabbing}
@@ -33,7 +33,7 @@ html.px-lock,html.px-lock body{overflow:hidden!important;overscroll-behavior:non
 .px-card.p2{transform:translateY(30px) scale(.9);opacity:.4;pointer-events:none}
 .px-card.p1.rise{transform:none;opacity:1}
 .px-card.fly{transition:transform .3s cubic-bezier(.4,0,.8,.6),opacity .3s;opacity:0}
-.px-glow{position:absolute;inset:-30%;background:radial-gradient(40% 35% at 20% 30%,hsl(var(--h1) 80% 55% / .28),transparent 70%),radial-gradient(40% 35% at 80% 30%,hsl(var(--h2) 80% 55% / .28),transparent 70%);pointer-events:none;animation:pxGlow 7s ease-in-out infinite alternate}
+.px-glow{position:absolute;inset:-30%;background:radial-gradient(40% 35% at 20% 30%,color-mix(in srgb,var(--k1) 35%,transparent),transparent 70%),radial-gradient(40% 35% at 80% 30%,color-mix(in srgb,var(--k2) 35%,transparent),transparent 70%);pointer-events:none;animation:pxGlow 7s ease-in-out infinite alternate}
 @keyframes pxGlow{to{transform:translate(4%,3%) scale(1.06)}}
 .px-ch{position:relative;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.78)}
 .px-ch span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

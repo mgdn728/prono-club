@@ -23,7 +23,7 @@
 
   /* ---------- petits morceaux d'affichage ---------- */
   function ini(n){const w=String(n).replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean);return (w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||'?').slice(0,2)).toUpperCase()}
-  function bigAv(n){return '<span class="px-av" style="--h:'+hashH(n)+'">'+esc(ini(n))+'</span>'}
+  function bigAv(n){let st='';try{st=tcStyle(n)}catch(_){}return '<span class="px-av" style="--h:'+hashH(n)+';'+st+'">'+esc(ini(n))+'</span>'}
   function when(m){const d=new Date(m.ko),k=dkey(d),t=today();return (k===t?"Aujourd'hui":k===addDays(t,1)?'Demain':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+' · '+hhmm(m.ko)}
   function forme(f){return String(f||'').split('').slice(0,5).map(c=>'<i class="fm fm-'+c+'">'+c+'</i>').join('')}
   function lbl(m,o){if(o.id==='N')return 'Nul';if(o.id==='1')return m.home;if(o.id==='2')return m.away;return o.label||o.id}
@@ -36,7 +36,8 @@
     try{const P=K.o.map(o=>tendPct(m.id,K.k.key,o.id));if(P[0]){const best=K.o.map((o,i)=>[o,P[i]?P[i].p:0]).sort((a,b)=>b[1]-a[1])[0];
       tend='<div class="px-tend"><div class="px-tb">'+K.o.map((o,i)=>'<i style="flex:'+Math.max(1,P[i]?P[i].p:0)+'" class="t'+o.id+'"></i>').join('')+'</div><small>🔥 <b>'+best[1]+' %</b> des joueurs misent sur '+esc(lbl(m,best[0]))+' · '+P[0].tot+' paris</small></div>'}}catch(e){}
     const mine=state.bets.some(b=>b.status==='pending'&&b.sels.some(s=>s.matchId===m.id));
-    return '<div class="px-card'+(pos?' p'+pos:'')+'" data-mid="'+esc(m.id)+'" style="--sc:'+SPORTS[m.sp].col+';--h1:'+hashH(m.home)+';--h2:'+hashH(m.away)+'">'+
+    let k1='',k2='';try{const A=teamCol(m.home),B=teamCol(m.away);if(A)k1=';--k1:'+(A[0]==='#FFFFFF'?A[1]:A[0]);if(B)k2=';--k2:'+(B[0]==='#FFFFFF'?B[1]:B[0])}catch(_){}
+    return '<div class="px-card'+(pos?' p'+pos:'')+'" data-mid="'+esc(m.id)+'" style="--sc:'+SPORTS[m.sp].col+';--h1:'+hashH(m.home)+';--h2:'+hashH(m.away)+k1+k2+'">'+
       '<div class="px-glow"></div>'+
       '<div class="px-ch"><span>'+m.flag+' '+esc(m.comp)+'</span><span>'+esc(when(m))+'</span></div>'+
       (mine?'<div class="px-mine">Tu as déjà un pari sur ce match</div>':'')+
