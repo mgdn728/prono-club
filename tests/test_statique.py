@@ -86,3 +86,12 @@ def test_ordre_des_fichiers_js():
                 if n in decl and decl[n] > k and "=>" not in avant and "function" not in avant:
                     problemes.append(f"{f}:{i} appelle {n} (déclarée dans {fichiers[decl[n]]})")
     assert not problemes, problemes
+
+
+def test_app_js_ne_revient_pas():
+    """Le code est dans js/ depuis le 24/12/2026. Un app.js recréé (par exemple en résolvant un conflit git)
+    ne serait plus chargé : les modifications qu'il contient seraient perdues sans que personne ne le voie."""
+    assert not (RACINE / "app.js").exists(), (
+        "app.js est revenu : le code de l'appli est maintenant dans js/ (voir CLAUDE.md et js/LISEZMOI.md). "
+        "Reporter la modification dans le bon fichier js/ puis supprimer app.js.")
+    assert 'src="app.js' not in INDEX, "index.html charge encore app.js : utiliser les fichiers js/"
