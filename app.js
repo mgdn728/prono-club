@@ -120,7 +120,7 @@ SHOP.forEach(i=>{i.cost*=3});
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
-const nf=n=>Math.round(n).toLocaleString('fr-FR');
+const _NF=new Intl.NumberFormat('fr-FR');const nf=n=>_NF.format(Math.round(n));
 const fo=o=>o.toFixed(2).replace('.',',');
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(k,n){const[y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n))}
@@ -129,8 +129,9 @@ function pois(k,l){let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p}
 function weekId(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const w0=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-w0);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const hhmm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-function dayLabel(t,day){const k=dkey(new Date(t));if(k===day)return hhmm(t);return(k===addDays(day,1)?'Nuit ':new Date(t).toLocaleDateString('fr-FR',{weekday:'short'})+' ')+hhmm(t)}
+const _HM=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'}),_WL=new Intl.DateTimeFormat('fr-FR',{weekday:'long'}),_WS=new Intl.DateTimeFormat('fr-FR',{weekday:'short'});
+const hhmm=t=>_HM.format(new Date(t));
+function dayLabel(t,day){const k=dkey(new Date(t));if(k===day)return hhmm(t);return(k===addDays(day,1)?'Nuit ':_WS.format(new Date(t))+' ')+hhmm(t)}
 
 /* ---------- Sports et marchés ---------- */
 /* Noms en français (programme automatique et matchs en direct) */
@@ -1731,7 +1732,7 @@ function whenHtml(m){
   if(st==='fini')return'<span class="st done">Terminé</span>';
   if(st==='annule')return'<span class="st done">'+esc(m.x)+'</span>';
   const d=new Date(m.ko),tk=today(),k=dkey(d);
-  const lbl=k===tk?"Aujourd'hui":k===addDays(tk,1)?'Demain':d.toLocaleDateString('fr-FR',{weekday:'long'});
+  const lbl=k===tk?"Aujourd'hui":k===addDays(tk,1)?'Demain':_WL.format(d);
   return '<span class="st">'+lbl+' · '+hhmm(m.ko)+'</span>';
 }
 function hashH(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return h}
@@ -3006,7 +3007,8 @@ function chatFit(bottom){
   L.style.height=Math.max(120,Math.floor(vh-top-fh-low))+'px';
   if(atB||bottom)L.scrollTop=L.scrollHeight}
 /* Social en plein écran sur téléphone : onglets toujours visibles, contenu qui défile dessous, chat collé au clavier */
-function socFs(){const R=document.documentElement,on=innerWidth<=900&&typeof ui!=='undefined'&&ui.tab==='chat';
+function socFs(){const R=document.documentElement,on=typeof ui!=='undefined'&&ui.tab==='chat'&&innerWidth<=900;
+  if(!on&&!R.classList.contains('soc-fs')&&!R.classList.contains('kb'))return;
   R.classList.toggle('soc-fs',on);R.classList.toggle('soc-chat',on&&ui.social==='chat');
   if(!on){R.classList.remove('kb');return}
   const vv=window.visualViewport,vh=vv?vv.height:innerHeight,kb=vv?innerHeight-vv.height>120:false,h=document.querySelector('header'),n=document.getElementById('bnav');
@@ -3592,8 +3594,18 @@ function renderLigues(){
 function renderView(){
   if(state.inv&&(state.inv.boost25||0)>0){state.inv.boost=(state.inv.boost||0)+state.inv.boost25;state.inv.boost25=0;save()}
   if(ui.tab==='classement'){ui.tab='chat';ui.social='board'}
-  $('#view').innerHTML=ui.tab==='matchs'?renderMatches():ui.tab==='paris'?renderBets():ui.tab==='boutique'?renderShop():ui.tab==='chat'?renderSocial():ui.tab==='live'?renderLive():ui.tab==='bj'?renderGames():ui.tab==='club'?(window.renderClub?renderClub():''):ui.tab==='surv'?renderSurv():ui.tab==='invite'?renderInvite():ui.tab==='prog'?renderProg():renderRules();
+  setView(ui.tab==='matchs'?renderMatches():ui.tab==='paris'?renderBets():ui.tab==='boutique'?renderShop():ui.tab==='chat'?renderSocial():ui.tab==='live'?renderLive():ui.tab==='bj'?renderGames():ui.tab==='club'?(window.renderClub?renderClub():''):ui.tab==='surv'?renderSurv():ui.tab==='invite'?renderInvite():ui.tab==='prog'?renderProg():renderRules());
 }
+// Affichage de la page : si le contenu est identique et que personne n'a touché à la page depuis,
+// on garde l'affichage tel quel (pas de clignotement, pas de calcul inutile sur téléphone).
+let _vH=null,_vDirty=true,_vMO=null;
+function _vReal(L){return L.some(r=>!(r.type==='attributes'&&r.target.id==='view'))}
+function setView(h){const v=$('#view');if(!v)return;
+  if(!_vMO&&window.MutationObserver){_vMO=new MutationObserver(L=>{if(_vReal(L))_vDirty=true});_vMO.observe(v,{childList:true,subtree:true,attributes:true,characterData:true})}
+  if(_vMO&&_vReal(_vMO.takeRecords()))_vDirty=true;
+  if(h===_vH&&!_vDirty)return;
+  v.innerHTML=h;_vH=h;
+  if(_vMO)_vMO.takeRecords();_vDirty=false}
 
 /* --- Installation de l'appli (PWA) --- */
 let deferredPrompt=null;
