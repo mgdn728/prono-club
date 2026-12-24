@@ -5,7 +5,7 @@
    avec le coupon de l'appli (mêmes règles et mêmes vérifications que d'habitude). */
 (function(){
   'use strict';
-  const X={el:null,deck:[],i:0,hist:[],sp:'all',stake:100,mode:'combi',busy:false,drag:null,view:'deck'};
+  const X={el:null,deck:[],i:0,hist:[],sp:'all',stake:100,mode:'combi',busy:false,drag:null,view:'deck',coach:false};
   const SPN={all:'Tout'};
   const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,7 +65,8 @@
     if(X.i>=X.deck.length)return endHtml();
     const cards=[];for(let k=Math.min(X.deck.length-1,X.i+2);k>=X.i;k--)cards.push(cardHtml(X.deck[k],k-X.i));
     const m=X.deck[X.i],three=mainK(m).o.some(o=>o.id==='N');
-    return '<div class="px-stack">'+cards.join('')+'</div>'+
+    const coach=X.coach&&X.i===0?'<div class="px-coach"><div class="px-hand">👆</div><b>Glisse la carte vers l\'équipe qui va gagner</b><small>⬅ '+esc(m.home)+' · '+esc(m.away)+' ➡'+(three?' · ⬆ nul':'')+'<br>ou touche directement une cote</small></div>':'';
+    return '<div class="px-stack">'+cards.join('')+coach+'</div>'+
       '<div class="px-help">⬅ '+esc(m.home)+' · '+esc(m.away)+' ➡'+(three?' · ⬆ Nul':'')+' · ⬇ Passer</div>'+
       '<div class="px-bar"><button class="px-b undo" data-pxundo="1" aria-label="Annuler le dernier choix"'+(X.hist.length?'':' disabled')+'>↩</button>'+
       '<button class="px-b skip" data-pxskip="1" aria-label="Passer ce match">Passer</button>'+
@@ -103,8 +104,8 @@
   }
 
   /* ---------- ouvrir / fermer ---------- */
-  function open(sp){
-    if(X.el)return;
+  function open(sp,opt){
+    if(X.el)return;X.coach=!!(opt&&opt.coach);
     X.sp=sp&&(sp==='all'||SPORTS[sp])?sp:'all';X.deck=pool(X.sp);X.i=0;X.hist=[];X.view='deck';
     // on reprend où on en était si des matchs du paquet sont déjà dans le coupon
     while(X.i<X.deck.length&&picked(X.deck[X.i]))X.i++;
@@ -126,6 +127,7 @@
   /* ---------- choisir ---------- */
   function choose(opt){
     const m=X.deck[X.i];if(!m||X.busy)return;
+    const wasCoach=X.coach;X.coach=false;coachOff();
     const K=mainK(m);const prev=picked(m);
     if(opt!=='skip'){
       if(!K.o.some(o=>o.id===opt))return;
@@ -135,7 +137,7 @@
       vib(12);
     }
     X.hist.push({i:X.i,mid:m.id,mk:K.k.key,prev,opt});
-    fly(opt,()=>{X.i++;try{renderSlip()}catch(e){}render();if(opt!=='skip')pop()});
+    fly(opt,()=>{X.i++;try{renderSlip()}catch(e){}render();if(opt!=='skip'){pop();if(wasCoach||mySels().length===1)setTimeout(()=>toast('✅ Bien vu ! Ton prono est dans le coupon. Encore un ou deux ?'),150)}});
   }
   function undo(){
     const h=X.hist.pop();if(!h)return;
@@ -143,6 +145,7 @@
     if(h.prev){const s={matchId:h.mid,mk:h.mk,opt:h.prev};ui.slip.push(s)}
     X.i=h.i;X.view='deck';try{renderSlip()}catch(e){}render();
   }
+  function coachOff(){const c=X.el&&X.el.querySelector('.px-coach');if(c){c.classList.add('off');setTimeout(()=>c.remove(),250)}}
   function pop(){const b=X.el&&X.el.querySelector('.px-cp');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
   function fly(opt,done){
     const c=X.el&&X.el.querySelector('.px-card:not(.p1):not(.p2)');
@@ -161,6 +164,7 @@
     const m=X.deck[X.i],three=m&&mainK(m).o.some(o=>o.id==='N');
     c.addEventListener('pointerdown',e=>{
       if(e.target.closest('button')||X.busy)return;
+      if(X.coach){X.coach=false;coachOff()}
       X.drag={x:e.clientX,y:e.clientY,dx:0,dy:0,t:Date.now(),id:e.pointerId};
       try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.add('drag');
     });

@@ -130,3 +130,36 @@ html.px-lock,html.px-lock body{overflow:hidden!important;overscroll-behavior:non
 @media (prefers-reduced-motion:reduce){.px-hero::before,.px-hc i,.px-glow{animation:none}}
 @media (min-width:700px){.px-stack{min-height:380px}}
 @media (max-height:680px){.px-av{width:56px;height:56px;font-size:20px}.px-card{padding:12px 12px 10px}.px-o{padding:7px 4px 8px}.px-o b{font-size:17px}.px-b{padding:12px 14px}.px-help{margin:2px 0 6px}}
+
+/* démonstration du geste (première fois) */
+.px-coach{position:absolute;inset:0 0 86px 0;z-index:5;border-radius:26px 26px 14px 14px;background:rgba(5,8,15,.86);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;pointer-events:none;transition:opacity .25s}
+.px-coach.off{opacity:0}
+.px-coach b{font-size:19px;font-weight:850;max-width:280px;line-height:1.25}
+.px-coach small{font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.5}
+.px-hand{font-size:54px;animation:pxHand 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+@keyframes pxHand{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-70px) rotate(-14deg)}50%{transform:translateX(0) rotate(0)}75%{transform:translateX(70px) rotate(14deg)}}
+
+/* écran de bienvenue (première visite) */
+.fre{position:fixed;inset:0;z-index:8900;background:#060a15;color:#eef2fb;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:pxIn .35s ease both;font-family:var(--ff,system-ui)}
+.fre.out{opacity:0;transform:scale(.98);transition:opacity .25s,transform .25s}
+.fre-bg{position:absolute;inset:0;pointer-events:none}
+.fre-bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.38;animation:freBlob 14s ease-in-out infinite alternate}
+.fre-bg i:nth-child(1){background:#34e3a4;left:-30vmax;top:-30vmax}
+.fre-bg i:nth-child(2){background:#6d7cff;right:-35vmax;top:10vh;animation-delay:-5s}
+.fre-bg i:nth-child(3){background:#f2b51f;left:-10vmax;bottom:-45vmax;opacity:.22;animation-delay:-9s}
+@keyframes freBlob{to{transform:translate(8vmax,6vmax) scale(1.12)}}
+.fre-in{position:relative;width:100%;max-width:420px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.fre-logo{width:88px;height:88px;border-radius:24px;box-shadow:0 18px 40px -12px rgba(52,227,164,.55),0 0 0 1px rgba(255,255,255,.12);animation:freLogo .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes freLogo{from{transform:scale(.6) rotate(-10deg);opacity:0}}
+.fre h1{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:16px 0 4px;background:linear-gradient(90deg,#fff,#9df5d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fre-tag{font-size:18px;line-height:1.35;color:#c9d2ea;margin:0 0 22px;font-weight:600}
+.fre-pts{display:grid;gap:10px;width:100%;margin-bottom:26px}
+.fre-pts div{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:15px;animation:pxLi .4s ease both}
+.fre-pts div:nth-child(2){animation-delay:.08s}.fre-pts div:nth-child(3){animation-delay:.16s}
+.fre-pts i{font-style:normal;font-size:22px}
+.fre-go{width:100%;border:0;border-radius:18px;padding:18px;font-size:19px;font-weight:900;color:#1b1300;background:linear-gradient(90deg,#ffe27a,#f2b51f);box-shadow:0 14px 34px -10px rgba(255,200,40,.65);cursor:pointer;animation:ibpulse 1.8s ease-in-out infinite}
+.fre-n{margin-top:10px;color:#9aa6c6;font-size:13px;font-weight:600}
+.fre-alt{display:flex;gap:10px;margin-top:22px;width:100%}
+.fre-alt button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c9d2ea;border-radius:14px;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer}
+@media (max-height:640px){.fre-logo{width:64px;height:64px}.fre h1{font-size:28px;margin-top:10px}.fre-tag{font-size:16px;margin-bottom:14px}.fre-pts{gap:7px;margin-bottom:16px}.fre-pts div{padding:9px 12px;font-size:14px}.fre-go{padding:15px}.fre-alt{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){.fre-bg i,.fre-go,.px-hand{animation:none}}

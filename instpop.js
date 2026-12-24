@@ -62,7 +62,7 @@
     }
   }
   // autre fenêtre déjà ouverte (série du jour, connexion, page d'installation…) : on attend qu'elle se ferme
-  function busy(){return !!document.querySelector('.modal.open,#landing.open,.cm-sh.open')||document.visibilityState!=='visible'}
+  function busy(){return !!document.querySelector('.modal.open,#landing.open,.cm-sh.open,#pxp,#fre,#tuto')||document.visibilityState!=='visible'}
   async function installee(){
     if(lsGet('pc_installed')==='1')return true;
     try{if(navigator.getInstalledRelatedApps){const r=await navigator.getInstalledRelatedApps();if(r&&r.length){lsSet('pc_installed','1');return true}}}catch(e){}
