@@ -65,6 +65,7 @@
       '<button class="fre-go" data-fre="go">🎯 Faire mon premier prono</button>'+
       '<small class="fre-n" id="freN">'+(n?n+' matchs à parier en ce moment':'Les matchs arrivent…')+'</small>'+
       '<div class="fre-alt"><button data-fre="login">J\'ai déjà un compte</button><button data-fre="skip">Voir l\'appli</button></div>'+
+      '<button class="fre-lang" data-lang="'+(window.PC_LANG==='en'?'fr':'en')+'">'+(window.PC_LANG==='en'?'🇫🇷 Version française':'🇬🇧 English version')+'</button>'+
     '</div>';
   }
   let el=null;

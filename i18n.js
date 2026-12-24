@@ -1,0 +1,170 @@
+/* PronoClub — langue de l'appli (français / anglais)
+   Chargé tout en haut de la page. En anglais, les textes sont traduits au moment où ils s'affichent :
+   un dictionnaire de phrases exactes + quelques modèles pour les textes avec des nombres ou des noms.
+   Un texte qui n'est pas encore dans le dictionnaire reste en français (on traduit écran par écran). */
+(function(){
+  'use strict';
+  function pick(){
+    try{const s=localStorage.getItem('pc_lang');if(s==='fr'||s==='en')return s}catch(e){}
+    try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')return q}catch(e){}
+    const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']).map(x=>String(x).toLowerCase());
+    if(L.some(x=>x.startsWith('fr')))return 'fr';
+    // téléphone réglé dans une autre langue mais en France (ou pays francophone) : on reste en français
+    let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    if(/^Europe\/(Paris|Brussels|Luxembourg|Monaco)|^Africa\/(Algiers|Casablanca|Tunis|Dakar|Abidjan)|^America\/(Montreal|Toronto)|^Indian\/Reunion|^America\/(Martinique|Guadeloupe|Cayenne)|^Pacific\/(Noumea|Tahiti)/.test(tz))return 'fr';
+    return 'en';
+  }
+  const LANG=pick();
+  window.PC_LANG=LANG;window.PC_LOC=LANG==='en'?'en-GB':'fr-FR';
+  window.pcSetLang=function(l){try{localStorage.setItem('pc_lang',l)}catch(e){}location.reload()};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lang]');if(!a)return;e.preventDefault();e.stopPropagation();pcSetLang(a.dataset.lang)},true);
+  if(LANG!=='en')return;
+  document.documentElement.lang='en';
+
+  const N=s=>s.replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim();
+  /* ---------- phrases exactes ---------- */
+  const D={
+  // barre du haut, menu du bas, onglets
+  'Matchs':'Matches','Live':'Live','Mes paris':'My bets','Coupon':'Slip','Boutique':'Shop','Jeux':'Games','Social':'Social',
+  'Bonus':'Bonus','Noël':'Christmas','Pass':'Pass','Défi':'Challenge','Survivor':'Survivor','Club':'Club','Score exact':'Exact score','Grille':'Grid','Cote boostée':'Boosted odds','Combiné':'Accumulator','Événement':'Event','Inviter':'Invite',
+  'Tout récupérer':'Collect all','Voir tous les bonus':'See all bonuses','Coffre du jour':'Daily chest','Mon compte':'My account','Messages privés':'Private messages','Mini-jeu':'Mini-game','Table de poker':'Poker table','Profil du joueur':'Player profile','Assistant IA PronoClub':'PronoClub AI assistant','Fermer':'Close','Notifications':'Notifications',
+  'Série de jours de connexion':'Login streak','Diamants : ouvrir la boutique':'Diamonds: open the shop',
+  // accueil
+  'Tout':'All','Football':'Football','Basket':'Basketball','Tennis':'Tennis','Hockey':'Hockey','Rugby':'Rugby','Handball':'Handball','Ping-pong':'Table tennis','MMA':'MMA','Volley':'Volleyball','Toutes':'All',
+  'À la une':'Top picks','Les grosses affiches, tous sports':'The biggest games, all sports',"Aujourd'hui":'Today','Demain':'Tomorrow','Fiche du match ›':'Match page ›','Fiche du match':'Match page','Masquer les paris ▲':'Hide bets ▲','Pari en cours':'Bet placed','● En direct':'● Live','Terminé':'Finished','Résultat bientôt':'Result soon',
+  'Défier un ami sur ce match':'Challenge a friend on this match','⚔️ Défier':'⚔️ Challenge','💬 Chat':'💬 Chat','🔮 Analyse IA 👑':'🔮 AI analysis 👑','📊 Avant-match':'📊 Pre-match',
+  'Forme sur les 5 derniers matchs (V victoire · N nul · D défaite)':'Form over the last 5 games (V win · N draw · D loss)','Classement':'Standings',
+  '🎁 20 000 pièces offertes, sans argent réel':'🎁 20,000 free coins, no real money','Touche une cote pour faire ton premier prono.':'Tap the odds to make your first pick.','Créer mon compte':'Create my account','❓ Comment ça marche':'❓ How it works',
+  'Nouveau':'New','Jouer':'Play','Ouvrir Prono Express':'Open Prono Express',
+  // marchés
+  'Résultat du match':'Match result','Double chance':'Double chance','Les deux équipes marquent':'Both teams to score','Oui':'Yes','Non':'No','Match nul':'Draw','Nul':'Draw',
+  'Nombre exact de buts':'Exact number of goals','Nombre de buts pair ou impair':'Odd or even number of goals','Pair (0, 2, 4…)':'Even (0, 2, 4…)','Impair (1, 3, 5…)':'Odd (1, 3, 5…)',
+  'Gagner sans encaisser de but':'Win to nil','Écart de buts':'Winning margin','Écart de victoire':'Winning margin','Résultat + les deux équipes marquent':'Result + both teams to score',
+  'Handicap -1,5 (gagner de 2 buts ou +)':'Handicap -1.5 (win by 2+ goals)','Vainqueur (prolongations incluses)':'Winner (incl. overtime)','Vainqueur':'Winner','Autre':'Other',
+  '🧩 Plusieurs paris de ce match dans le coupon +':'🧩 Several bets on this match in the slip +','combiné même match':'same-game parlay','🧩 Combiné même match':'🧩 Same-game parlay',
+  // coupon
+  'Votre coupon est vide.':'Your slip is empty.',"Cliquez sur une cote pour l'ajouter.":'Tap the odds to add a pick.','Il vous reste':'You have','à parier aujourd\'hui.':'left to bet today.',
+  'Simple':'Single','Mise':'Stake','Mise totale':'Total stake','Gain possible':'Potential win','Valider le pari':'Place bet','Si je gagne, je veux :':'If I win, I want:','💎 Des diamants':'💎 Diamonds','🪙 Des pièces':'🪙 Coins',
+  'Les diamants comptent pour le classement et servent dans la boutique.':'Diamonds count for the leaderboard and can be spent in the shop.',
+  "Les pièces gagnées s'ajoutent à tes pièces pour rejouer. Elles ne comptent pas pour le classement.":'Coins you win are added to your coins to play again. They do not count for the leaderboard.',
+  'Bonus utilisables sur un seul pari (1 simple ou 1 combiné).':'Bonuses can only be used on one bet (1 single or 1 accumulator).','🚀 Boost +10 %':'🚀 Boost +10%','🛡️ Assurance':'🛡️ Insurance','Max':'Max',
+  'Un combiné demande au moins 2 sélections.':'An accumulator needs at least 2 picks.','Indiquez une mise pour chaque pari.':'Enter a stake for each bet.',
+  "Un des matchs a commencé ou ce pari n'est plus disponible : retirez-le du coupon.":'One of the matches has started or this bet is no longer available: remove it from the slip.',
+  '⏸ Paris en direct suspendus quelques instants, réessaie dans quelques secondes.':'⏸ Live betting suspended for a moment, try again in a few seconds.',
+  "Tu as déjà joué la cote boostée aujourd'hui.":'You have already played the boosted odds today.','Cote boostée : mise maximum 10 000 pièces.':'Boosted odds: maximum stake 10,000 coins.',
+  '12 sélections maximum':'12 picks maximum',
+  // pari validé
+  'Pari validé !':'Bet placed!','📤 Partager mon coupon':'📤 Share my slip','🔔 Me prévenir quand le résultat tombe':'🔔 Notify me when the result is in','Super !':'Great!','Plus tard':'Later','OK':'OK',
+  'Ton premier prono est lancé !':'Your first pick is in!','Crée ton compte gratuit pour':'Create your free account to','garder ce pari':'keep this bet',', être prévenu du résultat et recevoir':', get notified of the result and receive','pièces chaque jour':'coins every day',
+  "Ça prend 30 secondes. Jamais d'argent réel.":'It takes 30 seconds. Never any real money.',
+  // Prono Express
+  '⚡ Prono Express':'⚡ Prono Express','Prono Express':'Prono Express','⚡ Tout':'⚡ All','Passer':'Skip','Mon coupon':'My slip','Ton coupon':'Your slip','Voir mon coupon':'See my slip','Annuler le dernier choix':'Undo last pick','Passer ce match':'Skip this match','Retirer':'Remove',
+  "Glisse la carte vers l'équipe qui va gagner":'Swipe the card towards the team that will win','ou touche directement une cote':'or just tap the odds',
+  '✅ Bien vu ! Ton prono est dans le coupon. Encore un ou deux ?':'✅ Nice! Your pick is in the slip. One or two more?',
+  '🧾 Ton coupon express':'🧾 Your express slip','🧩 Combiné':'🧩 Accumulator','📋 Paris simples':'📋 Single bets','Mise par pari':'Stake per bet','✅ Valider mon coupon':'✅ Place my slip','Revoir les matchs':'See the matches again',
+  'Tu as déjà un pari sur ce match':'You already have a bet on this match','Pas de match à venir ici pour le moment':'No upcoming match here for now','Choisis un autre sport ou reviens un peu plus tard.':'Pick another sport or come back a bit later.',
+  'Tu as vu tous les matchs':'You have seen every match',"Tu n'as rien choisi cette fois. Change de sport ou recommence.":"You didn't pick anything this time. Change sport or start again.",'Recommencer':'Start again',
+  'Ton coupon est vide':'Your slip is empty','Glisse des cartes pour ajouter des pronos.':'Swipe cards to add picks.','Choisir des matchs':'Pick matches',
+  "12 pronos maximum dans un coupon : valide-le d'abord":'12 picks maximum in a slip: place it first',
+  // première visite
+  'Les pronos entre potes,':'Sports predictions with friends,','sur les vrais matchs.':'on real matches.','pièces offertes':'free coins','chaque jour':'every day','Foot, basket, tennis, rugby…':'Football, basketball, tennis, rugby…','les vrais matchs':'real matches',
+  '100 % gratuit':'100% free',", jamais d'argent réel":', never any real money','🎯 Faire mon premier prono':'🎯 Make my first pick',"J'ai déjà un compte":'I already have an account',"Voir l'appli":'See the app','Les matchs arrivent…':'Matches are loading…','Bienvenue sur PronoClub':'Welcome to PronoClub',
+  // compte
+  'Connexion':'Log in','Créer un compte':'Create an account','Se connecter':'Log in','Pseudo':'Username','Pseudo ou adresse e-mail':'Username or email','Mot de passe':'Password','Mot de passe oublié ?':'Forgot password?','Adresse e-mail':'Email address',
+  'Au moins 6 caractères.':'At least 6 characters.','3 à 20 caractères : lettres, chiffres, _ . -':'3 to 20 characters: letters, numbers, _ . -','Continuer':'Continue','Continuer avec Google':'Continue with Google','Continuer sans compte':'Continue without an account','ou':'or',
+  "J'accepte de recevoir par e-mail les nouveautés, bonus et offres de PronoClub. Je peux me désabonner à tout moment.":'I agree to receive PronoClub news, bonuses and offers by email. I can unsubscribe at any time.',
+  'En créant un compte, tu acceptes les':'By creating an account, you accept the',"conditions d'utilisation":'terms of use','et la':'and the','politique de confidentialité':'privacy policy',
+  'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).':'Username: 3 to 20 characters (letters, numbers, _ . -).','Le mot de passe doit faire au moins 6 caractères.':'The password must be at least 6 characters long.','Ce pseudo est déjà pris.':'This username is already taken.',
+  'Pseudo, e-mail ou mot de passe incorrect.':'Wrong username, email or password.','Adresse e-mail invalide.':'Invalid email address.','Cette adresse e-mail est déjà utilisée par un autre compte.':'This email address is already used by another account.','Session expirée, reconnectez-vous.':'Session expired, please log in again.',
+  'Connexion impossible. Vérifiez votre réseau et réessayez.':'Unable to connect. Check your network and try again.',
+  // installation
+  "Installe l'appli PronoClub":'Install the PronoClub app',"Installer l'appli PronoClub":'Install the PronoClub app',"Gratuite, sans téléchargement sur un store : 10 secondes et c'est fait.":"Free, no app store download: it takes 10 seconds.",
+  'Plus rapide,':'Faster,','en plein écran':'full screen','quand tes paris sont gagnés':'when your bets win',"L'icône PronoClub sur ton écran d'accueil":'The PronoClub icon on your home screen',"📲 Installer l'appli":'📲 Install the app',"✅ Je l'ai déjà":'✅ I already have it',
+  "👍 Ouvre PronoClub depuis l'icône sur ton écran d'accueil":'👍 Open PronoClub from the icon on your home screen','📲 Installer sur Android':'📲 Install on Android','Touchez le menu':'Tap the menu','en haut à droite de Chrome.':'at the top right of Chrome.',
+  'Choisissez':'Choose',"« Installer l'application »":'“Install app”',"(ou « Ajouter à l'écran d'accueil »).":'(or “Add to Home screen”).','Confirmez avec':'Confirm with','Installer':'Install','💻 Sur ordinateur':'💻 On a computer','📋 Copier le lien':'📋 Copy the link',
+  '📲 Installer sur iPhone (10 secondes)':'📲 Install on iPhone (10 seconds)','📲 Encore une étape':'📲 One more step',
+  // série, bonus
+  'Série de 1 jour':'1-day streak',
+  // pied de page court
+  'Guides':'Guides','Lexique':'Glossary','À propos':'About','Pronos du jour':"Today's picks",'Meilleurs pronostiqueurs du mois':'Best tipsters of the month','Pronostic Ligue 1':'Ligue 1 predictions','Pronostic Ligue des champions':'Champions League predictions','Bilan de nos pronos':'Our picks record','Analyser un match':'Analysing a match','Règles':'Rules',
+  'Paris sportifs gratuits sur les vrais matchs.':'Free sports betting on real matches.',
+  'Revenez demain pour':'Come back tomorrow for','misées · gain possible':'staked · potential win','pièces':'coins','diamants':'diamonds','En cours et terminés':'In progress and finished','🏀 Basket':'🏀 Basketball',
+  'Prochain palier':'Next tier','Palier':'Tier','pièces virtuelles':'virtual coins',
+  };
+  const DN={};for(const k in D)DN[N(k)]=D[k];
+  /* ---------- modèles (textes avec nombres ou noms) ---------- */
+  const dec=x=>x.replace(/(\d),(\d)/g,'$1.$2');
+  const P=[
+    [/^\+(\d+) paris ▼$/,'+$1 bets ▼'],
+    [/^([\d ,.]+) matchs à parier en ce moment$/,'$1 matches to bet on right now'],
+    [/^Glisse les matchs, ton coupon se remplit tout seul · (\d+) matchs$/,'Swipe through the matches, your slip fills itself · $1 matches'],
+    [/^Continuer à choisir \((\d+) matchs restants\)$/,'Keep picking ($1 matches left)'],
+    [/^Aujourd'hui · (.+)$/,'Today · $1'],[/^Demain · (.+)$/,'Tomorrow · $1'],
+    [/^Gain possible (.+)$/,'Potential win $1'],[/^cote (.+)$/,(m,a)=>'odds '+dec(a)],
+    [/^🧾 Coupon · (\d+)$/,'🧾 Slip · $1'],[/^Live \((\d+)\)$/,'Live ($1)'],[/^Social \((\d+)\)$/,'Social ($1)'],
+    [/^Série de (\d+) jours$/,'$1-day streak'],[/^(\d+) pronos?$/,(m,a)=>a+(a==='1'?' pick':' picks')],[/^(\d+) paris$/,'$1 bets'],
+    [/^(\d+) matchs$/,'$1 matches'],
+    [/^Nombre de buts : plus\/moins de (.+)$/,(m,a)=>'Total goals: over/under '+dec(a)],[/^Total de points : plus\/moins de (.+)$/,(m,a)=>'Total points: over/under '+dec(a)],
+    [/^Total de buts : plus\/moins de (.+)$/,(m,a)=>'Total goals: over/under '+dec(a)],[/^Total de jeux : plus\/moins de (.+)$/,(m,a)=>'Total games: over/under '+dec(a)],
+    [/^Plus de (.+)$/,(m,a)=>'Over '+dec(a)],[/^Moins de (.+)$/,(m,a)=>'Under '+dec(a)],[/^Handicap \((.+)\)$/,(m,a)=>'Handicap ('+dec(a)+')'],
+    [/^Nul & Oui$/,'Draw & Yes'],[/^(.+) & Oui$/,'$1 & Yes'],[/^(.+) & Non$/,'$1 & No'],
+    [/^(.+) ou nul$/,'$1 or draw'],[/^Nul ou (.+)$/,'Draw or $1'],
+    [/^(.+) d'un but$/,'$1 by 1 goal'],[/^(.+) de 3 buts ou \+$/,'$1 by 3+ goals'],[/^(.+) de (\d+) buts$/,'$1 by $2 goals'],
+    [/^(.+) de (\d+) à (\d+)$/,'$1 by $2 to $3'],[/^(.+) de (\d+) ou \+$/,'$1 by $2+'],[/^(.+) marque$/,'$1 to score'],
+    [/^0 but$/,'0 goals'],[/^1 but$/,'1 goal'],[/^(\d) buts$/,'$1 goals'],[/^(\d) buts ou \+$/,'$1+ goals'],
+    [/^Prochain palier : (\d+) jours \((.+)\)$/,'Next tier: $1 days ($2)'],
+    [/^Matchs réels · résultats mis à jour plusieurs fois par jour \(dernière vérification (.+)\)\.$/,'Real matches · results updated several times a day (last check $1).'],
+    [/^Fiche (.+)$/,'$1 page'],[/^Suivre (.+)$/,'Follow $1'],
+    [/^([\d ,.]+) pièces$/,'$1 coins'],[/^([\d ,.]+) diamants$/,'$1 diamonds'],[/^([\d ,.]+) pièces de bonus$/,'$1 bonus coins'],
+    [/^([\d ,.]+) pièces offertes chaque jour !$/,'$1 free coins every day!'],[/^([\d ,.]+) pièces chaque jour$/,'$1 coins every day'],[/^([\d ,.]+) pièces offertes$/,'$1 free coins'],
+    [/^([\d ,.]+) pièces du jour \+$/,"$1 coins today +"],
+    [/^Pas assez de pièces \(il vous reste (.+)\)\.$/,'Not enough coins (you have $1 left).'],[/^Pas assez de pièces \((.+)\)$/,'Not enough coins ($1)'],
+    [/^⬅ (.+) · (.+) ➡ · ⬆ Nul · ⬇ Passer$/,'⬅ $1 · $2 ➡ · ⬆ Draw · ⬇ Skip'],[/^⬅ (.+) · (.+) ➡ · ⬇ Passer$/,'⬅ $1 · $2 ➡ · ⬇ Skip'],[/^⬅ (.+) · (.+) ➡ · ⬆ nul$/,'⬅ $1 · $2 ➡ · ⬆ draw'],
+    [/^🔥 (.+) des joueurs misent sur (.+) · (\d+) paris$/,'🔥 $1 of players back $2 · $3 bets'],[/^des joueurs misent sur (.+) · (\d+) paris$/,'of players back $1 · $2 bets'],
+    [/^(\d+)e du classement$/,'#$1 in the table'],[/^du classement$/,'in the table'],
+    [/^👋 Bienvenue (.+) !$/,'👋 Welcome $1!'],
+    [/^🎁 ([\d ,.]+) pièces offertes, sans argent réel$/,'🎁 $1 free coins, no real money'],[/^(.*)\(Écosse\)$/,'$1(Scotland)'],[/^(.+) ([+-]\d+),(\d)$/,'$1 $2.$3'],
+    [/^([A-Z0-9][^·.]{0,34}) ou ([A-Z0-9][^·.]{0,34})$/,'$1 or $2'],
+  ];
+  function tr(raw){
+    const k=N(raw);if(!k||!/[A-Za-zÀ-ÿ]/.test(k))return null;
+    let v=DN[k];
+    if(v==null){for(const [re,rp] of P){if(re.test(k)){v=k.replace(re,rp);break}}}
+    if(v==null||v===k)return null;
+    const m=raw.match(/^(\s*)[\s\S]*?(\s*)$/);return (m?m[1]:'')+v+(m?m[2]:'');
+  }
+  const ATTR=['placeholder','title','aria-label'];
+  function trEl(el){for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(v){const t=tr(v);if(t!=null)el.setAttribute(a,t)}}}
+  function walk(root){
+    if(!root)return;
+    if(root.nodeType===3){const t=tr(root.nodeValue);if(t!=null)root.nodeValue=t;return}
+    if(root.nodeType!==1)return;
+    const tag=root.tagName;if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA')return;
+    if(root.id==='footEn')return;
+    trEl(root);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA'||n.isContentEditable)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n;while(n=w.nextNode()){if(n.nodeType===3){const t=tr(n.nodeValue);if(t!=null)n.nodeValue=t}else trEl(n)}
+  }
+  window.PC_TR=walk;
+  /* ---------- pied de page (texte long) : version anglaise complète ---------- */
+  const FOOT='<section class="hab" id="footEn"><h1>PronoClub: free sports predictions, no real money</h1>'+
+   '<p class="hab-lead">PronoClub is a <b>100% free</b> sports prediction game. You bet on today\'s real matches (football, basketball, hockey, tennis…) with <b>virtual coins</b> you get for free every day. You never stake or win real money: the goal is to have fun, get better at reading matches and compete with your friends.</p>'+
+   '<div class="hab-g"><div><h2>How does it work?</h2><p>Every day you get 20,000 coins (they pile up to 100,000 if you don\'t use them). Pick one or more matches, choose your prediction (win, draw, number of goals…) and place your slip. The odds come from real markets: the less likely a result, the more it pays. When the match is over, the result is checked automatically and your winnings are added to your balance.</p></div>'+
+   '<div><h2>Coins, diamonds and leaderboards</h2><p>If your prediction is right, you get your stake multiplied by the odds in <b>diamonds</b> (500 coins at 1.50 = 750 diamonds). Diamonds unlock themes, effects and badges in the shop. The best players appear in the monthly leaderboard, and every player has a reputation score based on real results.</p></div>'+
+   '<div><h2>Play with friends</h2><p>Add your friends, create a private league, send challenges and compare your results. The Social tab brings together the chat, the picks feed, the leaderboards and the experts, the best-rated players of the moment.</p></div>'+
+   '<div><h2>A game, not gambling</h2><p>Coins have no cash value and cannot be bought. PronoClub does not promote any real-money betting site. Our <a href="guide-jeu-responsable.html">responsible gaming</a> page (in French) explains the risks of gambling.</p></div></div>'+
+   '<h2>Frequently asked questions</h2><div class="hab-faq"><p><b>Do I have to pay?</b> No. The game is completely free. An optional Premium subscription removes ads and gives detailed analyses, but no advantage to win coins.</p>'+
+   '<p><b>Do I need to install an app?</b> No. PronoClub works in the browser, on phones and computers. You can also add it to your home screen to open it like an app.</p>'+
+   '<p><b>Where do the matches and scores come from?</b> Fixtures and live scores are updated automatically several times a day from public sports sources.</p>'+
+   '<p><b>How can I contact you?</b> Through the <a href="contact.html">contact form</a> or at contact@prono-club.fr.</p></div></section>'+
+   '<p><b>PronoClub</b>: free sports predictions on real matches, no real money. · <a href="#" data-lang="fr">🇫🇷 Version française</a></p>';
+  function foot(){const f=document.querySelector('footer.sitefoot');if(f&&!f.dataset.en){f.dataset.en='1';f.innerHTML=FOOT}}
+  /* ---------- traduction au fil de l'affichage ---------- */
+  const mo=new MutationObserver(L=>{for(const r of L){
+    if(r.type==='characterData'){const t=tr(r.target.nodeValue);if(t!=null)r.target.nodeValue=t}
+    else if(r.type==='attributes'){trEl(r.target)}
+    else for(const n of r.addedNodes){if(n.nodeType===1&&n.matches&&n.matches('footer.sitefoot'))foot();walk(n)}
+  }});
+  mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  document.addEventListener('DOMContentLoaded',()=>{foot();walk(document.body);try{document.title=document.title.replace('paris sportifs gratuits','free sports betting').replace('pronostics','predictions')}catch(e){}});
+})();

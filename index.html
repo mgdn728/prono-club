@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PronoClub (Prono Club) : pronostics et paris sportifs gratuits</title>
 <meta name="theme-color" content="#070B16">
@@ -30,7 +31,7 @@
 <link rel="stylesheet" href="app.css?v=4">
 <script>try{if(+localStorage.getItem("pc_noads")>Date.now())(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1}catch(e){}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="ui.css?v=5"><link rel="stylesheet" href="nuit.css?v=4"><link rel="stylesheet" href="lux.css?v=26">
-<link rel="stylesheet" href="express.css?v=3"><link rel="stylesheet" href="jeux2.css?v=9" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="express.css?v=4"><link rel="stylesheet" href="jeux2.css?v=9" media="print" onload="this.media='all'">
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -109,7 +110,7 @@
   </div>
   </section>
 <p><b>PronoClub</b> (aussi écrit <b>Prono Club</b> ou Prono-Club) : pronostics foot et paris sportifs 100 % gratuits sur les vrais matchs, sans argent réel.</p>
-  <p><a href="pronostics-du-jour.html">Pronos du jour</a> · <a href="meilleurs-pronostiqueurs.html">Meilleurs pronostiqueurs du mois</a> · <a href="pronostics-ligue-1.html">Pronostic Ligue 1</a> · <a href="pronostics-ligue-des-champions.html">Pronostic Ligue des champions</a> · <a href="pronostics-premier-league.html">Premier League</a> · <a href="pronostics-liga.html">Liga</a> · <a href="pronostics-serie-a.html">Serie A</a> · <a href="pronostics-bundesliga.html">Bundesliga</a> · <a href="pronostics-nba.html">NBA</a> · <a href="guides.html">Guides</a> · <a href="bilan-pronostics.html">Bilan de nos pronos</a> · <a href="guide-analyser-un-match.html">Analyser un match</a> · <a href="lexique-paris-sportifs.html">Lexique</a> · <a href="a-propos.html">À propos</a></p></footer>
+  <p><a href="pronostics-du-jour.html">Pronos du jour</a> · <a href="meilleurs-pronostiqueurs.html">Meilleurs pronostiqueurs du mois</a> · <a href="pronostics-ligue-1.html">Pronostic Ligue 1</a> · <a href="pronostics-ligue-des-champions.html">Pronostic Ligue des champions</a> · <a href="pronostics-premier-league.html">Premier League</a> · <a href="pronostics-liga.html">Liga</a> · <a href="pronostics-serie-a.html">Serie A</a> · <a href="pronostics-bundesliga.html">Bundesliga</a> · <a href="pronostics-nba.html">NBA</a> · <a href="guides.html">Guides</a> · <a href="bilan-pronostics.html">Bilan de nos pronos</a> · <a href="guide-analyser-un-match.html">Analyser un match</a> · <a href="lexique-paris-sportifs.html">Lexique</a> · <a href="a-propos.html">À propos</a> · <a href="#" data-lang="en">🇬🇧 English</a></p></footer>
 </div>
 <button class="fab hide" id="fab"></button>
 <nav class="bnav" id="bnav">
@@ -130,7 +131,7 @@
 <div class="pfv" id="profView" role="dialog" aria-modal="true" aria-label="Profil du joueur"><div class="pf-wrap" id="profBox"></div></div>
 <div class="modal pop" id="popModal"><div class="popbox" id="popBox"></div></div>
 
-<script src="app.js?v=34" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=10" defer></script><script src="instpop.js?v=2" defer></script><script src="express.js?v=3" defer></script><script src="fre.js?v=1" defer></script>
+<script src="app.js?v=35" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=10" defer></script><script src="instpop.js?v=2" defer></script><script src="express.js?v=4" defer></script><script src="fre.js?v=2" defer></script>
 <script>/* « Mon Club » chargé juste après l'affichage (appli plus rapide au démarrage) */
 (function(){function go(){if(window.__clubLd)return;window.__clubLd=1;const s=document.createElement('script');s.src='club.js?v=10';s.onload=function(){try{if(['matchs','club','bj'].includes(ui.tab))renderView()}catch(e){}};document.body.appendChild(s)}
  window.loadClub=go;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="club"],[data-clopen]'))go()},true);

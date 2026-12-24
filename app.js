@@ -120,8 +120,8 @@ SHOP.forEach(i=>{i.cost*=3});
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
-const _NF=new Intl.NumberFormat('fr-FR');const nf=n=>_NF.format(Math.round(n));
-const fo=o=>o.toFixed(2).replace('.',',');
+const _NF=new Intl.NumberFormat((window.PC_LOC||'fr-FR'));const nf=n=>_NF.format(Math.round(n));
+const fo=o=>window.PC_LANG==='en'?o.toFixed(2):o.toFixed(2).replace('.',',');
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(k,n){const[y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n))}
 const today=()=>dkey(new Date());
@@ -129,7 +129,7 @@ function pois(k,l){let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p}
 function weekId(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const w0=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-w0);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const _HM=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'}),_WL=new Intl.DateTimeFormat('fr-FR',{weekday:'long'}),_WS=new Intl.DateTimeFormat('fr-FR',{weekday:'short'});
+const _HM=new Intl.DateTimeFormat((window.PC_LOC||'fr-FR'),{hour:'2-digit',minute:'2-digit'}),_WL=new Intl.DateTimeFormat((window.PC_LOC||'fr-FR'),{weekday:'long'}),_WS=new Intl.DateTimeFormat((window.PC_LOC||'fr-FR'),{weekday:'short'});
 const hhmm=t=>_HM.format(new Date(t));
 function dayLabel(t,day){const k=dkey(new Date(t));if(k===day)return hhmm(t);return(k===addDays(day,1)?'Nuit ':_WS.format(new Date(t))+' ')+hhmm(t)}
 
@@ -963,7 +963,7 @@ function leftTxt(ms){ms=Math.max(0,ms);const j=Math.floor(ms/864e5),h=Math.floor
 
 /* ---------- La Grille du jour (cagnotte) ---------- */
 let GR=null,grBusy=false,grLast=0,grShown={};
-const fmtKo=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const fmtKo=t=>new Date(t).toLocaleTimeString((window.PC_LOC||'fr-FR'),{hour:'2-digit',minute:'2-digit'});
 async function grLoad(){if(grBusy)return;grBusy=true;
   try{GR=await rpc('grille_get',{p_token:session?session.token:null});grLast=Date.now();
     const a=GR&&GR.auj,h=GR&&GR.hier;
@@ -1260,7 +1260,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-mcha
 
 /* ---- Le Survivant ---- */
 const SV={d:null,t:0,busy:false};
-function fdate(d){return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
+function fdate(d){return d.toLocaleDateString((window.PC_LOC||'fr-FR'),{weekday:'short',day:'numeric',month:'short'})}
 const SV_ERR={commence:'Ce match a déjà commencé.',deja_prise:'Tu as déjà utilisé cette équipe cette semaine.',verrouille:'Ton match du jour a commencé : ton choix est bloqué.',
   elimine:'Tu es éliminé pour cette saison.',pas_inscrit:'Inscris-toi d\'abord.',trop_tard:'Les inscriptions sont fermées (lundi → mercredi).',fini:'La saison est terminée.',match:'Match introuvable.',pas_aujourdhui:'Tu ne peux choisir qu\'un match du jour.',session:ERR.session};
 async function svLoad(force){if(SV.busy||(!force&&Date.now()-SV.t<60e3))return;SV.busy=true;
@@ -1825,7 +1825,7 @@ function renderMatches(){
     sections.sort((a,b)=>a.k<b.k?-1:1);
     const t=today();
     body=sections.map(sec=>{
-      const title=sec.k==='zz'?'En cours et terminés':sec.k===t?"Aujourd'hui":sec.k===addDays(t,1)?'Demain':new Date(sec.k+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+      const title=sec.k==='zz'?'En cours et terminés':sec.k===t?"Aujourd'hui":sec.k===addDays(t,1)?'Demain':new Date(sec.k+'T12:00').toLocaleDateString((window.PC_LOC||'fr-FR'),{weekday:'long',day:'numeric',month:'long'});
       return '<h3 class="day">'+title+'</h3>'+sec.items.map(matchCard).join('');
     }).join('');
   }
@@ -2893,7 +2893,7 @@ async function chatPoll(){
 }
 function chatSchedule(){clearTimeout(chat.timer);const fast=ui.tab==='chat'&&document.visibilityState==='visible';chat.timer=setTimeout(async()=>{await chatPoll();chatSchedule()},fast?4000:45000)}
 function chatSoon(){clearTimeout(chat.timer);chatPoll().then(chatSchedule)}
-function chatTime(t){const d=new Date(t),k=dkey(d);return (k===today()?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' ')+hhmm(t)}
+function chatTime(t){const d=new Date(t),k=dkey(d);return (k===today()?'':d.toLocaleDateString((window.PC_LOC||'fr-FR'),{day:'numeric',month:'short'})+' ')+hhmm(t)}
 function chatListHtml(){
   if(chat.state==='off')return '<div class="chat-empty">💬 Le chat n\'est pas encore activé.<br><small>Il faut ajouter la partie « chat » dans Supabase.</small></div>';
   if(chat.state==='loading'&&!chat.msgs.length)return skel('chat',6);
@@ -3079,7 +3079,7 @@ async function openProfil(p){
   if(!r){B.innerHTML=profHero(p,null,'')+'<div class="pf-state"><b>👻</b>Ce joueur n\'existe plus.</div>';return}
   const g=r.gagnes||0,l=r.perdus||0,fin=g+l,taux=fin?Math.round(g*100/fin):0,n=r.serie||0;
   const me=session&&r.pseudo.toLowerCase()===session.pseudo.toLowerCase();
-  const since=r.depuis?new Date(r.depuis).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):'';
+  const since=r.depuis?new Date(r.depuis).toLocaleDateString((window.PC_LOC||'fr-FR'),{month:'long',year:'numeric'}):'';
   const deco=r.deco||{};
   const tags=(deco.t?'<span>'+esc(deco.t)+'</span>':'')+(me?'<span>C\'est vous</span>':'')+profRank(r.pseudo)+(since?'<span>Membre depuis '+since+'</span>':'');
   const row=(v,lbl)=>'<div><b>'+v+'</b><small>'+lbl+'</small></div>';
@@ -3093,7 +3093,7 @@ async function openProfil(p){
   const serie='<div class="pf-sec"><h4>Série de connexion</h4>'+streakDots(n)+'<p class="pf-note">'+(n?(n>=7?'Série au maximum : +700 pièces de bonus chaque jour.':'Connecté '+n+' jour'+(n>1?'s':'')+' de suite.'):'Pas de série en cours.')+'</p></div>';
   const dn=Array.isArray(r.derniers)?r.derniers:null;
   const dern=dn&&dn.length?'<div class="pf-sec"><h4>Derniers paris</h4><div class="pf-bets">'+dn.map(b=>{const st=b.status,cl=st==='won'?'w':st==='lost'?'l':st==='pending'?'p':'v';
-    return '<div class="pf-bet"><b>'+esc(b.match||b.type||'Pari')+'</b><em class="'+cl+'">'+(st==='won'?'+'+nf(b.payout||0)+' '+bcur(b):st==='lost'?'Perdu':st==='pending'?'⏳ En attente':'Annulé')+'</em><small>'+[b.type&&b.type!==b.match?esc(b.type):'',b.odds?'cote '+fo(Number(b.odds)):'',b.stake?'mise '+nf(b.stake)+' 💎':'',st==='pending'&&b.stake&&b.odds?'gain possible '+nf(b.stake*b.odds)+' 💎':''].filter(Boolean).join(' · ')+'</small>'+(b.pick?'<span class="pk">Pronostic : '+esc(b.pick)+(st==='pending'&&b.ko&&+b.ko>Date.now()?' · '+new Date(+b.ko).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' '+hhmm(+b.ko):'')+'</span>':'')+'</div>'}).join('')+'</div></div>':'';
+    return '<div class="pf-bet"><b>'+esc(b.match||b.type||'Pari')+'</b><em class="'+cl+'">'+(st==='won'?'+'+nf(b.payout||0)+' '+bcur(b):st==='lost'?'Perdu':st==='pending'?'⏳ En attente':'Annulé')+'</em><small>'+[b.type&&b.type!==b.match?esc(b.type):'',b.odds?'cote '+fo(Number(b.odds)):'',b.stake?'mise '+nf(b.stake)+' 💎':'',st==='pending'&&b.stake&&b.odds?'gain possible '+nf(b.stake*b.odds)+' 💎':''].filter(Boolean).join(' · ')+'</small>'+(b.pick?'<span class="pk">Pronostic : '+esc(b.pick)+(st==='pending'&&b.ko&&+b.ko>Date.now()?' · '+new Date(+b.ko).toLocaleDateString((window.PC_LOC||'fr-FR'),{weekday:'short',day:'numeric',month:'short'})+' '+hhmm(+b.ko):'')+'</span>':'')+'</div>'}).join('')+'</div></div>':'';
   ui.amiEtat=await etatP;if(seq!==profSeq)return;
   const rpv=await repP;if(seq!==profSeq)return;
   B.innerHTML=profHero(r.pseudo,deco,tags)+key+repCard(rpv)+(window.plusProfil?plusProfil(r.pseudo,rpv,me):'')+(me?pfMine():'')+lvBadgesHtml(me?lvInfo(state.xp).L:(deco&&deco.l),me?state.badges:(deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+forme+serie+dern+pfMenu(r.pseudo);
@@ -3300,7 +3300,7 @@ function isMe(p){return !!(session&&p&&p.toLowerCase()===session.pseudo.toLowerC
 function pfMine(){return '<div class="pf-mine"><div><i>🪙</i><b>'+nf(state.coins)+'</b><small>pièces aujourd\'hui</small></div><div><i>💎</i><b>'+nf(state.diamonds)+'</b><small>diamants à dépenser</small></div></div>'}
 function pfMenu(p){if(!isMe(p))return '';
   const b=(k,ic,t,cl)=>'<button data-pfgo="'+k+'"'+(cl?' class="'+cl+'"':'')+'><i>'+ic+'</i><span>'+t+'</span><em>›</em></button>';
-  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés')+b('signal','🚩','Admin · signalements'):'')+b('rtdiag','📡','Test du direct (appels)')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
+  return '<div class="pf-sec pf-menu"><h4>Mon compte</h4>'+b('boutique','🛍️','Boutique')+b('invite','🎁','Inviter des amis')+b('prog','🎯','Progression · missions · badges')+b('mails','✉️','E-mail et newsletter')+b('notifs','🔔','Notifications')+'<button data-lang="'+(window.PC_LANG==='en'?'fr':'en')+'"><i>🌍</i><span>'+(window.PC_LANG==='en'?'Langue : English → Français':'Langue : Français → English')+'</span><em>›</em></button>'+b('regles','📖','Règles du jeu')+b('tuto','🎓','Revoir le tutoriel')+b('bug','🐞','Signaler un bug')+b('guides','📚','Guides des paris')+b('legal','ℹ️','À propos · confidentialité · contact')+(isAdmin()?b('admin','🛡️','Admin · donner pièces et diamants')+b('stats','📊','Admin · statistiques')+b('bugs','🐞','Admin · bugs signalés')+b('signal','🚩','Admin · signalements'):'')+b('rtdiag','📡','Test du direct (appels)')+b('logout','🚪','Se déconnecter','out')+b('delacc','🗑️','Supprimer mon compte','out')+'</div>'}
 function pfGo(k){ovBack();setTimeout(()=>{
   if(k==='logout'){notifUnlinkOnLogout(session&&session.token);ui.authMode='login';logout();return}
   if(k==='mails'){if(window.mailsProfil)mailsProfil();return}
@@ -3489,7 +3489,7 @@ function renderAmis(){
   if(ui.duels===undefined){ui.duels=null;setTimeout(()=>loadDuels(),0)}
   return duelsHtml()+h;
 }
-function mpDay(t){const k=dkey(new Date(t));return k===today()?'Aujourd\'hui':k===addDays(today(),-1)?'Hier':new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function mpDay(t){const k=dkey(new Date(t));return k===today()?'Aujourd\'hui':k===addDays(today(),-1)?'Hier':new Date(t).toLocaleDateString((window.PC_LOC||'fr-FR'),{weekday:'long',day:'numeric',month:'long'})}
 function mpListHtml(){
   if(mp.state==='loading'&&!mp.msgs.length)return skel('chat',5);
   if(mp.state==='pas_amis')return '<div class="mp-lock">🔒 Vous n\'êtes plus amis avec '+esc(mp.p)+'.<br>Les messages privés sont réservés aux amis.</div>';
@@ -3612,6 +3612,7 @@ function setView(h){const v=$('#view');if(!v)return;
   if(_vMO&&_vReal(_vMO.takeRecords()))_vDirty=true;
   if(h===_vH&&!_vDirty)return;
   v.innerHTML=h;_vH=h;
+  if(window.PC_TR&&window.PC_LANG==='en')PC_TR(v);
   if(_vMO)_vMO.takeRecords();_vDirty=false}
 
 /* --- Installation de l'appli (PWA) --- */
