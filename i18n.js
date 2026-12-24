@@ -88,7 +88,8 @@
   // pied de page court
   'Guides':'Guides','Lexique':'Glossary','À propos':'About','Pronos du jour':"Today's picks",'Meilleurs pronostiqueurs du mois':'Best tipsters of the month','Pronostic Ligue 1':'Ligue 1 predictions','Pronostic Ligue des champions':'Champions League predictions','Bilan de nos pronos':'Our picks record','Analyser un match':'Analysing a match','Règles':'Rules',
   'Paris sportifs gratuits sur les vrais matchs.':'Free sports betting on real matches.',
-  'Revenez demain pour':'Come back tomorrow for','misées · gain possible':'staked · potential win','pièces':'coins','diamants':'diamonds','En cours et terminés':'In progress and finished','🏀 Basket':'🏀 Basketball',
+  'Revenez demain pour':'Come back tomorrow for',
+  'Nouvelle saison : tout le monde repart à égalité':'New season: everyone starts level',"C'est parti !":"Let's go!",'misées · gain possible':'staked · potential win','pièces':'coins','diamants':'diamonds','En cours et terminés':'In progress and finished','🏀 Basket':'🏀 Basketball',
   'Prochain palier':'Next tier','Palier':'Tier','pièces virtuelles':'virtual coins',
   };
   const DN={};for(const k in D)DN[N(k)]=D[k];
@@ -123,6 +124,7 @@
     [/^🔥 (.+) des joueurs misent sur (.+) · (\d+) paris$/,'🔥 $1 of players back $2 · $3 bets'],[/^des joueurs misent sur (.+) · (\d+) paris$/,'of players back $1 · $2 bets'],
     [/^(\d+)e du classement$/,'#$1 in the table'],[/^du classement$/,'in the table'],
     [/^👋 Bienvenue (.+) !$/,'👋 Welcome $1!'],
+    [/^Mise maximum : ([\d ,.]+) pièces par pari\.$/,'Maximum stake: $1 coins per bet.'],[/^Limite du jour : ([\d ,.]+) pièces misées sur les matchs\. Il te reste ([\d ,.]+) pièces à miser aujourd'hui\.$/,"Daily limit: $1 coins staked on matches. You can still stake $2 coins today."],[/^Tu as atteint la limite du jour \(([\d ,.]+) pièces misées sur les matchs\)\. Reviens demain !$/,'You have reached the daily limit ($1 coins staked on matches). Come back tomorrow!'],
     [/^🎁 ([\d ,.]+) pièces offertes, sans argent réel$/,'🎁 $1 free coins, no real money'],[/^(.*)\(Écosse\)$/,'$1(Scotland)'],[/^(.+) ([+-]\d+),(\d)$/,'$1 $2.$3'],
     [/^([A-Z0-9][^·.]{0,34}) ou ([A-Z0-9][^·.]{0,34})$/,'$1 or $2'],
   ];
@@ -153,7 +155,7 @@
    '<div><h2>Coins, diamonds and leaderboards</h2><p>If your prediction is right, you get your stake multiplied by the odds in <b>diamonds</b> (500 coins at 1.50 = 750 diamonds). Diamonds unlock themes, effects and badges in the shop. The best players appear in the monthly leaderboard, and every player has a reputation score based on real results.</p></div>'+
    '<div><h2>Play with friends</h2><p>Add your friends, create a private league, send challenges and compare your results. The Social tab brings together the chat, the picks feed, the leaderboards and the experts, the best-rated players of the moment.</p></div>'+
    '<div><h2>A game, not gambling</h2><p>Coins have no cash value and cannot be bought. PronoClub does not promote any real-money betting site. Our <a href="guide-jeu-responsable.html">responsible gaming</a> page (in French) explains the risks of gambling.</p></div></div>'+
-   '<h2>Frequently asked questions</h2><div class="hab-faq"><p><b>Do I have to pay?</b> No. The game is completely free. An optional Premium subscription removes ads and gives detailed analyses, but no advantage to win coins.</p>'+
+   '<h2>Frequently asked questions</h2><div class="hab-faq"><p><b>Do I have to pay?</b> No. The game is completely free. An optional Premium subscription removes ads, gives detailed analyses and extra coins and diamonds every day for the shop. The betting limit (20,000 coins per bet, 100,000 per day) is the same for everyone, and leaderboards only count diamonds won with predictions.</p>'+
    '<p><b>Do I need to install an app?</b> No. PronoClub works in the browser, on phones and computers. You can also add it to your home screen to open it like an app.</p>'+
    '<p><b>Where do the matches and scores come from?</b> Fixtures and live scores are updated automatically several times a day from public sports sources.</p>'+
    '<p><b>How can I contact you?</b> Through the <a href="contact.html">contact form</a> or at contact@prono-club.fr.</p></div></section>'+

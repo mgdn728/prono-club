@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PronoClub (Prono Club) : pronostics et paris sportifs gratuits</title>
 <meta name="theme-color" content="#070B16">
@@ -103,7 +103,7 @@
   </div>
   <h2>Questions fréquentes</h2>
   <div class="hab-faq">
-   <p><b>Faut-il payer pour jouer ?</b> Non. Le jeu est entièrement gratuit. Un abonnement Premium facultatif retire les publicités et donne accès à des analyses détaillées, mais il ne donne aucun avantage pour gagner des pièces.</p>
+   <p><b>Faut-il payer pour jouer ?</b> Non. Le jeu est entièrement gratuit. Un abonnement Premium facultatif retire les publicités, donne accès à des analyses détaillées et offre chaque jour des pièces et des diamants en plus pour la boutique. La limite de mise (20 000 pièces par pari, 100 000 par jour) est la même pour tout le monde, et les classements ne comptent que les diamants gagnés grâce aux pronos.</p>
    <p><b>Faut-il installer une application ?</b> Non. PronoClub fonctionne dans le navigateur, sur téléphone comme sur ordinateur. Tu peux aussi l'ajouter à ton écran d'accueil pour l'ouvrir comme une appli.</p>
    <p><b>D'où viennent les matchs et les scores ?</b> Le programme et les scores en direct sont mis à jour automatiquement plusieurs fois par jour, à partir de sources sportives publiques.</p>
    <p><b>Comment nous contacter ?</b> Par le <a href="contact.html">formulaire de contact</a> ou à contact@prono-club.fr. Pour en savoir plus sur le projet, lis la page <a href="a-propos.html">à propos</a>.</p>
@@ -131,7 +131,7 @@
 <div class="pfv" id="profView" role="dialog" aria-modal="true" aria-label="Profil du joueur"><div class="pf-wrap" id="profBox"></div></div>
 <div class="modal pop" id="popModal"><div class="popbox" id="popBox"></div></div>
 
-<script src="app.js?v=36" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=10" defer></script><script src="instpop.js?v=3" defer></script><script src="express.js?v=4" defer></script><script src="fre.js?v=3" defer></script>
+<script src="app.js?v=37" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=10" defer></script><script src="instpop.js?v=3" defer></script><script src="express.js?v=4" defer></script><script src="fre.js?v=3" defer></script>
 <script>/* « Mon Club » chargé juste après l'affichage (appli plus rapide au démarrage) */
 (function(){function go(){if(window.__clubLd)return;window.__clubLd=1;const s=document.createElement('script');s.src='club.js?v=10';s.onload=function(){try{if(['matchs','club','bj'].includes(ui.tab))renderView()}catch(e){}};document.body.appendChild(s)}
  window.loadClub=go;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="club"],[data-clopen]'))go()},true);

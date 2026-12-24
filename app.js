@@ -12,7 +12,8 @@ window.skel=skel;
 /* ---------- Configuration ---------- */
 const SB_URL='https://akxsucplmrdrbsmhdmvj.supabase.co';
 const SB_KEY='sb_publishable_y0r-6RnFOCPZffZJSCxvQg_whwl47yx';
-const DAILY=20000,DAILY_CAP=100000; // les pièces du jour s'accumulent jusqu'à 100 000 (les gains, eux, ne sont pas plafonnés)
+const DAILY=20000,DAILY_CAP=100000,ECO=2,BET_MAX=20000,BET_DAY=100000; // économie v2 (24 déc. 2026) : mise max par pari et par jour, pareil pour tout le monde
+// rappel : // les pièces du jour s'accumulent jusqu'à 100 000 (les gains, eux, ne sont pas plafonnés)
 
 const MARKETS=[
  {key:'1x2',title:'Résultat du match',opts:m=>[{id:'1',label:m.home,fn:(h,a)=>h>a},{id:'N',label:'Match nul',fn:(h,a)=>h==a},{id:'2',label:m.away,fn:(h,a)=>h<a}]},
@@ -106,17 +107,11 @@ const SHOP=[
  {id:'fr_admin',sec:'Exclusif',ic:'🛡️',name:'Cadre Administrateur',desc:'Réservé à l\'administrateur du club.',cost:0,kind:'frame',cls:'fr-admin',hidden:true},
  {id:'t_admin',sec:'Exclusif',ic:'🛡️',name:'Titre « Administrateur »',desc:'Réservé à l\'administrateur du club.',cost:0,kind:'title',label:'Administrateur',hidden:true}
 ];
-SHOP.forEach(i=>{i.cost*=3});
-// hausse des prix par section (décembre 2026)
-{const MULT={'⏳ Édition limitée':10,'Avantages':20,'💠 Collection Ultra Premium':25,'🪙 Collection Pièces':50,'Bonus':100,'Pseudo en couleur':25,'Cadres d\'avatar':10,'Titres':50,'Thèmes':10,'Avatars animés':45,'Effets de victoire':100};
- SHOP.forEach(i=>{const k=MULT[i.sec];if(k&&i.cost>0)i.cost*=k})}
-// 2e hausse (11 décembre 2026)
-{const M2={'Pseudo en couleur':50,'⏳ Édition limitée':50,'💠 Collection Ultra Premium':10,'Cadres d\'avatar':50,'Titres':25,'Avatars animés':35};
- SHOP.forEach(i=>{const k=M2[i.sec];if(k&&i.cost>0)i.cost*=k});// le super boost est supprimé : le boost normal prend sa place (même prix)
- const k25=SHOP.findIndex(i=>i.id==='boost25');if(k25>=0)SHOP.splice(k25,1);const bn=SHOP.find(i=>i.id==='boost');if(bn){bn.sec='Avantages';bn.cost=1000000}
- // pièces et assurance de nouveau achetables (20 déc. 2026) : prix revus, assurance plafonnée
- {const fix={c250:20000,c1000:70000,shield:40000};SHOP.forEach(i=>{if(fix[i.id])i.cost=fix[i.id]})}
- const ib=SHOP.findIndex(i=>i.id==='boost');SHOP.splice(ib+1,0,{id:'gboost',sec:'Avantages',ic:'🎟️',name:'Ticket jeux +10 %',desc:'Dans un mini-jeu, active-le avant un tour : si tu gagnes, ton gain est augmenté de 10 % (bonus max 100 000 pièces). Un ticket = un tour.',cost:250000,cur:'c',kind:'inv'})}
+// Économie v2 : prix de base, sans les hausses successives. Un joueur actif gagne environ 20 000 💎 par jour en moyenne.
+{const k25=SHOP.findIndex(i=>i.id==='boost25');if(k25>=0)SHOP.splice(k25,1);const bn=SHOP.find(i=>i.id==='boost');if(bn)bn.sec='Avantages';
+ // collection en pièces : réachetable avec des pièces gagnées (les soldes sont plafonnés à 2 000 000)
+ const pc={cx_cash:400000,cf_vault:600000,ct_bill:1000000,cfx_jack:1500000,ct_boss:2000000};SHOP.forEach(i=>{if(pc[i.id])i.cost=pc[i.id]});
+ const ib=SHOP.findIndex(i=>i.id==='boost');SHOP.splice(ib+1,0,{id:'gboost',sec:'Avantages',ic:'🎟️',name:'Ticket jeux +10 %',desc:'Dans un mini-jeu, active-le avant un tour : si tu gagnes, ton gain est augmenté de 10 %. Un ticket = un tour.',cost:25000,cur:'c',kind:'inv'})}
 
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
@@ -505,7 +500,7 @@ function status(m){
 }
 
 /* ---------- État & sauvegarde ---------- */
-function fresh(){return{v:2,updated:0,day:today(),coins:DAILY,diamonds:0,bets:[],inv:{boost:0,shield:0},owned:[],title:null,theme:null,nameFx:null,frame:null,stats:{won:0,lost:0,earned:0,best:0},streak:{n:0,last:null},week:{id:weekId(),earned:0},defis:[]}}
+function fresh(){return{v:2,eco:ECO,updated:0,day:today(),coins:DAILY,diamonds:0,bets:[],inv:{boost:0,shield:0},owned:[],title:null,theme:null,nameFx:null,frame:null,stats:{won:0,lost:0,earned:0,best:0},streak:{n:0,last:null},week:{id:weekId(),earned:0},defis:[]}}
 let state=fresh();
 const ui={tab:'matchs',sport:'all',comp:'all',open:null,slip:[],mode:'simple',stakes:{},combi:100,boost:false,shield:false,betFilter:'pending',authMode:'login',board:null,boards:{week:null,all:null},boardMode:'rep',social:'chat',chatDraft:'',ligues:null,ligue:null,ligueBoard:null,filleuls:0};
 const LS_SESSION='pronoclub_session';
@@ -557,7 +552,7 @@ async function pushRemote(){
   if(!session)return;
   if(writing){pending=true;return}
   writing=true;
-  try{await rpc('sauver',{p_token:session.token,p_etat:state})}catch(e){if(e.code==='session')logout(ERR.session)}
+  try{await rpc('sauver',{p_token:session.token,p_etat:state})}catch(e){if(e.code==='session')logout(ERR.session);else if(e.code==='eco'){writing=false;synced=false;refreshFromServer();return}}
   writing=false;
   if(pending){pending=false;pushRemote()}
 }
@@ -570,7 +565,16 @@ async function startSession(res){
   toast('👋 Bienvenue '+session.pseudo+' !');
   afterLogin();
 }
+// Annonce unique de la nouvelle économie (joueurs dont le compte a été remis à zéro le 24 déc. 2026)
+function ecoNews(){try{if(!session||!state.eco_reset)return;const k='pc_eco2_'+session.pseudo.toLowerCase();if(lsGet(k))return;lsSet(k,'1');
+  popup('<div class="pop-ic big">🆕</div><h3>Nouvelle saison : tout le monde repart à égalité</h3>'+
+   '<p style="text-align:left">🪙 <b>'+nf(DAILY)+' pièces pour tout le monde</b> et 0 💎 : les classements repartent de zéro.<br>'+
+   '⚖️ <b>Mise maximum '+nf(BET_MAX)+' pièces par pari</b> et '+nf(BET_DAY)+' par jour sur les matchs : c\'est le meilleur pronostiqueur qui gagne, pas le plus riche.<br>'+
+   '🛍️ <b>Boutique à petits prix</b> : bonus dès 3 000 💎, pseudo doré à 50 000 💎.<br>'+
+   '🎒 Tes objets achetés sont gardés.</p>'+
+   '<div class="pop-btns"><button class="pbtn" data-popclose="1">C\'est parti !</button></div>')}catch(e){}}
 async function afterLogin(){
+  setTimeout(ecoNews,1500);
   await claimBonus();claimGifts();pkPoll();grLoad();
   const lc=lsGet('pc_ligue');
   if(lc&&session){try{const r=await rpc('ligue_rejoindre',{p_token:session.token,p_code:lc});lsSet('pc_ligue',null);ui.ligues=null;
@@ -752,6 +756,7 @@ function toggleSel(id,mk,opt){
   }
   renderSlip();renderView();
 }
+function stakedToday(){const t=today();let n=0;for(const b of state.bets||[])if(b&&b.status!=='void'&&b.placedAt&&dkey(new Date(b.placedAt))===t)n+=+b.stake||0;return n}
 function slipCalc(){
   ui.slip=ui.slip.filter(s=>{const m=findMatch(s.matchId);return !m||!!getOpt(m,s.mk,s.opt)});
   const sels=ui.slip.map(s=>{const m=findMatch(s.matchId);return{...s,m,odds:m?(s.bo||oddsOf(m,s.mk,s.opt)):1,open:m&&(m.L?liveOpen(m):status(m)==='avenir')}}).filter(s=>s.m&&s.odds);
@@ -773,6 +778,8 @@ function slipCalc(){
   if(!err&&sels.some(s=>s.m.L&&s.m.lv.st!=='post'&&(!s.open||s.odds==null)))err='⏸ Paris en direct suspendus quelques instants, réessaie dans quelques secondes.';
   if(!err&&sels.some(s=>!s.open||s.odds==null))err='Un des matchs a commencé ou ce pari n\'est plus disponible : retirez-le du coupon.';
   if(!err&&total>state.coins)err='Pas assez de pièces (il vous reste '+nf(state.coins)+').';
+  if(!err&&(ui.mode==='simple'?sels.some(s=>Math.floor(+ui.stakes[selKey(s)]||0)>BET_MAX):total>BET_MAX))err='Mise maximum : '+nf(BET_MAX)+' pièces par pari.';
+  if(!err&&total>0){const left=BET_DAY-stakedToday();if(total>left)err=left>0?'Limite du jour : '+nf(BET_DAY)+' pièces misées sur les matchs. Il te reste '+nf(left)+' pièces à miser aujourd\'hui.':'Tu as atteint la limite du jour ('+nf(BET_DAY)+' pièces misées sur les matchs). Reviens demain !'}
   if(!err&&sels.some(s=>s.bo)&&(ui.mode==='simple'?sels.some(s=>s.bo&&Math.floor(+ui.stakes[selKey(s)]||0)>10000):total>10000))err='Cote boostée : mise maximum 10 000 pièces.';
   if(!err&&sels.some(s=>s.bo)&&state.boostDay===today())err='Tu as déjà joué la cote boostée aujourd\'hui.';
   if(!err&&sels.length&&(ui.mode==='simple'?sels.some(s=>!(Math.floor(+ui.stakes[selKey(s)]||0)>0)):!(total>0)))err='Indiquez une mise pour chaque pari.';
@@ -1851,7 +1858,7 @@ function guestBanner(){
   return '<div class="guest gw"><div><b>🎁 '+nf(DAILY)+' pièces offertes, sans argent réel</b><span>Touche une cote pour faire ton premier prono'+(par?' · <b>'+nf(PARRAIN_BONUS)+' pièces en plus</b> offertes par '+esc(par):'')+'.</span></div><div class="gw-b"><button data-auth="signup">Créer mon compte</button><button class="gw-h" data-tutoopen="1">❓ Comment ça marche</button></div></div>';
 }
 /* ---------- Blackjack (pièces uniquement) ---------- */
-const BJ_MIN=50,BJ_MAX=5000000,BJ_CHIPS=[1000,10000,100000,500000,1000000,5000000];
+const BJ_MIN=50,BJ_MAX=10000,BJ_CHIPS=[100,500,1000,5000,10000];
 let bjBusy=false,bjSeen=new Set(),bjReveal=false,bjCid=0,bjFx='',bjAC=null;
 function bjS(){const t=today();let b=state.bj;if(!b||b.day!==t)b=state.bj={day:t,n:0,bet:(b&&b.bet)||100,cur:b?b.cur:null,w:0,l:0};return b}
 function bjBet(){const b=bjS();return Math.max(BJ_MIN,Math.min(b.bet||100,BJ_MAX,Math.floor(state.coins/50)*50))}
