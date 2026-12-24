@@ -2229,3 +2229,30 @@ p.pr-n{background:none;font-size:11px;opacity:.65;margin:0;line-height:1.4}
 .bs-form .fm{width:18px;height:18px;line-height:18px;margin-left:2px;font-size:10px}
 
 .ncalm{font-size:12px;opacity:.7;margin:8px 2px 0}
+/* Profil : progression et profil de pronostiqueur */
+.pfg-lv{background:var(--card2,#f4f6fa);border-radius:14px;padding:12px}
+.pfg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pfg-top b{font-size:17px;font-weight:900}
+.pfg-top small{opacity:.7;font-variant-numeric:tabular-nums}
+.pfg-bar{display:block;height:9px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;margin:8px 0 6px}
+.pfg-bar.s{height:6px;margin:4px 0 0}
+.pfg-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff9f1c)}
+.pfg-lv p{margin:0;font-size:12px;opacity:.85}
+.pfg-bh{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px}
+.pfg-bh small{opacity:.7}
+.pfg-next{display:grid;gap:6px;margin-top:8px}
+.pfg-next>div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--card2,#f4f6fa);border-radius:12px;padding:8px 10px;opacity:.9}
+.pfg-next>div>i{font-style:normal;font-size:22px;filter:grayscale(.6)}
+.pfg-next span{display:flex;flex-direction:column;min-width:0}
+.pfg-next small{font-size:12px;opacity:.7}
+.pp-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pp-k>div{background:var(--card2,#f4f6fa);border-radius:12px;padding:9px 8px;display:flex;flex-direction:column;gap:2px}
+.pp-k b{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-k small{font-size:11px;opacity:.7;line-height:1.2}
+.pp-s{display:grid;gap:6px;margin-top:8px}
+.pp-s>div{display:grid;grid-template-columns:1fr 70px auto;column-gap:8px;align-items:center;font-size:13px}
+.pp-s>div>small{grid-column:1/-1;font-size:11px;opacity:.6;margin-top:-2px}
+.pp-s>div.few{opacity:.55}
+.pp-s em.pfg-bar{margin:0}
+.pp-s em.pfg-bar i{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.pfg-go{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;background:var(--card2,#f4f6fa);color:var(--acc,#1f7bff);cursor:pointer}

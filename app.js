@@ -3234,7 +3234,7 @@ async function openProfil(p){
     return '<div class="pf-bet"><b>'+esc(b.match||b.type||'Pari')+'</b><em class="'+cl+'">'+(st==='won'?'+'+nf(b.payout||0)+' '+bcur(b):st==='lost'?'Perdu':st==='pending'?'⏳ En attente':'Annulé')+'</em><small>'+[b.type&&b.type!==b.match?esc(b.type):'',b.odds?'cote '+fo(Number(b.odds)):'',b.stake?'mise '+nf(b.stake)+' 💎':'',st==='pending'&&b.stake&&b.odds?'gain possible '+nf(b.stake*b.odds)+' 💎':''].filter(Boolean).join(' · ')+'</small>'+(b.pick?'<span class="pk">Pronostic : '+esc(b.pick)+(st==='pending'&&b.ko&&+b.ko>Date.now()?' · '+new Date(+b.ko).toLocaleDateString((window.PC_LOC||'fr-FR'),{weekday:'short',day:'numeric',month:'short'})+' '+hhmm(+b.ko):'')+'</span>':'')+'</div>'}).join('')+'</div></div>':'';
   ui.amiEtat=await etatP;if(seq!==profSeq)return;
   const rpv=await repP;if(seq!==profSeq)return;
-  B.innerHTML=profHero(r.pseudo,deco,tags)+key+repCard(rpv)+(window.plusProfil?plusProfil(r.pseudo,rpv,me):'')+(me?pfMine():'')+lvBadgesHtml(me?lvInfo(state.xp).L:(deco&&deco.l),me?state.badges:(deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+forme+serie+dern+pfMenu(r.pseudo);
+  B.innerHTML=profHero(r.pseudo,deco,tags)+key+repCard(rpv)+(window.plusProfil?plusProfil(r.pseudo,rpv,me):'')+(me?pfMine()+pfProg():lvBadgesHtml(deco&&deco.l,deco&&deco.g))+'<div id="pfAct">'+profActions()+'</div>'+bilan+pfPro(r.pro)+forme+serie+dern+pfMenu(r.pseudo);
 }
 window.addEventListener('popstate',()=>ovCloseTop());
 
@@ -3435,6 +3435,27 @@ function profActions0(){
   return '<div class="pf-act"><button class="go" data-mpopen="'+esc(ui.profP)+'">💬 Message</button><button class="gift" data-gift="'+esc(ui.profP)+'">🪙 Envoyer pièces</button></div><div class="pf-act"><button class="no wide" data-amidel="1" title="Retirer des amis">Retirer des amis</button></div>';
 }
 function isMe(p){return !!(session&&p&&p.toLowerCase()===session.pseudo.toLowerCase())}
+// Ma progression (son propre profil) : niveau et XP, badges obtenus et les plus proches (le détail est sur la page Progression)
+function pfProg(){const I=lvInfo(state.xp),own=state.badges||[],s=state.stats||{},pct=x=>Math.max(0,Math.min(100,Math.round(x*100)));
+  const P={bet1:[(state.bets||[]).length?1:0,1],win1:[s.won?1:0,1],win10:[s.won||0,10],win50:[s.won||0,50],streak7:[(state.streak&&state.streak.n)||0,7],lv10:[I.L,10],lv25:[I.L,25],rich:[s.earned||0,100000],friends3:[ui.filleuls||0,3]};
+  const next=BADGES.filter(b=>!own.includes(b.id)).map(b=>({b,p:P[b.id],r:P[b.id]?Math.min(1,P[b.id][0]/P[b.id][1]):0})).sort((x,y)=>y.r-x.r).slice(0,4);
+  const got=BADGES.filter(b=>own.includes(b.id));
+  return '<div class="pf-sec pf-prog"><h4>🚀 Ma progression</h4>'+
+    '<div class="pfg-lv"><div class="pfg-top"><b>⭐ Niveau '+I.L+'</b><small>'+nf(I.cur)+' / '+nf(I.need)+' XP</small></div><div class="pfg-bar"><i style="width:'+pct(I.cur/I.need)+'%"></i></div>'+
+    '<p>Encore <b>'+nf(I.need-I.cur)+' XP</b> pour le niveau '+(I.L+1)+' · récompense : <b>'+rwTxt(lvRw(I.L+1))+'</b></p></div>'+
+    '<div class="pfg-bh"><b>🏅 Badges</b><small>'+got.length+' / '+BADGES.length+'</small></div>'+
+    (got.length?'<div class="pf-bd">'+got.map(b=>'<span title="'+esc(b.n+' : '+b.d)+'">'+b.ic+'</span>').join('')+'</div>':'')+
+    (next.length?'<div class="pfg-next">'+next.map(x=>'<div><i>'+x.b.ic+'</i><span><b>'+esc(x.b.n)+'</b><small>'+esc(x.b.d)+(x.p&&x.p[1]>1?' · '+nf(Math.min(x.p[0],x.p[1]))+' / '+nf(x.p[1]):'')+'</small>'+(x.p&&x.p[1]>1?'<em class="pfg-bar s"><i style="width:'+pct(x.r)+'%"></i></em>':'')+'</span></div>').join('')+'</div>':'')+'<button class="pfg-go" data-pfprog="1">Missions, badges et XP ›</button></div>'}
+// Profil de pronostiqueur (tous les profils) : calculé par le serveur à partir des paris terminés du joueur
+function pfPro(P){if(!P||!P.n)return'';const pc=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+  const nm=k=>k==='combi'?'🧩 Combinés':(SPORTS[k]?SPORTS[k].ic+' '+SPORTS[k].name:esc(k));
+  const S=Array.isArray(P.sports)?P.sports:[],d=P.w-(+P.e||0);
+  const fl=P.n<5?'Encore trop peu de paris terminés pour juger son flair.':d>0.5?'Gagne plus souvent que ce que prévoyaient les cotes 👍':d<-0.5?'Gagne un peu moins souvent que ce que prévoyaient les cotes.':'Gagne à peu près aussi souvent que ce que prévoyaient les cotes.';
+  const best=S.filter(x=>x.n>=5).map(x=>({...x,d:(x.w-(+x.e||0))/x.n})).sort((a,b)=>b.d-a.d)[0];
+  return '<div class="pf-sec pf-pro"><h4>🧠 Profil de pronostiqueur</h4>'+
+    '<div class="pp-k"><div><b>'+pc(P.w,P.n)+'</b><small>de réussite ('+P.w+' / '+P.n+')</small></div><div><b>'+nf(+P.e||0)+' → '+P.w+'</b><small>gagnés prévus par les cotes → gagnés</small></div><div><b>'+(P.cote?fo(Number(P.cote)):'–')+'</b><small>cote moyenne</small></div></div>'+
+    '<p class="pf-note">'+fl+(best?' Spécialité : <b>'+nm(best.sp)+'</b> ('+pc(best.w,best.n)+' sur '+best.n+' paris).':'')+'</p>'+
+    (S.length?'<div class="pp-s">'+S.map(x=>'<div class="'+(x.n<5?'few':'')+'"><span>'+nm(x.sp)+'</span><em class="pfg-bar s"><i style="width:'+Math.round(x.w/x.n*100)+'%"></i></em><b>'+pc(x.w,x.n)+'</b><small>'+x.n+' paris</small></div>').join('')+'</div>':'')+'</div>'}
 function pfMine(){return '<div class="pf-mine"><div><i>🪙</i><b>'+nf(state.coins)+'</b><small>pièces aujourd\'hui</small></div><div><i>💎</i><b>'+nf(state.diamonds)+'</b><small>diamants à dépenser</small></div></div>'}
 function pfMenu(p){if(!isMe(p))return '';
   const b=(k,ic,t,cl)=>'<button data-pfgo="'+k+'"'+(cl?' class="'+cl+'"':'')+'><i>'+ic+'</i><span>'+t+'</span><em>›</em></button>';
@@ -3953,6 +3974,7 @@ document.addEventListener('click',e=>{
     else if(d.pkquit){pkQuit()}else if(d.pkclose){pkClose()}else if(d.pkrev){const w=d.pkrev;pkClose();pkInviteOpen(w)}
     return}
   const pg=e.target.closest('[data-pfgo]');if(pg){pfGo(pg.dataset.pfgo);return}
+  if(e.target.closest('[data-pfprog]')){ovBack();setTimeout(()=>{ui.tab='prog';renderHeader();renderView();toTop()},80);return}
   const gf=e.target.closest('[data-gift]');if(gf){openGift(gf.dataset.gift);return}
   const gq=e.target.closest('[data-giftq]');if(gq){const i=$('#giftN');if(i){i.value=gq.dataset.giftq;document.querySelectorAll('[data-giftq]').forEach(x=>x.classList.toggle('on',x===gq))}return}
   if(e.target.closest('#giftSend')){sendGift(e.target.closest('#giftSend'));return}
