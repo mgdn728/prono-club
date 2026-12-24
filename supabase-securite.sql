@@ -1,0 +1,36 @@
+-- PronoClub — renforcement sécurité (24 décembre 2026)
+-- Trace des deux migrations déjà appliquées sur Supabase (migrations
+-- « securite_connexion_limite_et_bcrypt10 » et « securite_hygiene_fonctions_index »).
+-- Ce fichier sert de documentation : inutile de le relancer.
+--
+-- 1) Connexion : limite anti-force-brute
+--    - table tentatives_connexion (cle = pseudo en minuscules, ok, le) ; RLS activé, aucun accès public
+--    - connexion() : après 8 échecs en 15 minutes sur un même pseudo → HTTP 429 « trop_de_tentatives »
+--    - un échec renvoie HTTP 400 « identifiants » (via response.status) au lieu de lever une erreur,
+--      pour que la tentative ratée reste enregistrée
+--    - une connexion réussie efface les échecs du pseudo
+--    - connexion2() (pseudo OU e-mail) passe par connexion(), donc la limite s'applique aussi
+--
+-- 2) Mots de passe : bcrypt coût 10 (avant : coût 6)
+--    - inscription() et mdp_reinitialiser() : gen_salt('bf', 10)
+--    - inscription_email() passe par inscription()
+--    - à la connexion, un ancien mot de passe en coût 6 ou 8 est ré-haché en coût 10 automatiquement
+--
+-- 3) Fonctions internes retirées de l'accès public (anon / authenticated)
+--    - surv_regler(), surv_rappel() (le serveur notifier les appelle avec sa clé de service)
+--    - grille_resume(grille, bigint)
+--    - toutes les fonctions de déclencheur (trigger) du schéma public
+--
+-- 4) search_path fixé (public, extensions) sur les fonctions qui n'en avaient pas
+--
+-- 5) Clé primaire ajoutée sur sauvegarde_eco_20261224 (copie des soldes avant la nouvelle économie)
+--
+-- 6) Index créés sur les 27 clés étrangères qui n'en avaient pas (nommés ix_<nom de la contrainte>)
+--
+-- Vérifications faites (dans des blocs annulés, rien n'a été gardé) :
+--    - 8 mauvais mots de passe → « identifiants » ; le 9e → « trop_de_tentatives »
+--    - un compte créé reçoit un hachage $2a$10$ ; un hachage $2a$06$ devient $2a$10$ à la connexion réussie
+--    - message affiché dans l'appli : « Trop de tentatives : réessaie dans 15 minutes. » (et en anglais)
+--
+-- Pour vider le compteur d'un joueur bloqué par erreur :
+--    delete from public.tentatives_connexion where cle = lower('PSEUDO');
