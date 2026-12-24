@@ -1874,11 +1874,11 @@ function mlCard(r){const b=r.b,i=Math.max(0,r.L.findIndex(l=>l.st==='live')),x=b
   const T=String(x.match||'').split(' – '),sc=l.sc?'<b class="ml-sc">'+l.sc[0]+' – '+l.sc[1]+'</b>':'<span class="ml-vs">–</span>';
   const fin=r.L.filter(z=>z.st==='fini'||z.st==='attente'),lv=r.L.filter(z=>z.st==='live');
   let v,c;
-  if(r.L.some(z=>z.ok===false&&(z.st==='live'||z.st==='fini'))){v='Perdant pour l\'instant';c='ko'}
-  else if(lv.length&&[...lv,...fin].every(z=>z.ok===true)){v='Gagnant pour l\'instant';c='ok'}
-  else if(lv.length){v=lv.some(z=>z.sc)?'En direct':'Match en cours';c='lv'}
-  else if(fin.length&&fin.length===r.L.length){v='Match terminé · validation du résultat';c='lv'}
-  else{const k=r.ko,d=new Date(k);v=(isFinite(k)?(d.toDateString()===new Date().toDateString()?'Début à ':d.getDate()+'/'+(d.getMonth()+1)+' · ')+hhmm(k):'À venir');c='av'}
+  if(r.L.some(z=>z.ok===false&&(z.st==='live'||z.st==='fini'))){v='Perdant pour l\'instant';c='ml-ko'}
+  else if(lv.length&&[...lv,...fin].every(z=>z.ok===true)){v='Gagnant pour l\'instant';c='ml-ok'}
+  else if(lv.length){v=lv.some(z=>z.sc)?'En direct':'Match en cours';c='ml-lv'}
+  else if(fin.length&&fin.length===r.L.length){v='Match terminé · validation du résultat';c='ml-lv'}
+  else{const k=r.ko,d=new Date(k);v=(isFinite(k)?(d.toDateString()===new Date().toDateString()?'Début à ':d.getDate()+'/'+(d.getMonth()+1)+' · ')+hhmm(k):'À venir');c='ml-up'}
   const top=l.st==='live'?'<span class="ml-clk">● '+esc(l.clk||'En direct')+'</span>':esc(x.comp||'');
   return '<button class="ml-c '+c+'" data-tab="paris"><div class="ml-t">'+top+(multi?'<em>'+esc(b.type)+'</em>':'')+'</div>'+
     '<div class="ml-m"><span>'+esc(T[0]||'')+'</span>'+sc+'<span>'+esc(T[1]||'')+'</span></div>'+
@@ -2858,7 +2858,7 @@ function renderBets(){
       if(m&&status(m)==='fini'){const o=getOpt(m,x.mk,x.opt),ok=o&&o.fn(m.s[0],m.s[1],m.s[2]);mark='<span class="mark '+(ok?'ok':'ko')+'">'+(ok?'✓':'✗')+'</span>';score=' · '+scoreTxt(m)}
       else if(m&&status(m)==='annule')score=' · '+m.x;
       else if(m&&status(m)==='live'){const l=selLive(x);score=l.sc?' · <span class="ml-lv">● '+esc(l.clk||'En direct')+' · '+l.sc[0]+'-'+l.sc[1]+'</span>':' · en cours';
-        if(l.ok!=null)mark='<span class="ml-v '+(l.ok?'ok':'ko')+'">'+(l.ok?'Gagnant pour l\'instant':'Perdant pour l\'instant')+'</span>'}
+        if(l.ok!=null)mark='<span class="ml-v '+(l.ok?'ml-ok':'ml-ko')+'">'+(l.ok?'Gagnant pour l\'instant':'Perdant pour l\'instant')+'</span>'}
       else score=' · '+hhmm(x.ko||(m&&m.ko));
       return '<div class="bl"><div><div><b>'+esc(x.pick)+'</b> <span style="color:var(--acc);font-weight:700">'+fo(x.odds)+'</span></div><div class="s">'+esc(x.market)+'</div><div class="s">'+esc(x.match)+score+'</div></div>'+mark+'</div>'}).join('');
     const cv=b.status==='pending'?cashValue(b):null;

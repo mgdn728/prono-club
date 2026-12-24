@@ -31,6 +31,8 @@ def test_bloc_mes_paris_en_direct(ouvrir):
     assert page.evaluate("!!document.getElementById('myLive')"), "le bloc « Mes paris en cours » n'apparaît pas"
     cartes = page.evaluate("[...document.querySelectorAll('#myLive .ml-c')].map(c=>c.innerText.replace(/\\s+/g,' '))")
     assert len(cartes) == 2
+    hauteurs = page.evaluate("[...document.querySelectorAll('#myLive .ml-c')].map(c=>c.getBoundingClientRect().height)")
+    assert min(hauteurs) > 80, f"une carte est écrasée : {hauteurs}"  # (une classe en commun avec un autre style l'avait réduite à 28 px)
     assert "2 – 1" in cartes[0] and "67'" in cartes[0], cartes[0]  # le match en direct passe en premier, avec score et minute
     assert "Gagnant pour l'instant" in cartes[0]
     assert "Début" in cartes[1] or "/" in cartes[1], cartes[1]  # le match à venir montre son heure
