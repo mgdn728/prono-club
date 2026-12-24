@@ -45,7 +45,7 @@ function offres(){
     '<div class="pm2-val"><div><b>+50 000 🪙</b><small>chaque jour</small></div><div><b>+20 000 💎</b><small>chaque jour</small></div><div><b>0</b><small>publicité</small></div></div>'+
     '<table class="pm2-t"><thead><tr><th></th><th>Gratuit</th><th>👑 Premium</th></tr></thead><tbody>'+
       row('Pièces par jour','20 000','<b>70 000</b>')+row('Diamants offerts','—','<b>20 000 / jour</b>')+row('Publicités','Possibles','<b>Aucune</b>')+
-      row('Analyse des matchs','Pronostic simple','<b>Complète</b>')+row('Assistant IA','—','<b>30 questions / jour</b>')+row('Titre « Premium »','—','<b>✓</b>')+'</tbody></table>'+
+      row('Analyse des matchs','Pronostic simple','<b>Complète</b>')+row('NEXUS, l\'IA du club','—','<b>30 questions / jour</b>')+row('Titre « Premium »','—','<b>✓</b>')+'</tbody></table>'+
     '<div class="pm2-ex"><div class="pm2-ex-h">🔮 Ce que contient l\'analyse complète <span>exemple</span></div>'+
       '<div class="pm2-ex-g"><div><small>Score exact probable</small><b>2 – 1</b></div><div><small>Mi-temps</small><b>1 – 0</b></div><div><small>Les deux marquent</small><b>Oui · 61 %</b></div><div><small>Plus de 2,5 buts</small><b>58 %</b></div><div><small>Corners</small><b>9 – 11</b></div><div><small>Indice de confiance</small><b>★★★★☆</b></div></div>'+
       '<p>Chaque match a aussi ses buteurs probables et les cartons attendus. Les chiffres ci-dessus sont un exemple.</p></div>'+

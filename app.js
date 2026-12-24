@@ -1816,7 +1816,7 @@ function matchCard(m){
     // les extras en petits boutons (une ou deux lignes), puis tous les paris, puis la forme des équipes
     const L=innerWidth<420?11:16,sh=n=>esc(n.length>L+1?n.slice(0,L)+'…':n);
     let tl='<button class="tl ai" data-deep="'+m.id+'">🔮 Analyse IA'+(window.aiOk&&aiOk()?'':' 👑')+'</button>';
-    if(window.aiOk&&aiOk())tl+='<button class="tl ai" data-ai="'+m.id+'">🤖 Assistant IA</button>';
+    if(window.aiOk&&aiOk())tl+='<button class="tl ai" data-ai="'+m.id+'">💬 NEXUS</button>';
     if(st!=='annule'&&st!=='fini')tl+=mcBtn(m,true).replace('class="mc-chat','class="tl mc-chat').replace('Chat du match','Chat');
     if(st==='avenir'&&session)tl+='<button class="tl du" data-duel="'+m.id+'" title="Défier un ami sur ce match">⚔️ Défier</button>';
     // une pastille par équipe : ❤️ suivre + 📋 fiche
