@@ -2913,9 +2913,51 @@ function renderBets(){
       (b.status==='won'?'<button class="sharebtn win" data-sharebet="'+b.id+'">📸 Partager mon ticket gagnant</button>':b.status!=='void'?'<button class="sharebtn" data-sharebet="'+b.id+'">📤 Partager ce pari</button>':'')+'</div>'};
   return pageHero('ph-bets','🧾','Mes paris','Réglés automatiquement dès que le résultat réel du match est publié. Partagez vos plus beaux coupons !')+
    '<div class="stats"><div class="stat"><small>Paris gagnés</small><b>'+s.won+' / '+tot+'</b></div><div class="stat"><small>Réussite</small><b>'+(tot?Math.round(s.won/tot*100):0)+' %</b></div><div class="stat"><small>Diamants gagnés</small><b style="color:var(--dia)">'+nf(s.earned)+'</b></div><div class="stat"><small>Plus grosse cote gagnée</small><b>'+(s.best?fo(s.best):'–')+'</b></div></div>'+
-   '<div class="toolbar"><div class="seg"><button data-bf="pending" class="'+(ui.betFilter==='pending'?'on':'')+'">En cours</button><button data-bf="done" class="'+(ui.betFilter==='done'?'on':'')+'">Terminés</button></div></div>'+
-   (list.length?list.map(card).join(''):'<div class="empty">'+(ui.betFilter==='pending'?'Aucun pari en cours. Choisissez une cote dans l\'onglet Matchs !':'Aucun pari terminé pour l\'instant.')+'</div>');
+   '<div class="toolbar"><div class="seg"><button data-bf="pending" class="'+(ui.betFilter==='pending'?'on':'')+'">En cours</button><button data-bf="done" class="'+(ui.betFilter==='done'?'on':'')+'">Terminés</button><button data-bf="stats" class="'+(ui.betFilter==='stats'?'on':'')+'">📈 Mes stats</button></div></div>'+
+   (ui.betFilter==='stats'?betStatsHtml():list.length?list.map(card).join(''):'<div class="empty">'+(ui.betFilter==='pending'?'Aucun pari en cours. Choisissez une cote dans l\'onglet Matchs !':'Aucun pari terminé pour l\'instant.')+'</div>');
 }
+/* ---------- Mes statistiques (onglet Mes paris) ---------- */
+// Tout est calculé à partir des paris réglés du joueur (state.bets) : rien d'estimé, rien d'inventé.
+const BS_MIN=5; // nombre minimum de paris réglés pour tirer une conclusion sur une catégorie
+function bsCat(mk){mk=String(mk||'');if(mk==='1x2'||mk==='win')return'Résultat / vainqueur';if(mk==='dc')return'Double chance';if(/^(ou|tp|tot|ns)/.test(mk))return'Plus / moins';
+  if(mk==='btts')return'Les deux équipes marquent';if(/^(hcp|marg)/.test(mk))return'Handicap / écart';if(mk==='cs')return'Score exact';if(mk==='but')return'Buteur';if(mk==='mm')return'Combiné même match';return'Autres paris'}
+function bsSport(b){const S=[...new Set(b.sels.map(x=>x.sp||'foot'))];if(S.length>1)return'🧩 Plusieurs sports';const k=S[0],sp=SPORTS[k];return sp?sp.ic+' '+sp.name:k}
+function bsOddsBand(o){return o<1.5?'Moins de 1,50':o<2?'1,50 à 2,00':o<3?'2,00 à 3,00':o<5?'3,00 à 5,00':'5,00 et plus'}
+const BS_BANDS=['Moins de 1,50','1,50 à 2,00','2,00 à 3,00','3,00 à 5,00','5,00 et plus'];
+function betStatsHtml(){
+  const per=ui.bsPer==='30'?'30':'all',t0=per==='30'?Date.now()-30*864e5:0;
+  const B=(state.bets||[]).filter(b=>b&&Array.isArray(b.sels)&&b.sels.length&&(b.placedAt||0)>=t0&&['won','lost','cash'].includes(b.status));
+  const seg='<div class="toolbar"><div class="seg"><button data-bsper="all" class="'+(per==='all'?'on':'')+'">Depuis le début</button><button data-bsper="30" class="'+(per==='30'?'on':'')+'">30 derniers jours</button></div></div>';
+  if(!B.length)return seg+'<div class="empty">Aucun pari terminé '+(per==='30'?'sur les 30 derniers jours':'pour l\'instant')+'. Tes statistiques apparaîtront dès ton premier pari réglé.</div>';
+  const WL=B.filter(b=>b.status!=='cash'),won=WL.filter(b=>b.status==='won').length,rate=WL.length?won/WL.length:0;
+  const exp=WL.reduce((s,b)=>s+(b.odds>1?1/b.odds:0),0);
+  const cur={c:{st:0,pay:0},d:{st:0,pay:0}};for(const b of B){const k=b.pay==='c'?'c':'d';cur[k].st+=b.stake||0;cur[k].pay+=(b.status==='lost'?0:(b.payout||0))}
+  const net=k=>cur[k].pay-cur[k].st,sg=v=>(v>0?'+':'')+nf(v);
+  const T=(ic,v,lb)=>'<div class="st-t"><i>'+ic+'</i><b>'+v+'</b><span>'+lb+'</span></div>';
+  // série, forme, plus gros gain
+  const ord=B.slice().sort((x,y)=>(x.settledAt||x.placedAt||0)-(y.settledAt||y.placedAt||0));let run=0,best=0;for(const b of ord){if(b.status==='won'){run++;best=Math.max(best,run)}else if(b.status==='lost')run=0}
+  const top=B.filter(b=>b.status!=='lost').map(b=>({b,g:(b.payout||0)-(b.stake||0)})).sort((x,y)=>y.g-x.g)[0];
+  const form=ord.filter(b=>b.status!=='cash').slice(-10).map(b=>'<i class="fm fm-'+(b.status==='won'?'V':'D')+'">'+(b.status==='won'?'V':'D')+'</i>').join('');
+  let h=seg+'<div class="st-g">'+T('🎯',Math.round(rate*100)+' %','de réussite ('+won+' gagnés sur '+WL.length+')')+T('📊',nf(exp)+' → '+won,'gagnés prévus par les cotes → gagnés pour de vrai')+
+    (cur.d.st?T('💎',sg(net('d')),'bilan en diamants ('+(cur.d.st?Math.round(net('d')/cur.d.st*100):0)+' % de la mise)'):'')+(cur.c.st?T('🪙',sg(net('c')),'bilan en pièces ('+(cur.c.st?Math.round(net('c')/cur.c.st*100):0)+' % de la mise)'):'')+
+    T('🔥',best,'meilleure série de paris gagnés')+(top&&top.g>0?T('🏆','+'+nf(top.g),'plus gros gain ('+bcur(top.b)+', cote '+fo(top.b.odds)+')'):'')+'</div>';
+  if(form)h+='<div class="bs-form"><span>10 derniers paris</span><b>'+form+'</b></div>';
+  h+='<p class="st-n">'+(won>exp+0.5?'Tu gagnes plus souvent que ce que prévoyaient les cotes : bon flair !':won<exp-0.5?'Tu gagnes un peu moins souvent que ce que prévoyaient les cotes. Regarde ci-dessous où tu réussis le mieux.':'Tu gagnes à peu près aussi souvent que ce que prévoyaient les cotes.')+'</p>';
+  // tableaux par catégorie
+  const groups=(key,order)=>{const M=new Map();for(const b of WL){const k=key(b);if(!M.has(k))M.set(k,{n:0,w:0,e:0});const g=M.get(k);g.n++;if(b.status==='won')g.w++;g.e+=b.odds>1?1/b.odds:0}
+    const L=[...M.entries()].map(([k,g])=>({k,...g}));return order?L.sort((x,y)=>order.indexOf(x.k)-order.indexOf(y.k)):L.sort((x,y)=>y.n-x.n)};
+  const tbl=(title,L)=>'<h4 class="st-h">'+title+'</h4><div class="st-tw"><table class="st-tb bs-tb"><tr><th></th><th>Paris</th><th>Réussite</th><th>Prévu</th></tr>'+
+    L.map(g=>'<tr'+(g.n<BS_MIN?' class="few"':'')+'><td>'+esc(g.k)+'</td><td>'+g.n+'</td><td><span class="bs-bar"><i style="width:'+Math.round(g.w/g.n*100)+'%"></i></span>'+Math.round(g.w/g.n*100)+' %</td><td>'+Math.round(g.e/g.n*100)+' %</td></tr>').join('')+'</table></div>';
+  const bySp=groups(bsSport),byMk=groups(b=>b.sels.length>1?'🧩 Combinés (plusieurs matchs)':bsCat(b.sels[0].mk)),byOd=groups(b=>bsOddsBand(b.odds||1),BS_BANDS);
+  // point fort / à travailler : seulement avec assez de paris
+  const all=[...bySp,...byMk].filter(g=>g.n>=BS_MIN).map(g=>({...g,d:g.w/g.n-g.e/g.n})).sort((x,y)=>y.d-x.d);
+  if(all.length>=2){const hi=all[0],lo=all[all.length-1];
+    h+='<div class="bs-ins"><div class="ok"><i>💪</i><span>Ton point fort : <b>'+esc(hi.k)+'</b> · '+Math.round(hi.w/hi.n*100)+' % de réussite sur '+hi.n+' paris (les cotes prévoyaient '+Math.round(hi.e/hi.n*100)+' %)</span></div>'+
+      (lo.d<0?'<div class="ko"><i>🧐</i><span>À travailler : <b>'+esc(lo.k)+'</b> · '+Math.round(lo.w/lo.n*100)+' % de réussite sur '+lo.n+' paris (les cotes prévoyaient '+Math.round(lo.e/lo.n*100)+' %)</span></div>':'')+'</div>'}
+  else h+='<p class="st-n">Encore quelques paris et on pourra te dire où tu es le meilleur (il faut au moins '+BS_MIN+' paris réglés dans une catégorie).</p>';
+  h+=tbl('Par sport',bySp)+tbl('Par type de pari',byMk)+tbl('Par cote',byOd);
+  h+='<p class="st-n">« Prévu » : la réussite que les cotes annonçaient pour ces paris. Les lignes en gris ont moins de '+BS_MIN+' paris : trop peu pour conclure. Les paris encaissés comptent dans le bilan, pas dans la réussite ; les paris annulés ne comptent pas.</p>';
+  return h}
 const EQUIP={title:'title',theme:'theme',name:'nameFx',frame:'frame',fx:'winFx'};
 const eqVal=i=>i.kind==='title'?i.label:i.cls;
 function renderShop(){
@@ -4024,6 +4066,7 @@ document.addEventListener('click',e=>{
   if(d.sport){ui.sport=d.sport;ui.open=null;ui.comp='all';renderView();return}
   if(d.comp){ui.comp=d.comp;renderView();return}
   if(d.bf){ui.betFilter=d.bf;renderView();return}
+  if(d.bsper){ui.bsPer=d.bsper;renderView();return}
   if(d.cash){openCash(d.cash);return}
   if(d.cashgo){doCash(d.cashgo);return}
   if(d.fav){toggleFav(d.fav);return}

@@ -2213,3 +2213,17 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .pr-k i{font-style:normal}
 .pr-k b{font-weight:900;font-variant-numeric:tabular-nums}
 p.pr-n{background:none;font-size:11px;opacity:.65;margin:0;line-height:1.4}
+/* Mes statistiques */
+.bs-form{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;background:var(--card2,#f4f6fa);border-radius:14px;padding:10px 12px;font-size:13px}
+.bs-form b{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.bs-tb td:first-child{white-space:normal;min-width:120px}
+.bs-tb tr.few td{opacity:.5}
+.bs-bar{display:inline-block;width:46px;height:6px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;margin-right:6px;vertical-align:middle}
+.bs-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99px}
+.bs-ins{display:grid;gap:6px;margin-top:10px}
+.bs-ins div{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:9px 11px;font-size:13px;background:rgba(34,197,94,.12)}
+.bs-ins div.ko{background:rgba(255,159,28,.14)}
+.bs-ins i{font-style:normal}
+.bs-form span{white-space:nowrap}
+.bs-form b{flex-wrap:nowrap}
+.bs-form .fm{width:18px;height:18px;line-height:18px;margin-left:2px;font-size:10px}
