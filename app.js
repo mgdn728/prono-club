@@ -675,6 +675,7 @@ function daily(){
     const s=state.streak;s.n=s.last===addDays(today(),-1)?s.n+1:1;s.last=today();
     const bonus=streakBonus(s.n);state.coins+=bonus;ch=true;const ms=STREAK_MS[s.n];if(ms)giveRw(ms);
     const nx=Object.keys(STREAK_MS).map(Number).find(k=>k>s.n);
+    if(s.n===1&&!ms)setTimeout(()=>toast('🔥 Série lancée : reviens demain pour +'+nf(streakBonus(2))+' pièces'),2500);else
     setTimeout(()=>celebrate('🔥','Série de '+s.n+' jour'+(s.n>1?'s':''),nf(DAILY)+' pièces du jour + <b>'+nf(bonus)+' pièces de bonus</b> !'+(ms?'<br>🏆 <b>Palier '+s.n+' jours : '+rwTxt(ms)+' en plus !</b>':'')+'<br>Revenez demain pour <b>+'+nf(streakBonus(s.n+1))+'</b>.'+(nx?'<br><small>Prochain palier : '+nx+' jours ('+rwTxt(STREAK_MS[nx])+')</small>':''),streakDots(s.n)),600);
   }
   return ch;
@@ -1546,6 +1547,7 @@ function notifAsk(){
   // Une seule fois par joueur et par téléphone : proposer d'activer les notifications
   try{
     if(!session||!notifSupport()||Notification.permission!=='default')return;
+    if(!(state.bets||[]).length)return;
     const k='pc_nask1_'+session.pseudo.toLowerCase();if(lsGet(k))return;lsSet(k,'1');
     popup('<div class="pop-ic big">🔔</div><h3>Active les notifications</h3><p>Sois prévenu quand <b>tes paris sont gagnés</b>, quand le <b>défi du jour</b> est disponible et quand ton équipe joue, même appli fermée.</p><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Plus tard</button><button class="pbtn" id="notifAskBtn">🔔 Activer</button></div>');
   }catch(e){}

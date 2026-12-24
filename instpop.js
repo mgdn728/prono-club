@@ -7,6 +7,7 @@
   const mobile=isIOS||isAndroid||inApp||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
   const REV=30*60e3;
   let el=null,shown=false,hiddenAt=0,timer=null,tries=0;
+  const firstVisit=!lsGet('pc_v1');lsSet('pc_v1','1');let waitBet=null;
 
   // ouvert depuis l'appli installée : on le retient pour ne plus jamais afficher la fenêtre dans le navigateur
   if(standalone()){lsSet('pc_installed','1');return}
@@ -72,6 +73,8 @@
     clearTimeout(timer);
     if(el||BOT)return;
     if(await installee())return;
+    // tout nouveau joueur, première visite et aucun pari : on le laisse découvrir, la fenêtre viendra après son 1er pari
+    try{if(firstVisit&&!(state.bets||[]).length){if(!waitBet){waitBet=setInterval(()=>{if((state.bets||[]).length){clearInterval(waitBet);start(4000)}},3000)}return}}catch(e){}
     // ordinateur : seulement si le navigateur sait installer l'appli (Chrome, Edge)
     if(!mobile&&!deferredPrompt)return;
     // la grande page d'installation est déjà affichée : pas besoin de la petite fenêtre en plus

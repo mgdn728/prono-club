@@ -49,6 +49,8 @@ async function resetEnvoyer(f){
 const askKey=()=>'pc_mailask_'+String(session&&session.pseudo||'').toLowerCase();
 async function demanderEmail(force){
   if(!session)return;
+  // pas pendant les premières minutes d'un nouveau joueur : on lui demande quand il a déjà joué un peu
+  if(!force&&(state.bets||[]).length<3)return;
   if(!force){const t=+lsGet(askKey())||0;if(Date.now()-t<3*864e5)return}
   let r;try{r=await rpc('mon_email',{p_token:session.token})}catch(e){return}
   if(!r||r.email){if(r&&r.email)lsSet(askKey(),String(Date.now()+3650*864e5));return}

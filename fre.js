@@ -27,6 +27,10 @@
         save();renderAll();
         setTimeout(()=>toast('🎫 Ton prono de visiteur est bien dans ton compte'),900);
       }}catch(e){}
+      // compte tout neuf, aucun pari : on l'emmène directement faire son premier prono
+      try{if(!g&&session&&!(state.bets||[]).length&&!lsGet('pc_fb2_'+session.pseudo.toLowerCase())){lsSet('pc_fb2_'+session.pseudo.toLowerCase(),'1');
+        let n=0;const w=setInterval(()=>{n++;if(n>40){clearInterval(w);return}if(document.querySelector('#popModal.open,#authModal.open,#pxp'))return;let ok=false;try{ok=visibleMatches().some(m=>status(m)==='avenir')}catch(_){}if(!ok)return;clearInterval(w);
+          let sp='all';try{if(visibleMatches().some(m=>m.sp==='foot'&&status(m)==='avenir'))sp='foot'}catch(_){}if(window.pxOpen)pxOpen(sp,{coach:true})},500)}}catch(e){}
       return r;
     };
   }
