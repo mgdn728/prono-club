@@ -552,7 +552,10 @@ async function pushRemote(){
   if(!session)return;
   if(writing){pending=true;return}
   writing=true;
-  try{await rpc('sauver',{p_token:session.token,p_etat:state})}catch(e){if(e.code==='session')logout(ERR.session);else if(e.code==='eco'){writing=false;synced=false;refreshFromServer();return}}
+  try{const r=await rpc('sauver',{p_token:session.token,p_etat:state});
+    // le serveur renvoie les gains corrigés quand une hausse n'était pas justifiée par des paris vérifiés
+    if(r&&typeof r==='object'){if(typeof r.earned==='number'&&state.stats)state.stats.earned=r.earned;if(typeof r.week==='number'&&state.week)state.week.earned=r.week;if(typeof r.month==='number'&&state.month)state.month.earned=r.month}}
+  catch(e){if(e.code==='session')logout(ERR.session);else if(e.code==='eco'||e.code==='mise_trop_haute'){writing=false;synced=false;refreshFromServer();return}}
   writing=false;
   if(pending){pending=false;pushRemote()}
 }
