@@ -53,6 +53,19 @@
 "desc": null
 },
 {
+"n": "admin_debannir",
+"args": "p_token uuid, p_pseudo text",
+"ret": "json",
+"def": true,
+"errs": [
+"joueur_inconnu",
+"pas_admin",
+"pas_banni"
+],
+"vol": "v",
+"desc": null
+},
+{
 "n": "admin_donner",
 "args": "p_token uuid, p_pseudos text[], p_montant integer, p_type text DEFAULT 'c'::text",
 "ret": "json",
@@ -242,7 +255,7 @@
 "ret": "json",
 "def": true,
 "errs": [
-"session"
+"banni"
 ],
 "vol": "v",
 "desc": null
@@ -856,6 +869,7 @@
 "ret": "json",
 "def": true,
 "errs": [
+"banni",
 "lien_expire",
 "mdp_court"
 ],
@@ -1268,9 +1282,9 @@
 "ret": "jsonb",
 "def": true,
 "errs": [
+"banni",
 "eco",
 "mise_trop_haute",
-"session",
 "trop_gros"
 ],
 "vol": "v",

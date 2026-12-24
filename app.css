@@ -2165,6 +2165,9 @@ body.slip-on .ai-fab{bottom:calc(130px + env(safe-area-inset-bottom))}
 .st-s i{font-style:normal}
 .st-g+.st-tw{margin-top:8px}
 .st-t{min-width:0}
+.st-deban{border:0;border-radius:99px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:rgba(31,123,255,.14);color:var(--acc,#1f7bff)}
+.st-deban[data-sur]{background:#ff4f5e;color:#fff}
+.st-deban:disabled{opacity:.5}
 /* Mes paris en cours (accueil) : suivi en direct */
 .ml{margin:0 0 14px}
 .ml-h{display:flex;align-items:center;gap:8px;margin:0 2px 8px}

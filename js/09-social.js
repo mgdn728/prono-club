@@ -536,6 +536,13 @@ function statsPilotage(T){
     '<div class="st-t"><i>🚩</i><b>'+nf(X.n7||0)+'</b><span>sauvegardes corrigées</span></div><div class="st-t"><i>✂️</i><b>'+nf(X.retire7||0)+'</b><span>💎 retirés du classement</span></div></div>'+
     (L.length?'<div class="st-tw"><table class="st-tb"><tr><th>Quand</th><th>Joueur</th><th>Demandé</th><th>Accepté</th><th>Raison</th></tr>'+L.map(x=>{const d=new Date(x.le);
       return '<tr><td>'+z(d.getDate())+'/'+z(d.getMonth()+1)+' '+hhmm(d.getTime())+'</td><td>'+esc(x.pseudo||'?')+'</td><td>'+nf(Math.round(x.demande||0))+'</td><td>'+nf(Math.round(x.accepte||0))+'</td><td>'+esc(TRI_R(x.raisons))+'</td></tr>'}).join('')+'</table></div>':'<p class="st-n">Aucune correction pour le moment.</p>');
+  const F=T.fraudes;
+  if(F){const B=F.bannis||[];
+    h+='<h4 class="st-h">🚫 Faux parrainages <small>(même connexion internet)</small></h4><div class="st-g">'+
+      '<div class="st-t"><i>🚫</i><b>'+nf(F.n7||0)+'</b><span>comptes suspendus sur 7 jours</span></div><div class="st-t"><i>⏸️</i><b>'+nf(B.length)+'</b><span>suspendus en ce moment</span></div></div>'+
+      (B.length?'<div class="st-tw"><table class="st-tb"><tr><th>Quand</th><th>Compte suspendu</th><th>Parrain</th><th>Vu</th><th></th></tr>'+B.map(x=>{const d=new Date(x.le);
+        return '<tr><td>'+z(d.getDate())+'/'+z(d.getMonth()+1)+' '+hhmm(d.getTime())+'</td><td>'+esc(x.pseudo||'?')+'</td><td>'+esc(x.parrain||'?')+'</td><td>'+(x.moment==='validation'?'aux 3 paris':'à l\'inscription')+'</td><td><button type="button" class="st-deban" data-debannir="'+esc(x.pseudo||'')+'">Lever la suspension</button></td></tr>'}).join('')+'</table></div>':'<p class="st-n">Aucun compte suspendu.</p>')+
+      '<p class="st-n">Un compte est suspendu quand il est parrainé depuis la même connexion internet que son parrain (vue dans les 7 derniers jours). Une même famille, un même lycée ou un même wifi peuvent aussi le déclencher : « Lever la suspension » rend le compte et le parrainage.</p>'}
   const ok=(b,txt)=>'<div class="st-s '+(b?'ok':'ko')+'"><i>'+(b?'✅':'⚠️')+'</i><span>'+txt+'</span></div>';
   const pm=H.programme_maj?(Date.now()-Date.parse(H.programme_maj))/36e5:99;
   h+='<h4 class="st-h">🩺 Santé du serveur</h4>'+
@@ -545,6 +552,12 @@ function statsPilotage(T){
     ok(!H.bugs_non_lus,H.bugs_non_lus?nf(H.bugs_non_lus)+' bug(s) signalé(s) non lu(s)':'Aucun bug non lu')+
     ok(!H.signalements,H.signalements?nf(H.signalements)+' signalement(s) à traiter':'Aucun signalement à traiter');
   return h}
+// Lever la suspension d'un compte (2 appuis : « Lever la suspension » puis « Confirmer »)
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-debannir]');if(!b||!session)return;e.preventDefault();
+  if(!b.dataset.sur){b.dataset.sur='1';b.textContent='Confirmer';return}
+  b.disabled=true;
+  try{await rpc('admin_debannir',{p_token:session.token,p_pseudo:b.dataset.debannir});toast('✅ Suspension levée pour '+b.dataset.debannir);const tr=b.closest('tr');if(tr)tr.remove()}
+  catch(err){b.disabled=false;toast(err.code==='pas_banni'?'Ce compte n\'est plus suspendu.':err.code==='pas_admin'?ADM_ERR.pas_admin:'Impossible pour le moment, réessaie.')}});
 const TRI_RS={gain:'gain trop élevé',cote:'cote impossible',cote_serveur:'cote plus haute que celle du match',resultat:'résultat faux',apres_coup_envoi:'pari après le coup d\'envoi',vu_apres_coup_envoi:'pari ajouté après le coup d\'envoi',jamais_vu:'pari jamais vu avant'};
 function TRI_R(s){return s?String(s).split(', ').map(k=>TRI_RS[k]||k).join(', '):'score modifié sans pari'}
 async function openBugs(){

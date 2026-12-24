@@ -1,7 +1,7 @@
 # Descriptions des fonctions publiques de PronoClub, par rubrique. (nom: description)
 CATS = [
  ("Compte et session", {
-  "inscription": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur.",
+  "inscription": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
   "inscription_email": "Comme inscription, avec une adresse e-mail (et l'accord pour les e-mails PronoClub).",
   "connexion": "Connexion par pseudo. Après 8 échecs en 15 minutes, le pseudo est bloqué 15 minutes (HTTP 429). Mauvais identifiants : HTTP 400.",
   "connexion2": "Connexion par pseudo ou par e-mail (utilisée par l'appli). Mêmes règles que connexion.",
@@ -9,7 +9,7 @@ CATS = [
   "google_inscription": "Crée un compte PronoClub relié au compte Google connecté.",
   "google_relier": "Relie un compte PronoClub existant (pseudo + mot de passe) au compte Google connecté.",
   "google_email": "Récupère l'adresse e-mail Google du compte relié.",
-  "charger": "Renvoie l'état complet du joueur (pièces, diamants, paris, inventaire…).",
+  "charger": "Renvoie l'état complet du joueur (pièces, diamants, paris, inventaire…). Note l'empreinte de la connexion internet (contrôle des faux parrainages).",
   "sauver": "Enregistre l'état du joueur. Le serveur vérifie les mises (20 000 par pari, 200 000 par jour), plafonne les soldes, n'accepte une hausse du score que si des paris vérifiés la justifient, et renvoie les chiffres corrigés le cas échéant (sinon null).",
   "mdp_reinitialiser": "Change le mot de passe à partir du lien reçu par e-mail (jeton à usage unique).",
   "compte_supprimer": "Supprime définitivement le compte (mot de passe demandé).",
@@ -141,7 +141,8 @@ CATS = [
  }),
  ("Administration (compte administrateur seulement)", {
   "admin_stats": "Statistiques : comptes, joueurs actifs, paris, sur 14 jours.",
-  "admin_tableau": "Tableau de bord : entonnoir des nouveaux, cohortes par semaine, contrôle anti-triche, santé du serveur.",
+  "admin_tableau": "Tableau de bord : entonnoir des nouveaux, cohortes par semaine, contrôle anti-triche, faux parrainages et comptes suspendus, santé du serveur.",
+  "admin_debannir": "Lève la suspension d'un compte suspendu pour faux parrainage : le compte revient et le parrainage reprend (bonus de bienvenue rendu, ou récompense du parrain versée s'il avait déjà 3 paris).",
   "admin_donner": "Donne des pièces ou des diamants à des joueurs (50 au plus).",
   "admin_chercher": "Recherche de joueurs pour l'administration.",
   "admin_bugs": "Bugs signalés.",
@@ -167,6 +168,10 @@ EXTRA_ERR = {
  "trop_de_messages": "Trop de messages : réessaie plus tard.", "trop_gros": "Sauvegarde trop volumineuse (400 Ko au maximum).",
  "trop_signalements": "Trop de signalements aujourd'hui.", "vendu": "Déjà vendu.", "google": "Compte Google non connecté ou introuvable.",
  "google_deja": "Ce compte Google est déjà relié à un autre compte.",
+ "banni": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.",
+ "pas_banni": "Ce compte n'est pas suspendu.",
  "identifiants": "Pseudo, e-mail ou mot de passe incorrect (HTTP 400).", "trop_de_tentatives": "Trop de tentatives : réessaie dans 15 minutes (HTTP 429).",
 }
-ERR_EN_JSON = {"connexion": ["identifiants", "trop_de_tentatives"], "connexion2": ["identifiants", "trop_de_tentatives"]}
+ERR_EN_JSON = {"connexion": ["banni", "identifiants", "trop_de_tentatives"], "connexion2": ["banni", "identifiants", "trop_de_tentatives"],
+               "inscription": ["banni"], "inscription_email": ["banni"], "google_inscription": ["banni"], "google_connexion": ["banni"],
+               "google_relier": ["banni"], "charger": ["session"], "sauver": ["session"]}

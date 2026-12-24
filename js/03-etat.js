@@ -38,10 +38,13 @@ if(session){try{const s=lsGet('pronoclub_state_'+session.pseudo.toLowerCase());i
 async function rpc(fn,args){
   const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
   const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
-  if(!r.ok){const e=new Error((data&&data.message)||('Erreur '+r.status));e.code=data&&data.message;throw e}
+  if(!r.ok){const e=new Error((data&&data.message)||('Erreur '+r.status));e.code=data&&data.message;
+    // compte suspendu (faux parrainage) : on ferme la session partout avec le bon message
+    if(e.code==='banni'&&session)setTimeout(()=>{if(session)logout(ERR.banni)},0);
+    throw e}
   return data;
 }
-const ERR={pseudo_invalide:'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).',mdp_court:'Le mot de passe doit faire au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo, e-mail ou mot de passe incorrect.',trop_de_tentatives:'Trop de tentatives : réessaie dans 15 minutes.',email_invalide:'Adresse e-mail invalide.',email_pris:'Cette adresse e-mail est déjà utilisée par un autre compte.',session:'Session expirée, reconnectez-vous.'};
+const ERR={pseudo_invalide:'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).',mdp_court:'Le mot de passe doit faire au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo, e-mail ou mot de passe incorrect.',trop_de_tentatives:'Trop de tentatives : réessaie dans 15 minutes.',email_invalide:'Adresse e-mail invalide.',email_pris:'Cette adresse e-mail est déjà utilisée par un autre compte.',session:'Session expirée, reconnectez-vous.',banni:'Ce compte est suspendu : il a été parrainé depuis la même connexion internet que son parrain (faux parrainage). Si c\'est une erreur, écris-nous depuis la page Contact.'};
 function save(){
   if(!session||!synced)return;
   state.updated=Date.now();

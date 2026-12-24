@@ -106,6 +106,58 @@ def test_connexion_trop_de_tentatives(ouvrir):
         assert page.inner_text("#authErr") == attendu, (page.erreurs, page.appels[-5:])
 
 
+BANNI_FR = ("Ce compte est suspendu : il a été parrainé depuis la même connexion internet que son parrain (faux parrainage). "
+            "Si c'est une erreur, écris-nous depuis la page Contact.")
+BANNI_EN = ("This account is suspended: it was referred from the same internet connection as its referrer (fake referral). "
+            "If this is a mistake, write to us from the Contact page.")
+
+
+def test_connexion_compte_suspendu(ouvrir):
+    """Faux parrainage : le serveur répond 403 « banni », l'appli l'explique (français et anglais)."""
+    for langue, attendu in (("fr", BANNI_FR), ("en", BANNI_EN)):
+        page = ouvrir(langue=langue, reponses={"connexion2": (403, {"message": "banni", "code": "banni"})})
+        page.evaluate("openAuth();ui.authMode='login'")
+        page.fill("#fPseudo", "faux_compte")
+        page.fill("#fMdp", "x123456")
+        for _ in range(2):
+            page.evaluate("document.getElementById('authForm').requestSubmit()")
+            try:
+                page.wait_for_function("t=>document.getElementById('authErr').textContent===t", arg=attendu, timeout=5000)
+                break
+            except Exception:
+                pass
+        assert page.inner_text("#authErr") == attendu, (page.erreurs, page.appels[-5:])
+
+
+def test_compte_suspendu_pendant_la_partie(ouvrir):
+    """Compte suspendu pendant qu'il joue : la session se ferme et le message s'affiche."""
+    page = ouvrir(connecte=True, reponses={"sauver": (400, {"message": "banni"})})
+    page.evaluate("synced=true;pushRemote()")
+    page.wait_for_function("!session", timeout=5000)
+    page.wait_for_function("t=>(document.getElementById('authErr')||{}).textContent===t", arg=BANNI_FR, timeout=5000)
+    assert page.evaluate("session===null")
+    assert page.erreurs == []
+
+
+def test_tableau_admin_comptes_suspendus(ouvrir):
+    """Tableau de bord : liste des comptes suspendus et levée de la suspension en 2 appuis."""
+    t = dict(T_ADMIN, fraudes={"n7": 1, "bannis": [{"pseudo": "faux_compte", "le": "2026-12-24T15:00:00Z",
+                                                    "raison": "parrainage_meme_ip", "parrain": "vrai_joueur", "moment": "inscription"}]})
+    page = ouvrir(connecte=True, reponses={"admin_stats": (200, S_ADMIN), "admin_tableau": (200, t),
+                                           "admin_debannir": (200, {"ok": True, "pseudo": "faux_compte"})})
+    page.evaluate("try{closePop()}catch(e){};openStats()")
+    page.wait_for_selector("[data-debannir]")
+    txt = page.inner_text("#stL")
+    assert "Faux parrainages" in txt and "faux_compte" in txt and "vrai_joueur" in txt and "à l'inscription" in txt
+    page.click("[data-debannir]")
+    assert page.inner_text("[data-debannir]") == "Confirmer"
+    assert "admin_debannir" not in page.appels, "le premier appui doit seulement demander confirmation"
+    page.click("[data-debannir]")
+    page.wait_for_function("!document.querySelector('[data-debannir]')", timeout=5000)
+    assert "admin_debannir" in page.appels
+    assert page.erreurs == []
+
+
 def test_sauvegarde_corrigee_par_le_serveur(ouvrir):
     page = ouvrir(connecte=True, reponses={"sauver": (200, {"earned": 5, "week": 5, "month": 5})})
     page.evaluate("state.stats.earned=999999;state.week={id:'x',earned:999999};state.month={id:'y',earned:999999};synced=true;pushRemote()")

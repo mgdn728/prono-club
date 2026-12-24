@@ -63,7 +63,7 @@ async function retour(){
     const res=await grpc('google_connexion');
     if(res&&res.token){jwt=null;closeAuth();await startSession(res);toast('Connecté avec Google ✅')}
     else choix();
-  }catch(e){toast('Connexion Google impossible pour le moment.')}
+  }catch(e){if(e.code==='banni')openAuth(ERR.banni);else toast('Connexion Google impossible pour le moment.')}
 }
 const st=document.createElement('style');st.textContent=`
 .g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;cursor:pointer}

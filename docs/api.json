@@ -7,7 +7,7 @@
    "fonctions": [
     {
      "nom": "inscription",
-     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur.",
+     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
      "parametres": [
       {
        "nom": "p_pseudo",
@@ -29,6 +29,10 @@
      "session": false,
      "google": false,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "mdp_court",
        "message": "Le mot de passe doit faire au moins 6 caractères."
@@ -81,6 +85,10 @@
      "google": false,
      "erreurs": [
       {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
+      {
        "code": "email_invalide",
        "message": "Adresse e-mail invalide."
       },
@@ -112,6 +120,10 @@
      "session": false,
      "google": false,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "identifiants",
        "message": "Pseudo, e-mail ou mot de passe incorrect (HTTP 400)."
@@ -145,6 +157,10 @@
      "google": false,
      "erreurs": [
       {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
+      {
        "code": "identifiants",
        "message": "Pseudo, e-mail ou mot de passe incorrect (HTTP 400)."
       },
@@ -165,6 +181,10 @@
      "session": false,
      "google": true,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "google",
        "message": "Compte Google non connecté ou introuvable."
@@ -193,6 +213,10 @@
      "session": false,
      "google": true,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "google",
        "message": "Compte Google non connecté ou introuvable."
@@ -225,6 +249,10 @@
      "session": false,
      "google": true,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "google",
        "message": "Compte Google non connecté ou introuvable."
@@ -263,7 +291,7 @@
     },
     {
      "nom": "charger",
-     "description": "Renvoie l'état complet du joueur (pièces, diamants, paris, inventaire…).",
+     "description": "Renvoie l'état complet du joueur (pièces, diamants, paris, inventaire…). Note l'empreinte de la connexion internet (contrôle des faux parrainages).",
      "parametres": [
       {
        "nom": "p_token",
@@ -275,6 +303,10 @@
      "session": true,
      "google": false,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "session",
        "message": "Session expirée, reconnecte-toi."
@@ -303,6 +335,10 @@
      "session": true,
      "google": false,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "eco",
        "message": "Sauvegarde refusée : le téléphone a un état d'avant la nouvelle économie. L'appli recharge le compte."
@@ -344,6 +380,10 @@
      "session": false,
      "google": false,
      "erreurs": [
+      {
+       "code": "banni",
+       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+      },
       {
        "code": "lien_expire",
        "message": "Ce lien a expiré ou a déjà servi. Refais une demande de mot de passe oublié."
@@ -3341,7 +3381,7 @@
     },
     {
      "nom": "admin_tableau",
-     "description": "Tableau de bord : entonnoir des nouveaux, cohortes par semaine, contrôle anti-triche, santé du serveur.",
+     "description": "Tableau de bord : entonnoir des nouveaux, cohortes par semaine, contrôle anti-triche, faux parrainages et comptes suspendus, santé du serveur.",
      "parametres": [
       {
        "nom": "p_token",
@@ -3356,6 +3396,42 @@
       {
        "code": "pas_admin",
        "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "09-social.js"
+     ]
+    },
+    {
+     "nom": "admin_debannir",
+     "description": "Lève la suspension d'un compte suspendu pour faux parrainage : le compte revient et le parrainage reprend (bonus de bienvenue rendu, ou récompense du parrain versée s'il avait déjà 3 paris).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "joueur_inconnu",
+       "message": "Ce joueur n'existe plus."
+      },
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      },
+      {
+       "code": "pas_banni",
+       "message": "Ce compte n'est pas suspendu."
       }
      ],
      "appelee_par": [
