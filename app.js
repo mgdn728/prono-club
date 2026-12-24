@@ -3366,19 +3366,54 @@ async function bugGo(btn){
   bugBusy=false}
 async function openStats(){
   if(!session)return;
-  popup('<div class="pop-ic big">📊</div><h3>Statistiques</h3><div id="stL" class="st-w">'+skel('rows',4)+'</div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
-  let r;try{r=await rpc('admin_stats',{p_token:session.token})}catch(e){const L=$('#stL');if(L)L.innerHTML='<p>'+(/admin_stats|function/.test(e.message||'')?'Les statistiques ne sont pas encore activées dans Supabase.':'Impossible de charger.')+'</p>';return}
-  const L=$('#stL');if(!L||!r)return;
-  const t=(ic,v,lb)=>'<div class="st-t"><i>'+ic+'</i><b>'+nf(v||0)+'</b><span>'+lb+'</span></div>';
+  popup('<div class="pop-ic big">📊</div><h3>Tableau de bord</h3><div id="stL" class="st-w">'+skel('rows',4)+'</div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');
+  const [S,T]=await Promise.all([rpc('admin_stats',{p_token:session.token}).catch(e=>({__err:e})),rpc('admin_tableau',{p_token:session.token}).catch(()=>null)]);
+  const L=$('#stL');if(!L)return;
+  if(!S||S.__err){const e=S&&S.__err;L.innerHTML='<p>'+(e&&e.code==='pas_admin'?ADM_ERR.pas_admin:e&&/admin_stats|function/.test(e.message||'')?'Les statistiques ne sont pas encore activées dans Supabase.':'Impossible de charger.')+'</p>';return}
+  const r=S,t=(ic,v,lb)=>'<div class="st-t"><i>'+ic+'</i><b>'+nf(v||0)+'</b><span>'+lb+'</span></div>';
   const D=r.days||[];
   const ch=(k,lb,col)=>{const mx=Math.max(1,...D.map(x=>x[k]||0));
     return '<div class="st-c"><h4>'+lb+' <small>(14 jours)</small></h4><div class="st-b">'+D.map(x=>{const v=x[k]||0,d=new Date(x.d+'T12:00:00');
       return '<div class="st-bi" title="'+d.getDate()+' '+MOIS[d.getMonth()]+' : '+v+'"><em>'+(v||'')+'</em><i style="height:'+Math.max(v?6:2,Math.round(v/mx*100))+'%;background:'+col+'"></i><small>'+d.getDate()+'</small></div>'}).join('')+'</div></div>'};
-  L.innerHTML='<div class="st-g">'+t('🟢',r.act_today,'joueurs actifs aujourd\'hui')+t('📅',r.act7,'actifs sur 7 jours')+t('🗓️',r.act30,'actifs sur 30 jours')+
-    t('👤',r.new_today,'nouveaux comptes aujourd\'hui')+t('➕',r.new7,'nouveaux sur 7 jours')+t('👥',r.total,'comptes au total')+
+  const A=T&&T.actifs||{jour:r.act_today,semaine:r.act7,mois:r.act30};
+  L.innerHTML=(T?statsPilotage(T):'')+
+    '<h4 class="st-h">🟢 Joueurs actifs</h4><div class="st-g">'+t('🟢',A.jour,'actifs aujourd\'hui')+t('📅',A.semaine,'actifs sur 7 jours')+t('🗓️',A.mois,'actifs sur 30 jours')+
+    t('👥',r.total,'comptes au total')+t('👤',r.new_today,'nouveaux comptes aujourd\'hui')+t('➕',r.new7,'nouveaux sur 7 jours')+
     t('🎟️',r.bets_today,'paris placés aujourd\'hui')+t('🎯',r.bets7,'paris sur 7 jours')+'</div>'+
     ch('actifs','🟢 Joueurs actifs par jour','linear-gradient(180deg,#2ecc71,#16a34a)')+ch('paris','🎟️ Paris placés par jour','linear-gradient(180deg,#ff4f8b,#e5126b)')+ch('nouveaux','👤 Nouveaux comptes par jour','linear-gradient(180deg,#8b5cf6,#6a2cf5)')+
-    '<p class="st-n">Seuls les joueurs <b>avec un compte</b> sont comptés (pas ceux qui jouent sans compte). Le détail des joueurs actifs jour par jour commence à partir de l\'installation des statistiques.</p>'}
+    '<p class="st-n">Seuls les joueurs <b>avec un compte</b> sont comptés, sans le compte administrateur. Depuis le 24 décembre, un joueur compte comme actif seulement quand son appli enregistre une partie ; avant, le règlement automatique des paris par le serveur comptait aussi, donc les chiffres plus anciens sont un peu trop hauts.</p>'}
+// Tableau de bord : entonnoir, cohortes, anti-triche, santé du serveur (fonction admin_tableau)
+function statsPilotage(T){
+  const pc=(a,b)=>b?Math.round(a/b*100)+' %':'—',E=T.entonnoir||{},H=T.sante||{},X=T.triche||{};
+  const fr=(lb,v,base,sub)=>{const w=base?Math.max(4,Math.round(v/base*100)):0;
+    return '<div class="st-fr"><div class="st-fl"><span>'+lb+'</span><b>'+nf(v||0)+(sub?' <small>'+sub+'</small>':'')+'</b></div><div class="st-fb"><i style="width:'+w+'%"></i></div></div>'};
+  const z=n=>String(n).padStart(2,'0'),dd=s=>{const d=new Date(s+'T12:00:00');return z(d.getDate())+'/'+z(d.getMonth()+1)};
+  const ago=s=>{if(!s)return 'jamais';const m=Math.round((Date.now()-Date.parse(s))/6e4);return m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j'};
+  const W=(T.semaines||[]).slice(0,6);
+  let h='<h4 class="st-h">🎯 Entonnoir des nouveaux joueurs <small>(inscrits des 30 derniers jours)</small></h4><div class="st-f">'+
+    fr('Inscrits',E.inscrits,E.inscrits)+
+    fr('Ont placé au moins un pari',E.ont_parie,E.inscrits,pc(E.ont_parie,E.inscrits))+
+    fr('Revenus un autre jour',E.j1,E.elig1,pc(E.j1,E.elig1)+' de '+nf(E.elig1||0))+
+    fr('Revenus 7 jours ou plus après',E.j7,E.elig7,pc(E.j7,E.elig7)+' de '+nf(E.elig7||0))+'</div>';
+  if(W.length)h+='<h4 class="st-h">📅 Par semaine d\'inscription</h4><div class="st-tw"><table class="st-tb"><tr><th>Semaine du</th><th>Inscrits</th><th>1er pari</th><th>Revenus</th><th>Après 7 j</th></tr>'+
+    W.map(w=>'<tr><td>'+dd(w.lundi)+'</td><td>'+w.inscrits+'</td><td>'+pc(w.ont_parie,w.inscrits)+'</td><td>'+(w.elig1?pc(w.j1,w.elig1):'—')+'</td><td>'+(w.elig7?pc(w.j7,w.elig7):'—')+'</td></tr>').join('')+'</table></div>'+
+    '<p class="st-n">Compare les semaines entre elles pour voir si un changement marche. « — » : trop tôt pour le savoir.</p>';
+  const L=X.liste||[];
+  h+='<h4 class="st-h">🛡️ Contrôle anti-triche <small>(7 jours)</small></h4><div class="st-g">'+
+    '<div class="st-t"><i>🚩</i><b>'+nf(X.n7||0)+'</b><span>sauvegardes corrigées</span></div><div class="st-t"><i>✂️</i><b>'+nf(X.retire7||0)+'</b><span>💎 retirés du classement</span></div></div>'+
+    (L.length?'<div class="st-tw"><table class="st-tb"><tr><th>Quand</th><th>Joueur</th><th>Demandé</th><th>Accepté</th><th>Raison</th></tr>'+L.map(x=>{const d=new Date(x.le);
+      return '<tr><td>'+z(d.getDate())+'/'+z(d.getMonth()+1)+' '+hhmm(d.getTime())+'</td><td>'+esc(x.pseudo||'?')+'</td><td>'+nf(Math.round(x.demande||0))+'</td><td>'+nf(Math.round(x.accepte||0))+'</td><td>'+esc(TRI_R(x.raisons))+'</td></tr>'}).join('')+'</table></div>':'<p class="st-n">Aucune correction pour le moment.</p>');
+  const ok=(b,txt)=>'<div class="st-s '+(b?'ok':'ko')+'"><i>'+(b?'✅':'⚠️')+'</i><span>'+txt+'</span></div>';
+  const pm=H.programme_maj?(Date.now()-Date.parse(H.programme_maj))/36e5:99;
+  h+='<h4 class="st-h">🩺 Santé du serveur</h4>'+
+    ok(pm<3,'Programme des matchs mis à jour '+ago(H.programme_maj))+
+    ok((H.matchs_aujourdhui||0)>0,nf(H.matchs_aujourdhui||0)+' matchs au programme aujourd\'hui')+
+    ok(!H.paris_bloques,H.paris_bloques?nf(H.paris_bloques)+' paris encore en attente alors que le match est fini depuis plus de 6 h':'Aucun pari bloqué : les paris terminés sont bien réglés')+
+    ok(!H.bugs_non_lus,H.bugs_non_lus?nf(H.bugs_non_lus)+' bug(s) signalé(s) non lu(s)':'Aucun bug non lu')+
+    ok(!H.signalements,H.signalements?nf(H.signalements)+' signalement(s) à traiter':'Aucun signalement à traiter');
+  return h}
+const TRI_RS={gain:'gain trop élevé',cote:'cote impossible',cote_serveur:'cote plus haute que celle du match',resultat:'résultat faux',apres_coup_envoi:'pari après le coup d\'envoi',vu_apres_coup_envoi:'pari ajouté après le coup d\'envoi',jamais_vu:'pari jamais vu avant'};
+function TRI_R(s){return s?String(s).split(', ').map(k=>TRI_RS[k]||k).join(', '):'score modifié sans pari'}
 async function openBugs(){
   if(!session)return;
   popup('<div class="pop-ic big">🐞</div><h3>Bugs signalés</h3><div id="bugL" class="bug-l">'+skel('rows',3)+'</div><div class="pop-btns"><button class="pbtn ghost2" data-popclose="1">Fermer</button></div>');

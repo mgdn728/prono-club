@@ -173,7 +173,7 @@ header .pill:hover{border-color:var(--ui-line2)!important}
 .st-bi em{font-size:9.5px!important;font-weight:700!important;color:var(--muted);opacity:1!important}
 .st-bi small{font-size:9px!important;color:#56618A;opacity:1!important}
 .st-t{background:var(--card2)!important;padding:12px!important}
-.st-t b{font-size:21px!important;font-weight:800!important;letter-spacing:-.02em}
+.st-t b{font-size:clamp(15px,4.4vw,21px)!important;font-weight:800!important;letter-spacing:-.02em}
 .st-t span{color:var(--muted);opacity:1!important}
 .st-t i{width:36px;height:36px;border-radius:10px;display:grid!important;place-items:center;background:rgba(255,255,255,.04);font-size:18px!important}
 /* jauges et barres de progression */
