@@ -1,5 +1,7 @@
 -- PronoClub — contrôle serveur des gains en diamants (24 décembre 2026)
--- Appliqué sur Supabase (migration « controle_serveur_gains »). Fichier gardé comme documentation.
+-- Étape 1 appliquée sur Supabase (migrations « controle_gains_table_et_fonction » et « controle_serveur_gains_sauver »).
+-- Étape 2 (ce fichier en entier : heure de première vue « sv » posée par le serveur + sauver qui renvoie les
+-- chiffres corrigés) : testée dans une transaction annulée, en attente de l'accord du propriétaire pour être appliquée.
 --
 -- Pourquoi : le classement (colonne diamants) = etat.stats.earned, et cette valeur venait du téléphone.
 -- N'importe qui pouvait la modifier. Désormais, à chaque sauvegarde, le serveur n'accepte une hausse de
