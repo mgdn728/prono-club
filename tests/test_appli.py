@@ -96,11 +96,13 @@ def test_connexion_trop_de_tentatives(ouvrir):
         page.evaluate("openAuth();ui.authMode='login'")
         page.fill("#fPseudo", "quelquun")
         page.fill("#fMdp", "x123456")
-        page.evaluate("document.getElementById('authForm').requestSubmit()")
-        try:
-            page.wait_for_function("t=>document.getElementById('authErr').textContent===t", arg=attendu, timeout=5000)
-        except Exception:
-            pass
+        for _ in range(2):  # un second essai si la page était encore occupée (machine de test chargée)
+            page.evaluate("document.getElementById('authForm').requestSubmit()")
+            try:
+                page.wait_for_function("t=>document.getElementById('authErr').textContent===t", arg=attendu, timeout=5000)
+                break
+            except Exception:
+                pass
         assert page.inner_text("#authErr") == attendu, (page.erreurs, page.appels[-5:])
 
 

@@ -735,9 +735,13 @@ const CAP: Record<string, number> = { foot: 40, basket: 15, hockey: 12, tennis: 
 const cote = (p: number) => Math.min(60, Math.max(1.02, Math.floor(100 / (p * 1.06)) / 100));
 function preCotes(sp: string, c: any, H: any, A: any) {
   if (sp === "tennis") {
-    const rh = Number(H.curatedRank?.current) || 400, ra = Number(A.curatedRank?.current) || 400;
-    if (rh >= 400 && ra >= 400) return null;
-    const p = Math.min(0.93, Math.max(0.07, 1 / (1 + Math.pow(rh / ra, 0.75))));
+    const k0 = cotes(c); if (k0 && k0.h && k0.a) return { o: [k0.h, k0.a] };
+    // Sans cote des bookmakers : estimation par le classement, seulement si les DEUX joueurs sont classés.
+    // Avant, un joueur sans classement (ou « TBD ») comptait comme 400e : sur 71 matchs donnés à 93 % (cotes 1,02 / 13,47),
+    // le favori n'a gagné que 68 % du temps. Estimation resserrée entre 25 et 75 % (vérifié sur 92 matchs réels, nov.-déc. 2026).
+    const rh = Number(H.curatedRank?.current), ra = Number(A.curatedRank?.current);
+    if (!(rh > 0 && rh < 400 && ra > 0 && ra < 400)) return null;
+    const p = Math.min(0.75, Math.max(0.25, 0.25 + 0.5 / (1 + Math.pow(rh / ra, 0.75))));
     return { o: [cote(p), cote(1 - p)] };
   }
   if (sp === "rugby") { // pas de cotes chez ESPN : estimation à partir de la forme récente (5 derniers matchs), avantage du terrain

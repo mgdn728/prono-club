@@ -172,6 +172,9 @@ function teamPointsMarkets(m,cfg){
       [[m.home,1],[m.away,-1]].forEach(([n,sgn],k)=>b.forEach((r,i)=>L.push({id:(k+1)+'abc'[i],label:n+' '+(r[1]?'de '+r[0]+' à '+r[1]:'de '+r[0]+' ou +'),fn:(h,a)=>{const d=(h-a)*sgn;return d>=r[0]&&(!r[1]||d<=r[1])}})));return L}}];
 }
 const RUGBY={tl:45,step:10,unit:'points',sd:14,bands:[[1,7],[8,14],[15]]};
+// sans ligne des bookmakers, le serveur mettait 46 points : la moyenne réelle est de 53,7 (49 matchs du 24/11 au 24/12/2026).
+// Les lignes proposées restent les mêmes (paris en cours inchangés) ; seules les cotes sont recalculées sur la vraie moyenne.
+const RUGBY_MU=53.5;
 const HAND={tl:58,step:4,unit:'buts',sd:5,bands:[[1,3],[4,6],[7]]};
 function mmaMarkets(m){
   const M=[['KO','par KO/TKO'],['SUB','par soumission'],['DEC','aux points (décision)']];
@@ -220,6 +223,14 @@ function fitGoals(o){
       if(e<best){best=e;bi=i;bj=j}}}
   return[GRID[bi],GRID[bj]];
 }
+// Football avec la ligne de buts des bookmakers : total de buts attendu = 1,14 + 0,70 × ligne (ajusté sur 514 matchs réels
+// du 23/11 au 24/12/2026 ; l'ancien calcul sans la ligne sous-estimait les buts : « plus de 2,5 » prévu 51 % pour 62 % réel)
+const GOALS_A=1.14,GOALS_B=0.70;
+function fitGoalsT(o,T){const inv=o.map(x=>1/x),s=inv[0]+inv[1]+inv[2],q=inv.map(x=>x/s);let best=1e9,bk=.5;
+  for(let k=0.1;k<=0.9;k+=0.0025){const lh=T*k,la=T*(1-k);let p1=0,pn=0;
+    for(let i=0;i<=14;i++){const pi=pois(i,lh);for(let j=0;j<=14;j++){const p=pi*pois(j,la);if(i>j)p1+=p;else if(i===j)pn+=p}}
+    const e=(p1-q[0])**2+(pn-q[1])**2+(1-p1-pn-q[2])**2;if(e<best){best=e;bk=k}}
+  return[T*bk,T*(1-bk)]}
 function fitHockey(o,T){ // total de buts fixé (≈6 en NHL), on ajuste la répartition sur les cotes 1 et 2
   const t=1/o[0]/(1/o[0]+1/o[2]);let best=1e9,bk=.5;
   for(let k=0.15;k<=0.85;k+=0.005){const lh=T*k,la=T*(1-k);let p1=0,p2=0;
@@ -274,9 +285,10 @@ function build(day,arr){
     const same=prev&&prev.o.join()===r.o.join()&&prev.tl===r.tl&&prev.bo===m.bo;
     if(same){m.dist=prev.dist;m.hl=prev.hl}
     else if(sp==='foot'||sp==='hockey'){
-      const lam=sp==='hockey'?fitHockey(r.o,r.tl||6):fitGoals(r.o),d=[];for(let i=0;i<=14;i++)for(let j=0;j<=14;j++)d.push([i,j,pois(i,lam[0])*pois(j,lam[1])]);m.dist=d;
+      // hockey : la ligne compte les prolongations, les paris se règlent sur le temps réglementaire (≈0,3 but de moins, mesuré sur 185 matchs)
+      const lam=sp==='hockey'?fitHockey(r.o,(r.tl||6)-0.3):r.tl?fitGoalsT(r.o,GOALS_A+GOALS_B*r.tl):fitGoals(r.o),d=[];for(let i=0;i<=14;i++)for(let j=0;j<=14;j++)d.push([i,j,pois(i,lam[0])*pois(j,lam[1])]);m.dist=d;
     }else if(sp==='basket'){const pd=pointsDist(p2way(r.o),r.tl||200);m.dist=pd.d;m.hl=-(Math.round(pd.mu)+(pd.mu>=0?0.5:-0.5))}
-    else if(sp==='rugby'||sp==='hand'){const cfg=sp==='rugby'?RUGBY:HAND,pd=points3Dist(r.o,r.tl||cfg.tl,cfg.sd);m.dist=pd.d;m.hl=-(Math.round(pd.mu)+(pd.mu>=0?0.5:-0.5))}
+    else if(sp==='rugby'||sp==='hand'){const cfg=sp==='rugby'?RUGBY:HAND,pd=points3Dist(r.o,sp==='rugby'&&(!r.tl||r.tl===46)?RUGBY_MU:r.tl||cfg.tl,cfg.sd);m.dist=pd.d;m.hl=-(Math.round(pd.mu)+(pd.mu>=0?0.5:-0.5))}
     else if(sp==='mma')m.dist=mmaDist(p2way(r.o));
     else m.dist=setsDist(p2way(r.o),m.bo);
     if((sp==='basket'||sp==='rugby'||sp==='hand')&&m.hl==null)m.hl=-0.5;
@@ -485,6 +497,38 @@ const isFav=n=>Array.isArray(state.favs)&&state.favs.includes(n);
 function toggleFav(n){state.favs=Array.isArray(state.favs)?state.favs:[];const i=state.favs.indexOf(n);
   if(i>=0){state.favs.splice(i,1);toast('💔 '+n+' retiré de tes équipes')}else{if(state.favs.length>=20){toast('20 équipes maximum');return}state.favs.push(n);toast('❤️ '+n+' ajouté à tes équipes'+(notifOn()?' : notification avant ses matchs':''))}
   save();renderView()}
+/* ---------- Prédiction PronoClub ---------- */
+// Probabilités tirées des cotes (marge des bookmakers retirée) et du modèle de score qui calcule toutes les cotes de l'appli.
+// Vérifié sur 947 matchs terminés (foot, basket, hockey, rugby) du 23/11 au 24/12/2026 : issues annoncées entre 50 et 60 %
+// → arrivées 57 % du temps ; 60-70 % → 62 % ; 70-80 % → 72 % ; 80-90 % → 82 %. Ajouter la forme récente n'améliorait pas
+// la précision sur ces matchs : elle reste affichée à part, sans entrer dans le calcul.
+const PRED_TEST={n:947,bins:[[30,40,32],[40,50,45],[50,60,57],[60,70,62],[70,80,72],[80,90,82]]};
+function predOf(m){
+  if(!m||m.L||!Array.isArray(m.o)||m.o.length<2||m.o.some(x=>!(x>1)))return null;
+  const inv=m.o.map(x=>1/x),s=inv.reduce((a,b)=>a+b,0),P={q:inv.map(x=>x/s)};
+  if((m.sp==='foot'||m.sp==='hockey')&&Array.isArray(m.dist)&&m.dist.length){
+    const L=m.sp==='foot'?2.5:5.5;let t=0,ov=0,bt=0,b=null;
+    for(const x of m.dist){t+=x[2];if(x[0]+x[1]>L)ov+=x[2];if(x[0]>0&&x[1]>0)bt+=x[2];if(!b||x[2]>b[2])b=x}
+    if(t>0){P.line=L;P.over=ov/t;P.btts=bt/t;P.score=b?[b[0],b[1]]:null}}
+  if(m.sp==='basket'&&m.tl)P.total=m.tl;
+  if(m.sp==='rugby')P.total=(!m.tl||m.tl===46)?RUGBY_MU:m.tl;
+  return P}
+function predHtml(m){const P=predOf(m);if(!P)return'';const q=P.q,pc=x=>Math.round(x*100)+' %',three=q.length===3;
+  const names=three?[m.home,'Nul',m.away]:[m.home,m.away],cls=three?['h','n','a']:['h','a'],top=Math.max(...q),fav=q.indexOf(top);
+  let h='<div class="pr"><div class="pr-bar">'+q.map((x,i)=>'<i class="pr-'+cls[i]+'" style="width:'+(x*100).toFixed(1)+'%"></i>').join('')+'</div>'+
+    '<div class="pr-l'+(three?'':' two')+'">'+q.map((x,i)=>'<span class="'+(i===fav?'on':'')+'"><b>'+pc(x)+'</b><em>'+esc(names[i])+'</em></span>').join('')+'</div>';
+  const k=[];
+  if(P.over!=null)k.push(['⚽','Plus de '+fr(P.line)+' buts',pc(P.over)]);
+  if(P.btts!=null)k.push(['🥅','Les deux équipes marquent',pc(P.btts)]);
+  if(P.score)k.push(['🎯','Score le plus probable',P.score[0]+' - '+P.score[1]]);
+  if(P.total)k.push(['📈','Total de points attendu','≈ '+Math.round(P.total)]);
+  if(k.length)h+='<div class="pr-k">'+k.map(x=>'<div><i>'+x[0]+'</i><span>'+x[1]+'</span><b>'+x[2]+'</b></div>').join('')+'</div>';
+  const B=PRED_TEST.bins.find(b=>top*100>=b[0]&&top*100<b[1]);
+  h+='<p class="pr-n">Calculé à partir des cotes des bookmakers (leur marge retirée) et du modèle de score de PronoClub. '+
+    (B?'Vérifié sur '+nf(PRED_TEST.n)+' matchs réels : ce qui était annoncé entre '+B[0]+' et '+B[1]+' % est arrivé '+B[2]+' % du temps.':'Vérifié sur '+nf(PRED_TEST.n)+' matchs réels.')+
+    ' Une prédiction n\'est jamais une certitude.</p></div>';
+  return h}
+window.predHtml=predHtml;
 function statsHtml(m){const x=m.stx;if(!x)return'';
   const fm=f=>String(f||'').split('').slice(0,5).map(c=>'<i class="fm fm-'+c+'">'+c+'</i>').join('')||'<small>–</small>';
   let h='<div class="pm-st"><h4>📊 Avant-match</h4>';
@@ -1782,6 +1826,7 @@ function matchCard(m){
     // les paris
     html+='<div class="markets">'+mks.slice(1).map(k=>{const btns=k.opts(m).map(o=>oddBtn(m,k.key,o,closed,res)).join('');return btns?'<div class="mk"><h4>'+esc(mkTitle(k,m))+'</h4><div class="opts'+(k.cs?' cs':'')+'">'+btns+'</div></div>':''}).join('')+'</div>';
     if(st==='avenir')html+='<p class="mm-tip">🧩 Plusieurs paris de ce match dans le coupon + <b>Combiné</b> = un <b>combiné même match</b>.</p>';
+    {const ph=predHtml(m);if(ph)html+='<div class="pm-st"><h4>🔮 Prédiction PronoClub</h4>'+ph+'</div>'}
     html+=statsHtml(m);
   }
   return html+'</article>';

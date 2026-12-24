@@ -287,7 +287,7 @@ function prosHtml(){
 }
 
 /* ---------- affichage ---------- */
-const SECS=[['all','Tout'],['live','Direct'],['lu','Compos'],['st','Stats'],['h2h','Face-à-face'],['form','Forme'],['cmp','Comparaison'],['pros','Pronos']];
+const SECS=[['all','Tout'],['pred','Prédiction'],['live','Direct'],['lu','Compos'],['st','Stats'],['h2h','Face-à-face'],['form','Forme'],['cmp','Comparaison'],['pros','Pronos']];
 function sec(id,ic,title,body){return '<section class="fm-sec" id="fm-'+id+'"><h4><i>'+ic+'</i>'+title+'</h4>'+body+'</section>'}
 function render(){
   if(!F.open)return;
@@ -301,6 +301,7 @@ function render(){
     const t=F.tab,show=k=>t==='all'||t===k;
     body=(F.err==='net'?NA('Impossible de joindre le service de données (ESPN). Les informations détaillées sont indisponibles pour le moment.'):F.err==='noref'?NA('Ce match n\'est pas relié au service de données : seules les informations PronoClub sont affichées.'):'')+
       (show('live')?sec('tl','⏱️','Chronologie',timelineHtml()):'')+
+      (show('pred')&&typeof window.predHtml==='function'?sec('pred','🔮','Prédiction PronoClub',window.predHtml(m)||NA('Pas de cotes pour ce match : pas de prédiction.')):'')+
       (show('lu')?sec('lu','👕','Compositions',lineupsHtml()):'')+
       (show('st')?sec('st','📊','Statistiques du match',statsHtml2()):'')+
       (show('h2h')?sec('h2h','⚔️','Face-à-face',h2hHtml()):'')+
