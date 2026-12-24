@@ -1532,7 +1532,7 @@ function shareLigue(code,nom){
 }
 
 /* ---------- Notifications ---------- */
-const NPREFS=[['surv','🧟','Le Survivant','Rappel pour choisir ton équipe, résultats, gains'],['paris','🏁','Résultats de mes paris','Quand tous les matchs d\'un pari sont terminés'],['retour','🎁','Cadeaux de retour','Des pièces offertes si tu n\'es pas venu depuis 24 h ou plus'],['defi','🎯','Défi du jour','Le nouveau défi, vers 11 h'],['serie','🔥','Série en danger','Le soir, si vous n\'êtes pas encore venu'],['social','👥','Amis et ligues','Parrainage réussi, ligues, @mentions dans le chat'],['equipes','❤️','Mes équipes','1 h avant leurs matchs, et le résultat à la fin'],['debut','⏰','Mes matchs commencent','15 min avant le début des matchs de tes paris']];
+const NPREFS=[['surv','🧟','Le Survivant','Rappel pour choisir ton équipe, résultats, gains'],['paris','🏁','Résultats de mes paris','Quand tous les matchs d\'un pari sont terminés'],['retour','🎁','Cadeaux de retour','Des pièces offertes si tu n\'es pas venu depuis 24 h ou plus'],['defi','🎯','Défi du jour','Le nouveau défi, vers 11 h'],['serie','🔥','Série en danger','Le soir, si vous n\'êtes pas encore venu'],['social','👥','Amis et ligues','Parrainage réussi, ligues, @mentions dans le chat'],['equipes','❤️','Mes équipes','1 h avant leurs matchs, et le résultat à la fin'],['debut','⏰','Mes matchs commencent','15 min avant le début des matchs de tes paris'],['direct','⚽','Mes paris en direct','Quand un but rend ton pari gagnant ou le met en danger']];
 const NPROPRIO=[['proprio_comptes','👤','Nouveaux joueurs','Chaque nouveau compte créé'],['proprio_chat','💬','Messages du chat','Tous les messages, pour surveiller le salon']];
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 function notifSupport(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
@@ -1570,7 +1570,7 @@ function renderNotifPop(){
   else{
     const row=x=>'<label class="nrow"><span class="ni">'+x[1]+'</span><span class="nt"><b>'+x[2]+'</b><small>'+x[3]+'</small></span><input type="checkbox" class="sw" data-npref="'+x[0]+'"'+(N.prefs[x[0]]?' checked':'')+'></label>';
     h+='<p>'+(N.on?'✅ Activées sur ce téléphone. Choisissez ce que vous voulez recevoir :':'Soyez prévenu même quand l\'appli est fermée. Choisissez ce que vous voulez recevoir :')+'</p>'+
-      '<div class="nlist">'+NPREFS.map(row).join('')+(N.proprio?'<div class="nsec">👑 Propriétaire du site</div>'+NPROPRIO.map(row).join(''):'')+'</div>'+
+      '<div class="nlist">'+NPREFS.map(row).join('')+'<p class="ncalm">🌙 Jamais la nuit (de 23 h à 8 h) et 10 notifications par jour au maximum.</p>'+(N.proprio?'<div class="nsec">👑 Propriétaire du site</div>'+NPROPRIO.map(row).join(''):'')+'</div>'+
       (Notification.permission==='denied'?'<p class="nwarn">Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur (le cadenas à côté de l\'adresse), puis réessayez.</p>':'')+
       '<div class="pop-btns">'+(N.on?'<button class="pbtn ghost2" id="notifOff">Désactiver sur ce téléphone</button><button class="pbtn" id="notifTest">Tester</button>':'<button class="pbtn" id="notifOnBtn">🔔 Activer les notifications</button>')+'</div>';
   }

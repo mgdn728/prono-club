@@ -4,6 +4,7 @@
 // Toutes les 5 minutes, elle règle aussi les paris terminés des joueurs absents.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { directs } from "./directs.ts";
 
 const SITE = "https://prono-club.fr/";
 const TOP = ["Ligue des champions", "Ligue 1", "Premier League", "Liga", "Serie A", "Bundesliga", "Ligue des nations", "Championnat des nations", "NBA", "EuroLeague", "ATP Finals", "NHL", "UFC", "Coupe de France", "Match amical"];
@@ -257,6 +258,7 @@ async function preparer() {
     for (const [k, v] of Object.entries(s.prefs || {})) if (v === true) p[k] = true;
     if ((s.prefs || {}).equipes !== false) p.equipes = true; // « Mes équipes » activé par défaut
     if ((s.prefs || {}).debut !== false) p.debut = true; // « Mes matchs commencent » activé par défaut
+    if ((s.prefs || {}).direct !== false) p.direct = true; // « Mes paris en direct » activé par défaut
     prefs.set(s.joueur_id, p);
   }
   if (paris().min % 5 === 4) { try { await progAuto(); } catch (e) { console.error("progAuto", e); } } // programme + résultats automatiques : toutes les 5 min
@@ -362,6 +364,11 @@ async function preparer() {
     }
   }
 
+  // 2 septies. Mes paris en direct : un but rend un pari simple gagnant, ou le met en danger (chaque minute, foot et hockey)
+  // Au plus 2 alertes par pari (une « gagnant », une « en danger ») ; rien à 0-0 ni quand le pari revient à son état de départ
+  // sans avoir changé avant ; marchés qui dépendent d'autre chose que le score (buteurs, mi-temps…) ignorés.
+  try { await directs(js || [], prefs, { db, moteur, fixtures, marquer, ajouter }); } catch (e) { console.error("directs", e); }
+
   // 3. Série en danger (à partir de 19 h)
   if (now.hour >= 19) {
     const hier = addDays(now.day, -1);
@@ -427,9 +434,22 @@ async function rangs(prefs: Map<number, Record<string, boolean>>) {
 
 async function envoyer() {
   const { data: q } = await db.from("notifs").select("id,joueur_id,type,titre,texte,url")
-    .is("envoye_le", null).gt("cree_le", new Date(Date.now() - 864e5).toISOString()).order("id").limit(300);
+    .is("envoye_le", null).gt("cree_le", new Date(Date.now() - 864e5).toISOString()).order("id").limit(500);
   let n = 0;
+  // Heures calmes (23 h - 8 h, heure de Paris) : rien n'est envoyé la nuit. Les alertes qui n'ont plus de sens le matin
+  // (match qui commence, but, défi, série, coffre, « joue dans 1 h ») sont abandonnées ; les autres partent à 8 h.
+  // Au plus 10 notifications par joueur sur 24 h. Les notifications restent visibles dans l'appli dans tous les cas.
+  const hh = paris().hour, nuit = hh >= 23 || hh < 8;
   for (const x of q || []) {
+    const toujours = x.type === "test" || String(x.type).startsWith("proprio");
+    if (nuit && !toujours) {
+      if (["direct", "debut", "defi", "serie"].includes(x.type) || /joue dans 1 h/.test(x.titre || "")) await db.from("notifs").update({ envoye_le: new Date().toISOString(), resultat: "nuit : pas envoyée" }).eq("id", x.id);
+      continue;
+    }
+    if (!toujours) {
+      const { count } = await db.from("notifs").select("id", { count: "exact", head: true }).eq("joueur_id", x.joueur_id).gt("envoye_le", new Date(Date.now() - 864e5).toISOString()).like("resultat", "%ok%");
+      if ((count || 0) >= 10) { await db.from("notifs").update({ envoye_le: new Date().toISOString(), resultat: "limite de 10 par jour" }).eq("id", x.id); continue; }
+    }
     await db.from("notifs").update({ envoye_le: new Date().toISOString() }).eq("id", x.id);
     const { data: ss } = await db.from("abonnements").select("id,endpoint,p256dh,auth,prefs").eq("joueur_id", x.joueur_id);
     const bilan: string[] = [];
@@ -437,7 +457,7 @@ async function envoyer() {
     for (const s of ss || []) {
       const pr = s.prefs || {};
       // « test », « Mes équipes », « Cadeaux de retour » et « Survivant » : envoyés sauf si le joueur les a coupés
-      if (["test", "equipes", "retour", "surv", "debut"].includes(x.type) ? pr[x.type] === false : !pr[x.type]) { bilan.push("réglage coupé"); continue; }
+      if (["test", "equipes", "retour", "surv", "debut", "direct"].includes(x.type) ? pr[x.type] === false : !pr[x.type]) { bilan.push("réglage coupé"); continue; }
       try {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
