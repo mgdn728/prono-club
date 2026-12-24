@@ -23,8 +23,9 @@ Une coche verte sur le commit = tout va bien ; une croix rouge = un test a écho
 - l'appli reprend les chiffres corrigés par le serveur et se recharge après une erreur « mise trop haute » ;
 - le tableau de bord admin s'affiche, et refuse un compte qui n'est pas administrateur.
 
-**NEXUS, l'IA de PronoClub** (`test_nexus.py` et `nexus.test.mjs`), avec de fausses réponses de Google :
+**NEXUS, l'IA de PronoClub** (`test_nexus.py` et `nexus.test.mjs`), avec de fausses réponses de Google, de Mistral et des sites Web :
 - le moteur : outils sur les vrais matchs, arrêt, quota, panne d'un modèle, liens inventés retirés, textes piégés ignorés ;
+- son accès au Web : recherche, lecture des pages, règles des sites respectées, adresses internes refusées ;
 - la conversation dans le navigateur : réponse en direct, arrêter, refaire, coupure de réseau, historique, mémoire, Analyse Premium, anglais.
 - `sql/nexus_socle.sql` crée une mini-base pour essayer `supabase-nexus.sql` sur un PostgreSQL local (jamais sur la vraie base).
 

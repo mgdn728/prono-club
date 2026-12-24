@@ -33,7 +33,7 @@
       for(let i=0;i<texte.length&&!arret;i+=9){rep.texte+=texte.slice(i,i+9);if(!coupe)dit({t:'texte',d:texte.slice(i,i+9)});await nap(NX.lent);if(mode==='coupure'&&i>60&&!coupe){coupe=true;try{k.error(new TypeError('network error'))}catch(_){}}}
       if(mode==='panne'){rep.statut='erreur';rep.texte='';dit({t:'fin',restant:30,message:{...rep,erreur:'NEXUS est très demandé en ce moment. Réessaie dans quelques secondes : ta question n\'a pas été décomptée.'}});try{k.close()}catch(_){}return}
       rep.statut=arret?'arrete':'fini';rep.meta={etapes:[{nom:'chercher_matchs',libelle:'Consulte les matchs',detail:'Paris Saint-Germain',ok:true}],sources:[{url:'https://www.lequipe.fr/a',titre:'L\'Équipe'},{url:'javascript:window.PIRATE=1',titre:'piège'}]};
-      dit({t:'fin',restant:30-NX.n,message:{...rep,suggestions:'<div class="container"><a class="chip" href="https://www.google.com/search?q=psg">psg lens</a></div><script>parent.PIRATE=1<\/script>'}});try{k.close()}catch(_){}
+      dit({t:'fin',restant:30-NX.n,message:rep});try{k.close()}catch(_){}
     }});
     return new Response(flux,{headers:{'Content-Type':'application/x-ndjson; charset=utf-8'}});
   };

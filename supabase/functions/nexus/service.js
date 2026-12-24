@@ -1,5 +1,6 @@
 // NEXUS — ce que fait la fonction Supabase, sans rien de propre à Deno (donc testable).
-import { calculerCombine, consignes, LIBELLES, MODELES, rechercheWeb, Refus, repondre, secours } from "./moteur.js";
+import { calculerCombine, consignes, LIBELLES, MODELES, Refus, repondre, repondreMistral, secours } from "./moteur.js";
+import { chercherWeb, lirePage } from "./web.js";
 
 export const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -11,7 +12,7 @@ const ERREURS = {
 const maintenant = () => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", dateStyle: "full", timeStyle: "short" }).format(new Date());
 const propre = (v, n) => String(v ?? "").slice(0, n);
 
-/** @param d { rpc(nom, args) → données ou erreur levée, env: {GEMINI_API_KEY…}, fetcher, garder(promesse) } */
+/** @param d { rpc(nom, args) → données ou erreur levée, env: {GEMINI_API_KEY…}, fetcher, garder(promesse), resoudre(nom d'hôte) → adresses IP } */
 export async function traiter(req, d) {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Méthode non autorisée" }, 405);
@@ -34,7 +35,7 @@ export async function traiter(req, d) {
 }
 
 /** Outils branchés sur les vraies données de PronoClub. Aucun ne modifie la partie : NEXUS lit, il ne joue pas. */
-function outilsPour(d, { joueur, memoire, web, signal }) {
+function outilsPour(d, { joueur, memoire, signal }) {
   let exterieur = false;
   const o = {
     chercher_matchs: async (a) => {
@@ -45,25 +46,21 @@ function outilsPour(d, { joueur, memoire, web, signal }) {
     calculer_combine: async (a) => calculerCombine(a),
   };
   if (joueur) o.ma_partie = () => d.rpc("nexus_ma_partie", { p_joueur: joueur });
-  if (web) o.recherche_web = async (a) => {
-    exterieur = true;
-    try { return await rechercheWeb({ cle: d.env.GEMINI_API_KEY, question: a.question, fetcher: d.fetcher, signal }); }
-    catch (e) { console.log("nexus web", String(e?.info || e).slice(0, 400)); return { erreur: "Recherche Web indisponible. Dis-le et réponds avec les autres données." }; }
-  };
+  o.chercher_web = (a) => { exterieur = true; return chercherWeb({ recherche: propre(a.recherche, 300), sport: a.sport, cle: d.env.TAVILY_API_KEY, fetcher: d.fetcher, signal }); };
+  o.lire_page = (a) => { exterieur = true; return lirePage({ url: propre(a.url, 2000), cherche: propre(a.cherche, 200), fetcher: d.fetcher, signal, resoudre: d.resoudre }); };
   // Un texte trouvé sur le Web ne doit pas pouvoir écrire dans la mémoire du joueur.
   if (joueur && memoire) o.retenir = async (a) => exterieur ? { erreur: "Mémorisation refusée après une recherche Web." } : { resultat: await d.rpc("nexus_retenir", { p_joueur: joueur, p_texte: propre(a.souvenir, 240), p_motif: propre(a.motif, 200) }) };
   return o;
 }
-async function webDisponible(d) { try { const s = await d.rpc("nexus_sante_lire", {}); return !(s && s.recent && s.web === false); } catch { return true; } }
 
+/** Gemini d'abord ; s'il ne peut pas répondre, Mistral reprend avec les mêmes outils. */
 async function repondreOuSecours(d, o) {
-  try { if (!d.env.GEMINI_API_KEY) throw new Refus("indisponible", "pas de clé Gemini"); return await repondre({ cle: d.env.GEMINI_API_KEY, modeles: d.env.ASSISTANT_MODEL ? [d.env.ASSISTANT_MODEL, ...MODELES] : MODELES, fetcher: d.fetcher, ...o }); }
-  catch (e) {
-    console.log("nexus modele", String(e?.info || e).slice(0, 600));
-    const s = await secours({ mistral: d.env.MISTRAL_API_KEY, anthropic: d.env.ANTHROPIC_API_KEY, systeme: o.systeme, messages: o.messages, fetcher: d.fetcher }).catch(() => null);
-    if (!s) throw e;
-    o.dire?.({ t: "texte", d: s.texte }); return { ...s, etapes: [], sources: [], suggestions: "", arrete: false };
-  }
+  const e = d.env, fin = Date.now() + 115000; let info = ""; // le relais partage le même temps : Supabase coupe à 150 s
+  if (e.GEMINI_API_KEY) try { return await repondre({ cle: e.GEMINI_API_KEY, modeles: e.ASSISTANT_MODEL ? [e.ASSISTANT_MODEL, ...MODELES] : MODELES, budget: 100000, fetcher: d.fetcher, ...o }); } catch (x) { info += String(x?.info || x); }
+  if (e.MISTRAL_API_KEY) try { return await repondreMistral({ cle: e.MISTRAL_API_KEY, budget: fin - Date.now(), fetcher: d.fetcher, ...o }); } catch (x) { info += String(x?.info || x); }
+  console.log("nexus modele", info.slice(0, 900));
+  const s = await secours({ anthropic: e.ANTHROPIC_API_KEY, systeme: o.systeme, messages: o.messages, fetcher: d.fetcher }).catch(() => null); if (!s) throw new Refus("indisponible", info);
+  o.dire?.({ t: "texte", d: s.texte }); return { ...s, etapes: [], sources: [], arrete: false };
 }
 
 async function parler(d, b, token, conv) {
@@ -79,12 +76,10 @@ async function parler(d, b, token, conv) {
     const battement = setInterval(async () => { try { if (await d.rpc("nexus_ecrire", { p_rep: s.rep, p_texte: texte, p_meta: null, p_statut: "encours" })) arret.abort(); } catch { /* rattrapé à la fin */ } dire({ t: "ping" }); }, 2000);
     let message, restant = s.restant;
     try {
-      const web = !!d.env.GEMINI_API_KEY && (await webDisponible(d));
-      const systeme = consignes({ admin: s.admin, pseudo: s.pseudo, memoire: s.memoire, souvenirs: s.souvenirs, contexte: propre(b.ctx, 16000), web, date: maintenant() });
-      const r = await repondreOuSecours(d, { systeme, messages: s.historique, outils: outilsPour(d, { joueur: s.joueur, memoire: s.memoire, web, signal: arret.signal }), dire, signal: arret.signal });
+      const systeme = consignes({ admin: s.admin, pseudo: s.pseudo, memoire: s.memoire, souvenirs: s.souvenirs, contexte: propre(b.ctx, 16000), date: maintenant() });
+      const r = await repondreOuSecours(d, { systeme, messages: s.historique, outils: outilsPour(d, { joueur: s.joueur, memoire: s.memoire, signal: arret.signal }), dire, signal: arret.signal });
       message = { id: s.rep, role: "assistant", texte: r.texte, statut: r.arrete ? "arrete" : "fini", meta: { etapes: r.etapes, sources: r.sources, modele: r.modele, souvenirs: s.souvenirs.length } };
       clearInterval(battement); await d.rpc("nexus_ecrire", { p_rep: s.rep, p_texte: message.texte, p_meta: message.meta, p_statut: message.statut });
-      message.suggestions = r.suggestions || undefined; // exigées par Google sous la réponse, mais jamais conservées
     } catch (e) {
       clearInterval(battement); if (!(e instanceof Refus)) console.log("nexus erreur", String(e?.stack || e).slice(0, 500));
       message = { id: s.rep, role: "assistant", texte: "", statut: "erreur", meta: {}, erreur: "NEXUS est très demandé en ce moment. Réessaie dans quelques secondes : ta question n'a pas été décomptée." };
@@ -105,21 +100,17 @@ async function analyser(d, b, token) {
   const q = await d.rpc("assistant_compter", { p_token: token });
   if (!q.ok) return json({ error: `Tu as utilisé tes ${q.lim} questions du jour. Reviens demain !`, restant: 0 }, 429);
   try {
-    const web = !!d.env.GEMINI_API_KEY && (await webDisponible(d));
-    const r = await repondreOuSecours(d, { systeme: consignes({ admin: false, pseudo: q.pseudo, memoire: false, contexte: propre(b.ctx, 16000), web, date: maintenant() }), messages, outils: outilsPour(d, { web }) });
-    return json({ text: r.texte, restant: q.restant, sources: r.sources, suggestions: r.suggestions || undefined });
+    const r = await repondreOuSecours(d, { systeme: consignes({ admin: false, pseudo: q.pseudo, memoire: false, contexte: propre(b.ctx, 16000), date: maintenant() }), messages, outils: outilsPour(d, {}) });
+    return json({ text: r.texte, restant: q.restant, sources: r.sources });
   } catch { await d.rpc("assistant_rendre", { p_token: token }).catch(() => {}); return json({ error: "NEXUS est très demandé en ce moment. Réessaie dans quelques secondes." }, 502); }
 }
 
-/** Contrôle de bon fonctionnement, sans donnée de joueur, au plus une fois par quart d'heure. */
+/** Contrôle de bon fonctionnement, sans donnée de joueur, au plus deux fois par jour (il consomme du quota). */
 async function sante(d) {
-  const avant = await d.rpc("nexus_sante_lire", {}).catch(() => null); if (avant?.frais) return avant;
-  const res = { cles: { gemini: !!d.env.GEMINI_API_KEY, mistral: !!d.env.MISTRAL_API_KEY, anthropic: !!d.env.ANTHROPIC_API_KEY } }, t0 = Date.now();
-  try {
-    const r = await repondre({ cle: d.env.GEMINI_API_KEY || "", fetcher: d.fetcher, budget: 60000, systeme: consignes({ admin: false, pseudo: "contrôle", memoire: false, contexte: "", web: false, date: maintenant() }), messages: [{ role: "user", texte: "Quel est le prochain match au programme de PronoClub dans deux jours ? Une phrase, avec l'heure." }], outils: outilsPour(d, {}) });
-    Object.assign(res, { ok: true, modele: r.modele, etapes: r.etapes.map((e) => LIBELLES[e.nom]), reponse: r.texte.slice(0, 400), ms: Date.now() - t0 });
-  } catch (e) { Object.assign(res, { ok: false, info: String(e?.info || e).slice(0, 500) }); }
-  try { const w = await rechercheWeb({ cle: d.env.GEMINI_API_KEY || "", question: "Qui a remporté la Coupe du monde de football 2026 ?", fetcher: d.fetcher }); Object.assign(res, { web: true, web_sources: w.sources.length, web_faits: w.faits.slice(0, 200) }); }
-  catch (e) { Object.assign(res, { web: false, web_info: String(e?.info || e).slice(0, 500) }); }
+  const avant = await d.rpc("nexus_sante_lire", {}).catch(() => null); if (avant?.verifie_le && Date.now() - Date.parse(avant.verifie_le) < 12 * 3600e3) return avant;
+  const e = d.env, res = { cles: { gemini: !!e.GEMINI_API_KEY, mistral: !!e.MISTRAL_API_KEY, anthropic: !!e.ANTHROPIC_API_KEY, tavily: !!e.TAVILY_API_KEY } };
+  const essai = async (fonction, cle, question) => { const t0 = Date.now(); try { if (!cle) throw new Error("pas de clé"); const r = await fonction({ cle, fetcher: d.fetcher, budget: 60000, systeme: consignes({ admin: false, pseudo: "contrôle", memoire: false, contexte: "", date: maintenant() }), messages: [{ role: "user", texte: question }], outils: outilsPour(d, {}) }); return { ok: true, modele: r.modele, etapes: r.etapes.map((x) => `${LIBELLES[x.nom]} : ${x.detail}${x.ok ? "" : " (échec)"}`), reponse: r.texte.slice(0, 900), sources: r.sources.map((x) => x.url), info: r.journal?.slice(0, 300), ms: Date.now() - t0 }; } catch (x) { return { ok: false, info: String(x?.info || x).slice(0, 500), ms: Date.now() - t0 }; } };
+  const Q = "Quel est le prochain match au programme de PronoClub dans deux jours ? Une phrase, avec l'heure.", W = "Qui a gagné la Coupe du monde de football 2026, contre qui et avec quel score en finale ? Ouvre au moins une page et cite ta source.";
+  [res.matchs, res.mistral] = await Promise.all([essai(repondre, e.GEMINI_API_KEY, Q), essai(repondreMistral, e.MISTRAL_API_KEY, W)]); res.web = await essai(repondre, e.GEMINI_API_KEY, W); res.ok = res.matchs.ok || res.mistral.ok;
   await d.rpc("nexus_sante_ecrire", { p_res: res }).catch(() => {}); return res;
 }

@@ -153,12 +153,11 @@ function chips(){
 
 /* ---------- Affichage ---------- */
 const detail=e=>e.detail?'<small>'+esc(e.detail)+'</small>':'';
-const domaine=s=>{try{const h=new URL(s.url).hostname.replace(/^www\./,'');return /vertexaisearch|google\./.test(h)?s.titre:h}catch(_){return s.titre}};
-/* Pages consultées + recherches Google associées (Google demande de les afficher ; bac à sable, sans script). */
-function web(sources,suggestions){
+const domaine=s=>{try{const h=new URL(s.url).hostname.replace(/^www\./,'');return h}catch(_){return s.titre}};
+/* Pages lues ou citées par NEXUS. */
+function web(sources){
   const so=(sources||[]).filter(s=>/^https?:\/\//.test(s.url));
-  return (so.length?'<div class="nx-so"><span>Sources</span>'+so.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(domaine(s))+'</a>').join('')+'</div>':'')+
-    (suggestions?'<iframe class="nx-su" title="Recherches Google associées" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="'+esc('<meta name="color-scheme" content="dark"><base target="_blank"><style>body{margin:0;background:transparent}</style>'+suggestions)+'"></iframe>':'');
+  return so.length?'<div class="nx-so"><span>Sources</span>'+so.map(s=>'<a href="'+esc(s.url)+'" title="'+esc(s.titre||'')+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(domaine(s))+'</a>').join('')+'</div>':'';
 }
 function bulle(x,dernier){
   if(x.role==='user')return '<div class="ai-b u">'+esc(x.texte).replace(/\n/g,'<br>')+'</div>';
@@ -168,7 +167,7 @@ function bulle(x,dernier){
   if(err)h+='<div class="ai-b a err">'+esc(x.erreur||'La réponse n\'a pas pu être terminée.')+'</div>';
   else if(x.texte)h+='<div class="ai-b a">'+md(x.texte)+'</div>';
   if(x.statut==='arrete')h+='<p class="nx-ar">Réponse arrêtée</p>';
-  h+=web(mt.sources,x.suggestions);
+  h+=web(mt.sources);
   if(!x.quota)h+='<div class="nx-ac">'+(x.texte&&!err?'<button data-nx="copier" data-id="'+x.cle+'">'+ic('copie')+'<span>Copier</span></button>':'')+(dernier?'<button data-nx="refaire">'+ic('refaire')+'<span>'+(err?'Réessayer':'Refaire')+'</span></button>':'')+'</div>';
   return h+'</div>';
 }
@@ -195,7 +194,7 @@ function draw(garde){
   if(!chat){log.innerHTML=AI.vue==='liste'?vueListe():vueMemoire();log.scrollTop=garde?haut:0;return}
   if(c.titreMatch)mt.innerHTML='<span>'+esc(c.titreMatch)+(c.match&&c.match.comp?' <small>'+esc(c.match.comp)+'</small>':'')+'</span><button class="ai-clr" data-nx="neuf">Tous les matchs</button>';
   c.msgs.forEach((x,i)=>x.cle=i);
-  log.innerHTML=(c.msgs.length?'':'<div class="nx-acc">'+LOGO+'<h3>'+(c.titreMatch?'On regarde ce match ?':'Que veux-tu savoir ?')+'</h3><p>'+(c.titreMatch?'Je connais les cotes, la forme des équipes et tous les paris proposés sur cette affiche.':'Je consulte les vrais matchs et tes paris avant de répondre. Je sépare toujours les faits de mes estimations.')+'</p></div>')+
+  log.innerHTML=(c.msgs.length?'':'<div class="nx-acc">'+LOGO+'<h3>'+(c.titreMatch?'On regarde ce match ?':'Que veux-tu savoir ?')+'</h3><p>'+(c.titreMatch?'Je connais les cotes, la forme des équipes et tous les paris proposés sur cette affiche.':'Je consulte les vrais matchs, tes paris et le Web avant de répondre. Je sépare toujours les faits de mes estimations.')+'</p></div>')+
     c.msgs.map((x,i)=>bulle(x,!c.busy&&i===c.msgs.length-1&&x.role==='assistant')).join('')+(c.busy?vif(c):'');
   log.scrollTop=garde?haut:log.scrollHeight;
   if(!ch.hidden)ch.innerHTML=chips().map(t=>'<button data-q>'+esc(t)+'</button>').join('');
@@ -371,7 +370,7 @@ function anaAI(m,html){
   box.innerHTML=[1,2,3,4].map(()=>'<div class="an-card sk"><i></i><i></i><i></i></div>').join('')+'<p class="an-wait">🔮 NEXUS analyse le match… (jusqu\'à une minute)</p>';
 }
 function anaRender(j){
-  const text=j.text,pied=web(j.sources,j.suggestions);
+  const text=j.text,pied=web(j.sources);
   const parts=String(text).split(/^\s*#{1,3}\s*/m).map(x=>x.trim()).filter(Boolean);
   if(parts.length<2)return '<div class="an-card"><div>'+md(text)+'</div></div>'+pied;
   return parts.map(p=>{const i=p.indexOf('\n'),t=i<0?p:p.slice(0,i),b=i<0?'':p.slice(i+1);
@@ -489,7 +488,6 @@ html body .nx .nx-r .ai-b.a.err{color:#ffb3b5;background:rgba(229,72,77,.1)!impo
 .nx-ar{margin:0;font-size:13px;color:var(--muted)}
 .nx-so{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
 .nx-so a{color:var(--text2);background:var(--card2);border-radius:8px;padding:5px 9px;text-decoration:none;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nx-so a:hover{color:var(--acc)}
-.nx-su{width:100%;height:58px;border:0;border-radius:12px;background:none;color-scheme:dark}
 .nx-ac{display:flex;gap:4px;margin-left:-8px}
 .nx-ac button{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;min-height:36px;padding:0 8px;border-radius:10px;cursor:pointer}.nx-ac button:hover{color:var(--text);background:var(--card3)}.nx-ac .nx-i{width:16px;height:16px}
 .nx-acc{margin:auto;text-align:center;max-width:330px;padding:14px 0;color:var(--text2)}

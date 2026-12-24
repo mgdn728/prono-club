@@ -35,11 +35,6 @@ def demander(p, texte):
     p.click(".ai-go")
 
 
-def erreurs(p):
-    # le script de préparation des tests touche aussi localStorage dans le cadre isolé des suggestions Google : c'est refusé, et voulu
-    return [e for e in p.erreurs if "document is sandboxed" not in e]
-
-
 def attendre_fin(p, n=1):
     p.wait_for_function(f"document.querySelectorAll('#aiBox .nx-r:not(.nx-vif)').length === {n} && !document.querySelector('#aiBox .nx-vif')", timeout=20000)
 
@@ -66,11 +61,10 @@ def test_question_reponse_en_direct(nexus):
     assert p.evaluate("window.PIRATE") is None
     assert r.locator(".ai-b img").count() == 0
     assert r.locator("a").evaluate_all("l => l.every(a => a.href.startsWith('https://') && a.rel.includes('noopener'))")
-    assert "allow-scripts" not in r.locator("iframe").get_attribute("sandbox")
     assert "29 questions restantes" in p.locator(".ai-rest").inner_text()
     envoi = p.evaluate("NXA.find(x => x.action === 'parler')")
     assert envoi["texte"] == "Que vaut Paris ce soir ?" and "PROGRAMME" in envoi["ctx"] and envoi["conv"] is None
-    assert not erreurs(p)
+    assert not p.erreurs
 
 
 def test_suite_de_la_conversation_et_refaire(nexus):
@@ -159,7 +153,7 @@ def test_historique_et_memoire(nexus):
     p.click("[data-nx=chat]")
     p.click("[data-nx=supprimer]")
     p.wait_for_selector("text=Aucune conversation")
-    assert not erreurs(p)
+    assert not p.erreurs
 
 
 def test_analyse_premium(nexus):
@@ -170,7 +164,7 @@ def test_analyse_premium(nexus):
     p.wait_for_selector("#anAI .an-card h3")
     assert p.locator("#anAI .an-card").count() == 4
     assert p.locator("#anAI .nx-so a").count() == 1
-    assert not erreurs(p)
+    assert not p.erreurs
 
 
 def test_en_anglais(nexus):
