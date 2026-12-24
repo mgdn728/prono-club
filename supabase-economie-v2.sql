@@ -1,0 +1,12 @@
+-- PronoClub — économie v2 (24 décembre 2026). DÉJÀ APPLIQUÉ sur la base : ce fichier sert de trace.
+-- 1) Copie de sécurité : public.sauvegarde_eco_20261224 (etat, diamants, hebdo, mensuel, bonus de chaque joueur avant la remise à zéro).
+-- 2) Classement général = diamants gagnés grâce aux pronos (etat.stats.earned), trigger score_diamants.
+-- 3) sauver : refuse un ancien état (eco < eco du serveur), refuse les mises > 20 000 par pari ou > 200 000 par jour
+--    (le site bloque à 100 000 ; marge pour les fuseaux horaires), plafonne pièces à 2 000 000 et diamants à 50 000 000.
+-- 4) Remise à zéro : 20 000 pièces, 0 diamant, classements à 0, objets/inventaire/série/historique gardés,
+--    paris en cours de plus de 20 000 pièces annulés, etat.eco = 2, etat.eco_reset = date de la remise à zéro.
+--
+-- Pour revenir en arrière (en cas de besoin) :
+--   update public.joueurs j set etat = s.etat, hebdo = s.hebdo, mensuel = s.mensuel, bonus = s.bonus, bonus_dia = s.bonus_dia
+--     from public.sauvegarde_eco_20261224 s where s.id = j.id;
+--   puis remettre l'ancienne fonction sauver (sans les contrôles) et l'ancien score_diamants (diamonds + spent).
