@@ -79,7 +79,7 @@ def ouvrir(site, navigateur, programme):
     contextes = []
 
     def _ouvrir(connecte=False, langue="fr", reponses=None, chemin="index.html", init=""):
-        reponses = reponses or {}
+        reponses = {} if reponses is None else reponses
         c = navigateur.new_context(viewport={"width": 390, "height": 844}, locale="fr-FR",
                                    timezone_id="Europe/Paris", is_mobile=True, has_touch=True)
         contextes.append(c)

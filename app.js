@@ -1848,11 +1848,44 @@ function renderMatches(){
   const HB=hubItems();
   if(ui.hub){const it=HB.find(x=>x.id===ui.hub)||HB[0];if(!it){ui.hub=0}else{ui.hub=it.id;
     return '<div class="hub-top"><button class="hub-back" data-hub="0">‹ Retour aux matchs</button></div>'+hubBar(HB,it.id)+'<div class="hub-one">'+it.h(true)+'</div>'}}
-  return installBanner()+guestBanner()+hubMini(HB)+favH+tabs+
+  return installBanner()+guestBanner()+myLive()+hubMini(HB)+favH+tabs+
    (ui.comp==='all'&&(ALL||ui.sport==='foot')?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
 }
+/* ---------- Mes paris en direct (accueil) ---------- */
+// où en est une sélection : score en direct (match en direct, ou match du programme suivi par son identifiant ESPN) et verdict provisoire
+function selOk(m,x,h,a,ex){if(!m||x.mk==='mm')return null;try{const o=getOpt(m,x.mk,x.opt);if(!o||typeof o.fn!=='function')return null;
+  if(ex===undefined&&o.fn.length>2)return null; // marché qui a besoin d'autre chose que le score (buteurs, mi-temps…) : pas de verdict provisoire
+  return !!o.fn(h,a,ex)}catch(e){return null}}
+function selLive(x){const m=findMatch(x.matchId);if(!m)return{st:'?'};const st=status(m);
+  if(st==='annule')return{st,m};
+  if(st==='fini')return{st,m,sc:[m.s[0],m.s[1]],ok:selOk(m,x,m.s[0],m.s[1],m.s[2])};
+  const lm=m.L?m:(m.e?LV['L:'+m.e]:null),r=lm&&lm.lv;
+  if(r&&r.st==='in'){const c=r.s||[0,0],h=+c[0]||0,a=+c[1]||0;return{st:'live',m,sc:[h,a],clk:liveClock(r),ok:selOk(m,x,h,a)}}
+  if(r&&r.st==='post'){const c=r.s||[0,0];return{st:'attente',m,sc:[+c[0]||0,+c[1]||0]}}
+  return{st:st==='live'?'live':'avenir',m}}
+function mlRows(){return (state.bets||[]).filter(b=>b.status==='pending').map(b=>{const L=b.sels.map(selLive);
+  return{b,L,live:L.some(l=>l.st==='live'),sc:L.some(l=>l.st==='live'&&l.sc),ko:Math.min(...b.sels.map(x=>x.ko||(findMatch(x.matchId)||{}).ko||Infinity))}}).sort((p,q)=>(q.live-p.live)||(q.sc-p.sc)||(p.ko-q.ko))}
+function myLive(){const R=mlRows();if(!R.length)return '';const nL=R.filter(r=>r.live).length;
+  return '<section class="ml" id="myLive"><div class="ml-h"><b>'+(nL?'<i class="ml-dot"></i>':'🎟️')+' Mes paris en cours</b><span>'+(nL?nL+' en direct · ':'')+R.length+' au total</span><button data-tab="paris">Tout voir ›</button></div>'+
+    '<div class="ml-r">'+R.slice(0,12).map(mlCard).join('')+'</div></section>'}
+function mlCard(r){const b=r.b,i=Math.max(0,r.L.findIndex(l=>l.st==='live')),x=b.sels[i],l=r.L[i],multi=b.sels.length>1;
+  const T=String(x.match||'').split(' – '),sc=l.sc?'<b class="ml-sc">'+l.sc[0]+' – '+l.sc[1]+'</b>':'<span class="ml-vs">–</span>';
+  const fin=r.L.filter(z=>z.st==='fini'||z.st==='attente'),lv=r.L.filter(z=>z.st==='live');
+  let v,c;
+  if(r.L.some(z=>z.ok===false&&(z.st==='live'||z.st==='fini'))){v='Perdant pour l\'instant';c='ko'}
+  else if(lv.length&&[...lv,...fin].every(z=>z.ok===true)){v='Gagnant pour l\'instant';c='ok'}
+  else if(lv.length){v=lv.some(z=>z.sc)?'En direct':'Match en cours';c='lv'}
+  else if(fin.length&&fin.length===r.L.length){v='Match terminé · validation du résultat';c='lv'}
+  else{const k=r.ko,d=new Date(k);v=(isFinite(k)?(d.toDateString()===new Date().toDateString()?'Début à ':d.getDate()+'/'+(d.getMonth()+1)+' · ')+hhmm(k):'À venir');c='av'}
+  const top=l.st==='live'?'<span class="ml-clk">● '+esc(l.clk||'En direct')+'</span>':esc(x.comp||'');
+  return '<button class="ml-c '+c+'" data-tab="paris"><div class="ml-t">'+top+(multi?'<em>'+esc(b.type)+'</em>':'')+'</div>'+
+    '<div class="ml-m"><span>'+esc(T[0]||'')+'</span>'+sc+'<span>'+esc(T[1]||'')+'</span></div>'+
+    '<div class="ml-p">'+esc(x.pick||'')+' <b>'+fo(x.odds)+'</b></div>'+
+    '<div class="ml-f"><span class="ml-v '+c+'">'+v+'</span><span>Gain possible <b>'+nf(Math.round(b.stake*b.odds))+' '+bcur(b)+'</b></span></div></button>'}
+function myLiveRefresh(){const el=document.getElementById('myLive');if(!el)return;const h=myLive(),sx=(el.querySelector('.ml-r')||{}).scrollLeft||0;
+  if(!h){el.remove();return}const t=document.createElement('div');t.innerHTML=h;const n=t.firstChild;if(n.outerHTML===el.outerHTML)return;el.replaceWith(n);const r=n.querySelector('.ml-r');if(r)r.scrollLeft=sx}
 let sportsX=0;
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('sports'))sportsX=t.scrollLeft},true);
 function sportsKeep(){if(!sportsX)return;const s=document.querySelector('#view .sports');if(s&&Math.abs(s.scrollLeft-sportsX)>1)s.scrollLeft=sportsX}
@@ -2717,7 +2750,11 @@ function liveMatches(){
 }
 /* ---------- Direct : chargement des scores ESPN ---------- */
 let liveBusy=false,liveLast=0,liveErr=false;
-const liveNeed=()=>{const n=new Set();for(const b of state.bets)if(b.status==='pending')for(const x of b.sels)if(String(x.matchId).startsWith('L:'))n.add(x.matchId);for(const x of ui.slip)if(String(x.matchId).startsWith('L:'))n.add(x.matchId);return n};
+// matchs à suivre en direct : paris en direct, coupon, et matchs du programme commencés sur lesquels le joueur a un pari en cours
+const liveNeed=()=>{const n=new Set(),now=Date.now();for(const b of state.bets)if(b.status==='pending')for(const x of b.sels){const id=String(x.matchId);
+    if(id.startsWith('L:')){n.add(id);continue}
+    const m=findMatch(id);if(m&&m.e&&!m.s&&!m.x&&now>=m.ko&&now<m.ko+6*3600e3)n.add('L:'+m.e)}
+  for(const x of ui.slip)if(String(x.matchId).startsWith('L:'))n.add(x.matchId);return n};
 async function liveLoad(){
   if(liveBusy)return;liveBusy=true;
   try{const r=await rpc('live_liste',{});if(r&&r.now)LIVE_OFF=r.now-Date.now();
@@ -2730,7 +2767,7 @@ async function liveLoad(){
   liveLast=Date.now();liveBusy=false;
   if(settle())save();
   const focused=document.activeElement&&document.activeElement.matches('input,textarea');
-  renderHeader();cashTick();if(!focused){if(ui.tab==='live')renderView();if(ui.slip.some(x=>String(x.matchId).startsWith('L:')))renderSlip()}
+  renderHeader();cashTick();if(!focused){if(ui.tab==='live'||ui.tab==='paris')renderView();else if(ui.tab==='matchs')myLiveRefresh();if(ui.slip.some(x=>String(x.matchId).startsWith('L:')))renderSlip()}
 }
 setInterval(()=>{if(document.visibilityState!=='visible')return;const t=ui.tab==='live'||(ui.tab==='paris'&&liveNeed().size>0)||ui.slip.some(x=>String(x.matchId).startsWith('L:'))?4000:liveNeed().size>0?5000:60000;if(Date.now()-liveLast>=t)liveLoad()},2000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(ui.tab==='live'||liveNeed().size))liveLoad()});
@@ -2820,7 +2857,9 @@ function renderBets(){
     const lines=b.sels.map(x=>{const m=findMatch(x.matchId);let mark='',score='';
       if(m&&status(m)==='fini'){const o=getOpt(m,x.mk,x.opt),ok=o&&o.fn(m.s[0],m.s[1],m.s[2]);mark='<span class="mark '+(ok?'ok':'ko')+'">'+(ok?'✓':'✗')+'</span>';score=' · '+scoreTxt(m)}
       else if(m&&status(m)==='annule')score=' · '+m.x;
-      else if(m&&status(m)==='live')score=' · en cours';else score=' · '+hhmm(x.ko||(m&&m.ko));
+      else if(m&&status(m)==='live'){const l=selLive(x);score=l.sc?' · <span class="ml-lv">● '+esc(l.clk||'En direct')+' · '+l.sc[0]+'-'+l.sc[1]+'</span>':' · en cours';
+        if(l.ok!=null)mark='<span class="ml-v '+(l.ok?'ok':'ko')+'">'+(l.ok?'Gagnant pour l\'instant':'Perdant pour l\'instant')+'</span>'}
+      else score=' · '+hhmm(x.ko||(m&&m.ko));
       return '<div class="bl"><div><div><b>'+esc(x.pick)+'</b> <span style="color:var(--acc);font-weight:700">'+fo(x.odds)+'</span></div><div class="s">'+esc(x.market)+'</div><div class="s">'+esc(x.match)+score+'</div></div>'+mark+'</div>'}).join('');
     const cv=b.status==='pending'?cashValue(b):null;
     return '<div class="bet '+(b.status==='cash'?'won':b.status)+'"><div class="bh"><b>'+b.type+(b.boost?' 🚀':'')+(b.shield?' 🛡️':'')+'</b>'+tag+'</div>'+lines+
