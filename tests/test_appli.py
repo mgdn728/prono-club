@@ -139,3 +139,20 @@ def test_tableau_de_bord_refuse_un_non_admin(ouvrir):
     page.evaluate("try{closePop()}catch(e){};openStats()")
     page.wait_for_timeout(800)
     assert "administrateur" in page.inner_text("#stL")
+
+
+def test_page_api(site, navigateur):
+    """La page de documentation de l'API s'affiche et la recherche filtre les fonctions."""
+    c = navigateur.new_context(viewport={"width": 390, "height": 844})
+    p = c.new_page()
+    err = []
+    p.on("pageerror", lambda e: err.append(str(e)))
+    p.route("**/*", lambda r: r.continue_() if r.request.url.startswith(site) else r.abort())
+    p.goto(site + "/api.html")
+    total = p.evaluate("document.querySelectorAll('.fn').length")
+    assert total > 100
+    p.fill("#q", "classement")
+    vis = p.evaluate("[...document.querySelectorAll('.fn')].filter(a=>a.style.display!=='none').length")
+    assert 0 < vis < total
+    assert err == []
+    c.close()

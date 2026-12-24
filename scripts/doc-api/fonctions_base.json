@@ -1,0 +1,1442 @@
+[
+{
+"n": "act_objet",
+"args": "p_id text",
+"ret": "text",
+"def": false,
+"errs": [],
+"vol": "i",
+"desc": null
+},
+{
+"n": "activites_fil",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_bug_suppr",
+"args": "p_token uuid, p_id bigint",
+"ret": "void",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_bugs",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_chercher",
+"args": "p_token uuid, p_q text",
+"ret": "json",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_donner",
+"args": "p_token uuid, p_pseudos text[], p_montant integer, p_type text DEFAULT 'c'::text",
+"ret": "json",
+"def": true,
+"errs": [
+"aucun",
+"montant",
+"pas_admin",
+"trop"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_signalement_traiter",
+"args": "p_token uuid, p_id bigint, p_effacer boolean",
+"ret": "void",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_signalements",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_stats",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_tableau",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "s",
+"desc": null
+},
+{
+"n": "ami_bloquer",
+"args": "p_token uuid, p_pseudo text",
+"ret": "text",
+"def": true,
+"errs": [
+"moi"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ami_debloquer",
+"args": "p_token uuid, p_pseudo text",
+"ret": "text",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ami_demander",
+"args": "p_token uuid, p_pseudo text",
+"ret": "text",
+"def": true,
+"errs": [
+"soi_meme",
+"trop_amis",
+"trop_demandes"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ami_etat",
+"args": "p_token uuid, p_pseudo text",
+"ret": "text",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ami_repondre",
+"args": "p_token uuid, p_pseudo text, p_ok boolean",
+"ret": "text",
+"def": true,
+"errs": [
+"pas_de_demande"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ami_retirer",
+"args": "p_token uuid, p_pseudo text",
+"ret": "text",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "appel_lire",
+"args": "p_token uuid, p_apres bigint DEFAULT 0",
+"ret": "TABLE(id bigint, de text, data jsonb)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "appel_signal",
+"args": "p_token uuid, p_pseudo text, p_data jsonb",
+"ret": "void",
+"def": true,
+"errs": [
+"bloque",
+"pas_amis",
+"trop_long",
+"trop_vite"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "assistant_lim",
+"args": "j joueurs",
+"ret": "integer",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "assistant_restant",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "bonus_recuperer",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "bug_signaler",
+"args": "p_token uuid, p_texte text, p_info jsonb DEFAULT NULL::jsonb",
+"ret": "json",
+"def": true,
+"errs": [
+"trop_court",
+"trop_de_bugs"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "charger",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chat_envoyer",
+"args": "p_token uuid, p_texte text",
+"ret": "json",
+"def": true,
+"errs": [
+"session",
+"trop_long",
+"trop_vite",
+"vide"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chat_lire",
+"args": "p_apres bigint DEFAULT 0",
+"ret": "TABLE(id bigint, pseudo text, texte text, cree_le timestamp with time zone, deco jsonb)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chat_modifs",
+"args": "p_ids bigint[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "chat_reactions_lire",
+"args": "p_token uuid, p_ids bigint[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "chat_reagir",
+"args": "p_token uuid, p_msg bigint, p_emoji text",
+"ret": "json",
+"def": true,
+"errs": [
+"emoji",
+"message",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chat_signaler",
+"args": "p_token uuid, p_id bigint, p_raison text",
+"ret": "json",
+"def": true,
+"errs": [
+"introuvable",
+"soi_meme",
+"trop_signalements"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chat_supprimer",
+"args": "p_token uuid, p_id bigint",
+"ret": "json",
+"def": true,
+"errs": [
+"interdit",
+"introuvable"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chatm_comptes",
+"args": "p_ids text[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "chatm_envoyer",
+"args": "p_token uuid, p_match text, p_texte text",
+"ret": "json",
+"def": true,
+"errs": [
+"insulte",
+"interdit",
+"match",
+"trop_long",
+"trop_vite",
+"vide"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chatm_lire",
+"args": "p_match text, p_apres bigint DEFAULT 0",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "chatm_signaler",
+"args": "p_token uuid, p_id bigint",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "chatm_suppr",
+"args": "p_token uuid, p_id bigint",
+"ret": "void",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "classement",
+"args": "p_semaine boolean DEFAULT false",
+"ret": "TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "classement_blackjack",
+"args": "",
+"ret": "TABLE(pseudo text, parties integer, gagnees integer, taux numeric, deco jsonb)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "classement_noel",
+"args": "",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "classement_reputation",
+"args": "",
+"ret": "TABLE(pseudo text, rep jsonb, gagnes integer, diamants integer, deco jsonb)",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "classement_saison",
+"args": "",
+"ret": "TABLE(pseudo text, mensuel integer, gagnes integer, deco jsonb)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "club_adversaires",
+"args": "p_token uuid, p_note integer",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "s",
+"desc": null
+},
+{
+"n": "club_classement",
+"args": "",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "compte_supprimer",
+"args": "p_token uuid, p_mdp text",
+"ret": "json",
+"def": true,
+"errs": [
+"admin",
+"mdp",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "concours_etat",
+"args": "p_token uuid, p_jour text, p_match text DEFAULT NULL::text",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "concours_jouer",
+"args": "p_token uuid, p_jour text, p_h integer, p_a integer",
+"ret": "json",
+"def": true,
+"errs": [
+"concours",
+"score",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "connexion",
+"args": "p_pseudo text, p_mdp text",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "connexion2",
+"args": "p_login text, p_mdp text",
+"ret": "json",
+"def": true,
+"errs": [
+"identifiants"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "contact_envoyer",
+"args": "p_nom text, p_email text, p_texte text",
+"ret": "json",
+"def": true,
+"errs": [
+"email",
+"trop_court",
+"trop_de_messages"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "deco_classement",
+"args": "j joueurs",
+"ret": "jsonb",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "deco_de",
+"args": "e jsonb",
+"ret": "jsonb",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "duel_annuler",
+"args": "p_token uuid, p_id bigint",
+"ret": "void",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "duel_encaisser",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "duel_liste",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "duel_proposer",
+"args": "p_token uuid, p_pseudo text, p_match text, p_label text, p_ko timestamp with time zone, p_choix text, p_choix_label text, p_mise integer",
+"ret": "json",
+"def": true,
+"errs": [
+"choix_invalide",
+"match_commence",
+"mise_invalide",
+"pas_amis",
+"soi_meme",
+"trop_de_duels"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "duel_repondre",
+"args": "p_token uuid, p_id bigint, p_ok boolean",
+"ret": "json",
+"def": true,
+"errs": [
+"plus_dispo"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "email_ajouter",
+"args": "p_token uuid, p_email text, p_mail_ok boolean DEFAULT false",
+"ret": "json",
+"def": true,
+"errs": [
+"email_invalide",
+"email_pris",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "email_verif_etat",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "email_verifier",
+"args": "p_token uuid, p_code text",
+"ret": "json",
+"def": true,
+"errs": [
+"code_expire",
+"code_faux",
+"session",
+"trop_essais"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "fix_auto_liste",
+"args": "p_days text[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "fix_res_liste",
+"args": "p_days text[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "grille_get",
+"args": "p_token uuid DEFAULT NULL::uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "grille_jouer",
+"args": "p_token uuid, p_choix text",
+"ret": "json",
+"def": true,
+"errs": [
+"grille_fermee",
+"grille_incomplete",
+"pas_de_grille",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "inscription",
+"args": "p_pseudo text, p_mdp text, p_parrain text DEFAULT NULL::text",
+"ret": "json",
+"def": true,
+"errs": [
+"mdp_court",
+"pseudo_invalide",
+"pseudo_pris"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "inscription_email",
+"args": "p_pseudo text, p_mdp text, p_email text, p_mail_ok boolean DEFAULT false, p_parrain text DEFAULT NULL::text",
+"ret": "json",
+"def": true,
+"errs": [
+"email_invalide",
+"email_pris"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "joueurs_chercher",
+"args": "p_token uuid, p_q text",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "jp_etat",
+"args": "",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "jp_jouer",
+"args": "p_token uuid, p_mise bigint",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ligue_classement",
+"args": "p_token uuid, p_code text",
+"ret": "TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)",
+"def": true,
+"errs": [
+"pas_membre",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ligue_creer",
+"args": "p_token uuid, p_nom text",
+"ret": "json",
+"def": true,
+"errs": [
+"nom_invalide",
+"session",
+"trop_de_ligues"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ligue_quitter",
+"args": "p_token uuid, p_code text",
+"ret": "void",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "ligue_rejoindre",
+"args": "p_token uuid, p_code text",
+"ret": "json",
+"def": true,
+"errs": [
+"code_inconnu",
+"ligue_pleine",
+"session",
+"trop_de_ligues"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "live_liste",
+"args": "",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "live_res",
+"args": "p_ids text[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "mail_consentement",
+"args": "p_token uuid, p_ok boolean",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mail_desabo",
+"args": "p_cle uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "marche_acheter",
+"args": "p_token uuid, p_id bigint",
+"ret": "json",
+"def": true,
+"errs": [
+"toi",
+"vendu"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "marche_lister",
+"args": "p_token uuid DEFAULT NULL::uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "marche_retirer",
+"args": "p_token uuid, p_id bigint",
+"ret": "json",
+"def": true,
+"errs": [
+"introuvable",
+"vendu"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "marche_vendre",
+"args": "p_token uuid, p_joueur jsonb, p_prix integer",
+"ret": "json",
+"def": true,
+"errs": [
+"joueur",
+"prix",
+"trop"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mdp_reinitialiser",
+"args": "p_jeton uuid, p_mdp text",
+"ret": "json",
+"def": true,
+"errs": [
+"lien_expire",
+"mdp_court"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mes_amis",
+"args": "p_token uuid",
+"ret": "TABLE(pseudo text, statut text, deco jsonb, diamants integer, non_lus integer, dernier timestamp with time zone)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mes_bloques",
+"args": "p_token uuid",
+"ret": "TABLE(pseudo text)",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mes_ligues",
+"args": "p_token uuid",
+"ret": "TABLE(code text, nom text, membres integer)",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mois_actuel",
+"args": "",
+"ret": "text",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "mon_email",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "s",
+"desc": null
+},
+{
+"n": "mp_envoyer",
+"args": "p_token uuid, p_pseudo text, p_texte text",
+"ret": "json",
+"def": true,
+"errs": [
+"bloque",
+"pas_amis",
+"trop_long",
+"trop_vite",
+"vide"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mp_extras",
+"args": "p_token uuid, p_pseudo text, p_ids bigint[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mp_lire",
+"args": "p_token uuid, p_pseudo text, p_apres bigint DEFAULT 0",
+"ret": "TABLE(id bigint, moi boolean, texte text, cree_le timestamp with time zone, photo boolean)",
+"def": true,
+"errs": [
+"pas_amis"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mp_reagir",
+"args": "p_token uuid, p_id bigint, p_emoji text",
+"ret": "json",
+"def": true,
+"errs": [
+"emoji",
+"introuvable"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mp_signaler",
+"args": "p_token uuid, p_id bigint, p_raison text",
+"ret": "json",
+"def": true,
+"errs": [
+"introuvable",
+"trop_signalements"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "mp_supprimer",
+"args": "p_token uuid, p_id bigint",
+"ret": "json",
+"def": true,
+"errs": [
+"interdit"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "notif_abonner",
+"args": "p_token uuid, p_sub jsonb, p_prefs jsonb",
+"ret": "json",
+"def": true,
+"errs": [
+"abonnement_invalide",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "notif_cle",
+"args": "",
+"ret": "text",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "notif_desabonner",
+"args": "p_token uuid, p_endpoint text",
+"ret": "void",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "notif_etat",
+"args": "p_token uuid, p_endpoint text",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "notif_test",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "pieces_calc",
+"args": "p_etat jsonb",
+"ret": "integer",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "pieces_de",
+"args": "p_pseudo text",
+"ret": "integer",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "pieces_envoyer",
+"args": "p_token uuid, p_pseudo text, p_montant integer",
+"ret": "json",
+"def": true,
+"errs": [
+"montant_min",
+"pas_amis",
+"pas_assez",
+"plafond",
+"resync",
+"soi_meme"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "pieces_recevoir",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "pk_eval5",
+"args": "c text[]",
+"ret": "bigint",
+"def": false,
+"errs": [],
+"vol": "i",
+"desc": null
+},
+{
+"n": "pk_eval7",
+"args": "c text[]",
+"ret": "bigint",
+"def": false,
+"errs": [],
+"vol": "i",
+"desc": null
+},
+{
+"n": "podium_semaine",
+"args": "",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_action",
+"args": "p_token uuid, p_id bigint, p_act text, p_montant integer DEFAULT NULL::integer",
+"ret": "json",
+"def": true,
+"errs": [
+"partie_inconnue"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_annuler",
+"args": "p_token uuid, p_id bigint",
+"ret": "void",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_encaisser",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_etat",
+"args": "p_token uuid, p_id bigint, p_seq integer DEFAULT '-1'::integer",
+"ret": "json",
+"def": true,
+"errs": [
+"partie_inconnue"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_inviter",
+"args": "p_token uuid, p_pseudo text, p_mise integer",
+"ret": "json",
+"def": true,
+"errs": [
+"adv_occupe",
+"deja_en_jeu",
+"mise_invalide",
+"soi_meme"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_moi",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_quitter",
+"args": "p_token uuid, p_id bigint",
+"ret": "void",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "poker_repondre",
+"args": "p_token uuid, p_id bigint, p_ok boolean",
+"ret": "json",
+"def": true,
+"errs": [
+"plus_dispo"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "premium_statut",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "profil",
+"args": "p_pseudo text",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "pronos_experts",
+"args": "p_token uuid DEFAULT NULL::uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "reagir",
+"args": "p_token uuid, p_act bigint, p_emoji text",
+"ret": "json",
+"def": true,
+"errs": [
+"introuvable"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "recompenses_recevoir",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "rep_calc",
+"args": "e jsonb",
+"ret": "jsonb",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "reputation_de",
+"args": "p_pseudo text",
+"ret": "jsonb",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "saison_recevoir",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "sauver",
+"args": "p_token uuid, p_etat jsonb",
+"ret": "jsonb",
+"def": true,
+"errs": [
+"eco",
+"mise_trop_haute",
+"session",
+"trop_gros"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "semaine_actuelle",
+"args": "",
+"ret": "text",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "speciaux_liste",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "speciaux_parier",
+"args": "p_token uuid, p_id text, p_option text, p_mise integer",
+"ret": "json",
+"def": true,
+"errs": [
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "speciaux_regler",
+"args": "p_token uuid, p_id text, p_option text",
+"ret": "json",
+"def": true,
+"errs": [
+"admin"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "suivre",
+"args": "p_token uuid, p_pseudo text, p_on boolean",
+"ret": "json",
+"def": true,
+"errs": [
+"joueur",
+"session"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "surv_auj",
+"args": "",
+"ret": "date",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "surv_choisir",
+"args": "p_token uuid, p_fid text, p_equipe text",
+"ret": "json",
+"def": true,
+"errs": [
+"commence",
+"deja_prise",
+"elimine",
+"equipe",
+"match",
+"pas_aujourdhui",
+"pas_inscrit",
+"verrouille"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "surv_get",
+"args": "p_token uuid DEFAULT NULL::uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "surv_id",
+"args": "d date",
+"ret": "text",
+"def": false,
+"errs": [],
+"vol": "i",
+"desc": null
+},
+{
+"n": "surv_rejoindre",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"fini",
+"trop_tard"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "surv_res",
+"args": "p_fid text",
+"ret": "jsonb",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "surv_saison_cour",
+"args": "",
+"ret": "surv_saison",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "tendances",
+"args": "p_ids text[]",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "tournoi_classement",
+"args": "p_jour date DEFAULT NULL::date",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+},
+{
+"n": "tournoi_jour",
+"args": "",
+"ret": "date",
+"def": false,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
+"n": "tournoi_recevoir",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [],
+"vol": "v",
+"desc": null
+}
+]

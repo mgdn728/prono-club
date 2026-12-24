@@ -51,3 +51,17 @@ def test_pas_de_cle_secrete():
         assert "service_role" not in txt, f"« service_role » trouvé dans {f.name}"
         assert not re.search(r"sb_secret_[A-Za-z0-9_-]{10,}", txt), f"clé secrète Supabase dans {f.name}"
         assert not re.search(r"sk_live_[A-Za-z0-9]{10,}", txt), f"clé secrète Stripe dans {f.name}"
+
+
+def test_api_documentee():
+    """Chaque fonction du serveur appelée par l'appli doit figurer dans la documentation de l'API (docs/api.json).
+    Pour la mettre à jour : regénérer docs/api.json, docs/API.md et api.html (voir docs/API.md)."""
+    import json
+    doc = json.loads((RACINE / "docs" / "api.json").read_text(encoding="utf-8"))
+    noms = {f["nom"] for r in doc["rubriques"] for f in r["fonctions"]}
+    appels = set()
+    for f in RACINE.glob("*.js"):
+        appels |= set(re.findall(r"rpc\(\s*['\"]([a-z_0-9]+)['\"]", f.read_text(encoding="utf-8", errors="ignore")))
+    manquantes = sorted(appels - noms)
+    assert not manquantes, f"fonctions appelées par l'appli mais absentes de la documentation : {manquantes}"
+    assert (RACINE / "api.html").exists() and (RACINE / "docs" / "API.md").exists()

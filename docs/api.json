@@ -1,0 +1,3740 @@
+{
+ "genere_le": "2026-12-24",
+ "url": "https://akxsucplmrdrbsmhdmvj.supabase.co/rest/v1/rpc/",
+ "rubriques": [
+  {
+   "rubrique": "Compte et session",
+   "fonctions": [
+    {
+     "nom": "inscription",
+     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur.",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_parrain",
+       "type": "text",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "mdp_court",
+       "message": "Le mot de passe doit faire au moins 6 caractères."
+      },
+      {
+       "code": "pseudo_invalide",
+       "message": "Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -)."
+      },
+      {
+       "code": "pseudo_pris",
+       "message": "Ce pseudo est déjà pris."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "inscription_email",
+     "description": "Comme inscription, avec une adresse e-mail (et l'accord pour les e-mails PronoClub).",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_email",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mail_ok",
+       "type": "boolean",
+       "defaut": "false"
+      },
+      {
+       "nom": "p_parrain",
+       "type": "text",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "email_invalide",
+       "message": "Adresse e-mail invalide."
+      },
+      {
+       "code": "email_pris",
+       "message": "Cette adresse e-mail est déjà utilisée par un autre compte."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "connexion",
+     "description": "Connexion par pseudo. Après 8 échecs en 15 minutes, le pseudo est bloqué 15 minutes (HTTP 429). Mauvais identifiants : HTTP 400.",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "identifiants",
+       "message": "Pseudo, e-mail ou mot de passe incorrect (HTTP 400)."
+      },
+      {
+       "code": "trop_de_tentatives",
+       "message": "Trop de tentatives : réessaie dans 15 minutes (HTTP 429)."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "connexion2",
+     "description": "Connexion par pseudo ou par e-mail (utilisée par l'appli). Mêmes règles que connexion.",
+     "parametres": [
+      {
+       "nom": "p_login",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "identifiants",
+       "message": "Pseudo, e-mail ou mot de passe incorrect (HTTP 400)."
+      },
+      {
+       "code": "trop_de_tentatives",
+       "message": "Trop de tentatives : réessaie dans 15 minutes (HTTP 429)."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "google_connexion",
+     "description": "Connexion avec Google (jeton Supabase Auth requis, rôle authenticated).",
+     "parametres": [],
+     "retour": "json",
+     "session": false,
+     "google": true,
+     "erreurs": [
+      {
+       "code": "google",
+       "message": "Compte Google non connecté ou introuvable."
+      }
+     ],
+     "appelee_par": [
+      "google.js"
+     ]
+    },
+    {
+     "nom": "google_inscription",
+     "description": "Crée un compte PronoClub relié au compte Google connecté.",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_parrain",
+       "type": "text",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": true,
+     "erreurs": [
+      {
+       "code": "google",
+       "message": "Compte Google non connecté ou introuvable."
+      },
+      {
+       "code": "google_deja",
+       "message": "Ce compte Google est déjà relié à un autre compte."
+      }
+     ],
+     "appelee_par": [
+      "google.js"
+     ]
+    },
+    {
+     "nom": "google_relier",
+     "description": "Relie un compte PronoClub existant (pseudo + mot de passe) au compte Google connecté.",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": true,
+     "erreurs": [
+      {
+       "code": "google",
+       "message": "Compte Google non connecté ou introuvable."
+      },
+      {
+       "code": "google_deja",
+       "message": "Ce compte Google est déjà relié à un autre compte."
+      }
+     ],
+     "appelee_par": [
+      "google.js"
+     ]
+    },
+    {
+     "nom": "google_email",
+     "description": "Récupère l'adresse e-mail Google du compte relié.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": true,
+     "erreurs": [
+      {
+       "code": "google",
+       "message": "Compte Google non connecté ou introuvable."
+      }
+     ],
+     "appelee_par": [
+      "google.js"
+     ]
+    },
+    {
+     "nom": "charger",
+     "description": "Renvoie l'état complet du joueur (pièces, diamants, paris, inventaire…).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "sauver",
+     "description": "Enregistre l'état du joueur. Le serveur vérifie les mises (20 000 par pari, 200 000 par jour), plafonne les soldes, n'accepte une hausse du score que si des paris vérifiés la justifient, et renvoie les chiffres corrigés le cas échéant (sinon null).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_etat",
+       "type": "jsonb",
+       "defaut": null
+      }
+     ],
+     "retour": "jsonb",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "eco",
+       "message": "Sauvegarde refusée : le téléphone a un état d'avant la nouvelle économie. L'appli recharge le compte."
+      },
+      {
+       "code": "mise_trop_haute",
+       "message": "Mise au-delà des limites (20 000 par pari, 200 000 par jour)."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      },
+      {
+       "code": "trop_gros",
+       "message": "Sauvegarde trop volumineuse (400 Ko au maximum)."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "mdp_reinitialiser",
+     "description": "Change le mot de passe à partir du lien reçu par e-mail (jeton à usage unique).",
+     "parametres": [
+      {
+       "nom": "p_jeton",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "lien_expire",
+       "message": "Ce lien a expiré ou a déjà servi. Refais une demande de mot de passe oublié."
+      },
+      {
+       "code": "mdp_court",
+       "message": "Le mot de passe doit faire au moins 6 caractères."
+      }
+     ],
+     "appelee_par": [
+      "compte.js"
+     ]
+    },
+    {
+     "nom": "compte_supprimer",
+     "description": "Supprime définitivement le compte (mot de passe demandé).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_mdp",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "admin",
+       "message": "Action réservée à l'administrateur, ou impossible sur son compte."
+      },
+      {
+       "code": "mdp",
+       "message": "Mot de passe incorrect."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "email_ajouter",
+     "description": "Ajoute ou change l'adresse e-mail du compte.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_email",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mail_ok",
+       "type": "boolean",
+       "defaut": "false"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "email_invalide",
+       "message": "Adresse e-mail invalide."
+      },
+      {
+       "code": "email_pris",
+       "message": "Cette adresse e-mail est déjà utilisée par un autre compte."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "compte.js"
+     ]
+    },
+    {
+     "nom": "email_verifier",
+     "description": "Vérifie l'adresse e-mail avec le code reçu.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_code",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "code_expire",
+       "message": "Ce code a expiré : demande un nouveau code."
+      },
+      {
+       "code": "code_faux",
+       "message": "Ce code n'est pas le bon. Vérifie et réessaie."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      },
+      {
+       "code": "trop_essais",
+       "message": "Trop d'essais : demande un nouveau code."
+      }
+     ],
+     "appelee_par": [
+      "verif.js"
+     ]
+    },
+    {
+     "nom": "email_verif_etat",
+     "description": "Indique si l'adresse e-mail est vérifiée.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "verif.js"
+     ]
+    },
+    {
+     "nom": "mon_email",
+     "description": "Renvoie l'adresse e-mail du compte et ses réglages d'envoi.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "compte.js"
+     ]
+    },
+    {
+     "nom": "mail_consentement",
+     "description": "Active ou coupe les e-mails PronoClub.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_ok",
+       "type": "boolean",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "compte.js",
+      "google.js"
+     ]
+    },
+    {
+     "nom": "mail_desabo",
+     "description": "Désinscription des e-mails depuis le lien d'un e-mail (clé personnelle).",
+     "parametres": [
+      {
+       "nom": "p_cle",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "premium_statut",
+     "description": "Indique si le joueur a le Premium et jusqu'à quand.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "prem.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Matchs, direct et pronostics",
+   "fonctions": [
+    {
+     "nom": "fix_auto_liste",
+     "description": "Programme des matchs des jours demandés (10 jours au plus) : équipes, horaire, cotes, scores finaux.",
+     "parametres": [
+      {
+       "nom": "p_days",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "fix_res_liste",
+     "description": "Résultats complémentaires des matchs des jours demandés.",
+     "parametres": [
+      {
+       "nom": "p_days",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "live_liste",
+     "description": "Matchs en cours (scores, minute, cotes en direct) et heure du serveur.",
+     "parametres": [],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "live_res",
+     "description": "Scores en direct ou finaux de matchs précis (100 au plus).",
+     "parametres": [
+      {
+       "nom": "p_ids",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "tendances",
+     "description": "Répartition des pronostics des joueurs sur les matchs demandés.",
+     "parametres": [
+      {
+       "nom": "p_ids",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js",
+      "match.js"
+     ]
+    },
+    {
+     "nom": "pronos_experts",
+     "description": "Pronostics des meilleurs joueurs sur les matchs à venir.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "plus.js"
+     ]
+    },
+    {
+     "nom": "speciaux_liste",
+     "description": "Paris spéciaux ouverts (événements hors programme).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "noel.js"
+     ]
+    },
+    {
+     "nom": "speciaux_parier",
+     "description": "Parie sur un pari spécial (100 à 100 000 pièces par pari spécial). Renvoie {ok, raison : ferme / option / max}.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_option",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mise",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "noel.js"
+     ]
+    },
+    {
+     "nom": "speciaux_regler",
+     "description": "Règle un pari spécial (administrateur).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_option",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "admin",
+       "message": "Action réservée à l'administrateur, ou impossible sur son compte."
+      }
+     ],
+     "appelee_par": [
+      "noel.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Classements et profils",
+   "fonctions": [
+    {
+     "nom": "classement",
+     "description": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés.",
+     "parametres": [
+      {
+       "nom": "p_semaine",
+       "type": "boolean",
+       "defaut": "false"
+      }
+     ],
+     "retour": "TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "classement_saison",
+     "description": "Classement du mois.",
+     "parametres": [],
+     "retour": "TABLE(pseudo text, mensuel integer, gagnes integer, deco jsonb)",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "classement_reputation",
+     "description": "Classement par réputation de pronostiqueur.",
+     "parametres": [],
+     "retour": "TABLE(pseudo text, rep jsonb, gagnes integer, diamants integer, deco jsonb)",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "classement_blackjack",
+     "description": "Classement du blackjack.",
+     "parametres": [],
+     "retour": "TABLE(pseudo text, parties integer, gagnees integer, taux numeric, deco jsonb)",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "classement_noel",
+     "description": "Classement de l'événement de Noël.",
+     "parametres": [],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "noel.js"
+     ]
+    },
+    {
+     "nom": "podium_semaine",
+     "description": "Podium de la semaine en cours.",
+     "parametres": [],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "profil",
+     "description": "Profil public d'un joueur : bilan, forme, derniers paris, série, et « pro » (réussite, gagnés prévus par les cotes, détail par sport).",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "reputation_de",
+     "description": "Réputation de pronostiqueur d'un joueur.",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "jsonb",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js",
+      "noel.js"
+     ]
+    },
+    {
+     "nom": "pieces_de",
+     "description": "Pièces d'un joueur.",
+     "parametres": [
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "integer",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "joueurs_chercher",
+     "description": "Recherche de joueurs par pseudo.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_q",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "suivre",
+     "description": "Suit ou ne suit plus un joueur.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_on",
+       "type": "boolean",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "joueur",
+       "message": "Joueur introuvable ou invalide."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "plus.js"
+     ]
+    },
+    {
+     "nom": "activites_fil",
+     "description": "Fil d'activité de la communauté (paris, gains, réactions).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "reagir",
+     "description": "Réaction (emoji) à une activité du fil.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_act",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_emoji",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "introuvable",
+       "message": "Élément introuvable."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Jeux et compétitions",
+   "fonctions": [
+    {
+     "nom": "surv_get",
+     "description": "État du Survivant : saison, joueurs encore en vie, choix du jour.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "surv_rejoindre",
+     "description": "Rejoint la saison du Survivant.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "fini",
+       "message": "La saison est terminée."
+      },
+      {
+       "code": "trop_tard",
+       "message": "Les inscriptions sont fermées (lundi → mercredi)."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "surv_choisir",
+     "description": "Choisit l'équipe du jour au Survivant (une équipe ne sert qu'une fois).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_fid",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_equipe",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "commence",
+       "message": "Ce match a déjà commencé."
+      },
+      {
+       "code": "deja_prise",
+       "message": "Tu as déjà utilisé cette équipe cette semaine."
+      },
+      {
+       "code": "elimine",
+       "message": "Tu es éliminé pour cette saison."
+      },
+      {
+       "code": "equipe",
+       "message": "Équipe invalide pour ce match."
+      },
+      {
+       "code": "match",
+       "message": "Match introuvable."
+      },
+      {
+       "code": "pas_aujourdhui",
+       "message": "Tu ne peux choisir qu'un match du jour."
+      },
+      {
+       "code": "pas_inscrit",
+       "message": "Inscris-toi d'abord."
+      },
+      {
+       "code": "verrouille",
+       "message": "Ton match du jour a commencé : ton choix est bloqué."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "surv_res",
+     "description": "Résultat d'un match du Survivant.",
+     "parametres": [
+      {
+       "nom": "p_fid",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "jsonb",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "surv_saison_cour",
+     "description": "Saison du Survivant en cours.",
+     "parametres": [],
+     "retour": "surv_saison",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "grille_get",
+     "description": "Grille du jour (pronostics sur plusieurs matchs) et la participation du joueur.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "grille_jouer",
+     "description": "Envoie les choix de la grille du jour.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_choix",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "grille_fermee",
+       "message": "La grille est fermée (un match a commencé)."
+      },
+      {
+       "code": "grille_incomplete",
+       "message": "Il manque des choix dans la grille."
+      },
+      {
+       "code": "pas_de_grille",
+       "message": "Pas de grille aujourd'hui."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "concours_etat",
+     "description": "Concours du score exact d'un jour : match, participation, gagnants.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_jour",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_match",
+       "type": "text",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "plus.js"
+     ]
+    },
+    {
+     "nom": "concours_jouer",
+     "description": "Pronostique le score exact du concours du jour.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_jour",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_h",
+       "type": "integer",
+       "defaut": null
+      },
+      {
+       "nom": "p_a",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "concours",
+       "message": "Concours fermé ou introuvable."
+      },
+      {
+       "code": "score",
+       "message": "Score invalide."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "plus.js"
+     ]
+    },
+    {
+     "nom": "tournoi_classement",
+     "description": "Classement du tournoi d'un jour.",
+     "parametres": [
+      {
+       "nom": "p_jour",
+       "type": "date",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "tournoi_recevoir",
+     "description": "Récupère la récompense du tournoi.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "jp_etat",
+     "description": "Montant du jackpot commun et dernier gagnant.",
+     "parametres": [],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "jp_jouer",
+     "description": "Joue au jackpot (mise de 100 à 5 000 000, un coup toutes les 1,2 s).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_mise",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "saison_recevoir",
+     "description": "Récupère la récompense de fin de mois.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "recompenses_recevoir",
+     "description": "Récupère les récompenses en attente (classements, événements).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "bonus_recuperer",
+     "description": "Récupère le bonus en attente (parrainage, cadeaux).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Poker à deux",
+   "fonctions": [
+    {
+     "nom": "poker_inviter",
+     "description": "Invite un joueur à une partie de poker (mise de 50 à 100 000 pièces).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mise",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "adv_occupe",
+       "message": "Ce joueur est déjà en partie ou a un défi en attente."
+      },
+      {
+       "code": "deja_en_jeu",
+       "message": "Vous avez déjà un défi ou une partie en cours."
+      },
+      {
+       "code": "mise_invalide",
+       "message": "Mise entre 50 et 5 000 pièces."
+      },
+      {
+       "code": "soi_meme",
+       "message": "Impossible."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_repondre",
+     "description": "Accepte ou refuse une invitation au poker.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_ok",
+       "type": "boolean",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "plus_dispo",
+       "message": "Ce duel n'est plus disponible."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_etat",
+     "description": "État d'une partie (cartes visibles, mises, à qui de jouer).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_seq",
+       "type": "integer",
+       "defaut": "-1"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "partie_inconnue",
+       "message": "Partie introuvable."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_action",
+     "description": "Joue un coup : parole, suivre, relancer, se coucher.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_act",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_montant",
+       "type": "integer",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "partie_inconnue",
+       "message": "Partie introuvable."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_moi",
+     "description": "Partie ou invitation en cours du joueur.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_quitter",
+     "description": "Quitte une partie (abandon).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_annuler",
+     "description": "Annule une invitation envoyée.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "poker_encaisser",
+     "description": "Encaisse les gains des parties terminées.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Amis, duels, ligues et cadeaux",
+   "fonctions": [
+    {
+     "nom": "ami_demander",
+     "description": "Envoie une demande d'ami.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "soi_meme",
+       "message": "Impossible."
+      },
+      {
+       "code": "trop_amis",
+       "message": "Vous avez déjà 200 amis."
+      },
+      {
+       "code": "trop_demandes",
+       "message": "Trop de demandes en attente (30 maximum)."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ami_repondre",
+     "description": "Accepte ou refuse une demande d'ami.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_ok",
+       "type": "boolean",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_de_demande",
+       "message": "Cette demande n'existe plus."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ami_retirer",
+     "description": "Retire un ami.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ami_etat",
+     "description": "Lien avec un joueur : ami, demande envoyée, reçue, aucun, bloqué.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ami_bloquer",
+     "description": "Bloque un joueur (plus de messages, d'appels ni de demandes).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "moi",
+       "message": "Impossible avec son propre compte."
+      }
+     ],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "ami_debloquer",
+     "description": "Débloque un joueur.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "mes_amis",
+     "description": "Liste des amis et des demandes.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "TABLE(pseudo text, statut text, deco jsonb, diamants integer, non_lus integer, dernier timestamp with time zone)",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "mes_bloques",
+     "description": "Liste des joueurs bloqués.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "TABLE(pseudo text)",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "duel_proposer",
+     "description": "Propose un duel à un ami sur un match (chacun choisit un camp, le gagnant prend la mise).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_match",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_label",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_ko",
+       "type": "timestamp with time zone",
+       "defaut": null
+      },
+      {
+       "nom": "p_choix",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_choix_label",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_mise",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "choix_invalide",
+       "message": "Choix invalide."
+      },
+      {
+       "code": "match_commence",
+       "message": "Le match commence bientôt : trop tard pour un duel."
+      },
+      {
+       "code": "mise_invalide",
+       "message": "Mise entre 50 et 5 000 pièces."
+      },
+      {
+       "code": "pas_amis",
+       "message": "Vous devez être amis."
+      },
+      {
+       "code": "soi_meme",
+       "message": "Impossible."
+      },
+      {
+       "code": "trop_de_duels",
+       "message": "5 duels en attente maximum."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "duel_repondre",
+     "description": "Accepte ou refuse un duel.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_ok",
+       "type": "boolean",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "plus_dispo",
+       "message": "Ce duel n'est plus disponible."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "duel_annuler",
+     "description": "Annule un duel proposé.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "duel_liste",
+     "description": "Duels en cours et terminés.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "duel_encaisser",
+     "description": "Encaisse les gains des duels terminés.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "ligue_creer",
+     "description": "Crée une ligue privée (code d'invitation).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_nom",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "nom_invalide",
+       "message": "Le nom doit faire entre 2 et 30 caractères."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      },
+      {
+       "code": "trop_de_ligues",
+       "message": "10 ligues maximum par joueur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ligue_rejoindre",
+     "description": "Rejoint une ligue avec son code.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_code",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "code_inconnu",
+       "message": "Aucune ligue avec ce code."
+      },
+      {
+       "code": "ligue_pleine",
+       "message": "Cette ligue est complète (50 joueurs)."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      },
+      {
+       "code": "trop_de_ligues",
+       "message": "10 ligues maximum par joueur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ligue_quitter",
+     "description": "Quitte une ligue.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_code",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "ligue_classement",
+     "description": "Classement d'une ligue (membres seulement).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_code",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_membre",
+       "message": "Vous ne faites pas partie de cette ligue."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "mes_ligues",
+     "description": "Ligues du joueur.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "TABLE(code text, nom text, membres integer)",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "pieces_envoyer",
+     "description": "Envoie des pièces à un ami (montant minimum et plafond par jour).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_montant",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "montant_min",
+       "message": "10 pièces minimum."
+      },
+      {
+       "code": "pas_amis",
+       "message": "Vous devez être amis."
+      },
+      {
+       "code": "pas_assez",
+       "message": "Pas assez de pièces."
+      },
+      {
+       "code": "plafond",
+       "message": "Limite atteinte : 5 000 pièces envoyées maximum par jour."
+      },
+      {
+       "code": "resync",
+       "message": "Rechargez l'appli puis réessayez."
+      },
+      {
+       "code": "soi_meme",
+       "message": "Impossible."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "pieces_recevoir",
+     "description": "Récupère les pièces reçues.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Chat, messages privés et appels",
+   "fonctions": [
+    {
+     "nom": "chat_lire",
+     "description": "Messages du salon général (après un identifiant).",
+     "parametres": [
+      {
+       "nom": "p_apres",
+       "type": "bigint",
+       "defaut": "0"
+      }
+     ],
+     "retour": "TABLE(id bigint, pseudo text, texte text, cree_le timestamp with time zone, deco jsonb)",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chat_envoyer",
+     "description": "Envoie un message dans le salon (anti-flood, longueur limitée).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_texte",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      },
+      {
+       "code": "trop_long",
+       "message": "Message trop long (200 caractères maximum)."
+      },
+      {
+       "code": "trop_vite",
+       "message": "Doucement : attends quelques secondes entre deux messages."
+      },
+      {
+       "code": "vide",
+       "message": "Écris un message."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chat_modifs",
+     "description": "Messages modifiés ou supprimés parmi ceux affichés.",
+     "parametres": [
+      {
+       "nom": "p_ids",
+       "type": "bigint[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "chatpro.js"
+     ]
+    },
+    {
+     "nom": "chat_reagir",
+     "description": "Réaction (emoji) à un message du salon.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_msg",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_emoji",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "emoji",
+       "message": "Réaction non autorisée."
+      },
+      {
+       "code": "message",
+       "message": "Message introuvable."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chat_reactions_lire",
+     "description": "Réactions des messages affichés.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_ids",
+       "type": "bigint[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chat_signaler",
+     "description": "Signale un message du salon.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_raison",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "introuvable",
+       "message": "Élément introuvable."
+      },
+      {
+       "code": "soi_meme",
+       "message": "Impossible."
+      },
+      {
+       "code": "trop_signalements",
+       "message": "Trop de signalements aujourd'hui."
+      }
+     ],
+     "appelee_par": [
+      "chatpro.js"
+     ]
+    },
+    {
+     "nom": "chat_supprimer",
+     "description": "Supprime son message du salon (pas utilisée par l'appli actuelle).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "interdit",
+       "message": "Message bloqué : pas de liens, de réseaux sociaux (Snap, Insta…) ni de numéros de téléphone."
+      },
+      {
+       "code": "introuvable",
+       "message": "Élément introuvable."
+      }
+     ],
+     "appelee_par": []
+    },
+    {
+     "nom": "chatm_lire",
+     "description": "Messages du chat d'un match.",
+     "parametres": [
+      {
+       "nom": "p_match",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_apres",
+       "type": "bigint",
+       "defaut": "0"
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chatm_envoyer",
+     "description": "Envoie un message dans le chat d'un match (filtre d'insultes).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_match",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_texte",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "insulte",
+       "message": "Message bloqué : reste respectueux 🙏"
+      },
+      {
+       "code": "interdit",
+       "message": "Message bloqué : pas de liens, de réseaux sociaux (Snap, Insta…) ni de numéros de téléphone."
+      },
+      {
+       "code": "match",
+       "message": "Match introuvable."
+      },
+      {
+       "code": "trop_long",
+       "message": "Message trop long (200 caractères maximum)."
+      },
+      {
+       "code": "trop_vite",
+       "message": "Doucement : attends quelques secondes entre deux messages."
+      },
+      {
+       "code": "vide",
+       "message": "Écris un message."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chatm_comptes",
+     "description": "Nombre de messages dans le chat de chaque match.",
+     "parametres": [
+      {
+       "nom": "p_ids",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chatm_signaler",
+     "description": "Signale un message du chat d'un match.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "chatm_suppr",
+     "description": "Supprime un message du chat d'un match (administrateur).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "mp_lire",
+     "description": "Messages privés avec un ami.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_apres",
+       "type": "bigint",
+       "defaut": "0"
+      }
+     ],
+     "retour": "TABLE(id bigint, moi boolean, texte text, cree_le timestamp with time zone, photo boolean)",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_amis",
+       "message": "Vous devez être amis."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "mp_envoyer",
+     "description": "Envoie un message privé à un ami.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_texte",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "bloque",
+       "message": "Un des deux joueurs a bloqué l'autre."
+      },
+      {
+       "code": "pas_amis",
+       "message": "Vous devez être amis."
+      },
+      {
+       "code": "trop_long",
+       "message": "Message trop long (200 caractères maximum)."
+      },
+      {
+       "code": "trop_vite",
+       "message": "Doucement : attends quelques secondes entre deux messages."
+      },
+      {
+       "code": "vide",
+       "message": "Écris un message."
+      }
+     ],
+     "appelee_par": [
+      "app.js",
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "mp_extras",
+     "description": "Photos et réactions des messages privés affichés.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_ids",
+       "type": "bigint[]",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "chatpro.js"
+     ]
+    },
+    {
+     "nom": "mp_reagir",
+     "description": "Réaction (emoji) à un message privé.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_emoji",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "emoji",
+       "message": "Réaction non autorisée."
+      },
+      {
+       "code": "introuvable",
+       "message": "Élément introuvable."
+      }
+     ],
+     "appelee_par": [
+      "chatpro.js"
+     ]
+    },
+    {
+     "nom": "mp_signaler",
+     "description": "Signale un message privé.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_raison",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "introuvable",
+       "message": "Élément introuvable."
+      },
+      {
+       "code": "trop_signalements",
+       "message": "Trop de signalements aujourd'hui."
+      }
+     ],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "mp_supprimer",
+     "description": "Supprime son message privé (pas utilisée par l'appli actuelle).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "interdit",
+       "message": "Message bloqué : pas de liens, de réseaux sociaux (Snap, Insta…) ni de numéros de téléphone."
+      }
+     ],
+     "appelee_par": []
+    },
+    {
+     "nom": "appel_signal",
+     "description": "Échange les signaux d'un appel entre amis (WebRTC).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudo",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_data",
+       "type": "jsonb",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "bloque",
+       "message": "Un des deux joueurs a bloqué l'autre."
+      },
+      {
+       "code": "pas_amis",
+       "message": "Vous devez être amis."
+      },
+      {
+       "code": "trop_long",
+       "message": "Message trop long (200 caractères maximum)."
+      },
+      {
+       "code": "trop_vite",
+       "message": "Doucement : attends quelques secondes entre deux messages."
+      }
+     ],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "appel_lire",
+     "description": "Signaux d'appel reçus.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_apres",
+       "type": "bigint",
+       "defaut": "0"
+      }
+     ],
+     "retour": "TABLE(id bigint, de text, data jsonb)",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Club et marché",
+   "fonctions": [
+    {
+     "nom": "club_classement",
+     "description": "Classement des clubs.",
+     "parametres": [],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "club.js"
+     ]
+    },
+    {
+     "nom": "club_adversaires",
+     "description": "Adversaires possibles pour un match de club, selon la note de l'équipe.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_note",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "club.js"
+     ]
+    },
+    {
+     "nom": "marche_lister",
+     "description": "Joueurs de club en vente sur le marché.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "club.js"
+     ]
+    },
+    {
+     "nom": "marche_vendre",
+     "description": "Met un joueur de son club en vente.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_joueur",
+       "type": "jsonb",
+       "defaut": null
+      },
+      {
+       "nom": "p_prix",
+       "type": "integer",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "joueur",
+       "message": "Joueur introuvable ou invalide."
+      },
+      {
+       "code": "prix",
+       "message": "Prix invalide."
+      },
+      {
+       "code": "trop",
+       "message": "50 joueurs maximum à la fois."
+      }
+     ],
+     "appelee_par": [
+      "club.js"
+     ]
+    },
+    {
+     "nom": "marche_acheter",
+     "description": "Achète un joueur sur le marché.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "toi",
+       "message": "Impossible d'acheter son propre joueur."
+      },
+      {
+       "code": "vendu",
+       "message": "Déjà vendu."
+      }
+     ],
+     "appelee_par": [
+      "club.js"
+     ]
+    },
+    {
+     "nom": "marche_retirer",
+     "description": "Retire sa mise en vente.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "introuvable",
+       "message": "Élément introuvable."
+      },
+      {
+       "code": "vendu",
+       "message": "Déjà vendu."
+      }
+     ],
+     "appelee_par": [
+      "club.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Notifications",
+   "fonctions": [
+    {
+     "nom": "notif_cle",
+     "description": "Clé publique pour s'abonner aux notifications (Web Push).",
+     "parametres": [],
+     "retour": "text",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "notif_abonner",
+     "description": "Abonne ce téléphone aux notifications, avec les réglages choisis.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_sub",
+       "type": "jsonb",
+       "defaut": null
+      },
+      {
+       "nom": "p_prefs",
+       "type": "jsonb",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "abonnement_invalide",
+       "message": "Abonnement aux notifications invalide."
+      },
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "notif_desabonner",
+     "description": "Désabonne ce téléphone.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_endpoint",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "notif_etat",
+     "description": "Indique si ce téléphone est abonné et ses réglages.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_endpoint",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "notif_test",
+     "description": "Envoie une notification de test.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "session",
+       "message": "Session expirée, reconnectez-vous."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Aide et contact",
+   "fonctions": [
+    {
+     "nom": "assistant_restant",
+     "description": "Questions restantes aujourd'hui pour l'assistant NEXUS.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "ai.js"
+     ]
+    },
+    {
+     "nom": "bug_signaler",
+     "description": "Signale un bug (texte et informations sur l'appareil).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_texte",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_info",
+       "type": "jsonb",
+       "defaut": "NULL"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "trop_court",
+       "message": "Décris le problème en quelques mots."
+      },
+      {
+       "code": "trop_de_bugs",
+       "message": "Tu as déjà envoyé 10 signalements aujourd'hui. Merci !"
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "contact_envoyer",
+     "description": "Formulaire de contact du site.",
+     "parametres": [
+      {
+       "nom": "p_nom",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_email",
+       "type": "text",
+       "defaut": null
+      },
+      {
+       "nom": "p_texte",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": false,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "email",
+       "message": "Adresse e-mail invalide."
+      },
+      {
+       "code": "trop_court",
+       "message": "Décris le problème en quelques mots."
+      },
+      {
+       "code": "trop_de_messages",
+       "message": "Trop de messages : réessaie plus tard."
+      }
+     ],
+     "appelee_par": []
+    }
+   ]
+  },
+  {
+   "rubrique": "Administration (compte administrateur seulement)",
+   "fonctions": [
+    {
+     "nom": "admin_stats",
+     "description": "Statistiques : comptes, joueurs actifs, paris, sur 14 jours.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "admin_tableau",
+     "description": "Tableau de bord : entonnoir des nouveaux, cohortes par semaine, contrôle anti-triche, santé du serveur.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "admin_donner",
+     "description": "Donne des pièces ou des diamants à des joueurs (50 au plus).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_pseudos",
+       "type": "text[]",
+       "defaut": null
+      },
+      {
+       "nom": "p_montant",
+       "type": "integer",
+       "defaut": null
+      },
+      {
+       "nom": "p_type",
+       "type": "text",
+       "defaut": "c"
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "aucun",
+       "message": "Écris au moins un pseudo."
+      },
+      {
+       "code": "montant",
+       "message": "Montant entre 1 et 10 000 000."
+      },
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      },
+      {
+       "code": "trop",
+       "message": "50 joueurs maximum à la fois."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "admin_chercher",
+     "description": "Recherche de joueurs pour l'administration.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_q",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "admin_bugs",
+     "description": "Bugs signalés.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "admin_bug_suppr",
+     "description": "Supprime un bug signalé.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "app.js"
+     ]
+    },
+    {
+     "nom": "admin_signalements",
+     "description": "Signalements à traiter.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    },
+    {
+     "nom": "admin_signalement_traiter",
+     "description": "Traite un signalement (et efface le message si besoin).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      },
+      {
+       "nom": "p_id",
+       "type": "bigint",
+       "defaut": null
+      },
+      {
+       "nom": "p_effacer",
+       "type": "boolean",
+       "defaut": null
+      }
+     ],
+     "retour": "void",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "mpx.js"
+     ]
+    }
+   ]
+  },
+  {
+   "rubrique": "Fonctions internes de calcul (utilisées par le serveur, pas à appeler)",
+   "fonctions": [
+    {
+     "nom": "act_objet",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "p_id",
+       "type": "text",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "assistant_lim",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "j",
+       "type": "joueurs",
+       "defaut": null
+      }
+     ],
+     "retour": "integer",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "deco_classement",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "j",
+       "type": "joueurs",
+       "defaut": null
+      }
+     ],
+     "retour": "jsonb",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "deco_de",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "e",
+       "type": "jsonb",
+       "defaut": null
+      }
+     ],
+     "retour": "jsonb",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "mois_actuel",
+     "description": "",
+     "parametres": [],
+     "retour": "text",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "pieces_calc",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "p_etat",
+       "type": "jsonb",
+       "defaut": null
+      }
+     ],
+     "retour": "integer",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "pk_eval5",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "c",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "bigint",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "pk_eval7",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "c",
+       "type": "text[]",
+       "defaut": null
+      }
+     ],
+     "retour": "bigint",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "rep_calc",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "e",
+       "type": "jsonb",
+       "defaut": null
+      }
+     ],
+     "retour": "jsonb",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "semaine_actuelle",
+     "description": "",
+     "parametres": [],
+     "retour": "text",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "surv_auj",
+     "description": "",
+     "parametres": [],
+     "retour": "date",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "surv_id",
+     "description": "",
+     "parametres": [
+      {
+       "nom": "d",
+       "type": "date",
+       "defaut": null
+      }
+     ],
+     "retour": "text",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    },
+    {
+     "nom": "tournoi_jour",
+     "description": "",
+     "parametres": [],
+     "retour": "date",
+     "session": false,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": []
+    }
+   ]
+  }
+ ]
+}
