@@ -3,219 +3,208 @@
 <style>
 @font-face{font-family:A;src:url(anton.woff2)}
 @font-face{font-family:S;src:url(sora.woff2)}
-@font-face{font-family:Q;font-style:italic;src:url(crimson-i.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F}
 #st{position:absolute;inset:0;overflow:hidden;background:#080A0F}
+#wall{position:absolute;inset:0;width:1080px;height:1920px;opacity:.9}
+#glow{position:absolute;inset:0}
 .ab{position:absolute}
 .c{left:0;right:0;text-align:center}
-.g{color:#D9A441}.w{color:#fff}
-.an{font-family:A;line-height:1;letter-spacing:2px}
+.an{font-family:A;line-height:1;letter-spacing:3px}
 .so{font-family:S;font-weight:600}
-#beam{position:absolute;left:-200px;top:-300px;width:1480px;height:2400px;
- background:radial-gradient(ellipse 45% 60% at 50% 0%,rgba(255,214,140,.16),rgba(255,200,120,.05) 55%,rgba(0,0,0,0) 75%)}
-/* pellicule */
-#strip{position:absolute;left:70px;width:940px;top:0}
-.fr{position:absolute;left:0;width:940px;height:900px}
-.fr .in{position:absolute;left:70px;right:70px;top:30px;bottom:30px;border-radius:38px;
- background:radial-gradient(ellipse at 50% 35%,#2a2214,#14110b 70%,#0d0b08);box-shadow:inset 0 0 120px rgba(0,0,0,.8),0 0 0 3px rgba(217,164,65,.35)}
-.perf{position:absolute;top:0;bottom:0;width:70px;background:
- linear-gradient(#0b0b0b,#0b0b0b) padding-box}
-.hole{position:absolute;width:34px;height:52px;border-radius:9px;background:#e8d7b0;opacity:.85}
-.tm{position:absolute;left:0;right:0;text-align:center;font-family:A;font-size:96px;color:#fff;line-height:1;letter-spacing:3px}
-.sc{position:absolute;left:0;right:0;text-align:center;font-family:A;font-size:250px;color:#D9A441;line-height:1;letter-spacing:6px;text-shadow:0 0 60px rgba(217,164,65,.35)}
-.cap{position:absolute;left:30px;right:30px;text-align:center;font-family:Q;font-style:italic;font-size:58px;color:#f1e6cc;line-height:1.1}
-.old{position:absolute;left:0;right:0;text-align:center;font-family:S;font-weight:600;font-size:40px;color:rgba(255,255,255,.55);letter-spacing:2px}
-.old s{text-decoration-thickness:5px;text-decoration-color:#D9A441}
-.num{position:absolute;left:0;right:0;top:40px;text-align:center;font-family:S;font-weight:600;font-size:30px;letter-spacing:8px;color:rgba(217,164,65,.8)}
-#cnt{position:absolute;left:0;right:0;text-align:center}
-#grain{position:absolute;inset:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.55}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}
-#flick{position:absolute;inset:0;background:#000}
-.scr{position:absolute;top:0;height:1920px;width:2px;background:rgba(255,240,210,.35)}
-#phone{position:absolute;left:215px;width:650px;height:852px;border-radius:56px;background:#000;border:6px solid #D9A441;overflow:hidden;box-shadow:0 30px 120px rgba(0,0,0,.8),0 0 80px rgba(217,164,65,.25)}
-#phone img{width:100%;display:block}
-#hl{position:absolute;border:6px solid #D9A441;border-radius:28px;box-shadow:0 0 40px rgba(217,164,65,.7)}
-.li{font-family:S;font-weight:600;font-size:44px;color:#fff;line-height:1.55}
-.li b{color:#D9A441}
-.pill{display:inline-block;border:3px solid #D9A441;border-radius:60px;padding:14px 38px;font-family:S;font-weight:600;color:#fff}
+.ne{color:#FFF3D6;text-shadow:0 0 5px #FFE3A3,0 0 16px #D9A441,0 0 38px #D9A441,0 0 80px rgba(217,164,65,.55)}
+.nw{color:#fff;text-shadow:0 0 5px #fff,0 0 16px rgba(255,255,255,.6),0 0 40px rgba(217,164,65,.5)}
+.slot{position:absolute;left:80px;width:820px}
+.slot .bx{position:absolute;inset:0;border-radius:24px}
+.slot .on{border:5px solid #FFE3A3;box-shadow:0 0 8px #D9A441,0 0 26px #D9A441,0 0 60px rgba(217,164,65,.35),inset 0 0 22px rgba(217,164,65,.45)}
+.slot .off{border:4px solid #2c2820;background:rgba(255,255,255,.015)}
+.slot .tx{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:A;letter-spacing:3px;line-height:1}
+.slot .t1{color:#FFF6E2;text-shadow:0 0 5px #fff,0 0 18px #D9A441,0 0 44px rgba(217,164,65,.7)}
+.slot .t0{color:#3c372e}
+.slot .ok{position:absolute;right:-6px;top:50%;width:70px;height:70px;margin-top:-35px;border-radius:50%;background:#D9A441;color:#080A0F;font-family:S;font-weight:700;font-size:44px;text-align:center;line-height:70px;box-shadow:0 0 30px #D9A441}
+.vs{position:absolute;font-family:A;font-size:46px;color:#D9A441;letter-spacing:2px}
+.rs{position:absolute;left:70px;right:150px;text-align:center;font-family:S;font-weight:600;font-size:46px;line-height:1.3;color:#fff}
+.rs b{color:#D9A441}
+.sp{position:absolute;width:10px;height:10px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 12px #FFD27A}
+#phone{position:absolute;overflow:hidden;border-radius:46px;border:6px solid #FFE3A3;box-shadow:0 0 16px #D9A441,0 0 60px rgba(217,164,65,.5),0 40px 120px rgba(0,0,0,.8);background:#000}
+#phone img{display:block;width:100%}
+#hl{position:absolute;border:6px solid #FFE3A3;border-radius:22px;box-shadow:0 0 26px #D9A441,0 0 60px #D9A441}
+#spec{position:absolute;overflow:hidden;border-radius:40px;border:5px solid #FFE3A3;box-shadow:0 0 16px #D9A441,0 0 60px rgba(217,164,65,.5)}
+#spec img{display:block;width:100%}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 65% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7))}
+#fl{position:absolute;inset:0;background:#FFF3D6;mix-blend-mode:overlay}
+#bk{position:absolute;inset:0;background:#000}
 </style></head><body>
 <div id="st">
- <div id="beam"></div>
- <div id="world"></div>
- <div id="gate" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(#080A0F 0,rgba(8,10,15,.92) 220px,rgba(8,10,15,0) 400px,rgba(8,10,15,0) 1380px,rgba(8,10,15,.95) 1520px,#080A0F 1600px)"></div>
- <canvas id="grain" width="360" height="640"></canvas>
- <div id="scrs"></div>
+ <canvas id="wall" width="540" height="960"></canvas>
+ <div id="glow"></div>
+ <div id="W"></div>
  <div id="vig"></div>
- <div id="flick"></div>
+ <div id="fl"></div>
+ <div id="bk"></div>
 </div>
 <script>
-const B=60/116, BAR=4*B, D=21*BAR;
-const W=document.getElementById('world');
-function el(h){const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;W.appendChild(e);return e}
+const B=60/172, BAR=4*B, D=28*BAR;
+const W=document.getElementById('W');
+function el(h,p=W){const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;p.appendChild(e);return e}
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const io=(a,b,t)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3);
 const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-function back(x){const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
-// apparition/disparition (temps en mesures)
-function vis(a,b,t,f=.12){return Math.min(io(a,a+f,t),1-io(b-f,b,t))}
+function back(x){const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+const hs=(n,s=0)=>{const v=Math.sin(n*12.9898+s*78.233)*43758.5453;return v-Math.floor(v)};
+// allumage d'un néon : clignote ~0,35 s puis reste allumé (léger bourdonnement)
+function ne(t,t0,s=0,dur=.36){if(t<t0)return 0;const u=t-t0;const f=Math.floor(t*30);
+ if(u<dur)return hs(f,s)>.42?1:.12;return .95+.05*hs(f,s+3)}
+// court-circuit : clignote puis s'éteint
+function dead(t,t0,s=0){if(t<t0)return 1;const u=t-t0;if(u>.42)return 0;return hs(Math.floor(t*30),s+7)>.5?1:.08}
+// mur sombre (texture fixe)
+(()=>{const c=document.getElementById('wall').getContext('2d');const im=c.createImageData(540,960);
+ for(let y=0;y<960;y++)for(let x=0;x<540;x++){const i=(y*540+x)*4;const n=hs(x*7.1+y*13.3,1)*14+hs(Math.floor(x/3)+Math.floor(y/3)*200,2)*10;
+  const g=(y%120<2)?-4:0;im.data[i]=8+n*.9+g;im.data[i+1]=10+n*.85+g;im.data[i+2]=15+n*.8+g;im.data[i+3]=255}
+ c.putImageData(im,0,0)})();
+const GL=document.getElementById('glow');
+function glow(a,y){GL.style.background=`radial-gradient(ellipse 70% 30% at 50% ${y}px,rgba(217,164,65,${.16*a}),rgba(217,164,65,${.05*a}) 50%,rgba(0,0,0,0) 75%)`}
 
-/* ---------- 1. ACCROCHE ---------- */
-const H1=el(`<div class="ab c so" style="top:200px;font-size:36px;letter-spacing:9px;color:rgba(217,164,65,.85)">ARCHIVES · BOXING DAY</div>`);
-const H2=el(`<div class="ab c an g" style="top:470px;font-size:170px">26 DÉCEMBRE<br>1963</div>`);
-const H3=el(`<div class="ab c" style="top:860px;font-family:Q;font-style:italic;font-size:66px;color:#f1e6cc">Le jour où le foot anglais<br>a perdu la tête</div>`);
-const H4=el(`<div class="ab c an w" style="top:1150px;font-size:150px">10 MATCHS.</div>`);
-const H5=el(`<div class="ab c an g" style="top:1320px;font-size:260px;text-shadow:0 0 80px rgba(217,164,65,.5)">66 BUTS.</div>`);
+// petit logo discret en haut
+const LG=el(`<div class="ab c" style="top:96px;display:flex;justify-content:center;align-items:center;gap:16px"><img src="icon-512.png" style="width:54px;height:54px;border-radius:14px;box-shadow:0 0 0 2px #D9A441"><span class="so" style="font-size:30px;letter-spacing:7px;color:#D9A441">PRONOCLUB</span></div>`);
 
-/* ---------- 2. PELLICULE ---------- */
-const FR=[
- // [type, haut, score, bas, légende, numéro]
- ['m','FULHAM','10–1','IPSWICH','Graham Leggat marque 4 buts','MATCH 1/10'],
- ['m','WEST HAM','2–8','BLACKBURN','West Ham en prend 8… à domicile','MATCH 2/10'],
- ['m','WEST BROM','4–4','TOTTENHAM','8 buts, et personne ne gagne','MATCH 3/10'],
- ['m','BURNLEY','6–1','MAN UNITED','Manchester United en prend 6','MATCH 4/10'],
- ['m','LIVERPOOL','6–1','STOKE','Roger Hunt marque 4 buts','MATCH 5/10'],
- ['t','+ 5 AUTRES','23','BUTS','Chelsea 5–1 à Blackpool,<br>Wolves 3–3 Aston Villa…','MATCHS 6 À 10'],
-];
-const FH=900, STOP=[2,3,4,5,5.75,6.5];
-const GOALS=[0,11,21,29,36,43,66];
-const strip=document.createElement('div');strip.id='strip';W.appendChild(strip);
-function perfs(){let h='';for(let k=0;k<7;k++){h+=`<div class="hole" style="left:18px;top:${20+k*130}px"></div><div class="hole" style="right:18px;top:${20+k*130}px"></div>`}return h}
-function frame(i,f,ret){
- const [ty,a,s,b,cap,num,old]=f;
- const d=document.createElement('div');d.className='fr';d.style.top=(i*FH)+'px';
- d.innerHTML=`<div class="in"></div>${perfs()}<div class="num">${num}</div>`+
-  (old?`<div class="old" style="top:110px"><s>${old}</s></div>`:'')+
-  `<div class="tm" style="top:${old?190:150}px">${a}</div><div class="sc" style="top:${old?290:255}px">${s}</div><div class="tm" style="top:${old?545:515}px">${b}</div>`+
-  `<div class="cap" style="top:${old?665:650}px">${cap}</div>`;
- strip.appendChild(d);return d}
-FR.forEach((f,i)=>frame(i,f));
-// matchs retour, à la suite sur la même pellicule
-const RET=[
- ['m','IPSWICH','4–2','FULHAM','Battu 10–1… puis vainqueur','28 DÉC. 1963','le 26 : Fulham 10–1 Ipswich'],
- ['m','MAN UNITED','5–1','BURNLEY','Battu 6–1… puis vainqueur','28 DÉC. 1963','le 26 : Burnley 6–1 Man United'],
- ['m','BLACKBURN','1–3','WEST HAM','Humilié 8–2… puis vainqueur chez lui','28 DÉC. 1963','le 26 : West Ham 2–8 Blackburn'],
-];
-const R0=FR.length+2; // deux images vides entre les deux séries
-for(let k=0;k<2;k++){const d=document.createElement('div');d.className='fr';d.style.top=((FR.length+k)*FH)+'px';d.innerHTML=`<div class="in"></div>${perfs()}`;strip.appendChild(d)}
-RET.forEach((f,i)=>frame(R0+i,f,1));
-const RSTOP=[9,10,11];
-const CNT=el(`<div id="cnt"><div class="so" style="font-size:30px;letter-spacing:8px;color:rgba(255,255,255,.65)">COMPTEUR DE BUTS</div><div class="an g" id="cv" style="font-size:150px;margin-top:6px">0</div></div>`);
-const CV=document.getElementById('cv');
-document.getElementById('st').insertBefore(CNT,document.getElementById('grain'));
+// ===== ACCROCHE =====
+const H1=el(`<div class="ab c an nw" style="top:430px;font-size:84px">C'EST QUOI</div>`);
+const H2=el(`<div class="ab c an ne" style="top:540px;font-size:150px">LE PLUS BEAU</div>`);
+const H3=el(`<div class="ab c an ne" style="top:700px;font-size:220px">FRISSON</div>`);
+const H4=el(`<div class="ab c an nw" style="top:935px;font-size:120px">DU FOOT ?</div>`);
+const H5=el(`<div class="ab c so" style="top:1130px;font-size:52px;color:#fff">8 candidats. <span style="color:#D9A441">1 seul gagnant.</span></div>`);
 
-/* total */
-const T1=el(`<div class="ab c an g" style="top:560px;font-size:420px;text-shadow:0 0 90px rgba(217,164,65,.55)">66</div>`);
-const T2=el(`<div class="ab c an w" style="top:1020px;font-size:110px">BUTS EN UNE JOURNÉE</div>`);
-const T3=el(`<div class="ab c" style="top:1170px;font-family:Q;font-style:italic;font-size:64px;color:#f1e6cc">soit 6,6 buts par match</div>`);
+// ===== TABLEAU =====
+const N=["LE BUT À LA 90<sup style='font-size:.55em'>e</sup>","LE PETIT PONT","LA REMONTADA","L'ARRÊT DÉCISIF DU GARDIEN","LA LUCARNE SUR COUP FRANC","LE RETOURNÉ ACROBATIQUE","LA SÉANCE DE TIRS AU BUT","CHAMBRER TON POTE LE LUNDI"];
+function mkSlot(txt,fs){const e=el(`<div class="slot"><div class="bx off"></div><div class="bx on"></div><div class="tx t0" style="font-size:${fs}px">${txt}</div><div class="tx t1" style="font-size:${fs}px">${txt}</div><div class="ok">✓</div></div>`);
+ return {e,on:e.children[1],t1:e.children[3],ok:e.children[4]}}
+function setSlot(s,y,h,lit,win,op=1,sc=1){s.e.style.top=y+'px';s.e.style.height=h+'px';s.e.style.opacity=op;
+ s.on.style.opacity=lit;s.t1.style.opacity=lit;s.ok.style.opacity=win;s.ok.style.transform=`scale(${.4+.6*back(win)})`;
+ s.e.style.transform=`scale(${sc})`}
+const TT=el(`<div class="ab c an ne" style="top:205px;font-size:84px"></div>`);
+const R1=N.map(n=>mkSlot(n,52));
+const R1y=i=>330+Math.floor(i/2)*258+(i%2)*118;
+const QW=[0,2,5,7], SW=[0,7];
+const QR=["Même ceux déjà au parking <b>remontent</b> en courant.","Revenir de nulle part. <b>Imbattable.</b>","Au photo-finish… le retourné, <b>de justesse.</b>","Les tirs au but : un soir.<br>Le chambrage : <b>toute la semaine.</b>"];
+const SR=["Une remontada, ça finit souvent… <b>à la 90<sup>e</sup>.</b>","Le retourné, c'est un joueur.<br>Le chambrage, <b>c'est toi.</b>"];
+const RS=[...QR,...SR].map(r=>el(`<div class="rs" style="top:1375px">${r}</div>`));
+const R2=QW.map(i=>mkSlot(N[i],60));
+const R2y=k=>515+Math.floor(k/2)*348+(k%2)*148;
+const VS1=[0,1,2,3].map(()=>el(`<div class="vs" style="left:920px">VS</div>`));
+const SP=[...Array(14)].map(()=>el(`<div class="sp"></div>`));
 
-/* rembobinage */
-const RW=el(`<div class="ab c an w" style="top:300px;font-size:120px;letter-spacing:10px">◀◀</div>`);
-const RW1=el(`<div class="ab c an g" style="top:760px;font-size:130px">DEUX JOURS<br>PLUS TARD…</div>`);
-const RW2=el(`<div class="ab c so w" style="top:1090px;font-size:56px;line-height:1.35">Les mêmes équipes<br>se retrouvent.</div>`);
+// ===== FINALE =====
+const F1=mkSlot("LE BUT À LA 90<sup style='font-size:.55em'>e</sup>",84), F2=mkSlot("CHAMBRER TON POTE<br>LE LUNDI",76);
+F1.ok.innerHTML='1';F2.ok.innerHTML='2';
+const FV=el(`<div class="ab c an ne" style="top:700px;font-size:110px">VS</div>`);
+const FT1=el(`<div class="ab c an nw" style="top:1130px;font-size:70px;right:60px;left:60px;line-height:1.1">LA FINALE,<br><span style="color:#FFE9B8;text-shadow:0 0 16px #D9A441,0 0 40px #D9A441">C'EST TOI QUI LA JOUES.</span></div>`);
+const FT2=el(`<div class="ab c so" style="top:1340px;font-size:48px;color:#fff;line-height:1.35;left:60px;right:140px">Réponds <b style="color:#D9A441">1</b> ou <b style="color:#D9A441">2</b> en commentaire 👇<br><span style="font-size:38px;color:rgba(255,255,255,.75)">et identifie le pote à chambrer</span></div>`);
 
-/* moralité */
-const M1=el(`<div class="ab c so" style="top:560px;font-size:40px;letter-spacing:12px;color:rgba(217,164,65,.9)">MORALITÉ</div>`);
-const M2=el(`<div class="ab c an w" style="top:680px;font-size:150px">AU FOOT,</div>`);
-const M3=el(`<div class="ab c an g" style="top:860px;font-size:190px;text-shadow:0 0 80px rgba(217,164,65,.5)">RIEN N'EST<br>ÉCRIT.</div>`);
-
-/* appli */
-const A1=el(`<div class="ab c so w" style="top:150px;font-size:54px;line-height:1.3;padding:0 60px">Sur PronoClub, on publie<br><span class="g">TOUS</span> nos pronostics.</div>`);
-const PH=el(`<div id="phone" style="top:380px"><img src="bilan.png"><div id="hl" style="left:22px;top:${797*650/900-8}px;width:${828*650/900+16}px;height:${325*650/900+16}px"></div></div>`);
+// ===== APPLI =====
+const A1=el(`<div class="ab c an ne" style="top:205px;font-size:78px">ET LE CHAMBRAGE ULTIME ?</div>`);
+const A2=el(`<div class="ab c so" style="top:320px;font-size:46px;color:#fff;line-height:1.3;left:70px;right:70px">Avoir écrit ton prono <b style="color:#D9A441">avant tout le monde.</b></div>`);
+const PW=560, PS=PW/900;
+const PH=el(`<div id="phone" style="left:260px;top:470px;width:${PW}px;height:${1300*PS}px"><img src="noel-onglet-1225.png" style="margin-top:${-180*PS}px"><div id="hl" style="left:${30*PS}px;top:${(1190-180)*PS}px;width:${838*PS}px;height:${258*PS}px"></div></div>`);
 const HL=document.getElementById('hl');
-const A2=el(`<div class="ab c" style="top:1300px"><span class="an g" style="font-size:120px">620</span><span class="so w" style="font-size:52px"> réussis</span><br><span class="an w" style="font-size:120px">304</span><span class="so w" style="font-size:52px"> ratés</span></div>`);
-const A3=el(`<div class="ab c" style="top:1640px;font-family:Q;font-style:italic;font-size:62px;color:#f1e6cc">Les ratés aussi. Tout est public.</div>`);
+const SC=el(`<div id="spec" style="left:90px;top:520px;width:900px"><img src="pronos-speciaux.png"></div>`);
+const A3=el(`<div class="ab c so" style="top:1200px;font-size:50px;color:#fff;line-height:1.35;left:60px;right:60px">Ton champion, écrit <b style="color:#D9A441">en décembre.</b><br>Vérifié <b style="color:#D9A441">en fin de saison.</b></div>`);
+const A4=el(`<div class="ab c so" style="top:1380px;font-size:34px;color:rgba(255,255,255,.7)">Pièces virtuelles · jeu gratuit</div>`);
 
-/* appel à l'action */
-const C1=el(`<div class="ab c so" style="top:150px;font-size:36px;letter-spacing:8px;color:rgba(217,164,65,.9)">SAMEDI 26 DÉCEMBRE 2026</div>`);
-const C2=el(`<div class="ab c an w" style="top:215px;font-size:82px">7 MATCHS DE PREMIER LEAGUE</div>`);
-const MT=[['Aston Villa – Leeds',0],['Everton – Sunderland',0],['<b>Fulham</b> – Brighton',1],['<b>Ipswich</b> – Brentford',1],['Tottenham – Bournemouth',0],['Hull – Liverpool',0],['Newcastle – Man City',0]];
-const C3=el(`<div class="ab c li" style="top:360px">${MT.map((m,i)=>`<div class="mt" style="opacity:0">${m[0]}</div>`).join('')}</div>`);
-const MTe=[...C3.querySelectorAll('.mt')];
-const C4=el(`<div class="ab c" style="top:900px;font-family:Q;font-style:italic;font-size:54px;color:#f1e6cc">Fulham et Ipswich jouent encore un 26 décembre.</div>`);
-const C5=el(`<div class="ab c an g" style="top:1040px;font-size:150px;text-shadow:0 0 70px rgba(217,164,65,.45)">COMBIEN DE BUTS<br>AU TOTAL ?</div>`);
-const C6=el(`<div class="ab c so w" style="top:1400px;font-size:56px">Ton chiffre en commentaire</div>`);
-const C7=el(`<div class="ab c" style="top:1500px"><span class="pill" style="font-size:40px">En 1963 : 66 buts en 10 matchs</span></div>`);
-const C8=el(`<div class="ab c so" style="top:1650px;font-size:42px;color:rgba(255,255,255,.8);line-height:1.35">Identifie le pote qui dit toujours<br>« c'est plié »</div>`);
+// ===== FIN =====
+const E1=el(`<div class="ab" style="left:400px;top:400px;width:280px;height:280px;border-radius:64px;overflow:hidden;box-shadow:0 0 0 5px #FFE3A3,0 0 30px #D9A441,0 0 90px rgba(217,164,65,.5)"><img src="icon-512.png" style="width:100%"></div>`);
+const E2=el(`<div class="ab c an ne" style="top:760px;font-size:118px">PRONO-CLUB.FR</div>`);
+const E3=el(`<div class="ab c so" style="top:920px;font-size:46px;color:#fff">🔗 lien en bio</div>`);
+const E4=el(`<div class="ab c so" style="top:1060px;font-size:52px;color:#fff">1 ou 2 ? <span style="color:#D9A441">Dis-le en commentaire 👇</span></div>`);
+const E5=el(`<div class="ab c so" style="top:1210px;font-size:34px;color:rgba(255,255,255,.72)">Jeu gratuit · pièces virtuelles · aucun argent réel</div>`);
 
-/* fin */
-const E1=el(`<div class="ab" style="left:390px;top:470px;width:300px;height:300px;border-radius:66px;overflow:hidden;box-shadow:0 0 0 5px #D9A441,0 0 90px rgba(217,164,65,.45)"><img src="icon-512.png" style="width:100%"></div>`);
-const E2=el(`<div class="ab c an w" style="top:840px;font-size:130px">PRONO<span class="g">CLUB</span></div>`);
-const E3=el(`<div class="ab c an g" style="top:1010px;font-size:110px">prono-club.fr</div>`);
-const E4=el(`<div class="ab c" style="top:1180px"><span class="pill" style="font-size:46px">lien en bio</span></div>`);
-const E5=el(`<div class="ab c so" style="top:1380px;font-size:38px;color:rgba(255,255,255,.75);line-height:1.5">Jeu gratuit · aucun argent réel<br>pronostics indicatifs</div>`);
-
-/* rayures */
-const SC=document.getElementById('scrs');const scr=[];for(let k=0;k<3;k++){const d=document.createElement('div');d.className='scr';SC.appendChild(d);scr.push(d)}
-const G=document.getElementById('grain'),gx=G.getContext('2d'),gid=gx.createImageData(360,640);
-function rnd(s){s=Math.sin(s*12.9898)*43758.5453;return s-Math.floor(s)}
-const FL=document.getElementById('flick');
-
-function op(e,v,tr){e.style.opacity=v;e.style.transform=tr||'';e.style.display=v>0.001?'':'none'}
-
-function stripPos(m){
- // position (en images) de la pellicule selon la mesure m
- if(m<2.05) return -1+ eo(io(1.85,2.05,m));                 // entre par le bas
- if(m<8){ // avance image par image
-  let p=0;for(let i=0;i<STOP.length;i++){const s=STOP[i];if(m>=s-.22)p=i-1+eio(io(s-.22,s,m))}
-  return p}
- if(m<9){ // rembobinage puis avance vers les retours
-  const a=io(8,8.45,m), b=io(8.45,9,m);
-  if(m<8.45) return 5 - 5.6*eio(a);                    // recule vite
-  return -0.6 + (R0+0.6)*eio(b)}
- let p=R0;for(let i=0;i<RSTOP.length;i++){const s=RSTOP[i];if(m>=s-.22&&i>0)p=R0+i-1+eio(io(s-.22,s,m))}
- return p}
+function op(e,o,dy=0,sc=1){e.style.opacity=o;e.style.transform=`translateY(${dy}px) scale(${sc})`;e.style.display=o<=0.001?'none':''}
 
 function render(t){
- const m=t/BAR, fi=Math.round(t*30);
- // accroche
- op(H1,vis(0,1.9,m)); op(H2,vis(.05,1.9,m),`scale(${1.25-.25*eo(io(.05,.35,m))})`);
- op(H3,vis(.45,1.9,m)); op(H4,vis(1,1.9,m),`translateY(${40*(1-eo(io(1,1.2,m)))}px)`);
- op(H5,vis(1.4,1.9,m),`scale(${back(io(1.4,1.62,m))})`);
- // pellicule
- const show=(m>=1.85&&m<7)||(m>=8&&m<12);
- strip.style.display=show?'':'none';
- const pos=stripPos(m);
- const blur=(m>=8&&m<9)?6:0;
- strip.style.top=(1920/2-FH/2-60-pos*FH)+'px';strip.style.filter=blur?`blur(${blur}px)`:'';strip.style.opacity=(m>=8&&m<9)?.18+.82*io(8.8,9,m):1;
- const gate=document.getElementById('gate');gate.style.display=show?'':'none';
- // compteur
- const inF=m>=2&&m<7;let gi=0;for(let i=0;i<STOP.length;i++)if(m>=STOP[i])gi=i+1;
- let gv=GOALS[gi];if(gi<GOALS.length-1){}
- const roll=gi>0?eo(io(STOP[gi-1],STOP[gi-1]+.35,m)):0;
- const shown=gi>0?Math.round(GOALS[gi-1]+(GOALS[gi]-GOALS[gi-1])*roll):0;
- CV.textContent=shown; CNT.style.top='1600px';
- op(CNT,vis(2,7.05,m),`scale(${1+.18*(1-io(0,.12,m-(gi>0?STOP[gi-1]:0)))})`);
- // total
- op(T1,vis(7,8,m),`scale(${back(io(7,7.25,m))})`); op(T2,vis(7.2,8,m)); op(T3,vis(7.4,8,m));
- // rembobinage
- op(RW,vis(8,9,m,.05)*(Math.floor(t*6)%2?1:.35)); op(RW1,vis(8.05,9.05,m)); op(RW2,vis(8.35,9.05,m));
- // moralité
- op(M1,vis(12,13.6,m)); op(M2,vis(12.1,13.6,m)); op(M3,vis(12.35,13.6,m),`scale(${back(io(12.35,12.6,m))})`);
- // appli
- op(A1,vis(13.6,16,m)); op(PH,vis(13.7,16,m),`translateY(${120*(1-eo(io(13.7,14.1,m)))}px) rotate(${-2+2*eo(io(13.7,14.1,m))}deg)`);
- HL.style.opacity=io(14.3,14.45,m)*(.75+.25*Math.sin(t*8));
- op(A2,vis(14.6,16,m),`scale(${back(io(14.6,14.85,m))})`); op(A3,vis(15.1,16,m));
- // appel
- op(C1,vis(16,19,m)); op(C2,vis(16.05,19,m));
- MTe.forEach((e,i)=>{const a=io(16.2+i*.12,16.35+i*.12,m);e.style.opacity=a*(m<19?1:0);e.style.transform=`translateX(${(1-eo(a))*-60}px)`});
- op(C3,m>=16&&m<19?1:0);
- op(C4,vis(16.9,19,m)); op(C5,vis(17.3,19,m),`scale(${back(io(17.3,17.55,m))})`); op(C6,vis(17.6,19,m)); op(C7,vis(17.8,19,m)); op(C8,vis(18.1,19,m));
- // fin
- op(E1,vis(19,22,m),`scale(${back(io(19,19.25,m))})`); op(E2,vis(19.15,22,m)); op(E3,vis(19.3,22,m)); op(E4,vis(19.5,22,m)); op(E5,vis(19.6,22,m));
- // effets film : tremblement, scintillement, grain, rayures
- const j=(rnd(fi*1.7)-.5)*4, jy=(rnd(fi*2.3)-.5)*5;
- W.style.transform=`translate(${j}px,${jy}px)`;
- let fl=.06*rnd(fi*3.1);
- fl+= (1-io(0,.08,m))*.9;                         // allumage du projecteur
- fl+= Math.max(0,1-Math.abs(m-8)/.06)*.7;          // coupure au rembobinage
- FL.style.opacity=fl;
- const dd=gid.data;let s=fi*9301+49297;
- for(let k=0;k<dd.length;k+=4){s=(s*1103515245+12345)&0x7fffffff;const v=(s>>16)&255;dd[k]=dd[k+1]=dd[k+2]=v;dd[k+3]=255}
- gx.putImageData(gid,0,0);
- scr.forEach((d,k)=>{const r=rnd(Math.floor(fi/3)*7+k*13);d.style.left=(r*1080)+'px';d.style.opacity=rnd(fi*5+k)>.55?.6:0});
- document.getElementById('beam').style.opacity=.85+.15*rnd(fi*.37);
+ const b=t/BAR;
+ let gA=0,gY=800;
+ // --- accroche (0-2)
+ const hk=1-io(1.82,2,b);
+ op(H1,ne(t,0,1,.12)*hk);op(H2,ne(t,.06,2,.18)*hk);op(H3,(t<.04?1:ne(t,.04,3,.3))*hk,0,1+.03*Math.sin(t*6));op(H4,ne(t,.2,4,.2)*hk);
+ op(H5,io(1,1.2,b)*hk,30*(1-eo(io(1,1.2,b))));
+ if(b<2){gA=.9;gY=780}
+ // --- titre de tour
+ let tt='',ta=0,tt0=0;
+ if(b>=2&&b<12.5){tt='QUARTS DE FINALE';tt0=2*BAR}else if(b>=12.5&&b<17.5){tt='DEMI-FINALES';tt0=12.5*BAR}else if(b>=17.5&&b<21){tt='LA FINALE';tt0=17.5*BAR}
+ TT.textContent=tt;op(TT,tt?ne(t,tt0,9):0);
+ // --- tour 1
+ const r1on=b>=2&&b<12.9, r1fade=1-io(12,12.3,b);
+ SP.forEach(s=>s.style.display='none');
+ R1.forEach((s,i)=>{
+  if(!r1on){s.e.style.display='none';return}s.e.style.display='';
+  const pr=Math.floor(i/2), d0=4+2*pr;           // début du duel
+  let lit=ne(t,(2+i*.22)*BAR,i);                  // allumage en cascade
+  const isW=QW.includes(i), kill=(d0+.75)*BAR;
+  if(b>=4&&b<d0)lit*=.55;                          // en attente
+  if(b>=d0+2&&isW)lit*=.85;
+  if(!isW)lit*=dead(t,kill,i);
+  const win=isW?eo(io(d0+.75,d0+1,b)):0;
+  const act=b>=d0&&b<d0+2;
+  setSlot(s,R1y(i),104,lit,win,r1fade,act&&isW&&b>=d0+.75?1+.025*(1-io(d0+.75,d0+1.2,b)):1);
+  if(!isW&&b>=d0+.75&&b<d0+1.3){const u=(t-kill);SP.forEach((p,k)=>{if(k>=7)return;p.style.display='';const a=hs(k,i)*Math.PI*2,v=200+hs(k,i+5)*300;
+    p.style.left=(490+Math.cos(a)*v*u)+'px';p.style.top=(R1y(i)+52+Math.sin(a)*v*u+500*u*u)+'px';p.style.opacity=1-u/.55})}
+ });
+ VS1.forEach((v,k)=>{const d0=4+2*k;op(v,r1on&&b>=d0-.1&&b<d0+.75?io(d0-.1,d0+.05,b)*r1fade:0);v.style.top=(R1y(2*k)+92)+'px';v.style.left='925px'});
+ if(b>=2&&b<12.5){gA=.7;gY=830}
+ // raisons
+ RS.forEach((r,k)=>{const d0=k<4?4+2*k:13+2*(k-4);op(r,io(d0+1,d0+1.15,b)*(1-io(d0+2.05,d0+2.2,b)),18*(1-eo(io(d0+1,d0+1.2,b))))});
+ // --- tour 2 (demi-finales)
+ const r2on=b>=12&&b<17.9, r2fade=1-io(17.2,17.6,b);
+ R2.forEach((s,k)=>{
+  if(!r2on){s.e.style.display='none';return}s.e.style.display='';
+  const m=eio(io(12.2,12.9,b));const y=R1y(QW[k])+(R2y(k)-R1y(QW[k]))*m;const h=104+26*m;
+  const pr=Math.floor(k/2), d0=13+2*pr, isW=SW.includes(QW[k]);
+  let lit=b<12.9?1:ne(t,12.9*BAR,k+20,.2);
+  if(b>=13&&b<d0)lit*=.55;
+  if(!isW)lit*=dead(t,(d0+.75)*BAR,k+30);
+  const win=isW?eo(io(d0+.75,d0+1,b)):0;
+  setSlot(s,y,h,lit,win,r2fade);
+  if(!isW&&b>=d0+.75&&b<d0+1.3){const u=t-(d0+.75)*BAR;SP.forEach((p,j)=>{if(j<7)return;p.style.display='';const a=hs(j,k)*Math.PI*2,v=200+hs(j,k+5)*300;
+    p.style.left=(490+Math.cos(a)*v*u)+'px';p.style.top=(y+65+Math.sin(a)*v*u+500*u*u)+'px';p.style.opacity=1-u/.55})}
+ });
+ // --- finale
+ const fon=b>=17&&b<21.2, ff=1-io(20.8,21.1,b);
+ [F1,F2].forEach((s,k)=>{
+  if(!fon){s.e.style.display='none';return}s.e.style.display='';
+  const m=eio(io(17.2,17.9,b)), y0=R2y(k?3:0), y1=k?810:380;
+  const y=y0+(y1-y0)*m, h=130+(260-130)*m;
+  const pulse=b>=18?.86+.14*(.5+.5*Math.sin((t-18*BAR)*Math.PI*2/(B*2)+k*Math.PI)):1;
+  setSlot(s,y,h,(b<17.9?1:ne(t,17.9*BAR,k+40,.2))*pulse,eo(io(18,18.3,b)),ff);
+ });
+ op(FV,fon?ne(t,18*BAR,44)*ff:0,0,1+.06*Math.sin(t*8));
+ op(FT1,io(19,19.15,b)*ff,20*(1-eo(io(19,19.25,b))));
+ op(FT2,io(19.75,19.9,b)*ff,20*(1-eo(io(19.75,20,b))));
+ if(b>=17.5&&b<21){gA=.8;gY=720}
+ // --- appli
+ const aon=b>=21&&b<25.2, af=1-io(24.8,25.1,b);
+ op(A1,aon?ne(t,21*BAR,50)*af:0);
+ op(A2,aon?io(21.5,21.65,b)*af*(1-io(23.1,23.3,b)):0,15*(1-eo(io(21.5,21.7,b))));
+ const pi=io(21.7,22.1,b),po=io(23.1,23.4,b);
+ op(PH,aon?eo(pi)*(1-po):0,(1-eo(pi))*120,1+.25*eio(po));
+ HL.style.opacity=ne(t,22.4*BAR,51)*(.75+.25*Math.sin(t*9));
+ const si=io(23.15,23.5,b);
+ op(SC,aon?si*af:0,0,.85+.15*back(si));
+ op(A3,aon?io(23.5,23.65,b)*af:0,15*(1-eo(io(23.5,23.7,b))));
+ op(A4,aon?io(23.8,23.95,b)*af:0);
+ if(aon){gA=.6;gY=900}
+ // --- fin
+ const eon=b>=25;
+ op(E1,eon?eo(io(25,25.3,b)):0,0,.6+.4*back(io(25,25.35,b)));
+ op(E2,eon?ne(t,25.2*BAR,60):0);
+ op(E3,eon?io(25.6,25.75,b):0);op(E4,eon?io(26,26.15,b):0,15*(1-eo(io(26,26.2,b))));op(E5,eon?io(26.4,26.55,b):0);
+ op(LG,b>=2&&b<25?1:0);
+ if(eon){gA=.9;gY=800}
+ glow(gA,gY);
+ // éclairs (moments forts) et noir de début/fin
+ const hits=[2,4.75,6.75,8.75,10.75,13.75,15.75,18,19,25];let f=0;hits.forEach(h=>{const u=b-h;if(u>=0&&u<.25)f=Math.max(f,(1-u/.25)*.35)});
+ document.getElementById('fl').style.opacity=f;
+ document.getElementById('bk').style.opacity=io(D-.6,D,t);
 }
 render(0);
 </script></body></html>

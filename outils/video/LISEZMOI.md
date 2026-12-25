@@ -1,15 +1,15 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (jeudi 24 décembre 2026, vidéo du soir : actualité/records « Boxing Day 1963 »), 43,4 s, beat anglais années 60 à 116 bpm :
-  style vieilles actualités de cinéma (faisceau de projecteur, grain sur canvas, scintillement, rayures, léger tremblement) ; accroche « 26 DÉCEMBRE 1963 »
-  + « 10 MATCHS. 66 BUTS. », pellicule verticale (perforations) qui avance image par image : un score par image (`FR`), compteur de buts en bas,
-  « 66 BUTS EN UNE JOURNÉE », rembobinage ◀◀ « DEUX JOURS PLUS TARD… », matchs retour avec l'ancien score barré (`RET`), « AU FOOT, RIEN N'EST ÉCRIT. »,
-  vrai écran `bilan.png` (page bilan-pronostics.html, encadré 924 / 620 surligné) dans un téléphone doré, « 620 réussis / 304 ratés », appel
-  « Combien de buts au total ? » sur les 7 matchs de Premier League du 26/12/2026, fin logo + prono-club.fr. Temps en mesures BAR=2,069 s :
-  accroche 0-1,9, pellicule 2-7 (arrêts `STOP`), total 7, rembobinage 8, retours 9-12 (`RSTOP`), moralité 12, appli 13,6, appel 16, fin 19, D=21 mesures.
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-i.ttf`. Musique : `musique-boxing.m4a` (faite par `musique-boxing.py`),
-  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Le grain gonfle le fichier : réencoder
-  (`-crf 24 -preset medium -maxrate 3.6M -bufsize 7M`) pour rester vers 20 Mo.
+- `modele.html` : dernière vidéo (vendredi 25 décembre 2026, vidéo de midi : débat « La coupe des frissons du foot »), 39,1 s, drum & bass 172 bpm :
+  enseigne au néon doré sur mur noir texturé (canvas fixe), néons qui clignotent à l'allumage (`ne`), éliminés en court-circuit avec étincelles (`dead`, `SP`) ;
+  accroche « C'EST QUOI LE PLUS BEAU FRISSON DU FOOT ? » + « 8 candidats. 1 seul gagnant. », tableau de 8 cases (`R1`) qui s'allument en cascade,
+  quarts (`QW` gagnants, raison `QR` sous le tableau), demi-finales (`R2`, `SW`, `SR`), finale laissée au spectateur (`F1`/`F2` numérotés 1 et 2,
+  « LA FINALE, C'EST TOI QUI LA JOUES. », « Réponds 1 ou 2 en commentaire »), vrai onglet Noël `noel-onglet-1225.png` dans un téléphone néon avec
+  la carte « Pronos spéciaux » entourée, puis la vraie fenêtre `pronos-speciaux.png` (recadrée sans le « Impossible de charger »), fin logo + prono-club.fr.
+  Temps en mesures BAR=1,395 s : accroche 0-2, tableau 2, quarts 4-12 (un duel par 2 mesures, éliminé à +0,75), demies 13-17, finale 18-21,
+  appli 21-25, fin 25-28, D=28 mesures. Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-neon.m4a` (faite par
+  `musique-neon.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~10 Mo sans réencodage
+  (compter ~5 min : lancer avec un délai de 10 min).
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
