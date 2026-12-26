@@ -1,15 +1,17 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (vendredi 25 décembre 2026, vidéo de midi : débat « La coupe des frissons du foot »), 39,1 s, drum & bass 172 bpm :
-  enseigne au néon doré sur mur noir texturé (canvas fixe), néons qui clignotent à l'allumage (`ne`), éliminés en court-circuit avec étincelles (`dead`, `SP`) ;
-  accroche « C'EST QUOI LE PLUS BEAU FRISSON DU FOOT ? » + « 8 candidats. 1 seul gagnant. », tableau de 8 cases (`R1`) qui s'allument en cascade,
-  quarts (`QW` gagnants, raison `QR` sous le tableau), demi-finales (`R2`, `SW`, `SR`), finale laissée au spectateur (`F1`/`F2` numérotés 1 et 2,
-  « LA FINALE, C'EST TOI QUI LA JOUES. », « Réponds 1 ou 2 en commentaire »), vrai onglet Noël `noel-onglet-1225.png` dans un téléphone néon avec
-  la carte « Pronos spéciaux » entourée, puis la vraie fenêtre `pronos-speciaux.png` (recadrée sans le « Impossible de charger »), fin logo + prono-club.fr.
-  Temps en mesures BAR=1,395 s : accroche 0-2, tableau 2, quarts 4-12 (un duel par 2 mesures, éliminé à +0,75), demies 13-17, finale 18-21,
-  appli 21-25, fin 25-28, D=28 mesures. Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-neon.m4a` (faite par
-  `musique-neon.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~10 Mo sans réencodage
-  (compter ~5 min : lancer avec un délai de 10 min).
+- `modele.html` : dernière vidéo (samedi 26 décembre 2026, vidéo du soir : quiz « Plus ou moins ? »), 47,8 s, tech-house 128 bpm :
+  fond noir avec lignes dorées (canvas) qui filent vers le haut après un PLUS et vers le bas après un MOINS (`pos`), accroche
+  « TU FAIS 5 SUR 5 ? » + « PLUS / OU / MOINS ? » qui claquent, puis jeu en cartes empilées (`Q` : nom, libellé, valeur, icône SVG
+  maison `ICON`, petit fait) : carte de référence en haut, nouvelle carte en bas avec « Plus ou moins que X ? », boutons PLUS ▲ / MOINS ▼
+  qui clignotent pendant le compte 3-2-1 (temps 2-3-4 de la 2e mesure), révélation sur le 1er temps (chiffre qui défile, jauge, étiquette,
+  pastille de série `#dots`), badge ▲▼ qui tourne ; « ALORS, TA SÉRIE ? » ; vraie page du guide « Plus ou moins de buts »
+  (`guide-plus-moins.png`, cadre doré sur le titre) dans un téléphone + vraie carte d'accueil `accueil-pieces.png` ; fin logo + prono-club.fr.
+  Temps en mesures BAR=1,875 s : intro 0-2, Messi 2, questions à 3, 6, 9, 12, 15 (3 mesures chacune, révélation à +2), série 18-20,
+  appli 20-23, fin 23-25,5, D=25,5 mesures. Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-plusmoins.m4a`
+  (faite par `musique-plusmoins.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~8 Mo, ~4 min.
+  Les captures d'écran de l'appli : le serveur Supabase n'est pas joignable depuis l'environnement cloud (liste des matchs vide),
+  d'où les pages du site (guides) ou la carte d'accueil.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
