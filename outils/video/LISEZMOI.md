@@ -1,17 +1,19 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (samedi 26 décembre 2026, vidéo du soir : quiz « Plus ou moins ? »), 47,8 s, tech-house 128 bpm :
-  fond noir avec lignes dorées (canvas) qui filent vers le haut après un PLUS et vers le bas après un MOINS (`pos`), accroche
-  « TU FAIS 5 SUR 5 ? » + « PLUS / OU / MOINS ? » qui claquent, puis jeu en cartes empilées (`Q` : nom, libellé, valeur, icône SVG
-  maison `ICON`, petit fait) : carte de référence en haut, nouvelle carte en bas avec « Plus ou moins que X ? », boutons PLUS ▲ / MOINS ▼
-  qui clignotent pendant le compte 3-2-1 (temps 2-3-4 de la 2e mesure), révélation sur le 1er temps (chiffre qui défile, jauge, étiquette,
-  pastille de série `#dots`), badge ▲▼ qui tourne ; « ALORS, TA SÉRIE ? » ; vraie page du guide « Plus ou moins de buts »
-  (`guide-plus-moins.png`, cadre doré sur le titre) dans un téléphone + vraie carte d'accueil `accueil-pieces.png` ; fin logo + prono-club.fr.
-  Temps en mesures BAR=1,875 s : intro 0-2, Messi 2, questions à 3, 6, 9, 12, 15 (3 mesures chacune, révélation à +2), série 18-20,
-  appli 20-23, fin 23-25,5, D=25,5 mesures. Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-plusmoins.m4a`
-  (faite par `musique-plusmoins.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~8 Mo, ~4 min.
+- `modele.html` : dernière vidéo (dimanche 27 décembre 2026, vidéo de midi : « Boxing Day 2026 : le tube à buts »), 36,2 s, nu-disco 126 bpm :
+  fond noir avec grand ballon doré en filigrane qui tourne et faisceaux de projecteurs (canvas), tube de verre à droite (`#tube`) avec
+  trait « EN 1963 : 66 BUTS » qui pulse en haut et compteur « EN 2026 » en bas ; accroche « BOXING DAY 2026 » + « ET CETTE ANNÉE ? »,
+  puis 7 résultats (`M` : début et durée en mesures, équipes, score, note facultative) en grande carte « ? – ? » qui se révèle,
+  ballons dorés (`.ball`) qui tombent un par temps (`DROPS`), carte qui tremble sur un 0-0, scores qui s'empilent en liste en haut à gauche ;
+  verdict « 14 BUTS. », « 52 de moins qu'en 1963 », « ET TOI, T'AVAIS DIT COMBIEN ? » ; « AUJOURD'HUI » (3 lignes heure + match) et
+  « COMBIEN DE BUTS AU TOTAL ? » ; vrai écran onglet Noël `noel-onglet-1225.png` dans un téléphone avec cadre doré sur la carte
+  Tournoi de Noël (`#hl`, image large de 584 px dans le téléphone) ; fin logo + prono-club.fr.
+  Temps en mesures BAR=240/126 s : accroche 0-2, résultats 2-10,5, verdict 10,5-12,5, aujourd'hui 12,5-15, appli 15-17, fin 17-19, D=19 mesures.
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-tube.m4a` (faite par `musique-tube.py`), à renommer
+  `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~7,7 Mo, ~1 min 30.
   Les captures d'écran de l'appli : le serveur Supabase n'est pas joignable depuis l'environnement cloud (liste des matchs vide),
-  d'où les pages du site (guides) ou la carte d'accueil.
+  d'où les vrais écrans déjà enregistrés ou les pages du site. Au 27/12/2026, les pages de pronos et data/bilan.json étaient
+  bloquées au 20/12 : ne pas montrer de pronos ou de cotes périmés.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
