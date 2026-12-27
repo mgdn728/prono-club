@@ -405,7 +405,7 @@ function copyText(t){
   function fallback(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Copiez le lien à la main')}a.remove()}
 }
 async function shareLink(text,url){
-  if(navigator.share){try{await navigator.share({title:'PronoClub',text,url});track('share');return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:'PronoClub',text:String(text||'').trimEnd()+' '+url});track('share');return}catch(e){if(e&&e.name==='AbortError')return}}
   copyText(url);track('share');
 }
 function sharePopup(ic,title,desc,text,url){
