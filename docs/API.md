@@ -1,6 +1,6 @@
 # API de PronoClub
 
-Documentation générée le 2026-12-27 à partir de la base de production : 129 fonctions publiques, plus les fonctions internes de calcul.
+Documentation générée le 2026-12-27 à partir de la base de production : 130 fonctions publiques, plus les fonctions internes de calcul.
 Page lisible : https://prono-club.fr/api.html
 
 ## Appeler une fonction
@@ -29,12 +29,12 @@ curl -X POST 'https://akxsucplmrdrbsmhdmvj.supabase.co/rest/v1/rpc/connexion2' \
 
 ### `inscription`
 
-Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».
+Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé normalement mais sans bonus de parrainage, et la réponse contient parrainage_refuse = true.
 
 - Paramètres : `p_pseudo` (text), `p_mdp` (text), `p_parrain` (text, défaut NULL)
 - Retour : `json`
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `mdp_court` Le mot de passe doit faire au moins 6 caractères.; `pseudo_invalide` Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).; `pseudo_pris` Ce pseudo est déjà pris.
+- Erreurs : `mdp_court` Le mot de passe doit faire au moins 6 caractères.; `pseudo_invalide` Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).; `pseudo_pris` Ce pseudo est déjà pris.
 
 - Utilisée par : 09-social.js
 
@@ -46,7 +46,7 @@ Comme inscription, avec une adresse e-mail (et l'accord pour les e-mails PronoCl
 - Paramètres : `p_pseudo` (text), `p_mdp` (text), `p_email` (text), `p_mail_ok` (boolean, défaut false), `p_parrain` (text, défaut NULL)
 - Retour : `json`
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `email_invalide` Adresse e-mail invalide.; `email_pris` Cette adresse e-mail est déjà utilisée par un autre compte.
+- Erreurs : `email_invalide` Adresse e-mail invalide.; `email_pris` Cette adresse e-mail est déjà utilisée par un autre compte.
 
 - Utilisée par : 09-social.js
 
@@ -58,7 +58,7 @@ Connexion par pseudo. Après 8 échecs en 15 minutes, le pseudo est bloqué 15 m
 - Paramètres : `p_pseudo` (text), `p_mdp` (text)
 - Retour : `json`
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `identifiants` Pseudo, e-mail ou mot de passe incorrect (HTTP 400).; `trop_de_tentatives` Trop de tentatives : réessaie dans 15 minutes (HTTP 429).
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `identifiants` Pseudo, e-mail ou mot de passe incorrect (HTTP 400).; `trop_de_tentatives` Trop de tentatives : réessaie dans 15 minutes (HTTP 429).
 
 - Utilisée par : 09-social.js
 
@@ -70,7 +70,7 @@ Connexion par pseudo ou par e-mail (utilisée par l'appli). Mêmes règles que c
 - Paramètres : `p_login` (text), `p_mdp` (text)
 - Retour : `json`
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `identifiants` Pseudo, e-mail ou mot de passe incorrect (HTTP 400).; `trop_de_tentatives` Trop de tentatives : réessaie dans 15 minutes (HTTP 429).
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `identifiants` Pseudo, e-mail ou mot de passe incorrect (HTTP 400).; `trop_de_tentatives` Trop de tentatives : réessaie dans 15 minutes (HTTP 429).
 
 - Utilisée par : 09-social.js
 
@@ -82,7 +82,7 @@ Connexion avec Google (jeton Supabase Auth requis, rôle authenticated).
 - Paramètres : aucun
 - Retour : `json` · connexion Google
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `google` Compte Google non connecté ou introuvable.
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `google` Compte Google non connecté ou introuvable.
 
 - Utilisée par : google.js
 
@@ -94,7 +94,7 @@ Crée un compte PronoClub relié au compte Google connecté.
 - Paramètres : `p_pseudo` (text), `p_parrain` (text, défaut NULL)
 - Retour : `json` · connexion Google
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `google` Compte Google non connecté ou introuvable.; `google_deja` Ce compte Google est déjà relié à un autre compte.
+- Erreurs : `google` Compte Google non connecté ou introuvable.; `google_deja` Ce compte Google est déjà relié à un autre compte.
 
 - Utilisée par : google.js
 
@@ -106,7 +106,7 @@ Relie un compte PronoClub existant (pseudo + mot de passe) au compte Google conn
 - Paramètres : `p_pseudo` (text), `p_mdp` (text)
 - Retour : `json` · connexion Google
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `google` Compte Google non connecté ou introuvable.; `google_deja` Ce compte Google est déjà relié à un autre compte.
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `google` Compte Google non connecté ou introuvable.; `google_deja` Ce compte Google est déjà relié à un autre compte.
 
 - Utilisée par : google.js
 
@@ -130,7 +130,7 @@ Renvoie l'état complet du joueur (pièces, diamants, paris, inventaire…). Not
 - Paramètres : `p_token` (uuid)
 - Retour : `json` · session
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `session` Session expirée, reconnecte-toi.
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `session` Session expirée, reconnecte-toi.
 
 - Utilisée par : 03-etat.js
 
@@ -142,7 +142,7 @@ Enregistre l'état du joueur. Le serveur vérifie les mises (20 000 par pari, 20
 - Paramètres : `p_token` (uuid), `p_etat` (jsonb)
 - Retour : `jsonb` · session
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `eco` Sauvegarde refusée : le téléphone a un état d'avant la nouvelle économie. L'appli recharge le compte.; `mise_trop_haute` Mise au-delà des limites (20 000 par pari, 200 000 par jour).; `session` Session expirée, reconnecte-toi.; `trop_gros` Sauvegarde trop volumineuse (400 Ko au maximum).
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `eco` Sauvegarde refusée : le téléphone a un état d'avant la nouvelle économie. L'appli recharge le compte.; `mise_trop_haute` Mise au-delà des limites (20 000 par pari, 200 000 par jour).; `session` Session expirée, reconnecte-toi.; `trop_gros` Sauvegarde trop volumineuse (400 Ko au maximum).
 
 - Utilisée par : 03-etat.js, 09-social.js
 
@@ -154,7 +154,7 @@ Change le mot de passe à partir du lien reçu par e-mail (jeton à usage unique
 - Paramètres : `p_jeton` (uuid), `p_mdp` (text)
 - Retour : `json`
 
-- Erreurs : `banni` Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée.; `lien_expire` Ce lien a expiré ou a déjà servi. Refais une demande de mot de passe oublié.; `mdp_court` Le mot de passe doit faire au moins 6 caractères.
+- Erreurs : `banni` Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée.; `lien_expire` Ce lien a expiré ou a déjà servi. Refais une demande de mot de passe oublié.; `mdp_court` Le mot de passe doit faire au moins 6 caractères.
 
 - Utilisée par : compte.js
 
@@ -1391,14 +1391,26 @@ Tableau de bord : entonnoir des nouveaux, cohortes par semaine, contrôle anti-t
 - Utilisée par : 09-social.js
 
 
-### `admin_debannir`
+### `admin_parrainages_refuses`
 
-Lève la suspension d'un compte suspendu pour faux parrainage : le compte revient et le parrainage reprend (bonus de bienvenue rendu, ou récompense du parrain versée s'il avait déjà 3 paris).
+Liste des parrainages sans bonus (filleul sur la même connexion internet que son parrain) qui n'ont pas encore été accordés par l'admin.
+
+- Paramètres : `p_token` (uuid)
+- Retour : `json` · session
+
+- Erreurs : `pas_admin` Ce compte n'est pas administrateur.
+
+- Utilisée par : 09-social.js
+
+
+### `admin_parrainage_accorder`
+
+Accorde le bonus d'un parrainage refusé (vrais amis sur le même wifi) : bonus de bienvenue rendu, ou récompense du parrain versée s'il avait déjà 3 paris.
 
 - Paramètres : `p_token` (uuid), `p_pseudo` (text)
 - Retour : `json` · session
 
-- Erreurs : `joueur_inconnu` Ce joueur n'existe plus.; `pas_admin` Ce compte n'est pas administrateur.; `pas_banni` Ce compte n'est pas suspendu.
+- Erreurs : `joueur_inconnu` Ce joueur n'existe plus.; `pas_admin` Ce compte n'est pas administrateur.; `rien_a_accorder` Aucun parrainage refusé en attente pour ce joueur.
 
 - Utilisée par : 09-social.js
 

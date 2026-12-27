@@ -53,19 +53,6 @@
 "desc": null
 },
 {
-"n": "admin_debannir",
-"args": "p_token uuid, p_pseudo text",
-"ret": "json",
-"def": true,
-"errs": [
-"joueur_inconnu",
-"pas_admin",
-"pas_banni"
-],
-"vol": "v",
-"desc": null
-},
-{
 "n": "admin_donner",
 "args": "p_token uuid, p_pseudos text[], p_montant integer, p_type text DEFAULT 'c'::text",
 "ret": "json",
@@ -77,6 +64,30 @@
 "trop"
 ],
 "vol": "v",
+"desc": null
+},
+{
+"n": "admin_parrainage_accorder",
+"args": "p_token uuid, p_pseudo text",
+"ret": "json",
+"def": true,
+"errs": [
+"joueur_inconnu",
+"pas_admin",
+"rien_a_accorder"
+],
+"vol": "v",
+"desc": null
+},
+{
+"n": "admin_parrainages_refuses",
+"args": "p_token uuid",
+"ret": "json",
+"def": true,
+"errs": [
+"pas_admin"
+],
+"vol": "s",
 "desc": null
 },
 {

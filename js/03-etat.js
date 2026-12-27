@@ -44,7 +44,7 @@ async function rpc(fn,args){
     throw e}
   return data;
 }
-const ERR={pseudo_invalide:'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).',mdp_court:'Le mot de passe doit faire au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo, e-mail ou mot de passe incorrect.',trop_de_tentatives:'Trop de tentatives : réessaie dans 15 minutes.',email_invalide:'Adresse e-mail invalide.',email_pris:'Cette adresse e-mail est déjà utilisée par un autre compte.',session:'Session expirée, reconnectez-vous.',banni:'Ce compte est suspendu : il a été parrainé depuis la même connexion internet que son parrain (faux parrainage). Si c\'est une erreur, écris-nous depuis la page Contact.'};
+const ERR={pseudo_invalide:'Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).',mdp_court:'Le mot de passe doit faire au moins 6 caractères.',pseudo_pris:'Ce pseudo est déjà pris.',identifiants:'Pseudo, e-mail ou mot de passe incorrect.',trop_de_tentatives:'Trop de tentatives : réessaie dans 15 minutes.',email_invalide:'Adresse e-mail invalide.',email_pris:'Cette adresse e-mail est déjà utilisée par un autre compte.',session:'Session expirée, reconnectez-vous.',banni:'Ce compte est suspendu. Si c\'est une erreur, écris-nous depuis la page Contact.',sans_bonus:'🎁 Compte créé ! Pas de bonus de parrainage : tu utilises la même connexion internet que ton parrain. Tu peux jouer normalement.'};
 function save(){
   if(!session||!synced)return;
   state.updated=Date.now();
@@ -64,6 +64,8 @@ async function pushRemote(){
 }
 async function startSession(res){
   session={token:res.token,pseudo:res.pseudo};
+  // même connexion internet que le parrain : le compte est créé normalement, seulement sans bonus de parrainage
+  if(res.parrainage_refuse)setTimeout(()=>toast(ERR.sans_bonus,7000),1500);
   lsSet(LS_SESSION,JSON.stringify(session));
   state=res.etat?Object.assign(fresh(),res.etat):fresh();
   synced=true;

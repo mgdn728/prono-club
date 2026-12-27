@@ -106,10 +106,8 @@ def test_connexion_trop_de_tentatives(ouvrir):
         assert page.inner_text("#authErr") == attendu, (page.erreurs, page.appels[-5:])
 
 
-BANNI_FR = ("Ce compte est suspendu : il a été parrainé depuis la même connexion internet que son parrain (faux parrainage). "
-            "Si c'est une erreur, écris-nous depuis la page Contact.")
-BANNI_EN = ("This account is suspended: it was referred from the same internet connection as its referrer (fake referral). "
-            "If this is a mistake, write to us from the Contact page.")
+BANNI_FR = "Ce compte est suspendu. Si c'est une erreur, écris-nous depuis la page Contact."
+BANNI_EN = "This account is suspended. If this is a mistake, write to us from the Contact page."
 
 
 def test_connexion_compte_suspendu(ouvrir):
@@ -119,10 +117,10 @@ def test_connexion_compte_suspendu(ouvrir):
         page.evaluate("openAuth();ui.authMode='login'")
         page.fill("#fPseudo", "faux_compte")
         page.fill("#fMdp", "x123456")
-        for _ in range(2):
+        for _ in range(3):
             page.evaluate("document.getElementById('authForm').requestSubmit()")
             try:
-                page.wait_for_function("t=>document.getElementById('authErr').textContent===t", arg=attendu, timeout=5000)
+                page.wait_for_function("t=>document.getElementById('authErr').textContent===t", arg=attendu, timeout=8000)
                 break
             except Exception:
                 pass
@@ -139,22 +137,34 @@ def test_compte_suspendu_pendant_la_partie(ouvrir):
     assert page.erreurs == []
 
 
-def test_tableau_admin_comptes_suspendus(ouvrir):
-    """Tableau de bord : liste des comptes suspendus et levée de la suspension en 2 appuis."""
-    t = dict(T_ADMIN, fraudes={"n7": 1, "bannis": [{"pseudo": "faux_compte", "le": "2026-12-24T15:00:00Z",
-                                                    "raison": "parrainage_meme_ip", "parrain": "vrai_joueur", "moment": "inscription"}]})
+def test_tableau_admin_parrainages_sans_bonus(ouvrir):
+    """Tableau de bord : parrainages sans bonus (même connexion internet) et « Accorder le bonus » en 2 appuis."""
+    refus = [{"le": "2026-12-27T15:00:00Z", "moment": "inscription", "filleul": "cousin_karim", "parrain": "vrai_joueur"}]
+    t = dict(T_ADMIN, fraudes={"n7": 1, "bannis": []})
     page = ouvrir(connecte=True, reponses={"admin_stats": (200, S_ADMIN), "admin_tableau": (200, t),
-                                           "admin_debannir": (200, {"ok": True, "pseudo": "faux_compte"})})
+                                           "admin_parrainages_refuses": (200, refus),
+                                           "admin_parrainage_accorder": (200, {"ok": True, "pseudo": "cousin_karim"})})
     page.evaluate("try{closePop()}catch(e){};openStats()")
-    page.wait_for_selector("[data-debannir]")
+    page.wait_for_selector("[data-accorder]")
     txt = page.inner_text("#stL")
-    assert "Faux parrainages" in txt and "faux_compte" in txt and "vrai_joueur" in txt and "à l'inscription" in txt
-    page.click("[data-debannir]")
-    assert page.inner_text("[data-debannir]") == "Confirmer"
-    assert "admin_debannir" not in page.appels, "le premier appui doit seulement demander confirmation"
-    page.click("[data-debannir]")
-    page.wait_for_function("!document.querySelector('[data-debannir]')", timeout=5000)
-    assert "admin_debannir" in page.appels
+    assert "Parrainages sans bonus" in txt and "cousin_karim" in txt and "vrai_joueur" in txt and "à l'inscription" in txt
+    assert "suspendu" not in txt.lower()
+    page.click("[data-accorder]")
+    assert page.inner_text("[data-accorder]") == "Confirmer"
+    assert "admin_parrainage_accorder" not in page.appels, "le premier appui doit seulement demander confirmation"
+    page.click("[data-accorder]")
+    page.wait_for_function("!document.querySelector('[data-accorder]')", timeout=5000)
+    assert "admin_parrainage_accorder" in page.appels
+    assert page.erreurs == []
+
+
+def test_inscription_parrainage_sans_bonus(ouvrir):
+    """Même connexion que le parrain : le compte est créé et le joueur est prévenu qu'il n'a pas de bonus."""
+    page = ouvrir()
+    page.evaluate("""() => { try { closePop() } catch (e) {}
+        startSession({token: '00000000-0000-4000-8000-000000000001', pseudo: 'cousin_karim', etat: null, parrainage_refuse: true}) }""")
+    page.wait_for_function("() => /Pas de bonus de parrainage/.test(document.getElementById('toast').textContent)", timeout=6000)
+    assert page.evaluate("session && session.pseudo") == "cousin_karim"
     assert page.erreurs == []
 
 

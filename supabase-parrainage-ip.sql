@@ -1,5 +1,7 @@
 -- PronoClub — faux parrainages repérés par la connexion internet (24/12/2026)
--- Demande : « si l'IP est la même et que la personne veut faire un faux parrainage, bannir le deuxième compte ».
+-- Demande du 24/12 : « si l'IP est la même et que la personne veut faire un faux parrainage, bannir le deuxième compte ».
+-- RÈGLE ACTUELLE (27/12/2026, partie 4) : un ami sur la même connexion internet perd SEULEMENT le bonus de parrainage ;
+-- son compte n'est plus suspendu. Les parties 1 à 3 décrivent la version précédente (socle, empreinte IP, connexions partagées).
 --
 -- Fonctionnement
 --   * Chaque connexion, chargement et sauvegarde note une EMPREINTE de la connexion internet : sha256(sel secret + IP),
@@ -528,3 +530,150 @@ revoke execute on function public.meme_ip(bigint, bigint) from anon, authenticat
 --       and not public.ip_partagee(e) then
 --      fraude := true;
 --    end if;
+
+-- ===== Partie 4 : plus de suspension, seulement pas de bonus (migration parrainage_meme_ip_sans_suspension, 27/12/2026) =====
+-- Inscription depuis la connexion du parrain : compte créé normalement, sans lien ni bonus de parrainage (réponse parrainage_refuse = true).
+-- Validation (3 paris) depuis la même connexion : parrainage clos sans récompense, le filleul garde son compte et sa session.
+-- L'admin voit ces parrainages dans le tableau de bord et peut « Accorder le bonus » (admin_parrainage_accorder).
+-- Fonctions retirées : parrainage_suspendre, admin_debannir. Les contrôles « compte suspendu » restent pour une suspension décidée à la main.
+-- Appliquée dans un seul bloc avec un essai complet sur des comptes de test annulés (tests/sql/essai-parrainage-ip.sql).
+revoke execute on function public.parrainage_refuser(bigint, bigint, text) from anon, authenticated, public;
+drop function if exists public.parrainage_suspendre(bigint, bigint, text);
+drop function if exists public.admin_debannir(uuid, text);
+
+CREATE OR REPLACE FUNCTION public.parrainage_refuser(p_filleul bigint, p_parrain bigint, p_moment text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare f public.joueurs;
+begin
+  select * into f from public.joueurs where id = p_filleul;
+  if f.id is null then return; end if;
+  -- aux 3 paris : le parrainage est clos sans récompense ; le compte du filleul reste actif
+  if p_moment = 'validation' then update public.joueurs set parrain_ok = true where id = f.id; end if;
+  insert into public.fraudes_parrainage (parrain_id, filleul_id, moment) values (p_parrain, f.id, p_moment);
+  if p_parrain is not null then
+    perform public.notif_ajouter(p_parrain, 'social', '🎁 Parrainage sans bonus',
+      f.pseudo || ' utilise la même connexion internet que toi : ce parrainage ne donne pas de bonus. Vous pouvez quand même jouer ensemble !', '?');
+  end if;
+end $function$
+;
+
+CREATE OR REPLACE FUNCTION public.inscription(p_pseudo text, p_mdp text, p_parrain text DEFAULT NULL::text)
+ RETURNS json
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+declare j public.joueurs; par_id bigint; par_n integer; e text := public.ip_empreinte(); fraude boolean := false;
+begin
+  p_pseudo := trim(p_pseudo);
+  if p_pseudo !~ '^[A-Za-z0-9_.-]{3,20}$' then raise exception 'pseudo_invalide'; end if;
+  if char_length(coalesce(p_mdp,'')) < 6 then raise exception 'mdp_court'; end if;
+  if exists (select 1 from public.joueurs where lower(pseudo) = lower(p_pseudo)) then raise exception 'pseudo_pris'; end if;
+  if coalesce(trim(p_parrain), '') <> '' then
+    select id, filleuls into par_id, par_n from public.joueurs where lower(pseudo) = lower(trim(p_parrain));
+    if par_n >= 50 then par_id := null; end if;
+    -- même connexion internet que le parrain ces 7 derniers jours (sauf connexion partagée par plus de 10 comptes)
+    if par_id is not null and e is not null and exists (
+         select 1 from public.connexions_ip where joueur_id = par_id and ip_hash = e and vu_le > now() - interval '7 days')
+       and not public.ip_partagee(e) then
+      fraude := true;
+    end if;
+  end if;
+  insert into public.joueurs (pseudo, hash, parrain_id, bonus)
+    values (p_pseudo, crypt(p_mdp, gen_salt('bf', 10)), case when fraude then null else par_id end,
+            case when par_id is null or fraude then 0 else 10000 end)
+    returning * into j;
+  perform public.ip_noter(j.id);
+  -- même connexion que le parrain : le compte est créé normalement, seulement sans bonus de parrainage
+  if fraude then perform public.parrainage_refuser(j.id, par_id, 'inscription'); end if;
+  return json_build_object('token', j.token, 'pseudo', j.pseudo, 'etat', j.etat, 'parrainage_refuse', fraude);
+end $function$
+;
+
+CREATE OR REPLACE FUNCTION public.trg_filleul_actif()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if new.parrain_id is not null and not new.parrain_ok
+     and jsonb_typeof(new.etat->'bets') = 'array' and jsonb_array_length(new.etat->'bets') >= 3 then
+    -- même connexion internet que le parrain : pas de récompense (sauf si l'admin a accordé ce parrainage)
+    if public.meme_ip(new.id, new.parrain_id)
+       and not exists (select 1 from public.fraudes_parrainage where filleul_id = new.id and leve_le is not null) then
+      perform public.parrainage_refuser(new.id, new.parrain_id, 'validation');
+      return null;
+    end if;
+    update public.joueurs set parrain_ok = true where id = new.id;
+    update public.joueurs set filleuls = filleuls + 1, bonus = bonus + 25000, bonus_dia = bonus_dia + 5000 where id = new.parrain_id;
+    perform public.notif_ajouter(new.parrain_id, 'social', '🎁 Parrainage validé !',
+      new.pseudo || ' a placé ses 3 premiers paris : +25 000 pièces et +5 000 💎 pour toi. Ouvre PronoClub pour les récupérer.', '?');
+  end if;
+  return null;
+end $function$
+;
+
+CREATE OR REPLACE FUNCTION public.admin_parrainages_refuses(p_token uuid)
+ RETURNS json
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare m public.joueurs;
+begin
+  m := public.ami_moi(p_token);
+  if not coalesce(m.admin, false) then raise exception 'pas_admin'; end if;
+  return (select coalesce(json_agg(x order by x.le desc), '[]') from (
+    select f.le, f.moment, (select pseudo from public.joueurs where id = f.filleul_id) as filleul,
+           (select pseudo from public.joueurs where id = f.parrain_id) as parrain
+      from public.fraudes_parrainage f
+     where f.leve_le is null and f.filleul_id is not null
+     order by f.le desc limit 30) x);
+end $function$
+;
+
+CREATE OR REPLACE FUNCTION public.admin_parrainage_accorder(p_token uuid, p_pseudo text)
+ RETURNS json
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare m public.joueurs; f public.joueurs; fr public.fraudes_parrainage; par public.joueurs;
+begin
+  m := public.ami_moi(p_token);
+  if not coalesce(m.admin, false) then raise exception 'pas_admin'; end if;
+  select * into f from public.joueurs where lower(pseudo) = lower(trim(coalesce(p_pseudo, '')));
+  if f.id is null then raise exception 'joueur_inconnu'; end if;
+  select * into fr from public.fraudes_parrainage where filleul_id = f.id and leve_le is null order by le desc limit 1;
+  if fr.id is null then raise exception 'rien_a_accorder'; end if;
+  update public.fraudes_parrainage set leve_le = now() where filleul_id = f.id and leve_le is null;
+  -- compte suspendu par l'ancienne règle : il est rendu aussi
+  if f.banni_le is not null then
+    delete from public.jetons_bannis where joueur_id = f.id;
+    update public.joueurs set banni_le = null, banni_raison = null where id = f.id;
+  end if;
+  select * into par from public.joueurs where id = fr.parrain_id;
+  if par.id is not null and par.filleuls < 50 then
+    if fr.moment = 'inscription' then
+      -- bonus de bienvenue rendu ; le parrain sera récompensé après les 3 premiers paris
+      update public.joueurs set parrain_id = par.id, parrain_ok = false, bonus = bonus + 10000 where id = f.id;
+    else
+      update public.joueurs set parrain_id = par.id, parrain_ok = true where id = f.id;
+      update public.joueurs set filleuls = filleuls + 1, bonus = bonus + 25000, bonus_dia = bonus_dia + 5000 where id = par.id;
+      perform public.notif_ajouter(par.id, 'social', '🎁 Parrainage validé !',
+        f.pseudo || ' a placé ses 3 premiers paris : +25 000 pièces et +5 000 💎 pour toi. Ouvre PronoClub pour les récupérer.', '?');
+    end if;
+  end if;
+  return json_build_object('ok', true, 'pseudo', f.pseudo);
+end $function$
+;
+
+revoke execute on function public.admin_parrainages_refuses(uuid) from public;
+grant execute on function public.admin_parrainages_refuses(uuid) to anon, authenticated;
+revoke execute on function public.admin_parrainage_accorder(uuid, text) from public;
+grant execute on function public.admin_parrainage_accorder(uuid, text) to anon, authenticated;

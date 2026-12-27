@@ -7,7 +7,7 @@
    "fonctions": [
     {
      "nom": "inscription",
-     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé mais suspendu, sans bonus, réponse HTTP 403 « banni ».",
+     "description": "Crée un compte (pseudo + mot de passe, parrain facultatif). Renvoie le jeton de session, le pseudo et l'état du joueur. Lien de parrainage utilisé depuis la connexion internet du parrain (vue dans les 7 derniers jours, et partagée par 10 comptes au plus) : le compte est créé normalement mais sans bonus de parrainage, et la réponse contient parrainage_refuse = true.",
      "parametres": [
       {
        "nom": "p_pseudo",
@@ -29,10 +29,6 @@
      "session": false,
      "google": false,
      "erreurs": [
-      {
-       "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
-      },
       {
        "code": "mdp_court",
        "message": "Le mot de passe doit faire au moins 6 caractères."
@@ -85,10 +81,6 @@
      "google": false,
      "erreurs": [
       {
-       "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
-      },
-      {
        "code": "email_invalide",
        "message": "Adresse e-mail invalide."
       },
@@ -122,7 +114,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "identifiants",
@@ -158,7 +150,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "identifiants",
@@ -183,7 +175,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "google",
@@ -213,10 +205,6 @@
      "session": false,
      "google": true,
      "erreurs": [
-      {
-       "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
-      },
       {
        "code": "google",
        "message": "Compte Google non connecté ou introuvable."
@@ -251,7 +239,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "google",
@@ -305,7 +293,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "session",
@@ -337,7 +325,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "eco",
@@ -382,7 +370,7 @@
      "erreurs": [
       {
        "code": "banni",
-       "message": "Compte suspendu : parrainé depuis la même connexion internet que son parrain (HTTP 403 à l'inscription et à la connexion). La session est fermée."
+       "message": "Compte suspendu par l'admin (HTTP 403 à la connexion). La session est fermée."
       },
       {
        "code": "lien_expire",
@@ -3421,8 +3409,31 @@
      ]
     },
     {
-     "nom": "admin_debannir",
-     "description": "Lève la suspension d'un compte suspendu pour faux parrainage : le compte revient et le parrainage reprend (bonus de bienvenue rendu, ou récompense du parrain versée s'il avait déjà 3 paris).",
+     "nom": "admin_parrainages_refuses",
+     "description": "Liste des parrainages sans bonus (filleul sur la même connexion internet que son parrain) qui n'ont pas encore été accordés par l'admin.",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "json",
+     "session": true,
+     "google": false,
+     "erreurs": [
+      {
+       "code": "pas_admin",
+       "message": "Ce compte n'est pas administrateur."
+      }
+     ],
+     "appelee_par": [
+      "09-social.js"
+     ]
+    },
+    {
+     "nom": "admin_parrainage_accorder",
+     "description": "Accorde le bonus d'un parrainage refusé (vrais amis sur le même wifi) : bonus de bienvenue rendu, ou récompense du parrain versée s'il avait déjà 3 paris.",
      "parametres": [
       {
        "nom": "p_token",
@@ -3448,8 +3459,8 @@
        "message": "Ce compte n'est pas administrateur."
       },
       {
-       "code": "pas_banni",
-       "message": "Ce compte n'est pas suspendu."
+       "code": "rien_a_accorder",
+       "message": "Aucun parrainage refusé en attente pour ce joueur."
       }
      ],
      "appelee_par": [
