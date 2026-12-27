@@ -420,7 +420,7 @@ function openInvite(){ui.tab='invite';closePop();renderHeader();renderView();toT
 function shareInvite(){
   if(!session){ui.authMode='signup';openAuth('Créez un compte gratuit pour obtenir votre lien d\'invitation.');return}
   sharePopup('🎁','Invite tes potes','Ton ami reçoit <b>'+nf(PARRAIN_BONUS)+' pièces</b> en s\'inscrivant avec ton lien. Toi, tu gagnes <b>'+nf(PARRAIN_C)+' pièces + '+nf(PARRAIN_D)+' 💎</b> dès qu\'il a placé ses 3 premiers paris.',
-    'Viens parier gratuitement avec moi sur PronoClub ⚽🏀🎾 20 000 pièces par jour, et '+nf(PARRAIN_BONUS)+' pièces offertes avec mon lien !',inviteUrl())}
+    'Je parie que tu fais moins de bons pronos que moi 😏 Viens me battre sur PronoClub, c\'est gratuit et sans argent. Tu as '+nf(PARRAIN_BONUS)+' pièces en plus avec mon lien :',inviteUrl())}
 function checkParrain(){
   if(!session)return;const n=ui.filleuls||0;let ch=false;
   if(n>=INV_GOAL&&!state.owned.includes('fr_amb')){state.owned.push('fr_amb');state.frame='fr-amb';ch=true;
