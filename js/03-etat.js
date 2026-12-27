@@ -121,9 +121,16 @@ async function claimWeek(){
       celebrate('🏆','Récompense de la semaine',r.map(x=>'Vous avez fini <b>'+(x.rang===1?'1er':x.rang+'e')+'</b> du classement de la semaine : <b>+'+nf(x.montant)+' pièces</b> !').join('<br>'))}}
   catch(e){}
   weekClaiming=false;claimMore()}
+// Classement de la semaine entre amis (le joueur + ses amis acceptés) ; met aussi à jour la carte de l'accueil
+async function loadAmisBoard(){
+  if(!session){ui.boards.amis=[];return}
+  try{ui.boards.amis=await rpc('classement_amis',{p_token:session.token})||[]}catch(e){ui.boards.amis=isMissingFn(e)?'off':'err'}
+  const el=document.getElementById('amisCard');if(el)el.innerHTML=amisCardIn();
+}
 async function loadBoard(){
   const mode=ui.boardMode;if(mode==='week'&&ui.podium===undefined){ui.podium=null;loadPodium()}
   if(mode==='rep'){try{ui.boards.rep=await rpc('classement_reputation',{})||[]}catch(e){ui.boards.rep=isMissingFn(e)?'off':'err'}if(ui.tab==='chat'&&ui.social==='board')renderView();return}
+  if(mode==='amis'){await loadAmisBoard();if(ui.tab==='chat'&&ui.social==='board')renderView();return}
   if(mode==='season'){try{ui.boards.season=await rpc('classement_saison',{})||[]}catch(e){ui.boards.season=isMissingFn(e)?'off':'err'}if(ui.tab==='chat'&&ui.social==='board')renderView();return}
   try{ui.boards[mode]=await rpc('classement',{p_semaine:mode==='week'})}
   catch(e){try{const r=await rpc('classement',{});ui.boards.all=r;ui.boards.week='old'}catch(e2){ui.boards[mode]='err'}}
@@ -154,6 +161,14 @@ function streakDots(n){let h='<div class="sdots">';const f=n>7?7:n;for(let i=1;i
 /* Diamants déjà dépensés en boutique (comptés dans le classement) : estimés une fois pour les anciens comptes */
 const OLDCOST={nx_gold:1500,nx_neon:2500,nx_fire:3000,nx_rainbow:4000,fr_fire:1200,fr_ice:1200,fr_gold:3000,fr_crown:6000,t1:1000,t2:3000,t3:10000,t4:2000,t5:5000,th_gold:2500,th_purple:2500,th_red:2500};
 function initSpent(){if(typeof state.spent!=='number'){state.spent=(state.owned||[]).reduce((a,id)=>a+(OLDCOST[id]||0),0);return true}return false}
+// Écran « Bon retour » : ce qui s'est passé pendant l'absence, sans reproche ni pression
+function bonRetour(nd,depuis,add){
+  const R=(state.bets||[]).filter(b=>b&&b.settledAt>=depuis&&b.status!=='pending');
+  const g=R.filter(b=>b.status==='won'||b.status==='cash'&&b.payout>b.stake).length,p=R.filter(b=>b.status==='lost').length;
+  const par=R.length?'<p>Pendant ce temps, <b>'+R.length+' pari'+(R.length>1?'s':'')+'</b> '+(R.length>1?'ont':'a')+' été réglé'+(R.length>1?'s':'')+' : '+g+' gagné'+(g>1?'s':'')+', '+p+' perdu'+(p>1?'s':'')+'.</p>':'';
+  popup('<div class="pop-ic big">👋</div><h3>Bon retour !</h3><p>Tu étais absent '+nd+' jours. Tes pièces t\'attendaient'+(add>0?' : <b>+'+nf(add)+'</b> pour les jours manqués':'')+', tu as <b>'+nf(state.coins)+' pièces</b>.</p>'+par+
+    '<div class="pop-btns">'+(R.length?'<button class="pbtn ghost" data-tab="paris">Voir mes paris</button>':'')+(session?'<button class="pbtn" data-tab="chat" data-social="board" data-bmode="amis">Où j\'en suis face à mes amis</button>':'<button class="pbtn" data-popclose="1">C\'est parti</button>')+'</div>');
+}
 function daily(){
   let ch=initSpent();
   if(!state.week||state.week.id!==weekId()){state.week={id:weekId(),earned:0};ch=true}
@@ -165,17 +180,15 @@ function daily(){
     let nd=1;try{nd=Math.round((new Date(today()+'T12:00:00')-new Date(state.day+'T12:00:00'))/864e5)}catch(e){}
     nd=nd||1;
     if(nd>=5&&session&&!synced){/* on attend la sauvegarde du serveur avant de décider */}
-    else if(nd>=5){
-      // absent 5 jours ou plus : le solde de pièces repart de zéro, puis +20 000 du jour
-      const lost=Number(state.coins)||0;state.day=today();state.coins=DAILY;
-      if(state.bets.length>300)state.bets=state.bets.slice(-300);
-      setTimeout(()=>popup('<div class="pop-ic big">⏳</div><h3>Tu étais absent '+nd+' jours</h3><p>Après 5 jours sans venir, les pièces repartent de zéro'+(lost>0?' (tu avais '+nf(lost)+' pièces)':'')+'.</p><p>Voici tes <b>'+nf(DAILY)+' pièces</b> du jour. Reviens chaque jour pour ne plus rien perdre ! 🔥</p><div class="pop-btns"><button class="pbtn" data-popclose="1">C\'est parti</button></div>'),900);
-      ch=true;
-    }else{
+    else{
+    // Les pièces se gardent toujours, même après une longue absence (plus de remise à zéro depuis le 27/12/2026) :
+    // revenir ne doit jamais faire perdre ce qu'on a gagné. Après 5 jours ou plus, un écran « Bon retour » résume l'absence.
+    const absent=nd,depuis=new Date((state.day||today())+'T00:00:00').getTime();
     nd=Math.max(1,Math.min(7,nd));const c0=Number(state.coins)||0,full=DAILY*nd,add=Math.max(0,Math.min(full,DAILY_CAP-c0));
     state.day=today();state.coins=c0+add;
     if(state.bets.length>300)state.bets=state.bets.slice(-300);
-    if(add>0)toast('☀️ +'+nf(add)+' pièces'+(nd>1?' ('+nd+' jours)':'')+(add<full?' (plafond de '+nf(DAILY_CAP)+' atteint)':'')+' ! Tu as maintenant '+nf(state.coins)+' pièces');
+    if(absent>=5)setTimeout(()=>bonRetour(absent,depuis,add),900);
+    else if(add>0)toast('☀️ +'+nf(add)+' pièces'+(nd>1?' ('+nd+' jours)':'')+(add<full?' (plafond de '+nf(DAILY_CAP)+' atteint)':'')+' ! Tu as maintenant '+nf(state.coins)+' pièces');
     else toast('☀️ Tu as déjà '+nf(c0)+' pièces : les pièces du jour reprennent quand tu repasses sous '+nf(DAILY_CAP)+'.');
     ch=true;
     }

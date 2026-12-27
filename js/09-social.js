@@ -721,7 +721,7 @@ document.addEventListener('submit',async e=>{
   mp.sending=false;inp.focus();
 });
 
-function boardSeg(season){if(ui.boardMode==='all')ui.boardMode=season?'rep':'week';const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(ui.boardMode===k?'on':'')+'">'+l+'</button>';return '<div class="seg mini">'+(season?B('rep','🏅 Réputation'):'')+B('week','📅 Semaine')+(season?B('season','🗓️ Saison'):'')+'</div>'}
+function boardSeg(season){if(ui.boardMode==='all')ui.boardMode=season?'rep':'week';const B=(k,l)=>'<button data-bmode="'+k+'" class="'+(ui.boardMode===k?'on':'')+'">'+l+'</button>';return '<div class="seg mini">'+(season?B('rep','🏅 Réputation'):'')+(season&&session?B('amis','👥 Amis'):'')+B('week','📅 Semaine')+(season?B('season','🗓️ Saison'):'')+'</div>'}
 const REP_DIV={Bronze:'#CD8A4B',Argent:'#C3CAD6',Or:'#D9A441',Platine:'#6FD3CB',Diamant:'#8DB8FF'};
 function repBadge(rp){return '<span class="rep-div" style="--dv:'+(REP_DIV[rp.division]||'#D9A441')+'">'+esc(rp.division||'')+'</span>'}
 function repRows(b){
@@ -753,6 +753,10 @@ function renderBoard(){
   if(mode==='rep')return pageHero('ph-board','🏅','Réputation','Le vrai niveau des pronostiqueurs : pas les pièces, la qualité des pronos.')+boardSeg(true)+
     '<div class="rep-info"><b>Comment est calculée la réputation ?</b><span>Note sur 100, mise à jour automatiquement : réussite (30 %), difficulté des pronos réussis (20 %), forme des 30 derniers jours (20 %), régularité semaine après semaine (15 %) et nombre de pronostics (15 %).</span></div>'+
     (b==='off'?'<div class="empty">Le classement de réputation arrive bientôt.</div>':repRows(b));
+  if(mode==='amis'){const n=Array.isArray(b)?b.length:0;
+    return pageHero('ph-board','👥','Entre amis','Toi et tes amis, sur les diamants gagnés cette semaine. Remis à zéro chaque lundi.')+boardSeg(true)+
+      (b==='off'?'<div class="empty">Le classement entre amis arrive bientôt.</div>':boardRows(b,'week','')+
+       (Array.isArray(b)&&n<2?'<div class="am-vide"><p>Ajoute des amis pour vous comparer chaque semaine.</p><button class="pbtn" data-social="amis">🤝 Trouver des amis</button></div>':''))}
   if(mode==='week'&&b==='old'){mode='all';b=ui.boards.all}
   if(mode==='season'){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);
     return pageHero('ph-board','🏆','Classement','Réputation, semaine ou saison du mois : à toi de grimper !')+boardSeg(true)+

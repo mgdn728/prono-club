@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-24",
+ "genere_le": "2026-12-27",
  "url": "https://akxsucplmrdrbsmhdmvj.supabase.co/rest/v1/rpc/",
  "rubriques": [
   {
@@ -825,6 +825,24 @@
   {
    "rubrique": "Classements et profils",
    "fonctions": [
+    {
+     "nom": "classement_amis",
+     "description": "Classement de la semaine entre amis : le joueur et ses amis acceptés, triés par diamants gagnés cette semaine (comptes suspendus exclus, compte admin en dernier).",
+     "parametres": [
+      {
+       "nom": "p_token",
+       "type": "uuid",
+       "defaut": null
+      }
+     ],
+     "retour": "TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)",
+     "session": true,
+     "google": false,
+     "erreurs": [],
+     "appelee_par": [
+      "03-etat.js"
+     ]
+    },
     {
      "nom": "classement",
      "description": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés.",

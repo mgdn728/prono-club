@@ -137,7 +137,7 @@ function renderMatches(){
   const HB=hubItems();
   if(ui.hub){const it=HB.find(x=>x.id===ui.hub)||HB[0];if(!it){ui.hub=0}else{ui.hub=it.id;
     return '<div class="hub-top"><button class="hub-back" data-hub="0">‹ Retour aux matchs</button></div>'+hubBar(HB,it.id)+'<div class="hub-one">'+it.h(true)+'</div>'}}
-  return installBanner()+guestBanner()+myLive()+hubMini(HB)+favH+tabs+
+  return installBanner()+guestBanner()+myLive()+amisCard()+hubMini(HB)+favH+tabs+
    (ui.comp==='all'&&(ALL||ui.sport==='foot')?featured(vis):'')+
    comp+body+
    '<p class="reset-note" style="margin-top:14px">Matchs réels · résultats mis à jour plusieurs fois par jour'+(lastSync?' (dernière vérification '+hhmm(lastSync)+')':'')+'.</p>';
@@ -156,6 +156,19 @@ function selLive(x){const m=findMatch(x.matchId);if(!m)return{st:'?'};const st=s
   return{st:st==='live'?'live':'avenir',m}}
 function mlRows(){return (state.bets||[]).filter(b=>b.status==='pending').map(b=>{const L=b.sels.map(selLive);
   return{b,L,live:L.some(l=>l.st==='live'),sc:L.some(l=>l.st==='live'&&l.sc),ko:Math.min(...b.sels.map(x=>x.ko||(findMatch(x.matchId)||{}).ko||Infinity))}}).sort((p,q)=>(q.live-p.live)||(q.sc-p.sc)||(p.ko-q.ko))}
+// Carte « Entre amis cette semaine » : sa place parmi ses amis (seulement avec au moins un ami)
+function amisCard(){if(!session)return '';if(ui.boards.amis===undefined){ui.boards.amis=null;loadAmisBoard()}return '<div id="amisCard">'+amisCardIn()+'</div>'}
+function amisCardIn(){
+  const b=ui.boards.amis;if(!session||!Array.isArray(b))return '';
+  const me=session.pseudo.toLowerCase(),L=b.filter(r=>!(r.deco&&r.deco.adm)),i=L.findIndex(r=>r.pseudo.toLowerCase()===me);
+  if(i<0||L.length<2)return '';
+  const v=r=>r.hebdo||0,moi=L[i],zero=L.every(r=>!v(r));let t,txt;
+  if(zero){t='Entre amis cette semaine';txt='Personne n\'a encore gagné de diamants cette semaine : le premier pari gagnant prend la tête.'}
+  else{t='Entre amis cette semaine : '+(i+1)+(i?'e':'er')+' sur '+L.length;
+    if(i===0)txt='Tu mènes devant <b>'+esc(L[1].pseudo)+'</b>'+(v(moi)>v(L[1])?' (+'+nf(v(moi)-v(L[1]))+' 💎)':'')+'.';
+    else txt=v(L[i-1])>v(moi)?'À <b>'+nf(v(L[i-1])-v(moi))+' 💎</b> de <b>'+esc(L[i-1].pseudo)+'</b>.':'À égalité avec <b>'+esc(L[i-1].pseudo)+'</b>.'}
+  return '<button class="am-card" data-tab="chat" data-social="board" data-bmode="amis"><span class="am-ic">👥</span><span class="am-tx"><b>'+t+'</b><small>'+txt+'</small></span><span class="arr">›</span></button>';
+}
 function myLive(){const R=mlRows();if(!R.length)return '';const nL=R.filter(r=>r.live).length;
   return '<section class="ml" id="myLive"><div class="ml-h"><b>'+(nL?'<i class="ml-dot"></i>':'🎟️')+' Mes paris en cours</b><span>'+(nL?nL+' en direct · ':'')+R.length+' au total</span><button data-tab="paris">Tout voir ›</button></div>'+
     '<div class="ml-r">'+R.slice(0,12).map(mlCard).join('')+'</div></section>'}

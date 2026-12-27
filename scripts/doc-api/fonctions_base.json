@@ -403,6 +403,15 @@
 "desc": null
 },
 {
+"n": "classement_amis",
+"args": "p_token uuid",
+"ret": "TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)",
+"def": true,
+"errs": [],
+"vol": "s",
+"desc": null
+},
+{
 "n": "classement_blackjack",
 "args": "",
 "ret": "TABLE(pseudo text, parties integer, gagnees integer, taux numeric, deco jsonb)",

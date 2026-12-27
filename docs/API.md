@@ -1,6 +1,6 @@
 # API de PronoClub
 
-Documentation générée le 2026-12-24 à partir de la base de production : 128 fonctions publiques, plus les fonctions internes de calcul.
+Documentation générée le 2026-12-27 à partir de la base de production : 129 fonctions publiques, plus les fonctions internes de calcul.
 Page lisible : https://prono-club.fr/api.html
 
 ## Appeler une fonction
@@ -347,6 +347,16 @@ Règle un pari spécial (administrateur).
 
 
 ## Classements et profils
+
+
+### `classement_amis`
+
+Classement de la semaine entre amis : le joueur et ses amis acceptés, triés par diamants gagnés cette semaine (comptes suspendus exclus, compte admin en dernier).
+
+- Paramètres : `p_token` (uuid)
+- Retour : `TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)` · session
+
+- Utilisée par : 03-etat.js
 
 
 ### `classement`

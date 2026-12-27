@@ -29,7 +29,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,label');if(!t)return;
   const d=t.dataset;
   if(d.popclose!==undefined&&!d.tab){closePop();return}
-  if(d.tab){if(session)closeAuth();closePop();ui.hub=0;ui.tab=d.tab;if(d.social)ui.social=d.social;if(d.ligue)openLigue(d.ligue);
+  if(d.tab){if(session)closeAuth();closePop();ui.hub=0;ui.tab=d.tab;if(d.social)ui.social=d.social;if(d.bmode)ui.boardMode=d.bmode;if(d.ligue)openLigue(d.ligue);
     if(d.tab==='classement'){ui.tab='chat';ui.social='board'}
     if(ui.tab==='chat'){if(ui.social==='board')loadBoard();if(ui.social==='ligues'&&ui.ligues==null)loadLigues();chatSoon()}
     renderHeader();renderView();toTop();return}

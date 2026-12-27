@@ -33,6 +33,7 @@ CATS = [
   "speciaux_regler": "Règle un pari spécial (administrateur).",
  }),
  ("Classements et profils", {
+  "classement_amis": "Classement de la semaine entre amis : le joueur et ses amis acceptés, triés par diamants gagnés cette semaine (comptes suspendus exclus, compte admin en dernier).",
   "classement": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés.",
   "classement_saison": "Classement du mois.",
   "classement_reputation": "Classement par réputation de pronostiqueur.",
