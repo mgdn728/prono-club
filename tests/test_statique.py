@@ -95,3 +95,18 @@ def test_app_js_ne_revient_pas():
         "app.js est revenu : le code de l'appli est maintenant dans js/ (voir CLAUDE.md et js/LISEZMOI.md). "
         "Reporter la modification dans le bon fichier js/ puis supprimer app.js.")
     assert 'src="app.js' not in INDEX, "index.html charge encore app.js : utiliser les fichiers js/"
+
+
+def test_pages_generees_toutes_enregistrees():
+    """Chaque page écrite par scripts/gen-matchs.mjs à la racine doit être ajoutée au dépôt par le workflow,
+    sinon le « git pull --rebase » échoue et les pages restent bloquées (pronostics du jour figés au 20/12/2026)."""
+    import fnmatch, re
+    gen = (RACINE / "scripts" / "gen-matchs.mjs").read_text(encoding="utf-8")
+    wf = (RACINE / ".github" / "workflows" / "site.yml").read_text(encoding="utf-8")
+    ligne = next(l for l in wf.splitlines() if "git add -A" in l)
+    motifs = [m for m in ligne.split() if not m.startswith(("git", "-A", "$(", "2>"))]
+    # pages écrites : writeIf(path.join(ROOT, 'x.html'), …) et les pages de compétition ('pronostic(s)-….html')
+    pages = set(re.findall(r"writeIf\(path\.join\(ROOT, '([a-z0-9-]+\.html)'\)", gen)) | set(re.findall(r"'(pronostics?-[a-z0-9-]+\.html)'", gen))
+    assert "pronostics-du-jour.html" in pages and "pronostic-hockey.html" in pages
+    oubliees = [p for p in sorted(pages) if not any(fnmatch.fnmatch(p, m) for m in motifs + ["pronos-des-experts.html", "meilleurs-pronostiqueurs.html"])]
+    assert not oubliees, f"pages générées mais jamais enregistrées : {oubliees}"
