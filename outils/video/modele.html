@@ -3,200 +3,198 @@
 <style>
 @font-face{font-family:A;src:url(anton.woff2)}
 @font-face{font-family:S;src:url(sora.woff2)}
+@font-face{font-family:C;src:url(crimson-i.ttf)}
+@font-face{font-family:CS;src:url(crimson-sbi.ttf)}
+:root{--n:#080A0F;--o:#D9A441;--o2:#F3D28A}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F}
-#st{position:absolute;inset:0;overflow:hidden;background:#080A0F}
-canvas{position:absolute;inset:0}
-.ab{position:absolute}
-.c{left:0;right:0;text-align:center}
-.an{font-family:A;line-height:1;letter-spacing:2px}
-.so{font-family:S;font-weight:600}
-.g{color:#D9A441}.w{color:#fff}
-#tube{position:absolute;left:800px;top:330px;width:212px;height:1316px;border:5px solid rgba(255,236,200,.55);border-top:none;border-radius:0 0 46px 46px;
- background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 30%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06));box-shadow:inset 0 0 40px rgba(217,164,65,.08)}
-#tube .rim{position:absolute;left:-16px;right:-16px;top:-8px;height:14px;border-radius:7px;background:rgba(255,236,200,.55)}
-#tube .gl{position:absolute;left:22px;top:30px;bottom:40px;width:16px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
-#l66{position:absolute;left:770px;width:272px;top:368px;height:6px;background:#D9A441;box-shadow:0 0 18px #D9A441,0 0 50px rgba(217,164,65,.7)}
-#t66{position:absolute;right:46px;top:262px;text-align:right}
-.ball{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
- background:radial-gradient(circle at 34% 30%,#FFF3CF 0,#F0C66A 28%,#D9A441 55%,#7A5617 100%);box-shadow:0 0 16px rgba(217,164,65,.55)}
-.ball:after{content:'';position:absolute;left:19px;top:18px;width:18px;height:18px;background:#5a3f0f;opacity:.55;clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%)}
-#cnt{position:absolute;left:770px;width:272px;top:1664px;text-align:center}
-.big{position:absolute;left:56px;width:690px;top:840px;height:470px;border-radius:36px;background:linear-gradient(160deg,#141821,#0B0E14 70%);border:3px solid rgba(217,164,65,.6);box-shadow:0 30px 80px rgba(0,0,0,.7)}
-.big .h,.big .a{position:absolute;left:0;right:0;text-align:center;font-family:A;font-size:74px;color:#fff;letter-spacing:3px}
-.big .h{top:38px}.big .a{bottom:40px}
-.big .s{position:absolute;left:0;right:0;top:138px;text-align:center;font-family:A;font-size:180px;line-height:1;color:#D9A441;text-shadow:0 0 40px rgba(217,164,65,.5)}
-.note{position:absolute;left:30px;width:740px;top:1350px;text-align:center;font-family:S;font-weight:600;font-size:40px;line-height:1.35;color:#FFF3D6}
-.note b{color:#D9A441}
-#list{position:absolute;left:60px;top:300px;width:700px}
-#list div{height:72px;font-family:S;font-weight:600;font-size:38px;color:#C9CCD4;white-space:nowrap}
-#list div b{font-family:A;font-weight:400;color:#D9A441;font-size:44px;letter-spacing:2px;margin:0 10px}
-.row{position:absolute;left:70px;width:940px;height:120px;border-radius:26px;background:rgba(255,255,255,.04);border:2px solid rgba(217,164,65,.35)}
-.row .t{position:absolute;left:30px;top:28px;font-family:A;font-size:60px;color:#D9A441;letter-spacing:2px}
-.row .m{position:absolute;left:250px;top:34px;font-family:S;font-weight:700;font-size:46px;color:#fff;white-space:nowrap}
-.pill{display:inline-block;padding:12px 34px;border-radius:60px;background:#D9A441;color:#080A0F;font-family:S;font-weight:700}
-#phone{position:absolute;left:240px;top:380px;width:600px;height:1100px;overflow:hidden;border-radius:50px;border:8px solid #22262F;box-shadow:0 0 0 3px #D9A441,0 40px 120px rgba(0,0,0,.85);background:#000}
-#phone img{display:block;width:100%}
-#hl{position:absolute;border:7px solid #FFE3A3;border-radius:28px;box-shadow:0 0 26px #D9A441,0 0 60px rgba(217,164,65,.7)}
-#fl{position:absolute;inset:0;background:#FFE9B8;pointer-events:none}
-</style></head><body><div id="st">
-<canvas id="bg" width="1080" height="1920"></canvas>
-<div id="T"><div id="tube"><div class="rim"></div><div class="gl"></div></div><div id="balls"></div><div id="l66"></div>
-<div id="t66"><div class="so g" style="font-size:34px;letter-spacing:4px">EN 1963</div><div class="an w" style="font-size:66px">66 BUTS</div></div>
-<div id="cnt"><div class="an g" id="cn" style="font-size:150px;text-shadow:0 0 40px rgba(217,164,65,.5)">0</div><div class="so w" style="font-size:34px;letter-spacing:6px;margin-top:-6px">EN 2026</div></div></div>
-<div id="H"></div><div id="R"></div><div id="V"></div><div id="J"></div><div id="P"></div><div id="F"></div>
-<div id="fl"></div>
-</div>
-<script>
-const BAR=240/126,B=BAR/4,D=19*BAR;
-const $=id=>document.getElementById(id);
-const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const io=(a,b,x)=>cl((x-a)/(b-a));
-const E=x=>1-Math.pow(1-cl(x),3);
-const EB=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-function el(p,h){const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;$(p).appendChild(e);return e}
-function op(e,v,tr){e.style.opacity=v;e.style.transform=tr||'';e.style.display=v>0.002?'':'none'}
-
-/* --- données vérifiées (Premier League, samedi 26 décembre 2026) --- */
-const M=[
- {s:2,d:1,h:'ASTON VILLA',a:'LEEDS',x:2,y:0},
- {s:3,d:1,h:'EVERTON',a:'SUNDERLAND',x:0,y:2},
- {s:4,d:1.5,h:'IPSWICH',a:'BRENTFORD',x:0,y:0,n:'1963 : Ipswich encaisse <b>10 buts</b>.<br>2026 : <b>aucun</b>.'},
- {s:5.5,d:1,h:'TOTTENHAM',a:'BOURNEMOUTH',x:1,y:0},
- {s:6.5,d:1,h:'NEWCASTLE',a:'MAN CITY',x:1,y:2},
- {s:7.5,d:1.5,h:'HULL',a:'LIVERPOOL',x:1,y:1,n:'Hull accroche <b>Liverpool</b>.'},
- {s:9,d:1.5,h:'FULHAM',a:'BRIGHTON',x:0,y:4,n:'1963 : Fulham marque <b>10 buts</b>.<br>2026 : <b>aucun</b>.'},
-];
-const LN=['Aston Villa','Everton','Ipswich','Tottenham','Newcastle','Hull','Fulham'],LA=['Leeds','Sunderland','Brentford','Bournemouth','Man City','Liverpool','Brighton'];
-/* chutes des balles : une par temps à partir du 3e temps */
-const DROPS=[];M.forEach((m,k)=>{for(let i=0;i<m.x+m.y;i++)DROPS.push((m.s+.5+i*.25)*BAR)});
-const TOT=DROPS.length; // 14
-const balls=[];for(let i=0;i<TOT;i++){const b=el('balls',`<div class="ball"></div>`);balls.push(b)}
-const ROW=1300/22,TOPY=330,BOTY=1646-6;
-function bpos(i){const r=Math.floor(i/3),c=i%3;return [838+c*68+(r%2?6:0),BOTY-ROW/2-r*ROW]}
-
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--n);color:#fff;font-family:S}
+#bg{position:absolute;inset:-80px;background-image:linear-gradient(rgba(217,164,65,.075) 2px,transparent 2px),linear-gradient(90deg,rgba(217,164,65,.075) 2px,transparent 2px);background-size:60px 60px}
+#marge{position:absolute;left:96px;top:0;bottom:0;width:3px;background:rgba(217,164,65,.28)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.75) 100%)}
+.sc{position:absolute;inset:0}
+#logo{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font:700 34px S;letter-spacing:1px}
+#logo img{width:68px;height:68px;border-radius:16px}
+#logo b{color:var(--o)}
+.big{font-family:A;text-transform:uppercase;line-height:1.02;letter-spacing:1px}
+.or{color:var(--o)}
+.w{display:inline-block}
 /* accroche */
-const H1=el('H',`<div class="ab so g" style="left:60px;top:300px;font-size:38px;letter-spacing:6px">SAMEDI 26 DÉCEMBRE</div>`);
-const H2=el('H',`<div class="ab an w" style="left:56px;top:370px;font-size:170px">BOXING</div>`);
-const H3=el('H',`<div class="ab an w" style="left:56px;top:550px;font-size:170px">DAY <span class="g">2026</span></div>`);
-const H4=el('H',`<div class="ab so" style="left:60px;top:790px;font-size:48px;color:#FFF3D6;line-height:1.3">7 matchs de Premier League.</div>`);
-const H5=el('H',`<div class="ab an g" style="left:56px;top:930px;font-size:120px;line-height:1.05;text-shadow:0 0 50px rgba(217,164,65,.45)">ET CETTE<br>ANNÉE ?</div>`);
-const H6=el('H',`<div class="ab so w" style="left:60px;top:1210px;font-size:42px;line-height:1.35">On remplit le tube.<br><span class="g">1 but = 1 ballon.</span></div>`);
-
-/* résultats */
-const LIST=el('R',`<div id="list">${M.map((m,k)=>`<div>${LN[k]}<b>${m.x}-${m.y}</b>${LA[k]}</div>`).join('')}</div>`);
-const LR=[...LIST.children];
-const BIG=M.map(m=>el('R',`<div class="big"><div class="h">${m.h}</div><div class="s">${m.x} – ${m.y}</div><div class="a">${m.a}</div></div>`));
-const NOTE=M.map(m=>m.n?el('R',`<div class="note">${m.n}</div>`):null);
-
-/* verdict */
-const V1=el('V',`<div class="ab an g" style="left:56px;top:470px;font-size:300px;text-shadow:0 0 70px rgba(217,164,65,.5)">14</div>`);
-const V2=el('V',`<div class="ab an w" style="left:60px;top:790px;font-size:120px">BUTS.</div>`);
-const V3=el('V',`<div class="ab so" style="left:60px;top:950px;font-size:46px;color:#FFF3D6;line-height:1.35">En 7 matchs.<br><span class="g">52 de moins</span> qu'en 1963.</div>`);
-const V4=el('V',`<div class="ab an w" style="left:56px;top:1200px;font-size:96px;line-height:1.08">ET TOI,<br>T'AVAIS DIT<br><span class="g">COMBIEN ?</span></div>`);
-const ARR=el('V',`<div class="ab" style="left:740px;width:6px;background:linear-gradient(#D9A441,rgba(217,164,65,.2));top:380px"></div>`);
-
-/* aujourd'hui */
-const J1=el('J',`<div class="ab c so g" style="top:200px;font-size:38px;letter-spacing:6px">DIMANCHE 27 DÉCEMBRE</div>`);
-const J2=el('J',`<div class="ab c an w" style="top:260px;font-size:130px">AUJOURD'HUI</div>`);
-const JR=[['15h','Coventry – Chelsea'],['17h30','Man United – Forest'],['20h','Crystal Palace – Arsenal']].map((r,i)=>el('J',`<div class="row" style="top:${470+i*150}px"><div class="t">${r[0]}</div><div class="m">${r[1]}</div></div>`));
-const J3=el('J',`<div class="ab c an g" style="top:960px;font-size:140px;line-height:1.02;text-shadow:0 0 60px rgba(217,164,65,.45)">COMBIEN DE BUTS<br>AU TOTAL ?</div>`);
-const J4=el('J',`<div class="ab c" style="top:1290px"><span class="pill" style="font-size:46px">Ton chiffre en commentaire</span></div>`);
-const J5=el('J',`<div class="ab c so" style="top:1430px;font-size:42px;color:rgba(255,255,255,.85);line-height:1.4">Envoie ça au pote<br>qui avait dit « 30 ».</div>`);
-
+#h1{position:absolute;left:80px;right:80px;top:560px;font-size:150px}
+#trait{position:absolute;left:84px;top:1080px;height:10px;background:var(--o);border-radius:6px}
+#h2{position:absolute;left:84px;right:80px;top:1160px;font:600 58px/1.3 S}
+#h2 .or{font-family:CS;font-size:70px}
+/* bulletin */
+#carte{position:absolute;left:60px;right:60px;top:300px;height:1450px;border:3px solid var(--o);border-radius:28px;background:linear-gradient(180deg,#11141c,#0b0d13);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 10px rgba(217,164,65,.08);transform-origin:50% 0}
+#tete{padding:40px 50px 26px;border-bottom:2px solid rgba(217,164,65,.5)}
+#tete .t1{font:700 26px S;letter-spacing:6px;color:var(--o)}
+#tete .t2{font:400 76px A;text-transform:uppercase;margin-top:6px}
+#tete .t3{font:400 26px S;color:#b9bcc6;margin-top:6px}
+.ligne{position:relative;height:150px;padding:20px 50px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.mat{font:400 54px A;text-transform:uppercase;letter-spacing:1px}
+.sub{font:400 27px S;color:#b9bcc6;margin-top:4px}
+.sub i{font-family:C;font-size:36px;color:#fff;font-style:normal}
+.note{position:absolute;right:50px;top:10px;font:100px CS;color:var(--o);white-space:nowrap}
+.note small{font-size:46px;color:var(--o2)}
+#rond{position:absolute;right:6px;top:-14px;width:350px;height:160px;overflow:visible}
+#pied{position:absolute;left:50px;right:50px;bottom:28px;font:400 24px S;color:#8d909b}
+#tease{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:150px}
+/* moyenne */
+#m1{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:84px}
+#m2{position:absolute;left:0;right:0;top:440px;text-align:center;font:300px CS;color:var(--o)}
+#m2 small{font-size:120px;color:var(--o2)}
+#m3{position:absolute;left:0;right:0;top:810px;text-align:center;font:600 44px S;color:#d8dae0}
+#tamp{position:absolute;left:110px;right:110px;top:1010px;border:8px solid var(--o);border-radius:22px;padding:40px 40px 44px;text-align:center;background:rgba(8,10,15,.9)}
+#tamp .a{font:700 34px S;letter-spacing:7px;color:var(--o)}
+#tamp .b{font:400 104px A;white-space:nowrap;margin:10px 0 6px}
+#tamp .c{font:600 44px/1.3 S}
+/* contrôle */
+#c1{position:absolute;left:84px;top:270px;font:700 34px S;letter-spacing:8px;color:var(--o)}
+#c2{position:absolute;left:80px;top:320px;font-size:150px}
+#c3{position:absolute;left:84px;top:490px;font:400 38px S;color:#c9ccd4}
+.copie{position:absolute;left:70px;right:70px;height:420px;border-radius:26px;background:#10131b;border:2px solid rgba(217,164,65,.55);padding:36px 46px;overflow:hidden}
+.copie:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--o)}
+.copie .h{font:700 30px S;letter-spacing:3px;color:var(--o)}
+.copie .m{font:400 92px A;text-transform:uppercase;margin:8px 0 10px}
+.copie .p{font:400 40px/1.25 S;color:#d8dae0}
+.copie .p b{font-family:CS;font-weight:400;font-size:62px;color:var(--o)}
+#c4{position:absolute;left:84px;right:84px;top:1640px;font:400 30px/1.4 S;color:#9ea1ab}
 /* appli */
-const P1=el('P',`<div class="ab c an w" style="top:130px;font-size:80px">TES PRONOS COMPTENT</div>`);
-const P2=el('P',`<div class="ab c so g" style="top:232px;font-size:44px">pour le Tournoi de Noël</div>`);
-const PH=el('P',`<div id="phone"><img src="noel-onglet-1225.png"><div id="hl" style="left:${37*584/900-6}px;top:${964*584/900-6}px;width:${693*584/900+12}px;height:${204*584/900+12}px"></div></div>`);
-const HL=PH.querySelector('#hl'),IMG=PH.querySelector('img');
-const P3=el('P',`<div class="ab c so" style="top:1560px;font-size:44px;color:#FFF3D6;line-height:1.35">Pièces offertes chaque jour.<br><span class="g">Jusqu'au 31 décembre.</span></div>`);
-
+#tel{position:absolute;left:240px;top:470px;width:600px;height:1210px;border-radius:70px;background:#000;border:4px solid #333;padding:20px;box-shadow:0 0 0 4px rgba(217,164,65,.5),0 40px 120px rgba(0,0,0,.8)}
+#ecran{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#0b0e18}
+#ecran img{position:absolute;left:0;top:0;width:100%}
+#hl{position:absolute;border:6px solid var(--o);border-radius:22px;box-shadow:0 0 30px rgba(217,164,65,.7)}
+#ap1{position:absolute;left:60px;right:60px;top:220px;text-align:center;font:700 56px/1.2 S}
+#ap1 .or{font-family:CS;font-weight:400;font-size:70px}
+/* question */
+#q1{position:absolute;left:80px;right:80px;top:520px;font-size:160px}
+#q2{position:absolute;left:84px;right:80px;top:1130px;font:600 56px/1.35 S}
+#q3{position:absolute;left:84px;right:80px;top:1330px;font:400 46px/1.35 S;color:#c9ccd4}
 /* fin */
-const F1=el('F',`<div class="ab" style="left:390px;top:430px;width:300px;height:300px;border-radius:66px;overflow:hidden;box-shadow:0 0 0 5px #D9A441,0 0 90px rgba(217,164,65,.45)"><img src="icon-512.png" style="width:100%"></div>`);
-const F2=el('F',`<div class="ab c an w" style="top:800px;font-size:130px">PRONO<span class="g">CLUB</span></div>`);
-const F3=el('F',`<div class="ab c an g" style="top:970px;font-size:110px">prono-club.fr</div>`);
-const F4=el('F',`<div class="ab c" style="top:1140px"><span class="pill" style="font-size:46px">lien en bio</span></div>`);
-const F5=el('F',`<div class="ab c so" style="top:1330px;font-size:40px;color:rgba(255,255,255,.8);line-height:1.5">Jeu gratuit · aucun argent réel</div>`);
+#f1{position:absolute;left:0;right:0;top:520px;text-align:center}
+#f1 img{width:300px;height:300px;border-radius:66px;box-shadow:0 0 90px rgba(217,164,65,.45)}
+#f2{position:absolute;left:0;right:0;top:900px;text-align:center;font-size:120px}
+#f3{position:absolute;left:0;right:0;top:1060px;text-align:center;font:700 50px S;color:var(--o)}
+#f4{position:absolute;left:80px;right:80px;top:1200px;text-align:center;font:400 38px/1.5 S;color:#c9ccd4}
+</style></head><body>
+<div id="bg"></div><div id="marge"></div>
 
-/* fond : grand ballon en filigrane + faisceaux */
-const bg=$('bg').getContext('2d');
-function pent(x,y,r,a){bg.beginPath();for(let k=0;k<5;k++){const q=a+k*2*Math.PI/5-Math.PI/2;bg.lineTo(x+r*Math.cos(q),y+r*Math.sin(q))}bg.closePath()}
-function drawBg(t,m){
- const g=bg.createRadialGradient(540,900,100,540,960,1300);g.addColorStop(0,'#10141C');g.addColorStop(1,'#05070A');bg.fillStyle=g;bg.fillRect(0,0,1080,1920);
- // faisceaux de projecteur
- for(let k=0;k<3;k++){const a=-.35+k*.32+.05*Math.sin(t*.4+k);bg.save();bg.translate(160+k*380,-80);bg.rotate(a);
-  const lg=bg.createLinearGradient(0,0,0,1900);lg.addColorStop(0,'rgba(217,164,65,.10)');lg.addColorStop(1,'rgba(217,164,65,0)');bg.fillStyle=lg;
-  bg.beginPath();bg.moveTo(-20,0);bg.lineTo(20,0);bg.lineTo(240,1900);bg.lineTo(-240,1900);bg.fill();bg.restore()}
- // ballon géant
- const cx=420+40*Math.sin(t*.15),cy=1000,R=720,a=t*.06;bg.save();bg.globalAlpha=.09;bg.strokeStyle='#D9A441';bg.lineWidth=5;
- bg.beginPath();bg.arc(cx,cy,R,0,7);bg.stroke();pent(cx,cy,R*.3,a);bg.stroke();
- for(let k=0;k<5;k++){const q=a+k*2*Math.PI/5-Math.PI/2,x1=cx+R*.3*Math.cos(q),y1=cy+R*.3*Math.sin(q),x2=cx+R*.62*Math.cos(q),y2=cy+R*.62*Math.sin(q);
-  bg.beginPath();bg.moveTo(x1,y1);bg.lineTo(x2,y2);bg.stroke();pent(cx+R*.8*Math.cos(q),cy+R*.8*Math.sin(q),R*.2,q+Math.PI);bg.stroke()}
- bg.restore();
- const v=bg.createRadialGradient(540,960,600,540,960,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');bg.fillStyle=v;bg.fillRect(0,0,1080,1920);
-}
+<div class="sc" id="s1">
+  <div id="h1" class="big"><span class="w">PronoClub</span> <span class="w">a</span> <span class="w">reçu</span> <span class="w">son</span> <span class="w or">bulletin.</span></div>
+  <div id="trait"></div>
+  <div id="h2">Et on te montre tout.<br><span class="or">Même les mauvaises notes.</span></div>
+</div>
 
+<div class="sc" id="s2">
+  <div id="carte">
+    <div id="tete"><div class="t1">PRONOCLUB · BILAN PUBLIC</div><div class="t2">Bulletin de fin d'année</div><div class="t3">1 094 pronostics notés · mis à jour le 28 décembre 2026</div></div>
+    <div id="lignes"></div>
+    <div id="pied">Note = part de pronos réussis, ramenée sur 20 · chiffres de la page « Bilan des pronos » de prono-club.fr</div>
+  </div>
+  <div id="tease" class="big">… et la <span class="or">Ligue 1</span> ?</div>
+</div>
+
+<div class="sc" id="s3">
+  <div id="m1" class="big">Moyenne générale</div>
+  <div id="m2"><span id="mv">13,3</span><small>/20</small></div>
+  <div id="m3">729 pronos réussis sur 1 094</div>
+  <div id="tamp"><div class="a">CONSEIL DE CLASSE</div><div class="b">67 % ≠ 100 %</div><div class="c">Un prono reste une probabilité.<br>Jamais une certitude.</div></div>
+</div>
+
+<div class="sc" id="s4">
+  <div id="c1">PROCHAIN CONTRÔLE</div>
+  <div id="c2" class="big">Demain <span class="or">soir</span></div>
+  <div id="c3">Mardi 29 décembre</div>
+  <div class="copie" id="k1" style="top:620px"><div class="h">21H15 · PREMIER LEAGUE</div><div class="m">Everton – Man City</div><div class="p">Notre prono : victoire de Man City<br>Cote <b>1,67</b></div></div>
+  <div class="copie" id="k2" style="top:1090px"><div class="h">21H45 · LIGA PORTUGAL · DERBY DE LISBONNE</div><div class="m">Benfica – Sporting</div><div class="p">Notre prono : victoire de Benfica<br>Cote <b>1,65</b></div></div>
+  <div id="c4">Pronostics indicatifs. Cotes du site, proches de celles des bookmakers le 28 décembre.</div>
+</div>
+
+<div class="sc" id="s5">
+  <div id="ap1"></div>
+  <div id="tel"><div id="ecran"><img id="i1" src="bulletin-liste.png"><img id="i2" src="bulletin-bilan.png"><div id="hl"></div></div></div>
+</div>
+
+<div class="sc" id="s6">
+  <div id="q1" class="big"><span class="w">Et</span> <span class="w">toi,</span> <span class="w">tu</span> <span class="w">mérites</span> <span class="w">quelle</span> <span class="w or">note ?</span></div>
+  <div id="q2">Ta note <span class="or">/20</span> en commentaire.</div>
+  <div id="q3">Et identifie le pote qui se croit à 20/20.</div>
+</div>
+
+<div class="sc" id="s7">
+  <div id="f1"><img src="icon-512.png"></div>
+  <div id="f2" class="big">prono-club.fr</div>
+  <div id="f3">Lien en bio</div>
+  <div id="f4">Jeu gratuit avec des pièces virtuelles.<br>Aucun argent réel. Pronostics indicatifs.</div>
+</div>
+
+<div id="logo"><img src="icon-512.png"><span>Prono<b>Club</b></span></div>
+<div id="vig"></div>
+<script>
+const D=33.75;
+const R=[["Liga","31 / 43 réussis","Appliqué. Rien à redire.","14,4",4.4],
+["Premier League","42 / 60 réussis","Solide, même en période de fêtes.","14",5.65],
+["Ligue des champions","25 / 36 réussis","À l'aise les soirs de gala.","13,9",6.9],
+["Bundesliga","22 / 35 réussis","Bien, mais se fait surprendre.","12,6",8.15],
+["Serie A","25 / 40 réussis","Se perd dans les défenses.","12,5",9.4],
+["NBA","128 / 207 réussis","Se couche beaucoup trop tard.","12,4",10.65],
+["Ligue 1","14 / 27 réussis","Juste la moyenne. Peut mieux faire.","10,4",12.5]];
+const L=document.getElementById('lignes');
+L.innerHTML=R.map((r,i)=>`<div class="ligne" id="l${i}"><div class="mat">${r[0]}</div><div class="sub">${r[1]} · <i>« ${r[2]} »</i></div><div class="note" id="n${i}">${r[3]}<small>/20</small></div>${i==6?'<svg id="rond" viewBox="0 0 330 150" preserveAspectRatio="none"><path id="rp" d="M300 40 C 330 110, 120 150, 40 110 C -10 80, 40 20, 160 14 C 250 10, 320 30, 290 70" fill="none" stroke="#D9A441" stroke-width="7" stroke-linecap="round"/></svg>':''}</div>`).join('');
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function vis(id,a,b,t,fi=.25,fo=.25){const e=$(id);const o=Math.min(p(t,a,fi),1-p(t,b-fo,fo));e.style.opacity=o;e.style.display=o>0?'block':'none';return o}
 function render(t){
- const m=t/BAR;drawBg(t,m);
- /* flash sur certains temps forts */
- let fl=0;for(const k of [0,10.5,12.5,17])fl=Math.max(fl,.35*(1-io(k*BAR,k*BAR+.25,t))*(t>=k*BAR?1:0));$('fl').style.opacity=fl;
- /* tube : visible de 0 à 12.5 mesures */
- const tubeIn=E(io(0,.35,m)),tubeOut=E(io(12.4,12.75,m));
- $('T').style.opacity=tubeIn*(1-tubeOut);$('T').style.transform=`translateX(${(1-tubeIn)*260+tubeOut*300}px)`;$('T').style.display=m<12.8?'':'none';
- // 66 qui pulse
- $('l66').style.opacity=.6+.4*Math.abs(Math.sin(t*Math.PI/B/2));
- let n=0;
- balls.forEach((b,i)=>{const t0=DROPS[i];if(t<t0){b.style.display='none';return}b.style.display='';n++;
-  const [x,y]=bpos(i);const dur=.34,u=cl((t-t0)/dur);let yy=TOPY+(y-TOPY)*u*u;
-  if(u>=1){const w=t-t0-dur;yy=y-Math.abs(Math.sin(w*18))*22*Math.exp(-w*9)}
-  b.style.left=x+'px';b.style.top=yy+'px'});
- $('cn').textContent=n;
- const lastDrop=DROPS.filter(d=>d<=t).pop();const pop=lastDrop!==undefined?1+.25*Math.exp(-(t-lastDrop-.34)*8)*(t>lastDrop+.34?1:0):1;
- $('cn').style.transform=`scale(${pop})`;
- /* accroche */
- op(H1,E(io(0,.15,m))*(1-io(1.85,2,m)));
- op(H2,EB(io(0,.18,m))*(1-io(1.85,2,m)),`scale(${1.4-.4*EB(io(0,.18,m))})`);H2.style.transformOrigin='left center';
- op(H3,EB(io(.25,.43,m))*(1-io(1.85,2,m)),`scale(${1.4-.4*EB(io(.25,.43,m))})`);H3.style.transformOrigin='left center';
- op(H4,E(io(.5,.65,m))*(1-io(1.85,2,m)),`translateY(${(1-E(io(.5,.65,m)))*30}px)`);
- op(H5,EB(io(1,1.15,m))*(1-io(1.85,2,m)),`scale(${1.3-.3*EB(io(1,1.15,m))})`);H5.style.transformOrigin='left center';
- op(H6,E(io(1.4,1.55,m))*(1-io(1.85,2,m)));
- /* résultats */
- M.forEach((r,k)=>{
-  const a=io(r.s,r.s+.18,m),z=io(r.s+r.d-.15,r.s+r.d,m),on=m>=r.s&&m<r.s+r.d+.01;
-  const nil=r.x+r.y===0;let shake=0;if(nil&&m>r.s+.25)shake=Math.sin((m-r.s)*80)*14*Math.exp(-(m-r.s-.25)*BAR*5);
-  op(BIG[k],on?E(a)*(1-z):0,`translate(${(1-E(a))*-700+shake}px,${E(z)*-420}px) scale(${1-.45*E(z)})`);
-  const s=BIG[k].querySelector('.s');const rv=io(r.s+.25,r.s+.32,m);s.style.opacity=m<r.s+.25?.15:1;s.style.transform=`scale(${1+.5*(1-EB(rv))*(m>=r.s+.25?1:0)})`;
-  if(m<r.s+.25)s.textContent='? – ?';else s.textContent=`${r.x} – ${r.y}`;
-  if(NOTE[k])op(NOTE[k],on?E(io(r.s+.45,r.s+.6,m))*(1-z):0,`translateY(${(1-E(io(r.s+.45,r.s+.6,m)))*30}px)`);
-  op(LR[k],m>=r.s+r.d-.08&&m<10.5?E(io(r.s+r.d-.08,r.s+r.d+.1,m)):0,`translateX(${(1-E(io(r.s+r.d-.08,r.s+r.d+.1,m)))*-60}px)`);
- });
- op(LIST,m>=2&&m<10.5?1:0);
- /* verdict */
- const vo=1-io(12.3,12.5,m);
- op(V1,m>=10.5?EB(io(10.5,10.65,m))*vo:0,`scale(${1.5-.5*EB(io(10.5,10.65,m))})`);V1.style.transformOrigin='left center';
- op(V2,m>=10.5?E(io(10.6,10.75,m))*vo:0);
- op(V3,m>=10.5?E(io(11,11.15,m))*vo:0,`translateY(${(1-E(io(11,11.15,m)))*30}px)`);
- const ah=E(io(11,11.4,m))*((BOTY-5*ROW)-380);ARR.style.height=ah+'px';ARR.style.top=(380)+'px';op(ARR,0);
- op(V4,m>=11.5?EB(io(11.5,11.7,m))*vo:0,`scale(${1.2-.2*EB(io(11.5,11.7,m))})`);V4.style.transformOrigin='left center';
- /* aujourd'hui */
- const jo=1-io(14.85,15,m),ji=m>=12.5&&m<15;
- op(J1,ji?E(io(12.5,12.65,m))*jo:0);op(J2,ji?EB(io(12.5,12.7,m))*jo:0,`scale(${1.3-.3*EB(io(12.5,12.7,m))})`);
- JR.forEach((e,i)=>{const a=io(12.75+i*.12,12.95+i*.12,m);op(e,ji?E(a)*jo:0,`translateX(${(1-E(a))*600}px)`)});
- op(J3,ji?EB(io(13.25,13.45,m))*jo:0,`scale(${1.3-.3*EB(io(13.25,13.45,m))})`);
- op(J4,ji?E(io(13.75,13.9,m))*jo:0,`translateY(${(1-E(io(13.75,13.9,m)))*30}px)`);
- op(J5,ji?E(io(14.1,14.25,m))*jo:0);
- /* appli */
- const po=1-io(16.85,17,m),pi=m>=15&&m<17;
- op(P1,pi?E(io(15,15.15,m))*po:0);op(P2,pi?E(io(15.1,15.25,m))*po:0);
- const pa=E(io(15,15.3,m));op(PH,pi?pa*po:0,`translateY(${(1-pa)*500}px) scale(${1+.06*E(io(15.6,16.4,m))})`);PH.style.transformOrigin='50% 60%';
- IMG.style.transform=`translateY(${-70*E(io(15.4,16.2,m))}px)`;HL.style.transform=IMG.style.transform;
- op(HL,E(io(15.75,15.9,m))*(.75+.25*Math.sin(t*9)),IMG.style.transform);
- op(P3,pi?E(io(16,16.15,m))*po:0);
- /* fin */
- const fi=m>=17;
- op(F1,fi?EB(io(17,17.2,m)):0,`scale(${.6+.4*EB(io(17,17.2,m))})`);
- op(F2,fi?E(io(17.15,17.3,m)):0);op(F3,fi?EB(io(17.3,17.5,m)):0,`scale(${1.2-.2*EB(io(17.3,17.5,m))})`);
- op(F4,fi?E(io(17.55,17.7,m)):0);op(F5,fi?E(io(17.75,17.9,m)):0);
+  $('bg').style.transform=`translate(${(t*9)%60}px,${(t*5)%60}px)`;
+  // 1. accroche
+  vis('s1',0,3.75,t,.01,.3);
+  document.querySelectorAll('#h1 .w').forEach((w,i)=>{const k=eo(p(t,i*.07,.25));w.style.opacity=k;w.style.transform=`translateY(${(1-k)*80}px)`});
+  $('trait').style.width=(eo(p(t,.6,.6))*600)+'px';
+  {const k=eo(p(t,1.875,.35));$('h2').style.opacity=k;$('h2').style.transform=`translateX(${(1-k)*-60}px)`}
+  $('s1').style.transform=`translateY(${-eo(p(t,3.45,.3))*200}px)`;
+  // 2. bulletin
+  vis('s2',3.75,15,t,.01,.3);
+  {const k=eo(p(t,3.75,.55));let sh=0;if(t>12.5&&t<12.95){sh=Math.sin(t*90)*14*(1-(t-12.5)/.45)}
+   const out=eo(p(t,14.7,.3));
+   $('carte').style.transform=`translate(${sh}px,${(1-k)*900+out*-300}px) perspective(1400px) rotateX(${(1-k)*25+3}deg)`}
+  R.forEach((r,i)=>{const e=$('l'+i);const k=p(t,r[4],.3);e.style.opacity=k;e.style.transform=`translateX(${(1-eo(k))*50}px)`;
+    const nk=p(t,r[4]+.1,.4);$('n'+i).style.clipPath=`inset(0 ${(1-nk)*100}% 0 0)`});
+  {const rp=$('rp');const k=p(t,12.85,.5);rp.style.strokeDasharray=900;rp.style.strokeDashoffset=900*(1-k)}
+  {const o=vis('tease',11.9,12.5,t,.08,.06);$('carte').style.filter=o>0?`brightness(${1-o*.75})`:'none';$('tease').style.transform=`scale(${.9+eo(p(t,11.9,.5))*.12})`}
+  // 3. moyenne
+  vis('s3',15,18.75,t,.2,.3);
+  {const k=eo(p(t,15,.9));$('mv').textContent=(k*13.33).toFixed(1).replace('.',',');$('m2').style.transform=`scale(${.85+k*.15})`;
+   $('m3').style.opacity=p(t,15.6,.3);
+   const s=p(t,16.9,.18);$('tamp').style.opacity=s;$('tamp').style.transform=`rotate(-4deg) scale(${2.2-1.2*eo(s)})`}
+  // 4. prochain contrôle
+  vis('s4',18.75,23.75,t,.2,.3);
+  {const k=eo(p(t,18.75,.4));$('c2').style.transform=`translateX(${(1-k)*-120}px)`;$('c2').style.opacity=k;$('c1').style.opacity=k;$('c3').style.opacity=p(t,19,.3);
+   [['k1',19.35],['k2',21.25]].forEach(([id,a])=>{const q=p(t,a,.45);$(id).style.opacity=q;$(id).style.transform=`translateY(${(1-eb(q))*160}px) rotate(${(1-q)*-4}deg)`});
+   $('c4').style.opacity=p(t,21.7,.4)}
+  // 5. appli
+  vis('s5',23.75,27.5,t,.25,.3);
+  {const k=eo(p(t,23.75,.5));$('tel').style.transform=`translateY(${(1-k)*500}px) rotate(${(1-k)*8}deg)`;
+   const sw=p(t,25.6,.35);$('i2').style.opacity=sw;$('i1').style.opacity=1-sw;
+   const sc=600/900*1;  // taille de l'image dans l'écran : 552 px de large
+   const W=552/900;
+   if(t<25.6){$('ap1').innerHTML='Joue-les avec des <span class="or">pièces gratuites</span>';
+     // cadre sur la cote 1,67 (case 2 d'Everton – Man City, a2.png : x 700-830, y 822-935)
+     const h=p(t,24.4,.3);Object.assign($('hl').style,{left:(690*W)+'px',top:(812*W)+'px',width:(150*W)+'px',height:(133*W)+'px',opacity:h})}
+   else{$('ap1').innerHTML='Le bilan est public : <span class="or">bons ET mauvais</span> pronos';
+     // cadre sur la ligne Ligue 1 ? non : sur le tableau par compétition (b2.png y 640-1755)
+     const y=-(p(t,25.9,1.4))*0;const h=p(t,26.2,.3);
+     Object.assign($('hl').style,{left:(34*W)+'px',top:(1404*W)+'px',width:(834*W)+'px',height:(110*W)+'px',opacity:h})}
+   {let o=p(t,23.9,.3);if(t>25.35&&t<25.6)o=1-(t-25.35)/.25;else if(t>=25.6&&t<25.85)o=(t-25.6)/.25;$('ap1').style.opacity=o}}
+  // 6. question
+  vis('s6',27.5,30,t,.01,.25);
+  document.querySelectorAll('#q1 .w').forEach((w,i)=>{const k=eo(p(t,27.5+i*.08,.25));w.style.opacity=k;w.style.transform=`scale(${1.4-.4*k})`});
+  $('q2').style.opacity=p(t,28.1,.3);$('q3').style.opacity=p(t,28.6,.3);
+  // 7. fin
+  vis('s7',30,D+1,t,.3,.01);
+  {const k=eb(p(t,30,.5));$('f1').style.transform=`scale(${.6+.4*k})`;$('f2').style.opacity=p(t,30.3,.3);$('f3').style.opacity=p(t,30.6,.3);$('f4').style.opacity=p(t,30.9,.3)}
+  $('logo').style.opacity=t<30?1:0;
 }
 render(0);
 </script></body></html>
