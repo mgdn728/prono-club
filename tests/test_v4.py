@@ -224,3 +224,25 @@ def test_aucun_faux_bouton(ouvrir):
         assert page.evaluate(faux) == [], s
     page.evaluate("PCv4.menu(true)")
     assert page.evaluate(faux) == []
+
+
+def test_classement_niveau_xp_reussite(ouvrir):
+    """Niveau, XP et réussite viennent du serveur ; s'ils manquent, on garde l'ancien texte sans rien inventer."""
+    B = ("ui.boards.week=[['Lucas',900,46,{xp:1240,perdus:31}],['Inès',800,1,{xp:0,perdus:2}],['Yanis',700,12,{}],['Karim',600,0,{xp:99,perdus:0}]]"
+         ".map(x=>({pseudo:x[0],hebdo:x[1],diamants:x[1],gagnes:x[2],deco:x[3]}));ui.tab='chat';ui.social='board';ui.boardMode='week';renderHeader();renderView()")
+    lire = "Object.fromEntries([...document.querySelectorAll('.board .brow')].map(e=>[e.dataset.prof,[...e.querySelectorAll('.wn > small')].map(s=>s.textContent.replace(/\\s/g,' '))]))"
+    page = ouvrir(connecte=True)
+    page.evaluate(FERME + ";" + B)
+    d = page.evaluate(lire)
+    niveau = page.evaluate("lvInfo(1240).L")
+    assert d["Lucas"] == [f"Niv. {niveau} · 1 240 XP", "60 % de réussite · 46 gagnés sur 77"], d
+    assert d["Inès"] == ["Niv. 1 · 0 XP", "33 % de réussite · 1 gagné sur 3"], d
+    assert d["Yanis"] == ["12 paris gagnés"], d
+    assert d["Karim"] == ["Niv. 1 · 99 XP", "0 paris gagnés"], d
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert page.erreurs == []
+    page = ouvrir(connecte=True, langue="en")
+    page.evaluate(FERME + ";" + B)
+    page.wait_for_timeout(400)
+    d = page.evaluate(lire)
+    assert d["Lucas"][0].startswith(f"Lv. {niveau} · ") and d["Lucas"][1] == "60% win rate · 46 won out of 77", d

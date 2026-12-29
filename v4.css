@@ -642,3 +642,7 @@ html body .toast{border-radius:16px!important;background:rgba(24,23,21,.9)!impor
 
 .v4-but small,.v4-but span{color:#191004!important}
 .v4h-b.net img{transition:none!important}
+
+/* classement : niveau, XP et réussite */
+#view .board .brow .wn small.b-lv{color:var(--acc)!important;font-weight:700}
+#view .board .brow .b-lv+small{white-space:normal!important;line-height:1.3}

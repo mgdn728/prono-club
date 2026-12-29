@@ -94,6 +94,8 @@ def test_connexion_trop_de_tentatives(ouvrir):
                             ("en", "Too many attempts: try again in 15 minutes.")):
         page = ouvrir(langue=langue, reponses={"connexion2": (429, {"message": "trop_de_tentatives"})})
         page.evaluate("openAuth();ui.authMode='login'")
+        # l'appli place le curseur dans « Pseudo » 50 ms après l'ouverture : l'attendre, sinon le mot de passe peut y être tapé
+        page.wait_for_function("(document.activeElement||{}).id==='fPseudo'", timeout=5000)
         page.fill("#fPseudo", "quelquun")
         page.fill("#fMdp", "x123456")
         for _ in range(2):  # un second essai si la page était encore occupée (machine de test chargée)
@@ -115,6 +117,8 @@ def test_connexion_compte_suspendu(ouvrir):
     for langue, attendu in (("fr", BANNI_FR), ("en", BANNI_EN)):
         page = ouvrir(langue=langue, reponses={"connexion2": (403, {"message": "banni", "code": "banni"})})
         page.evaluate("openAuth();ui.authMode='login'")
+        # l'appli place le curseur dans « Pseudo » 50 ms après l'ouverture : l'attendre, sinon le mot de passe peut y être tapé
+        page.wait_for_function("(document.activeElement||{}).id==='fPseudo'", timeout=5000)
         page.fill("#fPseudo", "faux_compte")
         page.fill("#fMdp", "x123456")
         for _ in range(3):

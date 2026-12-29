@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-27",
+ "genere_le": "2026-12-29",
  "url": "https://akxsucplmrdrbsmhdmvj.supabase.co/rest/v1/rpc/",
  "rubriques": [
   {
@@ -833,7 +833,7 @@
     },
     {
      "nom": "classement",
-     "description": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés.",
+     "description": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés. « deco » contient aussi « xp » (le niveau s'en déduit) et « perdus » (paris perdus, pour le taux de réussite).",
      "parametres": [
       {
        "nom": "p_semaine",

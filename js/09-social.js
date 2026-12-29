@@ -739,6 +739,10 @@ function repCard(rp){if(!rp||rp.nb==null)return '';
     '<details class="rep-det"><summary>Détail de la note</summary>'+bar('reussite','Réussite','30 %')+bar('difficulte','Difficulté','20 %')+bar('forme','Forme 30 jours','20 %')+bar('regularite','Régularité','15 %')+bar('volume','Nombre de pronos','15 %')+
     '<p class="pf-note">Cote moyenne des pronos réussis : '+String(rp.cote_moy||'–').replace('.',',')+(rp.n30?' · 30 derniers jours : '+rp.n30+' pronos, '+String(rp.taux30??0).replace('.',',')+' % réussis':' · Aucun prono terminé ces 30 derniers jours')+'</p></details></div>'}
 const WEEK_PRIZE=[200000,100000,60000];
+// Niveau, XP et réussite : seulement si le serveur les envoie (classement de la semaine), sinon l'ancien texte
+function boardStats(r){const d=r.deco||{},g=r.gagnes||0,n=g+(d.perdus||0);
+  return (d.xp!=null?'<small class="b-lv">Niv. '+lvInfo(d.xp).L+' · '+nf(d.xp)+' XP</small>':'')+
+    '<small>'+(d.perdus!=null&&n?Math.round(g/n*100)+' % de réussite · '+nf(g)+(g>1?'\u00a0gagnés':'\u00a0gagné')+'\u00a0sur\u00a0'+nf(n):g+' paris gagnés')+'</small>'}
 function boardRows(b,mode,emptyMsg,prizes){
   if(b==null)return skel('rows',8);
   if(b==='err')return '<div class="empty">Impossible de charger le classement pour le moment.</div>';
@@ -746,7 +750,7 @@ function boardRows(b,mode,emptyMsg,prizes){
   const adm=r=>r.deco&&r.deco.adm?1:0;const rows=b.slice().sort((x,y)=>adm(x)-adm(y)||(y[key]||0)-(x[key]||0)||(y.diamants||0)-(x.diamants||0));
   if(!rows.length)return '<div class="empty">'+(emptyMsg||'Personne au classement pour l\'instant.')+'</div>';
   return '<div class="board">'+rows.map((r,i)=>{const me=session&&r.pseudo.toLowerCase()===session.pseudo.toLowerCase();
-    const A=adm(r);return '<div class="brow r'+(A?'x':i+1)+(me?' me':'')+'" data-prof="'+esc(r.pseudo)+'" role="button" tabindex="0" title="Voir le profil"><span class="rk">'+(A?'🛡️':i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="who">'+pav(r.pseudo,r.deco)+'<span class="wn"><span class="nm">'+pname(r.pseudo,r.deco,me?' <small>(vous)</small>':'')+'</span><small>'+r.gagnes+' paris gagnés</small></span></span><span class="val">'+(prizes&&i<3&&!adm(r)?'<em class="prize p'+(i+1)+'">+'+nf((Array.isArray(prizes)?prizes:WEEK_PRIZE)[i])+' 🪙</em>':'')+'<b>'+nf(r[key]||0)+' 💎</b><small>'+(mode==='week'?'cette semaine':mode==='season'?'ce mois':'au total')+'</small></span></div>'}).join('')+'</div>';
+    const A=adm(r);return '<div class="brow r'+(A?'x':i+1)+(me?' me':'')+'" data-prof="'+esc(r.pseudo)+'" role="button" tabindex="0" title="Voir le profil"><span class="rk">'+(A?'🛡️':i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="who">'+pav(r.pseudo,r.deco)+'<span class="wn"><span class="nm">'+pname(r.pseudo,r.deco,me?' <small>(vous)</small>':'')+'</span>'+boardStats(r)+'</span></span><span class="val">'+(prizes&&i<3&&!adm(r)?'<em class="prize p'+(i+1)+'">+'+nf((Array.isArray(prizes)?prizes:WEEK_PRIZE)[i])+' 🪙</em>':'')+'<b>'+nf(r[key]||0)+' 💎</b><small>'+(mode==='week'?'cette semaine':mode==='season'?'ce mois':'au total')+'</small></span></div>'}).join('')+'</div>';
 }
 function renderBoard(){
   if(ui.boardMode==='all'){ui.boardMode='rep';if(ui.boards.rep==null)loadBoard()}

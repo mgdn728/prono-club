@@ -34,7 +34,7 @@ CATS = [
  }),
  ("Classements et profils", {
   "classement_amis": "Classement de la semaine entre amis : le joueur et ses amis acceptés, triés par diamants gagnés cette semaine (comptes suspendus exclus, compte admin en dernier).",
-  "classement": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés.",
+  "classement": "Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés. « deco » contient aussi « xp » (le niveau s'en déduit) et « perdus » (paris perdus, pour le taux de réussite).",
   "classement_saison": "Classement du mois.",
   "classement_reputation": "Classement par réputation de pronostiqueur.",
   "classement_blackjack": "Classement du blackjack.",

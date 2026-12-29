@@ -1,6 +1,6 @@
 # API de PronoClub
 
-Documentation générée le 2026-12-27 à partir de la base de production : 130 fonctions publiques, plus les fonctions internes de calcul.
+Documentation générée le 2026-12-29 à partir de la base de production : 130 fonctions publiques, plus les fonctions internes de calcul.
 Page lisible : https://prono-club.fr/api.html
 
 ## Appeler une fonction
@@ -361,7 +361,7 @@ Classement de la semaine entre amis : le joueur et ses amis acceptés, triés pa
 
 ### `classement`
 
-Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés.
+Classement général (ou de la semaine avec p_semaine = true), par diamants gagnés. « deco » contient aussi « xp » (le niveau s'en déduit) et « perdus » (paris perdus, pour le taux de réussite).
 
 - Paramètres : `p_semaine` (boolean, défaut false)
 - Retour : `TABLE(pseudo text, diamants integer, gagnes integer, hebdo integer, deco jsonb)`
