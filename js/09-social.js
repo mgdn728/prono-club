@@ -212,7 +212,7 @@ async function openProfil(p){
   const bilan='<div class="pf-sec"><h4>Bilan des paris</h4>'+
     (fin?'<div class="pf-ratio"><i class="w" style="flex:'+g+'"></i><i class="l" style="flex:'+l+'"></i></div><div class="pf-leg"><span class="w">'+nf(g)+' gagné'+(g>1?'s':'')+'</span><span class="l">'+nf(l)+' perdu'+(l>1?'s':'')+'</span></div>':'<p class="pf-note" style="margin:0 0 12px">Aucun pari terminé pour l\'instant.</p>')+
     '<div class="pf-rows">'+row(nf(r.total||0),'paris joués')+row(nf(r.en_cours||0),'en cours')+row(r.meilleure_cote?fo(Number(r.meilleure_cote)):'–','meilleure cote gagnée')+row(nf(r.hebdo||0)+' 💎','gagnés cette semaine')+(r.gains!=null?row(nf(r.gains)+' 💎','gagnés au total'):'')+(r.gains!=null&&g?row(nf(r.gains/g)+' 💎','gain moyen par pari gagné'):'')+'</div></div>';
-  const fm=Array.isArray(r.forme)?r.forme:null;
+  const fm=Array.isArray(r.forme)?r.forme.slice(0,5):null; // 5 derniers : 10 cases ne tiennent pas sur un téléphone
   const forme=fm&&fm.length?'<div class="pf-sec"><h4>Forme récente</h4><div class="pf-form">'+fm.map(x=>x==='won'?'<span class="w" title="Gagné">G</span>':x==='lost'?'<span class="l" title="Perdu">P</span>':'<span class="v" title="Annulé">A</span>').join('')+'</div><p class="pf-note">Ses '+fm.length+' derniers paris terminés, du plus récent au plus ancien.</p></div>':'';
   const serie='<div class="pf-sec"><h4>Série de connexion</h4>'+streakDots(n)+'<p class="pf-note">'+(n?(n>=7?'Série au maximum : +700 pièces de bonus chaque jour.':'Connecté '+n+' jour'+(n>1?'s':'')+' de suite.'):'Pas de série en cours.')+'</p></div>';
   const dn=Array.isArray(r.derniers)?r.derniers:null;

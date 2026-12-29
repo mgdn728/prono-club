@@ -51,3 +51,21 @@ def test_profil_sans_pari(ouvrir):
     page.wait_for_timeout(1000)
     assert "Profil de pronostiqueur" not in page.inner_text("#profBox")
     assert page.erreurs == []
+
+
+def test_profil_ne_glisse_pas_sur_telephone(ouvrir):
+    """5 derniers paris (pas 10) et rien qui dépasse à droite : l'écran du profil doit rester droit."""
+    p = profil("Lucas")
+    p["forme"] = ["won", "lost", "void", "won", "lost", "won", "lost", "won", "lost", "won"]
+    page = ouvrir(connecte=True, reponses={"profil": (200, p)})
+    page.evaluate("try{closePop()}catch(e){};openProfil('Lucas')")
+    page.wait_for_selector(".pf-form span")
+    assert page.locator(".pf-form span").all_inner_texts() == ["G", "P", "A", "G", "P"]
+    assert "Ses 5 derniers paris" in page.inner_text("#profBox")
+    for largeur in (320, 360, 390, 430):
+        page.set_viewport_size({"width": largeur, "height": 800})
+        page.wait_for_timeout(150)
+        depasse = page.evaluate("""() => {const V=document.querySelector('#profView');V.scrollLeft=99;const g=V.scrollLeft;V.scrollLeft=0;
+          return [g,V.scrollWidth-V.clientWidth,[...V.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).map(e=>e.className).slice(0,5)]}""")
+        assert depasse == [0, 0, []], (largeur, depasse)
+    assert page.erreurs == []
