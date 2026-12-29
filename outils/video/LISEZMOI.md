@@ -1,18 +1,17 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (lundi 28 décembre 2026, vidéo de midi : « Le bulletin de PronoClub »), 33,75 s, boom-bap d'école 96 bpm :
-  fond cahier à carreaux noir et or qui glisse (`#bg`) avec marge dorée ; accroche « PRONOCLUB A REÇU SON BULLETIN. » + « Et on te montre tout.
-  Même les mauvaises notes. » ; carte « Bulletin de fin d'année » (`#carte`, entrée en 3D) avec 7 lignes (tableau `R` : matière, réussis,
-  appréciation, note /20, instant) dont la note s'écrit à la plume (clip-path) ; coupure « … et la Ligue 1 ? » puis carte qui tremble et
-  cercle doré tracé (`#rond`) ; « MOYENNE GÉNÉRALE » compteur 13,3/20 + tampon « CONSEIL DE CLASSE 67 % ≠ 100 % » ; « PROCHAIN CONTRÔLE :
-  DEMAIN SOIR » avec 2 copies (match, prono, cote) ; téléphone avec vrais écrans `bulletin-liste.png` (liste des matchs, cadre `#hl` sur la cote)
-  puis `bulletin-bilan.png` (page Bilan des pronos, cadre sur la ligne Ligue 1) ; question « Et toi, tu mérites quelle note ? » ; fin logo + prono-club.fr.
-  Temps (s) : accroche 0-3,75, bulletin 3,75-15 (lignes toutes les 1,25 s, Ligue 1 à 12,5), moyenne 15-18,75, contrôle 18,75-23,75,
-  appli 23,75-27,5, question 27,5-30, fin 30-33,75. Notes = réussis/total × 20 calculés depuis data/bilan.json (mêmes chiffres que bilan-pronostics.html).
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-i.ttf`, `crimson-sbi.ttf`. Musique : `musique-bulletin.m4a`
-  (faite par `musique-bulletin.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~8 Mo, ~1 min 45.
-  Les captures d'écran de l'appli : le serveur Supabase n'est pas joignable depuis l'environnement cloud ; `captures.py` sert la liste
-  des matchs à partir des pages prono/ (aujourd'hui ou demain). Au 28/12/2026, les pages de pronos et data/bilan.json sont de nouveau à jour.
+- `modele.html` : dernière vidéo (mardi 29 décembre 2026, vidéo de midi : « Tes résolutions de supporter 2027 », humour), 36 s, ska 160 bpm :
+  fond noir avec confettis dorés (`#conf`) et grand « 2027 » en filigrane (`#an`) ; éphéméride (`#cal`, page `#under` + 4 pages volantes
+  `.fly` qui s'arrachent vers la gauche, tableaux `FT` = instants, `DT` = dates) ; accroche « TES RÉSOLUTIONS DE SUPPORTER 2027 » +
+  « Elles tiendront pas une semaine. On vérifie. » ; 4 résolutions (tableau `R` : début, instant du tampon, texte, tampon, raison) écrites
+  de gauche à droite, tampon doré « CRAQUÉE » / « JAMAIS COMMENCÉE » (`#tampon`) avec secousse ; coupure « UNE SEULE TIENT TOUTE L'ANNÉE. »
+  + « Arrêter de parler. Commencer à prouver. » ; téléphone avec vrais écrans Prono Express (`express-carte.png`, `express-glisse.png`,
+  `express-coupon.png`, cadre `#hl` sur la cote puis sur le compteur du coupon) ; question « Ta résolution qui tiendra pas 3 jours ? » ; fin logo.
+  Temps (s) : accroche 0-3, résolutions 3 / 7,5 / 12 / 16,5 (tampons à 6 / 10,5 / 15 / 19,5), coupure 21-24, appli 24-30, question 30-33, fin 33-36.
+  Captures Prono Express : ouvrir l'appli comme `captures.py`, puis `pxOpen('foot')` et glisser la carte à la souris (Playwright `mouse`).
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-i.ttf`, `crimson-sbi.ttf`. Musique : `musique-resolutions.m4a`
+  (faite par `musique-resolutions.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~7 Mo, ~1 min 50.
+  Le serveur Supabase n'est pas joignable depuis l'environnement cloud ; `captures.py` sert la liste des matchs à partir des pages prono/.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
