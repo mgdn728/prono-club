@@ -140,7 +140,7 @@ function ckDrawChicken(c,P,T){const ch=CKX.ch,t=T-ch.t0;let x=ch.x,y=0,sq=0,rot=
   const p=P(x+dx,y,0);ckChicken(c,p[0],p[1],p[2],{sq,rot,wing,legs,blink,scared});
   if(scared){const q=P(x+.4,3.25,0),s=q[2];c.save();c.globalAlpha=Math.min(1,t*8);c.fillStyle='#fff';c.beginPath();c.ellipse(q[0],q[1],.36*s,.4*s,0,0,7);c.fill();
     c.beginPath();c.moveTo(q[0]-.12*s,q[1]+.33*s);c.lineTo(q[0]-.3*s,q[1]+.6*s);c.lineTo(q[0]+.06*s,q[1]+.36*s);c.fill();
-    c.fillStyle='#e0313f';c.font='900 '+Math.round(.6*s)+'px Sora,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',q[0],q[1]+.03*s);c.restore()}}
+    c.fillStyle='#e0313f';c.font='900 '+Math.round(.6*s)+'px Archivo,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',q[0],q[1]+.03*s);c.restore()}}
 /* poulet aplati sur la route (dessiné à plat dans le plan du sol) */
 function ckFlat(c,P,x){const o=P(x,0,0),ex=P(x+1,0,0),ez=P(x,0,1);c.save();c.transform(ex[0]-o[0],ex[1]-o[1],ez[0]-o[0],ez[1]-o[1],o[0],o[1]);
   c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(.05,.08,1.05,.68,0,0,7);c.fill();
@@ -267,9 +267,9 @@ function ckDraw(cv,dt){const box=cv.parentElement,W=Math.max(260,box.clientWidth
   const fy=Math.max(12,P(cam.x,0,-15)[1]),fg=c.createLinearGradient(0,0,0,fy);fg.addColorStop(0,'rgba(14,20,32,.92)');fg.addColorStop(1,'rgba(14,20,32,0)');c.fillStyle=fg;c.fillRect(0,0,W,fy);
   const vg=c.createRadialGradient(W/2,H*.55,Math.min(W,H)*.35,W/2,H*.55,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.32)');c.fillStyle=vg;c.fillRect(0,0,W,H);
   /* textes */
-  if(CKX.pop&&T-CKX.pop.t<1.1&&ch.st!=='dead'){const k=(T-CKX.pop.t)/1.1,p=P(ch.x,2.4+k*.9,0);c.globalAlpha=1-k*k;c.font='900 '+Math.round(Math.max(16,.55*p[2]))+'px Sora,Inter,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.55)';c.strokeText(CKX.pop.txt,p[0],p[1]);c.fillStyle='#ffd166';c.fillText(CKX.pop.txt,p[0],p[1]);c.globalAlpha=1}
-  if(ch.st==='win'){const a=Math.min(1,(T-ch.t0)*3);c.globalAlpha=a;c.font='900 '+Math.round(Math.min(W*.11,60))+'px Sora,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText('ARRIVÉE !',W/2,H*.3);c.fillStyle='#ffd166';c.fillText('ARRIVÉE !',W/2,H*.3);c.globalAlpha=1}
-  if(ch.st==='dead'&&T-ch.t0<1.6){const a=Math.min(1,(T-ch.t0)*4)*Math.min(1,(1.6-(T-ch.t0))*3);c.fillStyle='rgba(216,31,54,'+(.18*a)+')';c.fillRect(0,0,W,H);c.globalAlpha=a;c.font='900 '+Math.round(Math.min(W*.1,54))+'px Sora,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText('ÉCRASÉ !',W/2,H*.3);c.fillStyle='#ff5a6e';c.fillText('ÉCRASÉ !',W/2,H*.3);c.globalAlpha=1}
+  if(CKX.pop&&T-CKX.pop.t<1.1&&ch.st!=='dead'){const k=(T-CKX.pop.t)/1.1,p=P(ch.x,2.4+k*.9,0);c.globalAlpha=1-k*k;c.font='900 '+Math.round(Math.max(16,.55*p[2]))+'px Archivo,Inter,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.55)';c.strokeText(CKX.pop.txt,p[0],p[1]);c.fillStyle='#ffd166';c.fillText(CKX.pop.txt,p[0],p[1]);c.globalAlpha=1}
+  if(ch.st==='win'){const a=Math.min(1,(T-ch.t0)*3);c.globalAlpha=a;c.font='900 '+Math.round(Math.min(W*.11,60))+'px Archivo,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText('ARRIVÉE !',W/2,H*.3);c.fillStyle='#ffd166';c.fillText('ARRIVÉE !',W/2,H*.3);c.globalAlpha=1}
+  if(ch.st==='dead'&&T-ch.t0<1.6){const a=Math.min(1,(T-ch.t0)*4)*Math.min(1,(1.6-(T-ch.t0))*3);c.fillStyle='rgba(216,31,54,'+(.18*a)+')';c.fillRect(0,0,W,H);c.globalAlpha=a;c.font='900 '+Math.round(Math.min(W*.1,54))+'px Archivo,Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText('ÉCRASÉ !',W/2,H*.3);c.fillStyle='#ff5a6e';c.fillText('ÉCRASÉ !',W/2,H*.3);c.globalAlpha=1}
   for(const p of CKX.conf){p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*6;c.fillStyle=p.c;c.save();c.translate(p.x*W,p.y*H);c.rotate(p.r);c.fillRect(-4,-2,8,4);c.restore()}CKX.conf=CKX.conf.filter(p=>p.y<1.1)}
 function ckFrame(ms){CKX.raf=0;const cv=document.getElementById('ckCv');if(!cv||!ui.gmOpen){CKX.last=0;return}
   const now=ms/1000,dt=CKX.last?Math.min(.05,Math.max(0,now-CKX.last)):0;CKX.last=now;

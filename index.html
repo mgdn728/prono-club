@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=14"></script>
+<script src="i18n.js?v=15"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PronoClub (Prono Club) : pronostics et paris sportifs gratuits</title>
-<meta name="theme-color" content="#070B16">
+<meta name="theme-color" content="#080808">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2"><link rel="icon" type="image/png" sizes="144x144" href="/icons/favicon-144.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png?v=2">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=3"><link rel="icon" type="image/png" sizes="144x144" href="/icons/favicon-144.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -24,32 +24,57 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://prono-club.fr/#site","url":"https://prono-club.fr/","name":"PronoClub","alternateName":["Prono Club","Prono-Club","pronoclub","prono-club.fr"],"inLanguage":"fr-FR","publisher":{"@id":"https://prono-club.fr/#org"}},
-{"@type":"Organization","@id":"https://prono-club.fr/#org","name":"PronoClub","alternateName":["Prono Club","Prono-Club","pronoclub"],"url":"https://prono-club.fr/","logo":"https://prono-club.fr/icons/icon-512.png?v=2","description":"PronoClub est un site de pronostics sportifs et de paris 100 % gratuits, sans argent réel.","sameAs":["https://www.instagram.com/pronoclub_","https://discord.gg/A2NCTC9xw"]}
+{"@type":"Organization","@id":"https://prono-club.fr/#org","name":"PronoClub","alternateName":["Prono Club","Prono-Club","pronoclub"],"url":"https://prono-club.fr/","logo":"https://prono-club.fr/icons/icon-512.png?v=3","description":"PronoClub est un site de pronostics sportifs et de paris 100 % gratuits, sans argent réel.","sameAs":["https://www.instagram.com/pronoclub_","https://discord.gg/A2NCTC9xw"]}
 ]}
 </script>
 <link rel="preconnect" href="https://akxsucplmrdrbsmhdmvj.supabase.co" crossorigin>
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=14">
 <script>try{if(+localStorage.getItem("pc_noads")>Date.now())(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1}catch(e){}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5089292083768259" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="ui.css?v=6"><link rel="stylesheet" href="nuit.css?v=4"><link rel="stylesheet" href="lux.css?v=26">
-<link rel="stylesheet" href="express.css?v=4"><link rel="stylesheet" href="jeux2.css?v=9" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="ui.css?v=7"><link rel="stylesheet" href="nuit.css?v=5"><link rel="stylesheet" href="lux.css?v=27">
+<link rel="stylesheet" href="express.css?v=5"><link rel="stylesheet" href="v4.css?v=1"><link rel="stylesheet" href="jeux2.css?v=10" media="print" onload="this.media='all'">
 </head>
 <body>
 <div id="splash" aria-hidden="true">
   <div class="spx-aura"></div>
-  <div class="spx-mark"><img src="icons/mark.svg" alt="" width="88" height="88"></div>
-  <p class="spx-name">Prono<b>Club</b></p>
+  <div class="spx-mark"><img src="img/ballon.webp" alt="" width="132" height="132" fetchpriority="high"></div>
+  <p class="spx-name">PRONO<b>CLUB</b></p>
   <p class="sp-tip spx-tip" id="spTip">Chargement des matchs du jour…</p>
   <div class="spx-bar"><i></i></div>
 </div>
 <script>
 (function(){var T0=Date.now(),tips=['Chargement des matchs du jour…','Préparation des cotes…','Mise à jour des scores en direct…','Ouverture de ton coffre…','Presque prêt !'],k=0;
  var it=setInterval(function(){var e=document.getElementById('spTip');if(!e){clearInterval(it);return}k=(k+1)%tips.length;e.style.opacity=0;setTimeout(function(){e.textContent=tips[k];e.style.opacity=1},220)},1100);
- window.hideSplash=function(){var e=document.getElementById('splash');if(!e||e.classList.contains('out'))return;var w=Math.max(0,2200-(Date.now()-T0));setTimeout(function(){e.classList.add('out');clearInterval(it);setTimeout(function(){e.remove()},650)},w)};
- setTimeout(window.hideSplash,6000);})();
+ window.hideSplash=function(){var e=document.getElementById('splash');if(!e||e.classList.contains('out'))return;var w=Math.max(0,750-(Date.now()-T0));setTimeout(function(){e.classList.add('out');clearInterval(it);window.__sp0=1;dispatchEvent(new Event('pc:pret'));setTimeout(function(){e.remove()},650)},w)};
+ setTimeout(window.hideSplash,3500);})();
 </script>
+<div class="side" id="side">
+  <div class="side-b" data-tab="matchs" role="link" tabindex="0" aria-label="PronoClub, accueil"><img src="icons/mark.svg" alt="" width="34" height="34"><b>PRONO<span>CLUB</span></b></div>
+  <div class="side-n">
+  <i class="side-i" id="sideI" aria-hidden="true"></i>
+  <nav id="nav">
+    <button data-tab="matchs" class="on">Matchs</button>
+    <button data-tab="live">Live</button>
+    <button data-tab="paris">Mes paris</button>
+    <button data-tab="boutique">Boutique</button>
+    <button data-tab="bj">Jeux</button>
+    <button data-tab="chat">Social</button>
+    <button data-tab="regles">Règles</button>
+  </nav>
+  <nav id="nav2" aria-label="Autres pages">
+    <button data-tab="chat" data-social="board" data-nv="board">Classements</button>
+    <button data-v4="nexus" data-nv="nexus">NEXUS IA</button>
+    <button data-tab="club" data-nv="club">Mon Club</button>
+    <button data-tab="prog" data-nv="prog">Progression</button>
+    <button data-v4="premium" data-nv="premium">Premium</button>
+  </nav>
+  </div>
+  <div class="side-p" id="sideP"></div>
+</div>
 <header>
   <div class="wrap hbar">
     <div class="brand"><i>⚽</i>Prono<span>Club</span></div>
+    <p class="v4-ou" id="v4Ou" aria-hidden="true"></p>
     <div id="titleChip"></div>
     <div class="bal">
       <div class="pill fire" id="streakPill" title="Série de jours de connexion" style="display:none"></div>
@@ -59,20 +84,22 @@
       <button class="pill user" id="userBtn" title="Mon compte"></button>
     </div>
   </div>
-  <div class="wrap">
-    <nav id="nav">
-      <button data-tab="matchs" class="on">Matchs</button>
-      <button data-tab="live">Live</button>
-      <button data-tab="paris">Mes paris</button>
-      <button data-tab="boutique">Boutique</button>
-      <button data-tab="bj">Jeux</button>
-      <button data-tab="chat">Social</button>
-      <button data-tab="regles">Règles</button>
-    </nav>
-  </div>
 </header>
 
+<section class="v4h" id="v4Hero" aria-label="PronoClub">
+  <div class="v4h-lum" aria-hidden="true"></div>
+  <p class="v4h-mot" aria-hidden="true"><span>PRONO</span><span class="or">CLUB</span></p>
+  <div class="v4h-b" id="heroB" aria-hidden="true"><img src="img/ballon.webp" alt="" width="720" height="720" decoding="async"></div>
+  <p class="v4h-mot trait" aria-hidden="true"><span>PRONO</span><span class="or">CLUB</span></p>
+  <div class="v4h-t">
+    <p class="v4h-a">Les vrais matchs. Tes pronos. Jamais d'argent réel.</p>
+    <div class="v4h-c" id="heroC"><button class="v4-btn" data-v4="matchs">Voir les matchs</button></div>
+  </div>
+  <div class="v4h-m" id="heroM"></div>
+</section>
 <div class="wrap">
+  <section class="dash4" id="dash4" aria-label="Tableau de bord"></section>
+  <div class="v4-t" id="v4T"></div>
   <main>
     <section id="view"></section>
     <aside id="aside">
@@ -121,7 +148,9 @@
   <button data-tab="boutique"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><span>Boutique</span></button>
   <button data-tab="bj"><i><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.8" cy="13.8" r=".6" fill="currentColor"/></svg></i><span>Jeux</span></button>
   <button data-tab="chat"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i><span>Social</span><b class="bdg" id="bnChat"></b></button>
+  <button data-v4="menu" id="bnMenu" aria-haspopup="dialog" aria-expanded="false"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><path d="M16.75 13.8v6M13.75 16.8h6"/></svg></i><span>Menu</span></button>
 </nav>
+<div class="v4-menu" id="v4Menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="v4-menu-in" id="v4MenuIn"></div></div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="authModal"><div class="auth" id="authBox"></div></div>
 <div class="mpv" id="mpView" role="dialog" aria-modal="true" aria-label="Messages privés"></div>
@@ -131,10 +160,10 @@
 <div class="pfv" id="profView" role="dialog" aria-modal="true" aria-label="Profil du joueur"><div class="pf-wrap" id="profBox"></div></div>
 <div class="modal pop" id="popModal"><div class="popbox" id="popBox"></div></div>
 
-<script src="js/01-base.js?v=1" defer></script><script src="js/02-moteur.js?v=1" defer></script><script src="js/03-etat.js?v=7" defer></script><script src="js/04-progression.js?v=3" defer></script><script src="js/05-partage.js?v=1" defer></script><script src="js/06-rendu.js?v=2" defer></script><script src="js/07-jeux.js?v=1" defer></script><script src="js/08-direct.js?v=2" defer></script><script src="js/09-social.js?v=5" defer></script><script src="js/10-evenements.js?v=2" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=10" defer></script><script src="instpop.js?v=3" defer></script><script src="express.js?v=4" defer></script><script src="fre.js?v=3" defer></script>
+<script src="js/01-base.js?v=1" defer></script><script src="js/02-moteur.js?v=1" defer></script><script src="js/03-etat.js?v=8" defer></script><script src="js/04-progression.js?v=3" defer></script><script src="js/05-partage.js?v=2" defer></script><script src="js/06-rendu.js?v=2" defer></script><script src="js/07-jeux.js?v=2" defer></script><script src="js/08-direct.js?v=2" defer></script><script src="js/09-social.js?v=5" defer></script><script src="js/10-evenements.js?v=2" defer></script><script src="rt.js?v=5" defer></script><script src="mpx.js?v=10" defer></script><script src="instpop.js?v=4" defer></script><script src="express.js?v=4" defer></script><script src="fre.js?v=3" defer></script>
 <script>/* « Mon Club » chargé juste après l'affichage (appli plus rapide au démarrage) */
 (function(){function go(){if(window.__clubLd)return;window.__clubLd=1;const s=document.createElement('script');s.src='club.js?v=10';s.onload=function(){try{if(['matchs','club','bj'].includes(ui.tab))renderView()}catch(e){}};document.body.appendChild(s)}
  window.loadClub=go;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="club"],[data-clopen]'))go()},true);
- if(typeof ui!=='undefined'&&ui.tab==='club')go();else addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(go,{timeout:2500})})})();</script><script src="ai.js?v=10" defer></script><script src="jeux2.js?v=5" defer></script><script src="poulet.js?v=2" defer></script><script src="casino2.js?v=2" defer></script><script src="chatpro.js?v=2" defer></script><script src="plus.js?v=1" defer></script><script src="noel.js?v=5" defer></script><script src="passe.js?v=4" defer></script><script src="prem.js?v=9" defer></script><script src="google.js?v=4" defer></script><script src="compte.js?v=3" defer></script><script src="verif.js?v=1" defer></script><script src="nuit.js?v=1" defer></script><script src="ui.js?v=2" defer></script><script src="match.js?v=2" defer></script>
+ if(typeof ui!=='undefined'&&ui.tab==='club')go();else addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(go,{timeout:2500})})})();</script><script src="ai.js?v=11" defer></script><script src="jeux2.js?v=6" defer></script><script src="poulet.js?v=3" defer></script><script src="casino2.js?v=2" defer></script><script src="chatpro.js?v=2" defer></script><script src="plus.js?v=1" defer></script><script src="noel.js?v=6" defer></script><script src="passe.js?v=4" defer></script><script src="prem.js?v=10" defer></script><script src="google.js?v=5" defer></script><script src="compte.js?v=4" defer></script><script src="verif.js?v=2" defer></script><script src="nuit.js?v=1" defer></script><script src="ui.js?v=2" defer></script><script src="match.js?v=2" defer></script><script src="v4.js?v=1" defer></script>
 </body>
 </html>

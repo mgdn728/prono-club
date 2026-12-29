@@ -13,20 +13,20 @@
   if(standalone()){lsSet('pc_installed','1');return}
 
   const css=document.createElement('style');
-  css.textContent='#instPop{position:fixed;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,8,12,.55);backdrop-filter:blur(2px);animation:ipFade .25s ease}'+
-    '#instPop .ip{position:relative;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;background:var(--panel,#111827);color:var(--text,#fff);border:1px solid color-mix(in srgb,var(--acc,#34e3a4) 40%,var(--line,#243044));border-bottom:0;border-radius:24px 24px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(0,0,0,.45);animation:ipUp .32s cubic-bezier(.2,.9,.3,1.1);text-align:center}'+
-    '@media(min-width:700px){#instPop{align-items:center}#instPop .ip{border-radius:24px;border-bottom:1px solid color-mix(in srgb,var(--acc,#34e3a4) 40%,var(--line,#243044))}}'+
-    '#instPop .ip-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted,#94a3b8);font-size:26px;line-height:1;cursor:pointer}'+
+  css.textContent='#instPop{position:fixed;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:center;background:rgba(7,7,7,.55);backdrop-filter:blur(2px);animation:ipFade .25s ease}'+
+    '#instPop .ip{position:relative;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;background:var(--panel,#161616);color:var(--text,#fff);border:1px solid color-mix(in srgb,var(--acc,#E9C062) 40%,var(--line,#2C2C2B));border-bottom:0;border-radius:24px 24px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(0,0,0,.45);animation:ipUp .32s cubic-bezier(.2,.9,.3,1.1);text-align:center}'+
+    '@media(min-width:700px){#instPop{align-items:center}#instPop .ip{border-radius:24px;border-bottom:1px solid color-mix(in srgb,var(--acc,#E9C062) 40%,var(--line,#2C2C2B))}}'+
+    '#instPop .ip-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted,#A3A19D);font-size:26px;line-height:1;cursor:pointer}'+
     '#instPop .ip-ic{width:74px;height:74px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35);margin:2px auto 12px;display:block}'+
     '#instPop h3{font-size:21px;font-weight:900;margin:0 0 6px}'+
-    '#instPop .ip-sub{color:var(--muted,#94a3b8);font-size:14.5px;line-height:1.45;margin:0 0 14px}'+
+    '#instPop .ip-sub{color:var(--muted,#A3A19D);font-size:14.5px;line-height:1.45;margin:0 0 14px}'+
     '#instPop .ip-pts{display:grid;gap:7px;text-align:left;margin:0 auto 16px;max-width:330px;font-size:14.5px}'+
     '#instPop .ip-pts div{display:flex;gap:10px;align-items:center}#instPop .ip-pts i{font-style:normal;font-size:19px;width:24px;text-align:center}'+
     '#instPop .ip-go{width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:900;color:#111;background:linear-gradient(90deg,#ffd43b,#ffb703);box-shadow:0 8px 24px rgba(255,190,0,.3);cursor:pointer;animation:ibpulse 1.8s ease-in-out infinite}'+
     '#instPop .ip-help{display:none;margin-top:14px;background:#fff;color:#1b1030;border-radius:16px;padding:14px 16px;text-align:left;font-size:14.5px;line-height:1.45}'+
     '#instPop .ip-help.open{display:block}#instPop .ip-help h4{font-size:16px;margin:0 0 8px}#instPop .ip-help ol{padding-left:22px;display:grid;gap:6px;margin:0}#instPop .ip-help b{color:#e5126b}'+
     '#instPop .ip-help .cp{margin-top:12px;width:100%;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:14.5px;background:#1b1030;color:#fff;cursor:pointer}'+
-    '#instPop .ip-row{display:flex;gap:10px;margin-top:12px}#instPop .ip-row button{flex:1;border:1px solid var(--line,#243044);background:transparent;color:var(--muted,#94a3b8);border-radius:12px;padding:11px 8px;font-size:14px;font-weight:700;cursor:pointer}'+
+    '#instPop .ip-row{display:flex;gap:10px;margin-top:12px}#instPop .ip-row button{flex:1;border:1px solid var(--line,#2C2C2B);background:transparent;color:var(--muted,#A3A19D);border-radius:12px;padding:11px 8px;font-size:14px;font-weight:700;cursor:pointer}'+
     '@keyframes ipUp{from{transform:translateY(100%)}to{transform:none}}@keyframes ipFade{from{opacity:0}to{opacity:1}}';
   document.head.appendChild(css);
 

@@ -340,7 +340,7 @@ function placeBetsNow(){
   $('#aside').classList.remove('open');
   renderAll();
   const last=state.bets[state.bets.length-1];
-  popup('<div class="pop-ic big">✅</div><h3>Pari validé !</h3><p><b>'+nf(c.total)+' pièces</b> misées · gain possible <b style="color:#1f7bff">'+nf(c.gain)+' '+payCur()+'</b></p><div class="pop-btns"><button class="pbtn" data-sharebet="'+last.id+'">📤 Partager mon coupon</button><button class="pbtn ghost2" data-popclose="1">Continuer</button></div>'+(notifSupport()&&!notifOn()?'<button class="later" data-notifs="1">🔔 Me prévenir quand le résultat tombe</button>':''));
+  popup('<div class="pop-ic big">✅</div><h3>Pari validé !</h3><p><b>'+nf(c.total)+' pièces</b> misées · gain possible <b style="color:var(--acc)">'+nf(c.gain)+' '+payCur()+'</b></p><div class="pop-btns"><button class="pbtn" data-sharebet="'+last.id+'">📤 Partager mon coupon</button><button class="pbtn ghost2" data-popclose="1">Continuer</button></div>'+(notifSupport()&&!notifOn()?'<button class="later" data-notifs="1">🔔 Me prévenir quand le résultat tombe</button>':''));
   // juste après un pari : le meilleur moment pour proposer les notifications (au plus une fois tous les 3 jours, 5 fois maximum)
   try{if(session&&notifSupport()&&Notification.permission==='default'){const k='pc_nbet_'+session.pseudo.toLowerCase(),v=JSON.parse(lsGet(k)||'{"t":0,"n":0}');
     if(v.n<5&&Date.now()-v.t>3*864e5){lsSet(k,JSON.stringify({t:Date.now(),n:v.n+1}));

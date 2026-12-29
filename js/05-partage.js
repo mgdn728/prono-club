@@ -134,26 +134,26 @@ function fitT(x,t,w){t=String(t);if(x.measureText(t).width<=w)return t;while(t.l
 function betImage(b){
   const W=1080,sels=b.sels.slice(0,6),rowH=132,cardH=60+sels.length*rowH+(b.sels.length>6?50:0)+170,H=Math.max(1350,360+cardH+260);
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff1f3d');g.addColorStop(.5,'#d4148f');g.addColorStop(1,'#4a1fd0');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.globalAlpha=.13;x.fillStyle='#fff';x.beginPath();x.arc(W-90,150,260,0,7);x.fill();x.beginPath();x.arc(60,H-140,240,0,7);x.fill();x.globalAlpha=1;
-  const F='Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
-  x.fillStyle='#fff';x.font='800 60px '+F;x.textBaseline='alphabetic';x.fillText('⚽ PronoClub',70,125);
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#3A2E16');g.addColorStop(.42,'#14110C');g.addColorStop(1,'#080808');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.1;x.fillStyle='#E9C062';x.beginPath();x.arc(W-90,150,260,0,7);x.fill();x.beginPath();x.arc(60,H-140,240,0,7);x.fill();x.globalAlpha=1;
+  const F='Archivo, Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+  x.fillStyle='#fff';x.font='800 60px '+F;x.textBaseline='alphabetic';x.fillText('PRONO',70,125);{const w=x.measureText('PRONO').width;x.fillStyle='#E9C062';x.fillText('CLUB',70+w,125);x.fillStyle='#fff'};
   const won=b.status==='won',title=won?'PARI GAGNÉ ✅':b.status==='lost'?'MON PARI':'MON PARI 🔥';
   x.font='900 96px '+F;x.fillText(title,70,255);
   x.globalAlpha=.88;x.font='600 38px '+F;x.fillText(fitT(x,b.type+(session?' · par '+session.pseudo:''),W-140),72,315);x.globalAlpha=1;
-  const cy=360+Math.max(0,(H-(360+cardH+260))/2);x.fillStyle='#fff';rr(x,50,cy,W-100,cardH,40);x.fill();
+  const cy=360+Math.max(0,(H-(360+cardH+260))/2);x.fillStyle='#1A1815';rr(x,50,cy,W-100,cardH,40);x.fill();x.strokeStyle='rgba(233,192,98,.5)';x.lineWidth=3;x.stroke();
   let y=cy+40;
   sels.forEach((s,i)=>{
-    if(i){x.fillStyle='#eceef4';x.fillRect(90,y-10,W-180,3)}
-    x.fillStyle='#7a8396';x.font='600 30px '+F;x.fillText(fitT(x,s.match,W-200),90,y+38);
-    x.fillStyle='#111827';x.font='800 40px '+F;x.fillText(fitT(x,s.pick,W-380),90,y+92);
-    x.fillStyle='#e0182d';x.font='900 44px '+F;x.textAlign='right';x.fillText(fo(s.odds),W-90,y+92);x.textAlign='left';
+    if(i){x.fillStyle='#2C2924';x.fillRect(90,y-10,W-180,3)}
+    x.fillStyle='#A6A198';x.font='600 30px '+F;x.fillText(fitT(x,s.match,W-200),90,y+38);
+    x.fillStyle='#ffffff';x.font='800 40px '+F;x.fillText(fitT(x,s.pick,W-380),90,y+92);
+    x.fillStyle='#E9C062';x.font='900 44px '+F;x.textAlign='right';x.fillText(fo(s.odds),W-90,y+92);x.textAlign='left';
     y+=rowH;
   });
-  if(b.sels.length>6){x.fillStyle='#7a8396';x.font='600 30px '+F;x.fillText('+ '+(b.sels.length-6)+' autres sélections',90,y+20);y+=50}
-  const by=cy+cardH-170;x.fillStyle='#f4f5fa';rr(x,80,by,W-160,130,28);x.fill();
-  const col=(lbl,val,cx,color)=>{x.textAlign='center';x.fillStyle='#7a8396';x.font='700 28px '+F;x.fillText(lbl,cx,by+50);x.fillStyle=color;x.font='900 42px '+F;x.fillText(val,cx,by+102);x.textAlign='left'};
-  col('Mise',nf(b.stake)+' 🪙',W*0.22,'#111827');col('Cote',fo(b.odds),W*0.5,'#e0182d');col(won?'Gagné':'Gain possible',nf(won?b.payout:b.stake*b.odds)+' '+bcur(b),W*0.78,'#1f6fe0');
+  if(b.sels.length>6){x.fillStyle='#A6A198';x.font='600 30px '+F;x.fillText('+ '+(b.sels.length-6)+' autres sélections',90,y+20);y+=50}
+  const by=cy+cardH-170;x.fillStyle='#26221B';rr(x,80,by,W-160,130,28);x.fill();
+  const col=(lbl,val,cx,color)=>{x.textAlign='center';x.fillStyle='#A6A198';x.font='700 28px '+F;x.fillText(lbl,cx,by+50);x.fillStyle=color;x.font='900 42px '+F;x.fillText(val,cx,by+102);x.textAlign='left'};
+  col('Mise',nf(b.stake)+' 🪙',W*0.22,'#ffffff');col('Cote',fo(b.odds),W*0.5,'#E9C062');col(won?'Gagné':'Gain possible',nf(won?b.payout:b.stake*b.odds)+' '+bcur(b),W*0.78,'#F5D88C');
   x.fillStyle='#fff';x.textAlign='center';x.font='800 44px '+F;x.fillText('Parie gratuitement avec moi 👇',W/2,H-150);
   x.font='700 36px '+F;x.globalAlpha=.92;x.fillText(SITE().replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-90);x.globalAlpha=1;x.textAlign='left';
   return new Promise(r=>c.toBlob(r,'image/png'));
@@ -162,35 +162,35 @@ function betImage(b){
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function storyImage(b){
   const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const F='Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
-  const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#2a0a5e');g.addColorStop(.45,'#7a1fd0');g.addColorStop(1,'#ff1f5a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const F='Archivo, Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+  const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#0B0A08');g.addColorStop(.45,'#2B2110');g.addColorStop(1,'#080808');x.fillStyle=g;x.fillRect(0,0,W,H);
   const glow=(cx,cy,r,col)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(cx-r,cy-r,2*r,2*r)};
-  glow(900,260,520,'rgba(255,200,60,.35)');glow(120,1650,560,'rgba(255,60,140,.35)');
-  const cols=['#ffd23f','#34E3A4','#4fc3ff','#ff5c8a','#ffffff'];
+  glow(900,260,520,'rgba(255,200,60,.35)');glow(120,1650,560,'rgba(233,192,98,.28)');
+  const cols=['#F5D88C','#E9C062','#B8862F','#FFF4D2','#ffffff'];
   for(let i=0;i<60;i++){const cx=i%2?40+(i*37)%170:870+(i*53)%180;x.save();x.translate(cx,(i*577)%1500+40);x.rotate(i);x.fillStyle=cols[i%5];x.globalAlpha=.75;x.fillRect(-9,-4,18+(i%4)*4,8);x.restore()}
   x.globalAlpha=1;
   const ic=await loadImg('icons/icon-192.png');
   if(ic){x.save();rr(x,70,90,96,96,24);x.clip();x.drawImage(ic,70,90,96,96);x.restore()}
-  x.fillStyle='#fff';x.font='900 64px '+F;x.textBaseline='alphabetic';x.fillText('PronoClub',186,160);
+  x.fillStyle='#fff';x.font='900 64px '+F;x.textBaseline='alphabetic';x.fillText('PRONO',186,160);{const w=x.measureText('PRONO').width;x.fillStyle='#E9C062';x.fillText('CLUB',186+w,160)}
   // tampon
   x.save();x.translate(W/2,400);x.rotate(-.06);
-  x.fillStyle='#ffd23f';rr(x,-400,-110,800,200,40);x.fill();x.strokeStyle='#fff';x.lineWidth=8;rr(x,-388,-98,776,176,32);x.stroke();
-  x.fillStyle='#2b1700';x.textAlign='center';x.font='900 84px '+F;x.fillText('TICKET GAGNANT',0,28);x.restore();
+  {const m=x.createLinearGradient(-400,0,400,0);m.addColorStop(0,'#C8963A');m.addColorStop(.35,'#FFF4D2');m.addColorStop(.6,'#E9C062');m.addColorStop(1,'#A8762A');x.fillStyle=m}rr(x,-400,-110,800,200,40);x.fill();x.strokeStyle='#2b1700';x.lineWidth=5;rr(x,-388,-98,776,176,32);x.stroke();
+  x.fillStyle='#2b1700';x.textAlign='center';x.font='900 72px '+F;x.fillText('TICKET GAGNANT',0,25);x.restore();
   x.textAlign='center';x.fillStyle='#fff';
   x.font='900 150px '+F;x.fillText('+'+nf(b.payout)+' '+bcur(b),W/2,690);
   x.globalAlpha=.9;x.font='700 46px '+F;x.fillText(b.type+' · cote ×'+fo(b.odds)+' · mise '+nf(b.stake)+' 🪙',W/2,770);x.globalAlpha=1;
   // carte des sélections
   const sels=b.sels.slice(0,6),rowH=150,more=b.sels.length>6?60:0,cardH=50+sels.length*rowH+more,cy=850;
-  x.fillStyle='rgba(255,255,255,.97)';rr(x,60,cy,W-120,cardH,44);x.fill();
+  x.fillStyle='rgba(20,18,15,.94)';rr(x,60,cy,W-120,cardH,44);x.fill();x.strokeStyle='rgba(233,192,98,.55)';x.lineWidth=3;x.stroke();
   let y=cy+30;x.textAlign='left';
   sels.forEach((s,i)=>{const m=findMatch(s.matchId);
-    if(i){x.fillStyle='#eceef4';x.fillRect(100,y,W-200,3)}
-    x.fillStyle='#12a150';x.beginPath();x.arc(140,y+75,34,0,7);x.fill();x.fillStyle='#fff';x.font='900 40px '+F;x.textAlign='center';x.fillText(s.void?'–':'✓',140,y+89);x.textAlign='left';
-    x.fillStyle='#7a8396';x.font='600 32px '+F;x.fillText(fitT(x,s.match+(m&&m.s&&!s.void?' · '+m.s[0]+'-'+m.s[1]:''),W-330),200,y+60);
-    x.fillStyle='#111827';x.font='800 44px '+F;x.fillText(fitT(x,s.pick,W-470),200,y+115);
-    x.fillStyle='#e0182d';x.font='900 48px '+F;x.textAlign='right';x.fillText(fo(s.odds),W-100,y+115);x.textAlign='left';
+    if(i){x.fillStyle='#2C2924';x.fillRect(100,y,W-200,3)}
+    x.fillStyle='#E9C062';x.beginPath();x.arc(140,y+75,34,0,7);x.fill();x.fillStyle='#191004';x.font='900 40px '+F;x.textAlign='center';x.fillText(s.void?'–':'✓',140,y+89);x.textAlign='left';
+    x.fillStyle='#A6A198';x.font='600 32px '+F;x.fillText(fitT(x,s.match+(m&&m.s&&!s.void?' · '+m.s[0]+'-'+m.s[1]:''),W-330),200,y+60);
+    x.fillStyle='#ffffff';x.font='800 44px '+F;x.fillText(fitT(x,s.pick,W-470),200,y+115);
+    x.fillStyle='#E9C062';x.font='900 48px '+F;x.textAlign='right';x.fillText(fo(s.odds),W-100,y+115);x.textAlign='left';
     y+=rowH});
-  if(more){x.fillStyle='#7a8396';x.font='700 32px '+F;x.fillText('+ '+(b.sels.length-6)+' autres sélections gagnées ✓',100,y+40)}
+  if(more){x.fillStyle='#A6A198';x.font='700 32px '+F;x.fillText('+ '+(b.sels.length-6)+' autres sélections gagnées ✓',100,y+40)}
   // bas
   x.textAlign='center';x.fillStyle='#fff';
   const by=Math.max(cy+cardH+80,1500);
@@ -198,7 +198,7 @@ async function storyImage(b){
   x.globalAlpha=.92;x.font='600 40px '+F;x.fillText('Paris sportifs 100 % gratuits entre potes',W/2,by+66);x.globalAlpha=1;
   const site=SITE().replace(/^https?:\/\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
   x.font='800 42px '+F;const tw=Math.min(W-140,x.measureText(site).width+90);
-  x.fillStyle='#fff';rr(x,(W-tw)/2,by+110,tw,96,48);x.fill();x.fillStyle='#7a1fd0';x.fillText(site,W/2,by+173);
+  x.fillStyle='#E9C062';rr(x,(W-tw)/2,by+110,tw,96,48);x.fill();x.fillStyle='#191004';x.fillText(site,W/2,by+173);
   x.fillStyle='#fff';x.font='700 38px '+F;x.fillText((session?'Code ami : '+session.pseudo+' · ':'')+'@pronoclub_',W/2,by+275);
   x.textAlign='left';
   return new Promise(r=>c.toBlob(r,'image/png'));
