@@ -80,8 +80,7 @@ function menu(on){
 }
 D.addEventListener('keydown',e=>{const M=$id('v4Menu');
   if(M.classList.contains('open')){if(e.key==='Escape'){menu(false);return}
-    if(e.key==='Tab'){const L=[...M.querySelectorAll('button')],a=L[0],z=L[L.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}
-  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('side-b')){e.preventDefault();e.target.click()}});
+    if(e.key==='Tab'){const L=[...M.querySelectorAll('button')],a=L[0],z=L[L.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}}});
 // balayer vers le bas pour fermer
 {let y0=null;const M=$id('v4MenuIn');M.addEventListener('touchstart',e=>{y0=M.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
  M.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)menu(false);y0=null},{passive:true})}

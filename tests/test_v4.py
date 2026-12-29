@@ -196,3 +196,31 @@ def test_classement_se_charge_depuis_la_nouvelle_navigation(ouvrir):
         page.wait_for_selector(".board .brow", timeout=6000)
         assert page.locator(".board .brow").count() >= 3
         assert page.erreurs == []
+
+
+def test_logo_ramene_a_laccueil(ouvrir):
+    page = ouvrir(connecte=True)
+    page.set_viewport_size({"width": 1366, "height": 800})
+    page.evaluate(FERME)
+    for geste in (lambda: page.click(".side-b"), lambda: page.press(".side-b", "Enter")):
+        page.evaluate("ui.tab='regles';renderHeader();renderView()")
+        geste()
+        page.wait_for_function("ui.tab==='matchs'", timeout=4000)
+    assert page.erreurs == []
+
+
+def test_aucun_faux_bouton(ouvrir):
+    """L'appli n'écoute que les <button> et <label> : un data-tab, data-auth… posé ailleurs ne ferait rien."""
+    page = ouvrir(connecte=True)
+    page.evaluate(FERME)
+    faux = "[...document.querySelectorAll('[data-tab],[data-social],[data-auth],[data-popclose],[data-bmode],[data-express]')].filter(e=>e!==document.documentElement&&!e.closest('button,label')).map(e=>e.outerHTML.slice(0,110))"
+    for tab in ("matchs", "live", "paris", "boutique", "bj", "prog", "club", "surv", "regles"):
+        page.evaluate(f"ui.tab='{tab}';renderHeader();renderView()")
+        page.wait_for_timeout(150)
+        assert page.evaluate(faux) == [], tab
+    for s in ("chat", "fil", "experts", "board", "amis", "ligues"):
+        page.evaluate(f"ui.tab='chat';ui.social='{s}';renderHeader();renderView()")
+        page.wait_for_timeout(150)
+        assert page.evaluate(faux) == [], s
+    page.evaluate("PCv4.menu(true)")
+    assert page.evaluate(faux) == []
