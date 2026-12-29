@@ -174,3 +174,25 @@ def test_reglement_reel_annonce_une_seule_fois(ouvrir):
     t = page.inner_text("#v4Res")
     assert "Prono gagné" in t and "+200" in t and "1 perdu" in t, t
     assert page.erreurs == []
+
+
+def test_classement_se_charge_depuis_la_nouvelle_navigation(ouvrir):
+    joueurs = [{"pseudo": p, "deco": {}, "hebdo": h, "diamants": h, "gagnes": 4} for p, h in (("Lucas", 900), ("Inès", 800), ("Yanis", 700), ("Karim", 600))]
+    rep = {f: (200, joueurs) for f in ("classement", "classement_semaine", "classement_hebdo", "classement_reputation", "classement_saison")}
+    for ordi in (False, True):
+        page = ouvrir(connecte=True, reponses=rep)
+        page.evaluate(FERME)
+        if ordi:
+            page.set_viewport_size({"width": 1366, "height": 800})
+            page.click("#nav2 [data-nv=board]")
+        else:
+            page.click("#bnMenu")
+            page.click("#v4Menu [data-social=board]")
+        page.wait_for_function("ui.social==='board'")
+        page.wait_for_timeout(800)
+        # chargé dès l'arrivée, sans autre clic
+        assert [e for e in page.appels if e.startswith("classement")], page.appels
+        page.evaluate("document.querySelector('[data-bmode=week]').click()")
+        page.wait_for_selector(".board .brow", timeout=6000)
+        assert page.locator(".board .brow").count() >= 3
+        assert page.erreurs == []
