@@ -1,16 +1,16 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (mardi 29 décembre 2026, vidéo de midi : « Tes résolutions de supporter 2027 », humour), 36 s, ska 160 bpm :
-  fond noir avec confettis dorés (`#conf`) et grand « 2027 » en filigrane (`#an`) ; éphéméride (`#cal`, page `#under` + 4 pages volantes
-  `.fly` qui s'arrachent vers la gauche, tableaux `FT` = instants, `DT` = dates) ; accroche « TES RÉSOLUTIONS DE SUPPORTER 2027 » +
-  « Elles tiendront pas une semaine. On vérifie. » ; 4 résolutions (tableau `R` : début, instant du tampon, texte, tampon, raison) écrites
-  de gauche à droite, tampon doré « CRAQUÉE » / « JAMAIS COMMENCÉE » (`#tampon`) avec secousse ; coupure « UNE SEULE TIENT TOUTE L'ANNÉE. »
-  + « Arrêter de parler. Commencer à prouver. » ; téléphone avec vrais écrans Prono Express (`express-carte.png`, `express-glisse.png`,
-  `express-coupon.png`, cadre `#hl` sur la cote puis sur le compteur du coupon) ; question « Ta résolution qui tiendra pas 3 jours ? » ; fin logo.
-  Temps (s) : accroche 0-3, résolutions 3 / 7,5 / 12 / 16,5 (tampons à 6 / 10,5 / 15 / 19,5), coupure 21-24, appli 24-30, question 30-33, fin 33-36.
-  Captures Prono Express : ouvrir l'appli comme `captures.py`, puis `pxOpen('foot')` et glisser la carte à la souris (Playwright `mouse`).
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`, `crimson-i.ttf`, `crimson-sbi.ttf`. Musique : `musique-resolutions.m4a`
-  (faite par `musique-resolutions.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~7 Mo, ~1 min 50.
+- `modele.html` : dernière vidéo (mercredi 30 décembre 2026, vidéo de midi : « Le quiz 2026 », quiz), 41,6 s, big beat 115,4 bpm.
+  Tout est compté en noires (`B`=60/115,4) : écran géant de stade, fond noir à grille de points dorés (`#grid`), balayage (`#scan`),
+  textes en points lumineux (classe `.led`, masque à points) qui apparaissent ligne par ligne (`wipe`) ; barre Q1–Q5 en haut (`#prog`).
+  Accroche « 2026 » + « T'AS VRAIMENT SUIVI LE FOOT CETTE ANNÉE ? » (0-8) ; 5 questions (tableau `QS` : mois, question, 3 réponses,
+  `g` = bonne réponse ou -1, fait, source ; débuts `Q0` = 8/18/28/38/48, 10 noires chacune) avec 7 points de compte à rebours (`#cd`),
+  bonne réponse dorée à +5 et fait en dessous ; Q5 = match du soir sans réponse (« ??? » + tampon « RÉPONSE CE SOIR ») ;
+  appli 58-68 : vrais écrans `fiche-pred.png` (Prédiction PronoClub de la fiche du match) et `carte.png` (carte de la liste des matchs,
+  cadre `#fr` qui passe de 1 à N à 2) + ligne « Hier : … » ; appel « ?/4 TON SCORE EN COMMENTAIRE » 68-74 ; fin logo 74-80.
+  Captures de la fiche du match : comme `captures.py`, puis cliquer « Fiche du match » dans la carte qui contient la cote du match.
+  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-quiz2026.m4a` (faite par `musique-quiz2026.py`),
+  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~12,6 Mo, ~1 min 35.
   Le serveur Supabase n'est pas joignable depuis l'environnement cloud ; `captures.py` sert la liste des matchs à partir des pages prono/.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie

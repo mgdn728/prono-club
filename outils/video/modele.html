@@ -3,200 +3,210 @@
 <style>
 @font-face{font-family:A;src:url(anton.woff2)}
 @font-face{font-family:S;src:url(sora.woff2)}
-@font-face{font-family:C;src:url(crimson-i.ttf)}
-@font-face{font-family:CS;src:url(crimson-sbi.ttf)}
 :root{--n:#080A0F;--o:#D9A441;--o2:#F3D28A}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--n);color:#fff;font-family:S}
-#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#1a1610 0%,#0d0e12 45%,#06070a 100%)}
-#an{position:absolute;left:0;right:0;top:1180px;text-align:center;font:400 560px A;color:transparent;-webkit-text-stroke:3px rgba(217,164,65,.10);letter-spacing:10px}
-#conf{position:absolute;inset:0}
-.cf{position:absolute;width:10px;height:22px;border-radius:3px;background:var(--o)}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.7) 100%)}
-.sc{position:absolute;inset:0}
-#logo{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font:700 34px S;letter-spacing:1px}
-#logo img{width:68px;height:68px;border-radius:16px}
-#logo b{color:var(--o)}
-.big{font-family:A;text-transform:uppercase;line-height:1.02;letter-spacing:1px}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#16130d 0%,#0b0c10 50%,#050608 100%)}
+#grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(217,164,65,.16) 1.6px,transparent 2.2px);background-size:16px 16px}
+#scan{position:absolute;left:0;right:0;height:260px;background:linear-gradient(180deg,transparent,rgba(243,210,138,.07),transparent)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75) 100%)}
+.sc{position:absolute;inset:0;opacity:0}
+.led{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 64%);-webkit-mask-size:9px 9px;mask-image:radial-gradient(circle,#000 58%,transparent 64%);mask-size:9px 9px}
+.glow{filter:drop-shadow(0 0 18px rgba(217,164,65,.55))}
+.big{font-family:A;text-transform:uppercase;line-height:1.04;letter-spacing:1px}
 .or{color:var(--o)}
-.w{display:inline-block}
+#top{position:absolute;left:60px;right:60px;top:64px;display:flex;align-items:center;justify-content:space-between}
+#logo{display:flex;align-items:center;gap:16px;font:700 34px S}
+#logo img{width:64px;height:64px;border-radius:15px}
+#logo b{color:var(--o)}
+#prog{display:flex;gap:14px}
+.pq{width:70px;height:46px;border-radius:10px;border:2px solid rgba(217,164,65,.35);display:flex;align-items:center;justify-content:center;font:700 22px S;color:rgba(217,164,65,.5)}
+.pq.on{background:var(--o);color:#0b0b0e;border-color:var(--o);box-shadow:0 0 22px rgba(217,164,65,.6)}
+.pq.cur{border-color:var(--o2);color:var(--o2)}
 /* accroche */
-#h1{position:absolute;left:70px;right:70px;top:190px;font-size:118px;text-align:center}
-#h2{position:absolute;left:60px;right:60px;top:1500px;text-align:center;font:600 54px/1.3 S}
-#h2 .or{font-family:CS;font-size:66px}
-/* résolution */
-#num{position:absolute;left:0;right:0;top:200px;text-align:center;font:700 30px S;letter-spacing:8px;color:var(--o)}
-#res{position:absolute;left:80px;right:80px;top:262px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;font:80px/1.12 CS;color:#fff}
-/* éphéméride */
-#cal{position:absolute;left:215px;top:620px;width:650px;height:780px}
-.pg{position:absolute;left:0;top:0;width:650px;height:780px;border-radius:26px;background:linear-gradient(180deg,#15171e,#0c0d12);border:3px solid rgba(217,164,65,.55);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.pg .m{height:150px;background:linear-gradient(180deg,#e7b75a,#c48f2f);color:#0b0b0e;display:flex;align-items:center;justify-content:center;font:400 72px A;letter-spacing:6px;text-transform:uppercase}
-.pg .d{text-align:center;font:400 400px/1.05 A;margin-top:24px;color:#fff}
-.pg .j{text-align:center;font:700 44px S;letter-spacing:10px;color:var(--o2);text-transform:uppercase;margin-top:-10px}
-.pg.back{transform:translate(10px,14px);opacity:.55}
-.pg.back2{transform:translate(20px,28px);opacity:.3}
-#an1,#an2{position:absolute;top:-34px;width:34px;height:70px;border-radius:17px;border:6px solid var(--o);background:#0b0b0e;z-index:10}
-#an1{left:160px}#an2{right:160px}
-.fly{transform-origin:20% 0}
-#tampon{position:absolute;left:150px;right:150px;top:930px;text-align:center;z-index:20}
-#tampon div{display:inline-block;border:10px solid var(--o);border-radius:22px;padding:6px 40px 2px;font:400 150px/1.05 A;color:var(--o);text-transform:uppercase;background:rgba(8,10,15,.78);box-shadow:0 0 0 6px rgba(8,10,15,.6)}
-#raison{position:absolute;left:60px;right:60px;top:1470px;text-align:center;font:600 56px/1.3 S}
-#raison i{font-family:CS;font-style:normal;color:var(--o2);font-size:66px}
-/* coupure */
-#t1{position:absolute;left:60px;right:60px;top:640px;text-align:center;font-size:150px}
-#t2{position:absolute;left:60px;right:60px;top:1060px;text-align:center;font:400 104px/1.12 CS}
-/* appli */
-#ap1{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:96px}
-#ap2{position:absolute;left:60px;right:60px;top:290px;text-align:center;font:600 44px/1.3 S;color:#d8d9de}
-#tel{position:absolute;left:230px;top:400px;width:620px;height:1186px;border-radius:64px;border:12px solid #1d1f26;box-shadow:0 0 0 3px var(--o),0 40px 120px rgba(0,0,0,.8);overflow:hidden;background:#000}
-#tel img{position:absolute;left:0;top:0;width:100%;height:100%}
-#hl{position:absolute;border:7px solid var(--o);border-radius:22px;box-shadow:0 0 30px rgba(217,164,65,.8)}
-#ap3{position:absolute;left:0;right:0;top:1660px;text-align:center;font:700 54px S}
-#ap3 .or{font-family:CS;font-size:64px}
+#y26{position:absolute;left:0;right:0;top:250px;text-align:center;font:400 470px/1 A;color:var(--o)}
+#h1{position:absolute;left:70px;right:70px;top:820px;text-align:center;font-size:112px}
+#h2{position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:600 54px/1.35 S;color:#e9e6df}
+#h3{position:absolute;left:70px;right:70px;top:1520px;text-align:center;font:700 56px/1.3 S;color:var(--o)}
 /* question */
-#q1{position:absolute;left:70px;right:70px;top:480px;text-align:center;font-size:128px}
-#q2{position:absolute;left:60px;right:60px;top:1190px;text-align:center;font:600 56px/1.35 S}
-#q2 b{color:var(--o)}
+#mois{position:absolute;left:0;right:0;top:220px;text-align:center;font:400 120px/1 A;color:var(--o);letter-spacing:8px}
+#qn{position:absolute;left:0;right:0;top:370px;text-align:center;font:700 30px S;letter-spacing:10px;color:rgba(255,255,255,.6)}
+#qt{position:absolute;left:80px;right:80px;top:430px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 68px/1.18 S}
+.rep{position:absolute;left:90px;width:900px;height:132px;border-radius:24px;border:3px solid rgba(217,164,65,.45);background:rgba(20,18,14,.85);display:flex;align-items:center;padding:0 34px;gap:30px;font:700 54px S;overflow:hidden}
+.rep .l{width:74px;height:74px;border-radius:50%;border:3px solid var(--o);display:flex;align-items:center;justify-content:center;font:400 46px A;color:var(--o);flex:none}
+.rep .tx{flex:1}
+.rep .ck{font:400 70px A;color:#0b0b0e;opacity:0}
+.rep .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c48f2f,#F3D28A);z-index:-1}
+.rep.good{color:#0b0b0e}
+.rep.good .l{border-color:#0b0b0e;color:#0b0b0e}
+#cd{position:absolute;left:0;right:0;top:1290px;display:flex;justify-content:center;gap:26px}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--o);box-shadow:0 0 20px rgba(217,164,65,.8)}
+#fact{position:absolute;left:90px;right:90px;top:1370px;text-align:center;font:600 52px/1.34 S;color:#f2efe8}
+#fact b{color:var(--o)}
+#src{position:absolute;left:0;right:0;top:1760px;text-align:center;font:500 26px S;color:rgba(255,255,255,.4)}
+#qqq{position:absolute;left:0;right:0;top:1300px;text-align:center;font:400 200px/1 A;color:var(--o)}
+#stamp{position:absolute;left:170px;right:170px;top:1530px;text-align:center;font:400 64px/1.15 A;color:var(--o);border:6px solid var(--o);border-radius:18px;padding:16px 10px;text-transform:uppercase;letter-spacing:2px}
+/* appli */
+#at{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px}
+.card{position:absolute;left:90px;width:900px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 3px rgba(217,164,65,.5)}
+.card img{display:block;width:900px}
+#cp{top:470px}
+#cc{top:870px}
+#fr{position:absolute;border:6px solid var(--o2);border-radius:22px;box-shadow:0 0 30px rgba(243,210,138,.8);opacity:0}
+#hier{position:absolute;left:70px;right:70px;top:1440px;text-align:center;font:600 46px/1.4 S;color:#e9e6df}
+#hier .ok{color:#7fd88f}#hier .ko{color:#ff6b6b}
+/* cta */
+#c1{position:absolute;left:0;right:0;top:330px;text-align:center;font:400 300px/1 A;color:var(--o)}
+#c2{position:absolute;left:70px;right:70px;top:760px;text-align:center;font-size:96px}
+#c3{position:absolute;left:70px;right:70px;top:1190px;text-align:center;font:600 56px/1.35 S;color:#e9e6df}
 /* fin */
-#fl{position:absolute;left:390px;top:520px;width:300px;height:300px;border-radius:66px;box-shadow:0 0 0 4px var(--o),0 30px 90px rgba(0,0,0,.8)}
-#f1{position:absolute;left:0;right:0;top:900px;text-align:center;font-size:118px}
-#f2{position:absolute;left:0;right:0;top:1050px;text-align:center;font:700 52px S;color:var(--o)}
-#f3{position:absolute;left:60px;right:60px;top:1210px;text-align:center;font:400 38px/1.5 S;color:#c9cbd2}
+#fl{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:66px;box-shadow:0 0 80px rgba(217,164,65,.45)}
+#f1{position:absolute;left:0;right:0;top:860px;text-align:center;font:800 76px S}
+#f1 b{color:var(--o)}
+#f2{position:absolute;left:0;right:0;top:990px;text-align:center;font:400 120px A;color:var(--o);letter-spacing:2px}
+#f3{position:absolute;left:0;right:0;top:1160px;text-align:center;font:700 52px S}
+#f4{position:absolute;left:80px;right:80px;top:1340px;text-align:center;font:500 38px/1.5 S;color:rgba(255,255,255,.7)}
 </style></head><body>
-<div id="bg"></div><div id="an">2027</div><div id="conf"></div><div id="vig"></div>
-
-<div class="sc" id="sCal">
-  <div id="cal">
-    <div class="pg back2"></div><div class="pg back"></div>
-    <div class="pg" id="under"><div class="m"></div><div class="d"></div><div class="j"></div></div>
-    <div class="pg fly" id="f0"><div class="m"></div><div class="d"></div><div class="j"></div></div>
-    <div class="pg fly" id="f1x"><div class="m"></div><div class="d"></div><div class="j"></div></div>
-    <div class="pg fly" id="f2x"><div class="m"></div><div class="d"></div><div class="j"></div></div>
-    <div class="pg fly" id="f3x"><div class="m"></div><div class="d"></div><div class="j"></div></div>
-    <div id="an1"></div><div id="an2"></div>
-  </div>
-  <div id="tampon"><div></div></div>
-</div>
-
-<div class="sc" id="sH">
-  <div id="h1" class="big"><span class="w">Tes</span> <span class="w or">résolutions</span> <span class="w">de</span> <span class="w">supporter</span> <span class="w or">2027</span></div>
-  <div id="h2">Elles tiendront pas une semaine.<br><span class="or">On vérifie.</span></div>
-</div>
-
-<div class="sc" id="sR">
-  <div id="num"></div>
-  <div id="res"></div>
-  <div id="raison"></div>
-</div>
-
-<div class="sc" id="sT">
-  <div id="t1" class="big">Une seule <span class="or">tient</span> toute l'année.</div>
-  <div id="t2">Arrêter de parler.<br><span class="or">Commencer à prouver.</span></div>
-</div>
+<div id="bg"></div><div id="grid"></div><div id="scan"></div>
 
 <div class="sc" id="sA">
-  <div id="ap1" class="big"><span class="or">Prono</span> Express</div>
-  <div id="ap2">Glisse la carte vers l'équipe qui va gagner.</div>
-  <div id="tel"><img id="i1" src="express-carte.png"><img id="i2" src="express-glisse.png"><img id="i3" src="express-coupon.png"><div id="hl"></div></div>
-  <div id="ap3">Un geste par match. <span class="or">0 € misé.</span></div>
+  <div id="y26" class="led glow">2026</div>
+  <div id="h1" class="big">T'as vraiment suivi<br>le foot <span class="or">cette&nbsp;année&nbsp;?</span></div>
+  <div id="h2">5 questions. 3 secondes chacune.</div>
+  <div id="h3">La 5<sup>e</sup> : personne n'a<br>encore la réponse.</div>
 </div>
 
 <div class="sc" id="sQ">
-  <div id="q1" class="big">Ta résolution de supporter qui tiendra <span class="or">pas 3 jours</span> ?</div>
-  <div id="q2">Écris-la en commentaire.<br><b>Identifie le pote</b> qui craquera le premier.</div>
+  <div id="mois" class="led glow"></div>
+  <div id="qn"></div>
+  <div id="qt"></div>
+  <div class="rep" id="r0" style="top:800px"><div class="fill"></div><div class="l">A</div><div class="tx"></div><div class="ck">✓</div></div>
+  <div class="rep" id="r1" style="top:960px"><div class="fill"></div><div class="l">B</div><div class="tx"></div><div class="ck">✓</div></div>
+  <div class="rep" id="r2" style="top:1120px"><div class="fill"></div><div class="l">C</div><div class="tx"></div><div class="ck">✓</div></div>
+  <div id="cd"></div>
+  <div id="fact"></div>
+  <div id="qqq" class="led glow">???</div>
+  <div id="stamp">Réponse ce soir<br>vers 23 h</div>
 </div>
 
-<div class="sc" id="sF">
+<div class="sc" id="sP">
+  <div id="at" class="big">Même notre prédiction<br><span class="or">hésite.</span></div>
+  <div class="card" id="cp"><img src="fiche-pred.png"></div>
+  <div class="card" id="cc"><img src="carte.png"><div id="fr"></div></div>
+  <div id="hier">Et oui, on se trompe aussi.<br>Hier : Benfica <span class="ok">✔</span> 3-1 · Man&nbsp;City&nbsp;<span class="ko">✘</span>&nbsp;0-0</div>
+</div>
+
+<div class="sc" id="sC">
+  <div id="c1" class="led glow">?/4</div>
+  <div id="c2" class="big">Ton score <span class="or">en commentaire</span></div>
+  <div id="c3">+ ta réponse à la question 5<br><br>Identifie le pote qui dit<br>qu'il a <span class="or">« tout suivi »</span></div>
+</div>
+
+<div class="sc" id="sE">
   <img id="fl" src="icon-512.png">
-  <div id="f1" class="big">Prono<span class="or">Club</span></div>
-  <div id="f2">prono-club.fr · lien en bio</div>
-  <div id="f3">Jeu gratuit · aucun argent réel<br>Pronostics indicatifs</div>
+  <div id="f1">Prono<b>Club</b></div>
+  <div id="f2">prono-club.fr</div>
+  <div id="f3">Lien en bio</div>
+  <div id="f4">Jeu gratuit · aucun argent réel<br>Pronostics indicatifs</div>
 </div>
 
-<div id="logo"><img src="icon-512.png"><span>Prono<b>Club</b></span></div>
-
+<div id="top"><div id="logo"><img src="icon-512.png"><span>Prono<b>Club</b></span></div>
+  <div id="prog"><div class="pq">Q1</div><div class="pq">Q2</div><div class="pq">Q3</div><div class="pq">Q4</div><div class="pq">Q5</div></div></div>
+<div id="src"></div>
+<div id="vig"></div>
 <script>
-const D=36;
-const $=s=>document.querySelector(s);
+const B=60/115.4;           // une noire
+const D=80*B;               // 41,6 s
+const Q0=[8,18,28,38,48];   // début de chaque question (en temps)
+const QS=[
+ {m:'MAI 2026',q:'Finale de la C1,<br>PSG – Arsenal :<br>comment ça finit&nbsp;?',r:['2-0 pour le PSG','1-1, tirs au but','Arsenal gagne 3-2'],g:1,
+  f:'Le PSG gagne <b>aux tirs au but</b> et garde son titre (Budapest,&nbsp;30&nbsp;mai).',s:'Source : UEFA, Euronews'},
+ {m:'JUILLET 2026',q:'Qui est champion<br>du monde 2026 ?',r:['Argentine','France','Espagne'],g:2,
+  f:'<b>1-0 contre l\'Argentine</b>, après prolongation. Ferran&nbsp;Torres, 106<sup>e</sup>&nbsp;minute.',s:'Source : FIFA, Sortiraparis'},
+ {m:'JUILLET 2026',q:'Combien de buts a marqué<br>Mbappé à ce Mondial&nbsp;?',r:['10 buts','6 buts','8 buts'],g:0,
+  f:'Et <b>22 buts en Coupe du monde</b> au total&nbsp;: record de l\'histoire, devant Messi&nbsp;(21).',s:'Source : Euronews, Paris Match'},
+ {m:'OCTOBRE 2026',q:'Qui a gagné<br>le Ballon d\'Or 2026 ?',r:['Lamine Yamal','Harry Kane','Kylian Mbappé'],g:1,
+  f:'<b>Premier Anglais</b> à le gagner depuis Michael&nbsp;Owen, en&nbsp;2001.',s:'Source : theScore, Paris Match'},
+ {m:'CE SOIR · 21H15',q:'Aston Villa – Liverpool.<br>Qui gagne ?',r:['Aston Villa · cote 2,50','Match nul · cote 3,90','Liverpool · cote 2,55'],g:-1,
+  f:'',s:'Cotes du site, proches des bookmakers (30/12)'}
+];
+const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const io=x=>1-Math.pow(1-cl(x),3);
-const bk=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const win=(t,a,b,fi=.25,fo=.25)=>cl((t-a)/fi)*cl((b-t)/fo);
-const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-// dates de l'éphéméride et moments où une page s'arrache
-const d0=new Date(2027,0,1);const DT=[new Date(2027,0,1),new Date(2027,0,2),new Date(2027,0,3),new Date(2027,0,4),new Date(2027,0,5)];
-const FT=[9.0,9.375,13.5,13.875];
-{const a=new Date(2027,0,5).getTime(),b=new Date(2027,11,31).getTime();for(let k=1;k<=28;k++){FT.push(18.0+(k-1)*(1.5/28));DT.push(new Date(k==28?b:a+(b-a)*k/28))}}
-function fill(el,d){el.children[0].textContent=MOIS[d.getMonth()]+' '+d.getFullYear();el.children[1].textContent=d.getDate();el.children[2].textContent=JOURS[d.getDay()]}
-const R=[
- {s:3,st:6,r:"« Je ne critique plus jamais l'arbitre. »",tp:'Craquée',w:"Premier match de l'année.<br><i>12e minute.</i>"},
- {s:7.5,st:10.5,r:"« Je ne dis plus “c'est plié” à la mi-temps. »",tp:'Craquée',w:"2-0 à la pause.<br><i>« C'est plié. »</i>"},
- {s:12,st:15,r:"« Je regarde un match entier sans mon téléphone. »",tp:'Craquée',w:"40 secondes.<br><i>Fallait vérifier les compos.</i>"},
- {s:16.5,st:19.5,r:"« J'avoue quand mon pote avait raison. »",tp:'Jamais commencée',w:"<i>Rendez-vous en 2028.</i>"}];
-// confettis
-const CF=[];for(let k=0;k<34;k++){const e=document.createElement('div');e.className='cf';$('#conf').appendChild(e);CF.push({e,x:(k*137)%1080,v:40+(k*53)%70,p:(k*0.37)%6.28,o:.15+((k*29)%40)/100,s:.5+((k*17)%10)/10})}
+const ez=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// apparition « panneau LED » : ligne par ligne (crans de 16 px)
+function wipe(el,p){const h=1920;const r=Math.round(cl(p)*h/16)*16;el.style.clipPath=`inset(0 0 ${h-r}px 0)`;}
+function show(el,o,dy=0,s=1){el.style.opacity=o;el.style.transform=`translateY(${dy}px) scale(${s})`;}
+const dots=$('cd');for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';dots.appendChild(d);}
+let qk=-1;
+function setQ(k){if(qk===k)return;qk=k;const q=QS[k];$('mois').textContent=q.m;$('qn').textContent='QUESTION '+(k+1)+' / 5';$('qt').innerHTML=q.q;
+ for(let i=0;i<3;i++){$('r'+i).querySelector('.tx').textContent=q.r[i];}$('fact').innerHTML=q.f;}
 function render(t){
-  // fond
-  CF.forEach((c,k)=>{const y=((c.v*t+k*211)%2100)-100;c.e.style.transform=`translate(${c.x+30*Math.sin(t*.8+c.p)}px,${y}px) rotate(${t*90*c.s+k*40}deg) scale(${c.s})`;c.e.style.opacity=c.o});
-  $('#an').style.transform=`translateY(${-t*6}px)`;
-  // éphéméride
-  const calOn=t<21.4;
-  $('#sCal').style.opacity=calOn?cl((21.4-t)/.4)*cl(t/.3):0;
-  let n=FT.filter(x=>x<=t).length;fill($('#under'),DT[n]);
-  const flies=['#f0','#f1x','#f2x','#f3x'];flies.forEach(s=>$(s).style.display='none');
-  let used=0;
-  for(let k=n-1;k>=0&&used<4;k--){const a=(t-FT[k])/.32;if(a>=1)continue;const el=$(flies[used++]);el.style.display='block';fill(el,DT[k]);
-    el.style.transform=`translate(${-1100*io(a)}px,${180*a*a}px) rotate(${-24*io(a)}deg)`;el.style.opacity=1-a*.6;el.style.zIndex=5+used}
-  // entrée du calendrier
-  const ce=bk((t)/.6);$('#cal').style.transform=`translateY(${(1-ce)*500}px) scale(${.9+.1*ce})`;
-  // secousse au tampon
-  let sh=0;R.forEach(o=>{const a=t-o.st;if(a>=0&&a<.35)sh=(1-a/.35)*18*Math.sin(a*90)});
-  $('#cal').style.translate=`${sh}px ${sh*.5}px`;
-  // tampon
-  let tp=null;R.forEach(o=>{if(t>=o.st&&t<o.s+4.5+(o===R[3]?1.5:0))tp=o});
-  const T=$('#tampon');
-  if(tp){const a=(t-tp.st)/.18;T.style.display='block';T.firstChild.textContent=tp.tp;T.firstChild.style.fontSize=tp.tp.length>10?'112px':'150px';
-    T.style.transform=`rotate(-9deg) scale(${a<1?2.6-1.6*a:1})`;T.style.opacity=cl(a*1.5)*(tp===R[3]?cl((21.4-t)/.4):1)}else T.style.display='none';
-  // accroche
-  $('#sH').style.opacity=t<3?cl((3-t)/.25):0;
-  document.querySelectorAll('#h1 .w').forEach((w,k)=>{const a=bk((t-.1-k*.16)/.35);w.style.transform=`translateY(${(1-a)*60}px) scale(${.6+.4*a})`;w.style.opacity=cl((t-.1-k*.16)/.15)});
-  $('#h2').style.opacity=cl((t-1.2)/.3);$('#h2').style.transform=`translateY(${(1-io((t-1.2)/.4))*40}px)`;
-  // résolutions
-  let cur=null;R.forEach((o,k)=>{if(t>=o.s&&t<o.s+4.5)cur=[o,k]});
-  $('#sR').style.opacity=cur?1:0;
-  if(cur){const [o,k]=cur,a=t-o.s;
-    $('#num').textContent='RÉSOLUTION '+(k+1)+' / 4';$('#num').style.opacity=cl(a/.2);
-    $('#res').textContent=o.r;$('#res').style.clipPath=`inset(0 ${100-100*cl((a-.1)/.7)}% 0 0)`;
-    $('#res').style.opacity=t>=o.st?.55:1;
-    $('#raison').innerHTML=o.w;$('#raison').style.opacity=cl((t-o.st-.15)/.2);$('#raison').style.transform=`translateY(${(1-io((t-o.st-.15)/.3))*30}px)`;}
-  // coupure
-  $('#sT').style.opacity=win(t,21.2,24,.2,.25);
-  $('#t1').style.transform=`scale(${1.25-.25*io((t-21.2)/.4)})`;
-  $('#t2').style.opacity=cl((t-22.5)/.3);$('#t2').style.transform=`translateY(${(1-io((t-22.5)/.4))*40}px)`;
-  // appli
-  $('#sA').style.opacity=win(t,24,30,.25,.25);
-  const ta=bk((t-24)/.55);$('#tel').style.transform=`translateY(${(1-ta)*700}px) rotate(${(1-ta)*8}deg) scale(${1+.03*cl((t-24)/6)})`;
-  $('#i1').style.opacity=t<26.1?1:0;$('#i2').style.opacity=t>=26.1&&t<27?1:0;$('#i3').style.opacity=t>=27?1:0;
-  if(t>=26.1&&t<27){const a=(t-26.1)/.9;$('#i2').style.transform=`translateX(${a*24}px)`}
-  const H=$('#hl');
-  // cadre : sur la cote de City, puis sur le coupon qui passe à 1 (coordonnées des captures 900x1755 ramenées à 596 de large)
-  const k=596/900;
-  if(t>=24.8&&t<26.1){H.style.display='block';Object.assign(H.style,{left:588*k+'px',top:1325*k+'px',width:245*k+'px',height:158*k+'px',opacity:cl((t-24.8)/.2)})}
-  else if(t>=27.3){H.style.display='block';Object.assign(H.style,{left:742*k+'px',top:25*k+'px',width:132*k+'px',height:100*k+'px',opacity:cl((t-27.3)/.2)})}
-  else H.style.display='none';
-  $('#ap2').style.opacity=cl((t-24.3)/.3);
-  $('#ap3').style.opacity=cl((t-27.3)/.3);$('#ap3').style.transform=`scale(${1+.2*(1-io((t-27.3)/.3))})`;
-  // question
-  $('#sQ').style.opacity=win(t,30,33,.25,.25);
-  $('#q1').style.transform=`scale(${.85+.15*bk((t-30)/.4)})`;
-  $('#q2').style.opacity=cl((t-30.8)/.3);
-  // fin
-  $('#sF').style.opacity=cl((t-33)/.3);
-  $('#fl').style.transform=`scale(${.5+.5*bk((t-33)/.5)})`;
-  $('#f1').style.opacity=cl((t-33.3)/.3);$('#f2').style.opacity=cl((t-33.6)/.3);$('#f3').style.opacity=cl((t-33.9)/.3);
-  $('#logo').style.opacity=t<33?1:cl((33.3-t)/.3);
+ const x=t/B;
+ $('scan').style.top=(((t*260)%2300)-300)+'px';
+ // progression
+ const pq=document.querySelectorAll('.pq');
+ pq.forEach((e,i)=>{const s=Q0[i];e.className='pq'+(x>=s+5&&i<4?' on':'')+(x>=s&&x<s+10&&!(x>=s+5&&i<4)?' cur':'');});
+ $('prog').style.opacity=x<8?cl((x-4)/2):x>=68?cl(1-(x-68)/1):1;
+ $('top').style.opacity=x>=74?0:1;
+ // accroche 0-8
+ const A=$('sA');
+ if(x<8.4){A.style.opacity=x<7.6?1:cl(1-(x-7.6)/0.6);wipe($('y26'),x/1.2);
+  show($('h1'),cl((x-1.2)/0.5),40*(1-ez((x-1.2)/0.6)));
+  show($('h2'),cl((x-3.4)/0.5),30*(1-ez((x-3.4)/0.6)));
+  show($('h3'),cl((x-4.6)/0.5),0,1+0.25*(1-eb((x-4.6)/0.7)));
+  $('y26').style.transform=`scale(${1+0.015*Math.sin(x*Math.PI)})`;
+ }else A.style.opacity=0;
+ // questions
+ const Qe=$('sQ');let k=-1;for(let i=0;i<5;i++)if(x>=Q0[i]&&x<Q0[i]+10)k=i;
+ if(k>=0){setQ(k);const r=x-Q0[k],q=QS[k];Qe.style.opacity=1;
+  wipe(Qe,r/0.6);if(r>9.5)Qe.style.opacity=cl(1-(r-9.5)/0.5);
+  show($('qt'),cl((r-0.2)/0.4),30*(1-ez((r-0.2)/0.5)));
+  for(let i=0;i<3;i++){const e=$('r'+i),a=r-(0.6+0.3*i);e.style.opacity=cl(a/0.3);e.style.transform=`translateX(${-140*(1-ez(a/0.5))}px)`;
+   const good=q.g===i,rv=r>=5;
+   e.className='rep'+(good&&rv?' good':'');
+   e.querySelector('.fill').style.width=(good&&rv?100*ez((r-5)/0.35):0)+'%';
+   e.querySelector('.ck').style.opacity=good&&rv?cl((r-5.2)/0.2):0;
+   if(rv&&!good&&q.g>=0)e.style.opacity=cl(1-(r-5)/0.3)*0.7+0.3;
+   if(good&&rv)e.style.transform=`scale(${1+0.06*Math.exp(-(r-5)*3)*Math.cos((r-5)*12)})`;
+   if(q.g<0&&r>=5){ // question 5 : les trois réponses clignotent
+    const fl=(Math.floor((r-5)*6+i)%2)?1:0.35;e.style.opacity=r<6.5?fl:0.45;}
+  }
+  // compte à rebours : 7 points qui s'éteignent tous les demi-temps de 1,5 à 4,5 ; vide à 5
+  const dd=dots.children;for(let i=0;i<7;i++){const off=r>=1.5+0.5*i+0.5;dd[6-i].style.opacity=r<1.2?cl(r-0.6):(off?0.12:1);}
+  dots.style.opacity=r>=5?cl(1-(r-5)/0.3):1;
+  show($('fact'),cl((r-5.4)/0.4),24*(1-ez((r-5.4)/0.5)));
+  $('src').textContent=r>=5.4?q.s:'';$('src').style.opacity=r>=5.4?cl((r-5.4)/0.4):0;
+  const z=q.g<0&&r>=5;$('qqq').style.opacity=z?cl((r-5)/0.2):0;wipe($('qqq'),z?(r-5)/0.5:0);
+  
+  $('stamp').style.opacity=z?cl((r-6.2)/0.15):0;$('stamp').style.transform=`rotate(-4deg) scale(${z?1+1.4*(1-ez((r-6.2)/0.25)):1})`;
+ }else{Qe.style.opacity=0;$('src').style.opacity=0;}
+ // appli 58-68
+ const P=$('sP');
+ if(x>=58&&x<68){const r=x-58;P.style.opacity=r>9.5?cl(1-(r-9.5)/0.5):1;wipe(P,r/0.6);
+  show($('at'),cl(r/0.4),0,1+0.2*(1-eb(r/0.7)));
+  const c1=$('cp'),c2=$('cc');
+  c1.style.opacity=cl((r-0.8)/0.4);c1.style.transform=`perspective(1400px) rotateX(${28*(1-ez((r-0.8)/0.8))}deg) translateY(${60*(1-ez((r-0.8)/0.8))}px)`;
+  c2.style.opacity=cl((r-1.8)/0.4);c2.style.transform=`perspective(1400px) rotateX(${-28*(1-ez((r-1.8)/0.8))}deg) translateY(${60*(1-ez((r-1.8)/0.8))}px)`;
+  // cadre doré qui hésite entre 1, N et 2
+  const fr=$('fr');const s=900/840;const X=[38,297,557],W=245;
+  if(r>=3){const j=Math.floor((r-3)/1)%3;fr.style.opacity=r<8.5?1:cl(1-(r-8.5)/0.4);
+   fr.style.left=(X[j]*s-6)+'px';fr.style.top=(246*s-6)+'px';fr.style.width=(W*s+12)+'px';fr.style.height=(112*s+12)+'px';}else fr.style.opacity=0;
+  show($('hier'),cl((r-4)/0.4),24*(1-ez((r-4)/0.5)));
+ }else P.style.opacity=0;
+ // appel 68-74
+ const C=$('sC');
+ if(x>=68&&x<74.2){const r=x-68;C.style.opacity=r>5.7?cl(1-(r-5.7)/0.5):1;wipe($('c1'),r/0.6);
+  show($('c2'),cl((r-0.6)/0.3),0,1+0.3*(1-eb((r-0.6)/0.6)));
+  show($('c3'),cl((r-1.4)/0.4),24*(1-ez((r-1.4)/0.5)));
+ }else C.style.opacity=0;
+ // fin 74-80
+ const E=$('sE');
+ if(x>=74){const r=x-74;E.style.opacity=cl(r/0.4);
+  $('fl').style.transform=`scale(${0.6+0.4*eb(r/0.7)}) rotate(${-10*(1-ez(r/0.7))}deg)`;
+  show($('f1'),cl((r-0.3)/0.3));show($('f2'),cl((r-0.6)/0.3),0,1+0.2*(1-eb((r-0.6)/0.5)));
+  show($('f3'),cl((r-1.0)/0.3));show($('f4'),cl((r-1.4)/0.3));
+ }else E.style.opacity=0;
 }
 render(0);
-</script>
-</body></html>
+</script></body></html>
