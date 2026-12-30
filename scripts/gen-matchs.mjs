@@ -195,6 +195,47 @@ const ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/
 const NOIDX = '<meta name="robots" content="noindex, follow">';
 const noidx = h => h.includes(NOIDX) ? h : h.replace(ADS, NOIDX);
 
+/* ---------- bilans de la semaine : une page par semaine terminée (lundi → dimanche), depuis data/bilan.json ---------- */
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const lundiDe = d => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10) };
+const plusJ = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) };
+const jNum = t => t.getUTCDate() + (t.getUTCDate() === 1 ? 'er' : '');
+const periode = l => { const a = new Date(l + 'T12:00:00Z'), b = new Date(plusJ(l, 6) + 'T12:00:00Z');
+  return a.getUTCMonth() === b.getUTCMonth() ? `du ${jNum(a)} au ${jNum(b)} ${MOIS[b.getUTCMonth()]} ${b.getUTCFullYear()}`
+    : `du ${jNum(a)} ${MOIS[a.getUTCMonth()]}${a.getUTCFullYear() !== b.getUTCFullYear() ? ' ' + a.getUTCFullYear() : ''} au ${jNum(b)} ${MOIS[b.getUTCMonth()]} ${b.getUTCFullYear()}` };
+const semFichier = l => `semaine-${l}.html`;
+function bilansSemaine(L) {
+  const courant = lundiDe(today), S = {};
+  for (const x of L) { const l = lundiDe(x.d); if (l < courant) (S[l] = S[l] || []).push(x) }
+  const sem = Object.keys(S).filter(l => S[l].length >= 10).sort().slice(-12);
+  const tot = L.length ? Math.round(L.filter(x => x.ok).length / L.length * 100) : 0;
+  const taux = a => Math.round(a.filter(x => x.ok).length / a.length * 100), r = a => a.length ? taux(a) + ' %' : '–';
+  const li = x => `<li>${esc(fJour(x.d + 'T12:00:00+01:00'))} · ${esc(x.H)} – ${esc(x.A)} <b>${x.s[0]}-${x.s[1]}</b> · prono : ${esc(x.p)}${x.c ? ` (cote ${nf(x.c)})` : ''} <span class="maj">${esc(x.C)}</span></li>`;
+  const dir = path.join(ROOT, 'bilan'); fs.mkdirSync(dir, { recursive: true });
+  sem.forEach((l, i) => {
+    const W = S[l].sort((a, b) => a.d.localeCompare(b.d)), N = W.length, ok = W.filter(x => x.ok).length, p = taux(W);
+    const pp = i ? taux(S[sem[i - 1]]) : null;
+    const grp = {}; for (const x of W) { const k = x.C || 'Autres'; (grp[k] = grp[k] || [0, 0])[0]++; if (x.ok) grp[k][1]++ }
+    const comps = Object.entries(grp).filter(e => e[1][0] >= 3).sort((a, b) => b[1][0] - a[1][0]).slice(0, 12);
+    const best = W.filter(x => x.ok && x.c).sort((a, b) => b.c - a.c).slice(0, 5);
+    const rates = W.filter(x => !x.ok && x.c).sort((a, b) => a.c - b.c).slice(0, 5);
+    const sec = W.filter(x => !x.dc), dcs = W.filter(x => x.dc);
+    const titre = `Bilan de la semaine ${periode(l)} : ${p} % de pronostics réussis`;
+    const evo = pp === null ? '' : p > pp ? ` C'est mieux que la semaine précédente (${pp} %).` : p < pp ? ` C'est moins bien que la semaine précédente (${pp} %).` : ` C'est autant que la semaine précédente.`;
+    let h = head(`${titre} — PronoClub`, `Tous nos pronostics de la semaine ${periode(l)} : ${N} matchs, ${ok} réussis (${p} %). Nos plus beaux coups, nos ratés et le détail par compétition.`, `${SITE}/bilan/${semFichier(l)}`);
+    h += `<h1>${esc(titre)}</h1>\n<p>Cette semaine, PronoClub a donné un pronostic sur <b>${N} matchs</b> : <b>${ok}</b> se sont révélés justes, soit <b>${p} %</b>.${evo} Sur les 6 derniers mois, la moyenne est de ${tot} %. Comme chaque semaine, tous les résultats sont publiés, les bons comme les mauvais.</p>\n`;
+    h += `<h2>Victoire sèche ou double chance</h2>\n<table><tr><th>Type de pronostic</th><th>Matchs</th><th>Réussite</th></tr><tr><td>Victoire sèche (favori net)</td><td>${sec.length}</td><td>${r(sec)}</td></tr><tr><td>Double chance (match plus serré)</td><td>${dcs.length}</td><td>${r(dcs)}</td></tr></table>\n`;
+    if (best.length) h += `<h2>Nos plus beaux coups</h2>\n<p>Les pronostics « victoire » réussis avec la cote la plus haute, c'est-à-dire les moins évidents au départ :</p>\n<ul>${best.map(li).join('')}</ul>\n`;
+    if (rates.length) h += `<h2>Nos plus gros ratés</h2>\n<p>Les favoris annoncés qui n'ont pas gagné, alors que leur cote était la plus basse :</p>\n<ul>${rates.map(li).join('')}</ul>\n<p>Même une cote de 1,30 laisse environ une chance sur quatre à la surprise : un favori n'est jamais une certitude.</p>\n`;
+    if (comps.length) h += `<h2>Par compétition</h2>\n<table><tr><th>Compétition</th><th>Matchs</th><th>Réussite</th></tr>${comps.map(e => `<tr><td>${esc(e[0])}</td><td>${e[1][0]}</td><td>${Math.round(e[1][1] / e[1][0] * 100)} %</td></tr>`).join('')}</table>\n`;
+    h += `<h2>Tous les matchs de la semaine</h2>\n<ul>${W.map(x => li(x).replace('</li>', ` ${x.ok ? '✅' : '❌'}</li>`)).join('')}</ul>\n`;
+    const av = i ? `<a href="/bilan/${semFichier(sem[i - 1])}">← Semaine ${esc(periode(sem[i - 1]))}</a>` : '', ap = i < sem.length - 1 ? `<a href="/bilan/${semFichier(sem[i + 1])}">Semaine ${esc(periode(sem[i + 1]))} →</a>` : '';
+    h += `<p>${[av, ap].filter(Boolean).join(' · ')}</p>\n<p>Un bon taux de réussite ne veut pas dire qu'on gagnerait de l'argent : les favoris rapportent peu. C'est pour cela que PronoClub se joue <b>uniquement avec des pièces gratuites</b>, sans argent réel. Le détail de la méthode est expliqué dans <a href="/bilan-pronostics.html">le bilan général de nos pronostics</a>.</p>\n<p><a class="btn" href="/pronostics-du-jour.html">⚽ Voir les pronostics du jour</a></p>\n`;
+    writeIf(path.join(dir, semFichier(l)), h + foot);
+  });
+  return sem.slice().reverse().map(l => ({ l, N: S[l].length, p: taux(S[l]) }));
+}
+
 /* ---------- bilan des pronostics (historique conservé dans data/bilan.json) ---------- */
 function bilan(all) {
   const f = path.join(ROOT, 'data', 'bilan.json');let B = {};try { B = JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { }
@@ -207,6 +248,7 @@ function bilan(all) {
   const sec = L.filter(x => !x.dc), dcs = L.filter(x => x.dc), r = a => a.length ? Math.round(a.filter(x => x.ok).length / a.length * 100) + ' %' : '–';
   const winC = sec.filter(x => x.ok && x.c), avgC = winC.length ? (winC.reduce((a, b) => a + b.c, 0) / winC.length) : 0;
   const d30 = shift(-30), L30 = L.filter(x => x.d >= d30), r30 = r(L30);
+  let SEM = [];try { SEM = bilansSemaine(L) } catch (e) { console.log('bilans de la semaine :', e.message) }
   const t = 'Bilan de nos pronostics : taux de réussite — PronoClub';
   let h = head(t, `Le bilan honnête des pronostics PronoClub : ${N} matchs analysés, ${N ? pc(ok / N) : 0} % de réussite, détail par compétition. Mis à jour automatiquement.`, `${SITE}/bilan-pronostics.html`);
   h += `<h1>Bilan de nos pronostics</h1>\n<p class="maj">🔄 Mis à jour automatiquement le ${esc(fJourAn(today + 'T12:00:00+01:00'))} · ${N} matchs terminés sur les 6 derniers mois</p>\n`;
@@ -219,6 +261,7 @@ function bilan(all) {
     if (comps.length) h += `<h2>Par compétition</h2>\n<table><tr><th>Compétition</th><th>Matchs</th><th>Réussite</th></tr>${comps.map(e => `<tr><td>${esc(e[0])}</td><td>${e[1][0]}</td><td>${Math.round(e[1][1] / e[1][0] * 100)} %</td></tr>`).join('')}</table>\n`;
     h += `<h2>Les 30 derniers matchs</h2>\n<ul>${L.slice(0, 30).map(x => `<li>${esc(fDayLabel(x.d))} · ${esc(x.H)} – ${esc(x.A)} <b>${x.s[0]}-${x.s[1]}</b> · prono : ${esc(x.p)} ${x.ok ? '✅' : '❌'} <span class="maj">${esc(x.C)}</span></li>`).join('')}</ul>\n`;
   }
+  if (SEM.length) h += `<h2>Le bilan de chaque semaine</h2>\n<ul>${SEM.map(x => `<li><a href="/bilan/${semFichier(x.l)}">Semaine ${esc(periode(x.l))}</a> : ${x.p} % de réussite sur ${x.N} matchs</li>`).join('')}</ul>\n`;
   h += `<h2>Comment ces pronostics sont-ils calculés ?</h2>\n<p>La méthode est volontairement simple et transparente. Les cotes du marché sont transformées en probabilités (1 ÷ cote), puis corrigées pour retirer la marge du bookmaker. Si une équipe a au moins 55 % de chances, le pronostic est sa victoire. Sinon, le match est jugé serré et le pronostic devient « favori ou match nul » (double chance). La forme récente, le classement et les face-à-face sont affichés sur chaque page de match pour aider à se faire sa propre opinion.</p>\n`;
   h += `<p>Un taux de réussite élevé ne veut pas dire qu'on gagnerait de l'argent : les favoris rapportent peu. C'est justement pour cela que PronoClub se joue <b>uniquement avec des pièces gratuites</b>, sans argent réel. Pour comprendre pourquoi, lisez notre guide <a href="/guide-jeu-responsable.html">paris sportifs : les vrais risques</a>.</p>\n<p><a class="btn" href="/">⚽ Faire mes propres pronos gratuitement</a></p>\n`;
   return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + foot);
@@ -285,6 +328,7 @@ function sitemap() {
   const dir = path.join(ROOT, 'prono'), pr = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html')) : [];
   const lm = f => dayOf(fs.statSync(f).mtime);
   const urls = [[`${SITE}/`, today, '1.0'], ...statics.map(f => [`${SITE}/${f}`, f === 'pronostics-du-jour.html' ? today : lm(path.join(ROOT, f)), f === 'pronostics-du-jour.html' ? '0.9' : '0.6']),
+    ...(fs.existsSync(path.join(ROOT, 'bilan')) ? fs.readdirSync(path.join(ROOT, 'bilan')).filter(f => f.endsWith('.html')).sort().reverse().map(f => [`${SITE}/bilan/${f}`, lm(path.join(ROOT, 'bilan', f)), '0.5']) : []),
 ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')}\n</urlset>\n`;
 }

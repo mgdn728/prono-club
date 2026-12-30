@@ -32,7 +32,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # pronostic*.html : pronostics-ligue-1.html… mais aussi pronostic-hockey.html (oublié du 20 au 27/12/2026 :
           # le fichier restait modifié, le « git pull --rebase » échouait et plus rien n'était publié)
-          git add -A prono pronostic*.html bilan-pronostics.html data sitemap.xml $(ls pronos-des-experts.html meilleurs-pronostiqueurs.html 2>/dev/null)
+          git add -A prono bilan pronostic*.html bilan-pronostics.html data sitemap.xml $(ls pronos-des-experts.html meilleurs-pronostiqueurs.html 2>/dev/null)
           if ! git diff --cached --quiet; then
             git commit -q -m "Pages des matchs (auto)"
             ok=0

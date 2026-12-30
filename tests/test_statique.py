@@ -110,3 +110,7 @@ def test_pages_generees_toutes_enregistrees():
     assert "pronostics-du-jour.html" in pages and "pronostic-hockey.html" in pages
     oubliees = [p for p in sorted(pages) if not any(fnmatch.fnmatch(p, m) for m in motifs + ["pronos-des-experts.html", "meilleurs-pronostiqueurs.html"])]
     assert not oubliees, f"pages générées mais jamais enregistrées : {oubliees}"
+    # dossiers de pages générées (pages des matchs, bilans de chaque semaine)
+    for dossier in re.findall(r"path\.join\(ROOT, '([a-z]+)'\)", gen):
+        if dossier in ("prono", "bilan"):
+            assert dossier in motifs, f"le dossier {dossier}/ n'est pas enregistré par le workflow"
