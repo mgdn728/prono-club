@@ -344,7 +344,7 @@ function anaP(m,k,opts){
   return P;
 }
 function anaTxt(p,odd){
-  const pc_=Math.round(p*100),gain=odd?fo(odd):'';
+  const pc_=Math.round(p*100),gain=odd?foN(odd):'';
   if(pc_>=75)return 'Très probable : c\'est l\'issue la plus solide du marché. Gain faible (×'+gain+'), idéal pour sécuriser un combiné.';
   if(pc_>=55)return 'Plutôt probable : le scénario favori. Bon équilibre entre sécurité et gain (×'+gain+').';
   if(pc_>=40)return 'Serré : presque une chance sur deux. Gain intéressant (×'+gain+') pour un risque raisonnable.';
@@ -360,7 +360,7 @@ function anaMarkets(m){
     h+='<section class="an-mk"><h4>'+esc(mkTitle(k,m))+'</h4>'+rows.map((r,i)=>{const v=r.odd*r.p;
       return '<div class="an-r'+(i===0?' top':'')+'"><div class="an-l"><b>'+esc(r.o.label)+'</b>'+(i===0?'<em class="an-t">✅ Notre prono</em>':'')+(v>1.04&&r.p>=.25?'<em class="an-t v">💎 Bonne cote</em>':'')+
         '<small>'+anaTxt(r.p,r.odd)+'</small></div><div class="an-p"><strong>'+Math.round(r.p*100)+' %</strong><span class="an-bar"><i style="width:'+Math.max(3,Math.round(r.p*100))+'%"></i></span>'+
-        (open_?'<button class="an-add" data-sel="'+m.id+'|'+k.key+'|'+r.o.id+'">'+fo(r.odd)+' ＋</button>':'<span class="an-c">'+fo(r.odd)+'</span>')+'</div></div>'}).join('')+'</section>';
+        (open_?'<button class="an-add" data-sel="'+m.id+'|'+k.key+'|'+r.o.id+'">'+foN(r.odd)+' ＋</button>':'<span class="an-c">'+foN(r.odd)+'</span>')+'</div></div>'}).join('')+'</section>';
   }
   return h||'<p class="an-vide">Pas encore de cotes pour ce match.</p>';
 }

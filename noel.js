@@ -107,6 +107,7 @@ async function loadSp(force){
   try{const L=await rpc('speciaux_liste',{p_token:session?session.token:null})||[];NX.sp=L.sort((a,b)=>SPO.indexOf(a.id)-SPO.indexOf(b.id))}catch(e){NX.sp=miss(e)?'off':'err'}
   if(document.querySelector('.sp-box'))drawSp();
 }
+addEventListener('pc:bonus',()=>{if(document.querySelector('.sp-box'))loadSp(true);else NX.spT=0}); // cotes ×356 du Nouvel An (calculées par le serveur)
 function spCard(){return '<button class="xc-card xc-sp" data-spec="1"><span class="xc-t">🔮 Pronos spéciaux</span><b>Qui sera champion ?</b><small>Ligue 1, Premier League, Liga, Serie A, Bundesliga, Ligue des champions</small></button>'}
 function openSp(){NX.sel=null;popup('<div class="sp-box"></div>');drawSp();loadSp(true)}
 function drawSp(){
@@ -157,7 +158,7 @@ function anneeStats(){
   const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0];
   let run=0,best=0;for(const b of done.slice().sort((a,b)=>(a.settledAt||a.placedAt)-(b.settledAt||b.placedAt))){run=b.status==='won'?run+1:0;best=Math.max(best,run)}
   const big=W.slice().sort((a,b)=>(b.payout||0)-(a.payout||0))[0],odd=W.slice().sort((a,b)=>(+b.odds||0)-(+a.odds||0))[0];
-  const combos=done.filter(b=>(b.sels||[]).length>1).length,avgOdd=done.length?done.reduce((t,b)=>t+(+b.odds||0),0)/done.length:0;
+  const combos=done.filter(b=>(b.sels||[]).length>1).length,avgOdd=done.length?done.reduce((t,b)=>t+(oBase(b)||0),0)/done.length:0;
   const tp=top(team),sp=top(sport),dy=top(days);
   let perso=['🎯','Le Régulier','Tu joues souvent, et tu ne lâches rien.'];
   if(taux>=60&&nb>=20)perso=['🎯','Le Sniper','Plus de 6 pronos sur 10 réussis : redoutable.'];

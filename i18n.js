@@ -25,6 +25,14 @@
   /* ---------- phrases exactes ---------- */
   const D={
   // barre du haut, menu du bas, onglets
+  // bonus du Nouvel An (bonus.js)
+  'BONUS DU NOUVEL AN':'NEW YEAR BONUS','Toutes les cotes':'All odds','De 00h00 à 00h05, heure de Paris':'From 12:00 to 12:05 am, Paris time','Le bonus commence dans':'The bonus starts in','C\'est parti ! Fin du bonus dans':'Go! The bonus ends in',
+  'Prépare ton coupon maintenant et valide-le après minuit : seuls les paris validés pendant ces 5 minutes ont le bonus.':'Prepare your slip now and place it after midnight: only bets placed during these 5 minutes get the bonus.',
+  'Valide ton coupon avant la fin du minuteur : après, les cotes redeviennent normales.':'Place your slip before the timer ends: after that, odds go back to normal.',
+  'Préparer mon coupon':'Prepare my slip','Parier maintenant':'Bet now','Jeu gratuit, sans argent réel.':'Free game, no real money.','Cotes ×356 dans':'Odds ×356 in','Cotes ×356 : encore':'Odds ×356: left','BONNE ANNÉE 2027':'HAPPY NEW YEAR 2027','Toutes les cotes sont ×356':'All odds are ×356',
+  'Bonus du Nouvel An':'New Year bonus','⏱ Le bonus ×356 est terminé : les cotes sont revenues à la normale.':'⏱ The ×356 bonus is over: odds are back to normal.','⏱ Le bonus ×356 s\'est terminé pendant la vérification : pari non placé, aucune pièce retirée.':'⏱ The ×356 bonus ended during the check: bet not placed, no coins taken.',
+  '🎆 Cotes ×356 appliquées':'🎆 ×356 odds applied','🎆 Attends minuit pour valider':'🎆 Wait until midnight to place it','De 00h00 à 00h05, toutes les cotes sont ×356. Avant, la cote est normale.':'From 12:00 to 12:05 am, all odds are ×356. Before that, odds are normal.',
+  'Attention : le solde de pièces est limité à 2 000 000.':'Note: the coin balance is limited to 2,000,000.','Attention : le solde de diamants est limité à 50 000 000.':'Note: the diamond balance is limited to 50,000,000.','Gain maximum : 2 000 000 000 par coupon. Baisse un peu ta mise.':'Maximum win: 2,000,000,000 per slip. Lower your stake a little.',
   'Matchs':'Matches','Live':'Live','Mes paris':'My bets','Coupon':'Slip','Boutique':'Shop','Jeux':'Games','Social':'Social',
   'Bonus':'Bonus','Noël':'Christmas','Pass':'Pass','Défi':'Challenge','Survivor':'Survivor','Club':'Club','Score exact':'Exact score','Grille':'Grid','Cote boostée':'Boosted odds','Combiné':'Accumulator','Événement':'Event','Inviter':'Invite',
   'Tout récupérer':'Collect all','Voir tous les bonus':'See all bonuses','Coffre du jour':'Daily chest','Mon compte':'My account','Messages privés':'Private messages','Mini-jeu':'Mini-game','Table de poker':'Poker table','Profil du joueur':'Player profile','Fermer':'Close','Notifications':'Notifications',

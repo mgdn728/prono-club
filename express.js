@@ -42,7 +42,7 @@
       '<div class="px-ch"><span>'+m.flag+' '+esc(m.comp)+'</span><span>'+esc(when(m))+'</span></div>'+
       (mine?'<div class="px-mine">Tu as déjà un pari sur ce match</div>':'')+
       '<div class="px-teams">'+side(m.home,0)+'<div class="px-vs">'+SPORTS[m.sp].ic+'<b>VS</b></div>'+side(m.away,1)+'</div>'+tend+
-      '<div class="px-odds'+(three?'':' two')+'">'+K.o.map(o=>'<button class="px-o'+(cur===o.id?' on':'')+'" data-pxpick="'+o.id+'"><small>'+esc(o.id==='N'?'Match nul':lbl(m,o))+'</small><b>'+fo(oddsOf(m,K.k.key,o.id))+'</b></button>').join('')+'</div>'+
+      '<div class="px-odds'+(three?'':' two')+'">'+K.o.map(o=>'<button class="px-o'+(cur===o.id?' on':'')+'" data-pxpick="'+o.id+'"><small>'+esc(o.id==='N'?'Match nul':lbl(m,o))+'</small><b>'+foN(oddsOf(m,K.k.key,o.id))+'</b></button>').join('')+'</div>'+
       '<div class="px-stamp s1">'+esc(lbl(m,K.o[0]))+'</div><div class="px-stamp s2">'+esc(lbl(m,K.o[K.o.length-1]))+'</div>'+(three?'<div class="px-stamp sN">Match nul</div>':'')+'<div class="px-stamp sX">Passer</div>'+
     '</div>';
   }
@@ -77,8 +77,8 @@
   }
   function calc(){
     const sels=mySels().map(s=>{const m=findMatch(s.matchId);return{s,m,odds:m?oddsOf(m,s.mk,s.opt):null}}).filter(x=>x.m&&x.odds);
-    const combi=X.mode==='combi'&&sels.length>=2,odds=Math.round(sels.reduce((a,x)=>a*x.odds,1)*100)/100;
-    const total=combi?X.stake:X.stake*sels.length,gain=combi?X.stake*odds:sels.reduce((a,x)=>a+X.stake*x.odds,0);
+    const nx=nxMul(),combi=X.mode==='combi'&&sels.length>=2,odds=Math.round(sels.reduce((a,x)=>a*x.odds,1)*nx*100)/100;
+    const total=combi?X.stake:X.stake*sels.length,gain=combi?X.stake*odds:sels.reduce((a,x)=>a+X.stake*x.odds*nx,0);
     return{sels,combi,odds,total,gain}
   }
   function sumHtml(){
@@ -88,7 +88,7 @@
     const per=c.combi?1:c.sels.length;
     return '<div class="px-sum">'+
       '<div class="px-sh"><b>🧾 Ton coupon express</b><small>'+c.sels.length+' prono'+(c.sels.length>1?'s':'')+'</small></div>'+
-      '<div class="px-list">'+c.sels.map(x=>'<div class="px-li"><div><b>'+esc(lbl(x.m,getOpt(x.m,x.s.mk,x.s.opt)||{id:x.s.opt}))+'</b><small>'+esc(x.m.home+' – '+x.m.away)+' · '+esc(when(x.m))+'</small></div><span>'+fo(x.odds)+'</span><button data-pxrm="'+esc(selKey(x.s))+'" aria-label="Retirer">✕</button></div>').join('')+'</div>'+
+      '<div class="px-list">'+c.sels.map(x=>'<div class="px-li"><div><b>'+esc(lbl(x.m,getOpt(x.m,x.s.mk,x.s.opt)||{id:x.s.opt}))+'</b><small>'+esc(x.m.home+' – '+x.m.away)+' · '+esc(when(x.m))+'</small></div><span>'+foN(x.odds)+'</span><button data-pxrm="'+esc(selKey(x.s))+'" aria-label="Retirer">✕</button></div>').join('')+'</div>'+
       (c.sels.length>=2?'<div class="px-mode"><button class="'+(c.combi?'on':'')+'" data-pxmode="combi">🧩 Combiné <small>cote '+fo(c.odds)+'</small></button><button class="'+(c.combi?'':'on')+'" data-pxmode="simple">📋 Paris simples <small>'+c.sels.length+' paris</small></button></div>':'')+
       '<div class="px-mi"><span>Mise'+(c.combi?'':' par pari')+'</span><div class="px-chips">'+chips.map(v=>'<button class="'+(X.stake===v?'on':'')+'" data-pxstake="'+v+'"'+(v*per>state.coins?' disabled':'')+'>'+(v>=1000?(v/1000)+' k':v)+'</button>').join('')+'</div></div>'+
       '<div class="px-tot"><div><small>Mise totale</small><b>'+nf(c.total)+' 🪙</b></div><div><small>Gain possible</small><b class="g">'+nf(c.gain)+' '+payCur()+'</b></div></div>'+
@@ -123,6 +123,7 @@
   }
   window.addEventListener('popstate',()=>{if(X.el)close(true)});
   window.pxOpen=open;
+  window.addEventListener('pc:bonus',()=>{if(X.el)render()}); // les cotes changent à minuit et à 00h05
 
   /* ---------- choisir ---------- */
   function choose(opt){

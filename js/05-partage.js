@@ -147,7 +147,7 @@ function betImage(b){
     if(i){x.fillStyle='#2C2924';x.fillRect(90,y-10,W-180,3)}
     x.fillStyle='#A6A198';x.font='600 30px '+F;x.fillText(fitT(x,s.match,W-200),90,y+38);
     x.fillStyle='#ffffff';x.font='800 40px '+F;x.fillText(fitT(x,s.pick,W-380),90,y+92);
-    x.fillStyle='#E9C062';x.font='900 44px '+F;x.textAlign='right';x.fillText(fo(s.odds),W-90,y+92);x.textAlign='left';
+    x.fillStyle='#E9C062';x.font='900 44px '+F;x.textAlign='right';x.fillText(fo(oSel(s,b)),W-90,y+92);x.textAlign='left';
     y+=rowH;
   });
   if(b.sels.length>6){x.fillStyle='#A6A198';x.font='600 30px '+F;x.fillText('+ '+(b.sels.length-6)+' autres sélections',90,y+20);y+=50}
@@ -188,7 +188,7 @@ async function storyImage(b){
     x.fillStyle='#E9C062';x.beginPath();x.arc(140,y+75,34,0,7);x.fill();x.fillStyle='#191004';x.font='900 40px '+F;x.textAlign='center';x.fillText(s.void?'–':'✓',140,y+89);x.textAlign='left';
     x.fillStyle='#A6A198';x.font='600 32px '+F;x.fillText(fitT(x,s.match+(m&&m.s&&!s.void?' · '+m.s[0]+'-'+m.s[1]:''),W-330),200,y+60);
     x.fillStyle='#ffffff';x.font='800 44px '+F;x.fillText(fitT(x,s.pick,W-470),200,y+115);
-    x.fillStyle='#E9C062';x.font='900 48px '+F;x.textAlign='right';x.fillText(fo(s.odds),W-100,y+115);x.textAlign='left';
+    x.fillStyle='#E9C062';x.font='900 48px '+F;x.textAlign='right';x.fillText(fo(oSel(s,b)),W-100,y+115);x.textAlign='left';
     y+=rowH});
   if(more){x.fillStyle='#A6A198';x.font='700 32px '+F;x.fillText('+ '+(b.sels.length-6)+' autres sélections gagnées ✓',100,y+40)}
   // bas

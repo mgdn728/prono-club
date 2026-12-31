@@ -163,7 +163,7 @@ function scanBets(){if(!session)return;
   if(!state.month||state.month.id!==monthId())state.month={id:monthId(),earned:0};
   for(const b of state.bets){const sp=[...new Set((b.sels||[]).map(s=>s.sp||((findMatch(s.matchId)||{}).sp)).filter(Boolean))];
     if(!b.xa){b.xa=1;track('bet',{sp,n:(b.sels||[]).length})}
-    if(b.status==='won'&&!b.xw){b.xw=1;track('win',{sp,n:(b.sels||[]).length,odds:b.odds,payout:b.payout})}}
+    if(b.status==='won'&&!b.xw){b.xw=1;track('win',{sp,n:(b.sels||[]).length,odds:oBase(b),payout:b.payout})}}
   if(!ui.bdChk){ui.bdChk=1;checkBadges()}}
 
 /* ---- Bonus du jour : coffre, calendrier, roue ---- */
@@ -258,7 +258,7 @@ function boostMatch(){const vis=visibleMatches().filter(m=>status(m)==='avenir'&
   const fav=m.o[0]<=m.o[2]?'1':'2',base=oddsOf(m,'1x2',fav);return{m,opt:fav,base,odds:Math.round(base*1.3*100)/100}}
 function boostCard(){const B=boostMatch();if(!B)return '';const m=B.m,lbl=B.opt==='1'?m.home:m.away,on=ui.slip.some(s=>s.matchId===m.id&&s.bo);
   return '<div class="bo-card"><div class="bo-h"><b>🚀 Cote boostée du jour</b><span>'+m.flag+' '+esc(m.comp)+' · '+hhmm(m.ko)+'</span></div><div class="bo-m"><b>'+esc(m.home)+' – '+esc(m.away)+'</b><span>'+esc(lbl)+' gagne</span></div>'+
-    '<button class="bo-b'+(on?' on':'')+'" data-boostbet="1"><s>'+fo(B.base)+'</s><b>'+fo(B.odds)+'</b><small>'+(on?'Dans le coupon ✓':'Mise max 10 000')+'</small></button></div>'}
+    '<button class="bo-b'+(on?' on':'')+'" data-boostbet="1"><s>'+fo(B.base)+'</s><b>'+foN(B.odds)+'</b><small>'+(on?'Dans le coupon ✓':'Mise max 10 000')+'</small></button></div>'}
 function addBoost(){const B=boostMatch();if(!B)return;const i=ui.slip.findIndex(s=>s.matchId===B.m.id&&s.mk==='1x2');if(i>=0)ui.slip.splice(i,1);
   if(!ui.slip.some(s=>s.bo)){const s={matchId:B.m.id,mk:'1x2',opt:B.opt,bo:B.odds};ui.slip.push(s);ui.stakes[selKey(s)]=100}else{ui.slip=ui.slip.filter(s=>!s.bo)}
   renderSlip();renderView();if(ui.slip.some(s=>s.bo))$('#aside')&&$('#aside').classList.add('open')}
@@ -352,8 +352,8 @@ function comboPicks(){const B=boostMatch(),now=Date.now();
   return out.length===3?out:null}
 function comboCard(){const P=comboPicks();if(!P)return '';const tot=P.reduce((a,x)=>a*x.od,1),on=P.every(x=>inSlip(x.m.id,'1x2',x.opt));
   return '<div class="cb-card"><div class="cb-h"><b>🧩 Le combiné du jour</b><span>3 favoris choisis pour toi</span></div>'+
-    P.map(x=>'<div class="cb-l"><span>'+x.m.flag+' '+esc(x.opt==='1'?x.m.home:x.m.away)+' gagne</span><small>'+esc(x.m.home)+' – '+esc(x.m.away)+' · '+hhmm(x.m.ko)+'</small><b>'+fo(x.od)+'</b></div>').join('')+
-    '<button class="cb-b'+(on?' on':'')+'" data-combo="1">'+(on?'✓ Dans le coupon':'Ajouter au coupon')+' · cote <b>'+fo(Math.round(tot*100)/100)+'</b></button></div>'}
+    P.map(x=>'<div class="cb-l"><span>'+x.m.flag+' '+esc(x.opt==='1'?x.m.home:x.m.away)+' gagne</span><small>'+esc(x.m.home)+' – '+esc(x.m.away)+' · '+hhmm(x.m.ko)+'</small><b>'+foN(x.od)+'</b></div>').join('')+
+    '<button class="cb-b'+(on?' on':'')+'" data-combo="1">'+(on?'✓ Dans le coupon':'Ajouter au coupon')+' · cote <b>'+foN(Math.round(tot*100)/100)+'</b></button></div>'}
 function addCombo(){const P=comboPicks();if(!P)return;const on=P.every(x=>inSlip(x.m.id,'1x2',x.opt));
   if(on){ui.slip=ui.slip.filter(s=>!P.some(x=>s.matchId===x.m.id&&s.mk==='1x2'&&s.opt===x.opt))}
   else for(const x of P){ui.slip=ui.slip.filter(s=>!(s.matchId===x.m.id&&s.mk==='1x2'));if(ui.slip.length>=12)break;const s={matchId:x.m.id,mk:'1x2',opt:x.opt};ui.slip.push(s);if(!(selKey(s) in ui.stakes))ui.stakes[selKey(s)]=100}

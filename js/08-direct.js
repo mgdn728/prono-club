@@ -35,7 +35,7 @@ function liveBtn(m,mk,o,short){const v=oddsOf(m,mk,o.id),on=inSlip(m.id,mk,o.id)
   if(v==null)return short?'<button class="odd lock" disabled><span>'+esc(short)+'</span><b>🔒</b></button>':'';
   const pv=LPREV[k];let cl='';if(pv&&pv.v!==v){pv.d=v>pv.v?'up':'dn';pv.t=Date.now();pv.v=v}else if(!pv)LPREV[k]={v,d:'',t:0};
   const P=LPREV[k];if(P.d&&Date.now()-P.t<6000)cl=' mv-'+P.d;
-  return '<button class="odd'+(on?' on':'')+cl+'" data-sel="'+k+'"><span>'+esc(short||o.label)+'</span><b>'+(cl?(P.d==='up'?'<em>▲</em>':'<em>▼</em>'):'')+fo(v)+'</b></button>'}
+  return '<button class="odd'+(on?' on':'')+cl+'" data-sel="'+k+'"><span>'+esc(short||o.label)+'</span><b>'+(cl?(P.d==='up'?'<em>▲</em>':'<em>▼</em>'):'')+foN(v)+'</b></button>'}
 function liveCard(m){
   const r=m.lv,open=liveOpen(m),susp=liveSusp(m),mks=m._mk,first=mks[0];
   const st=r.st==='in'?'<span class="st live">● '+esc(liveClock(r)||'En direct')+'</span>':r.st==='pre'?'<span class="st">Dans '+Math.max(1,Math.round((m.ko-lnow())/60000))+' min</span>':'<span class="st done">'+(r.fin?'Annulé':'Terminé')+'</span>';
@@ -111,9 +111,9 @@ function renderBets(){
       else if(m&&status(m)==='live'){const l=selLive(x);score=l.sc?' · <span class="ml-lv">● '+esc(l.clk||'En direct')+' · '+l.sc[0]+'-'+l.sc[1]+'</span>':' · en cours';
         if(l.ok!=null)mark='<span class="ml-v '+(l.ok?'ml-ok':'ml-ko')+'">'+(l.ok?'Gagnant pour l\'instant':'Perdant pour l\'instant')+'</span>'}
       else score=' · '+hhmm(x.ko||(m&&m.ko));
-      return '<div class="bl"><div><div><b>'+esc(x.pick)+'</b> <span style="color:var(--acc);font-weight:700">'+fo(x.odds)+'</span></div><div class="s">'+esc(x.market)+'</div><div class="s">'+esc(x.match)+score+'</div></div>'+mark+'</div>'}).join('');
+      return '<div class="bl"><div><div><b>'+esc(x.pick)+'</b> <span style="color:var(--acc);font-weight:700">'+fo(oSel(x,b))+'</span></div><div class="s">'+esc(x.market)+'</div><div class="s">'+esc(x.match)+score+'</div></div>'+mark+'</div>'}).join('');
     const cv=b.status==='pending'?cashValue(b):null;
-    return '<div class="bet '+(b.status==='cash'?'won':b.status)+'"><div class="bh"><b>'+b.type+(b.boost?' 🚀':'')+(b.shield?' 🛡️':'')+'</b>'+tag+'</div>'+lines+
+    return '<div class="bet '+(b.status==='cash'?'won':b.status)+'"><div class="bh"><b>'+b.type+(b.nx>1?' 🎆 ×'+b.nx:'')+(b.boost?' 🚀':'')+(b.shield?' 🛡️':'')+'</b>'+tag+'</div>'+lines+
       '<div class="bf"><span>Mise <b>'+nf(b.stake)+' 🪙</b></span><span>Cote <b>'+fo(b.odds)+'</b></span><span>Gain possible <b>'+nf(b.stake*b.odds)+' '+bcur(b)+'</b></span></div>'+
       (b.status==='pending'&&!b.sels.some(x=>x.bo)?cashBtn(b,cv):'')+
       (b.status==='won'?'<button class="sharebtn win" data-sharebet="'+b.id+'">📸 Partager mon ticket gagnant</button>':b.status!=='void'?'<button class="sharebtn" data-sharebet="'+b.id+'">📤 Partager ce pari</button>':'')+'</div>'};
@@ -136,7 +136,7 @@ function betStatsHtml(){
   const seg='<div class="toolbar"><div class="seg"><button data-bsper="all" class="'+(per==='all'?'on':'')+'">Depuis le début</button><button data-bsper="30" class="'+(per==='30'?'on':'')+'">30 derniers jours</button></div></div>';
   if(!B.length)return seg+'<div class="empty">Aucun pari terminé '+(per==='30'?'sur les 30 derniers jours':'pour l\'instant')+'. Tes statistiques apparaîtront dès ton premier pari réglé.</div>';
   const WL=B.filter(b=>b.status!=='cash'),won=WL.filter(b=>b.status==='won').length,rate=WL.length?won/WL.length:0;
-  const exp=WL.reduce((s,b)=>s+(b.odds>1?1/b.odds:0),0);
+  const exp=WL.reduce((s,b)=>s+(oBase(b)>1?1/oBase(b):0),0);
   const cur={c:{st:0,pay:0},d:{st:0,pay:0}};for(const b of B){const k=b.pay==='c'?'c':'d';cur[k].st+=b.stake||0;cur[k].pay+=(b.status==='lost'?0:(b.payout||0))}
   const net=k=>cur[k].pay-cur[k].st,sg=v=>(v>0?'+':'')+nf(v);
   const T=(ic,v,lb)=>'<div class="st-t"><i>'+ic+'</i><b>'+v+'</b><span>'+lb+'</span></div>';
@@ -150,11 +150,11 @@ function betStatsHtml(){
   if(form)h+='<div class="bs-form"><span>10 derniers paris</span><b>'+form+'</b></div>';
   h+='<p class="st-n">'+(won>exp+0.5?'Tu gagnes plus souvent que ce que prévoyaient les cotes : bon flair !':won<exp-0.5?'Tu gagnes un peu moins souvent que ce que prévoyaient les cotes. Regarde ci-dessous où tu réussis le mieux.':'Tu gagnes à peu près aussi souvent que ce que prévoyaient les cotes.')+'</p>';
   // tableaux par catégorie
-  const groups=(key,order)=>{const M=new Map();for(const b of WL){const k=key(b);if(!M.has(k))M.set(k,{n:0,w:0,e:0});const g=M.get(k);g.n++;if(b.status==='won')g.w++;g.e+=b.odds>1?1/b.odds:0}
+  const groups=(key,order)=>{const M=new Map();for(const b of WL){const k=key(b);if(!M.has(k))M.set(k,{n:0,w:0,e:0});const g=M.get(k);g.n++;if(b.status==='won')g.w++;g.e+=oBase(b)>1?1/oBase(b):0}
     const L=[...M.entries()].map(([k,g])=>({k,...g}));return order?L.sort((x,y)=>order.indexOf(x.k)-order.indexOf(y.k)):L.sort((x,y)=>y.n-x.n)};
   const tbl=(title,L)=>'<h4 class="st-h">'+title+'</h4><div class="st-tw"><table class="st-tb bs-tb"><tr><th></th><th>Paris</th><th>Réussite</th><th>Prévu</th></tr>'+
     L.map(g=>'<tr'+(g.n<BS_MIN?' class="few"':'')+'><td>'+esc(g.k)+'</td><td>'+g.n+'</td><td><span class="bs-bar"><i style="width:'+Math.round(g.w/g.n*100)+'%"></i></span>'+Math.round(g.w/g.n*100)+' %</td><td>'+Math.round(g.e/g.n*100)+' %</td></tr>').join('')+'</table></div>';
-  const bySp=groups(bsSport),byMk=groups(b=>b.sels.length>1?'🧩 Combinés (plusieurs matchs)':bsCat(b.sels[0].mk)),byOd=groups(b=>bsOddsBand(b.odds||1),BS_BANDS);
+  const bySp=groups(bsSport),byMk=groups(b=>b.sels.length>1?'🧩 Combinés (plusieurs matchs)':bsCat(b.sels[0].mk)),byOd=groups(b=>bsOddsBand(oBase(b)||1),BS_BANDS);
   // point fort / à travailler : seulement avec assez de paris
   const all=[...bySp,...byMk].filter(g=>g.n>=BS_MIN).map(g=>({...g,d:g.w/g.n-g.e/g.n})).sort((x,y)=>y.d-x.d);
   if(all.length>=2){const hi=all[0],lo=all[all.length-1];

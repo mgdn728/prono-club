@@ -13,7 +13,7 @@ async function loadExperts(force){
   if(ui.tab==='chat'&&ui.social==='experts')renderView();
 }
 function betHtml(p,b,i){
-  const sels=(b.sels||[]).map(s=>'<div class="xp-sel"><span><b>'+esc(s.pick||'')+'</b><small>'+esc(s.match||'')+' · '+esc(s.market||'')+'</small></span><em>'+(s.odds?fo(+s.odds):'')+'</em></div>').join('');
+  const sels=(b.sels||[]).map(s=>'<div class="xp-sel"><span><b>'+esc(s.pick||'')+'</b><small>'+esc(s.match||'')+' · '+esc(s.market||'')+'</small></span><em>'+(s.odds?fo(oSel(s,b)):'')+'</em></div>').join('');
   const ok=(b.sels||[]).some(s=>s.mk!=='mm');
   return '<div class="xp-bet"><div class="xp-bh"><span>'+esc(b.type||'Pari')+'</span><b>× '+(b.odds?fo(+b.odds):'–')+'</b></div>'+sels+
     (ok?'<button class="xp-copy" data-copie="'+esc(p)+'|'+i+'">📋 Copier ce prono</button>':'')+'</div>';
@@ -135,7 +135,7 @@ function checkBadges(){
   let run=0,best=0;for(const b of done){run=b.status==='won'?run+1:0;best=Math.max(best,run)}
   if(best>=5)unlockBadge('row5');if(best>=10)unlockBadge('row10');
   const won=done.filter(b=>b.status==='won');
-  if(won.some(b=>+b.odds>=5))unlockBadge('odds5');
+  if(won.some(b=>oBase(b)>=5))unlockBadge('odds5');
   if(won.some(b=>(b.payout||0)>=100000))unlockBadge('bigwin');
   const sp=new Set();won.forEach(b=>(b.sels||[]).forEach(s=>s.sp&&sp.add(s.sp)));if(sp.size>=3)unlockBadge('sports3');
   if(state.streak&&state.streak.n>=30)unlockBadge('streak30');
@@ -190,7 +190,7 @@ function openTeam(name){
   const rk=x.r&&x.r[side];
   const sp=SPORTS[ref.sp]||{};
   const res=m=>{const me=m.home===name?0:1,a=m.s[me],b=m.s[1-me],r=a>b?'V':a<b?'D':'N';return '<div class="tm-row"><i class="tm-'+r+'">'+r+'</i><span>'+(me?'@ ':'')+esc(me?m.home:m.away)+'<small>'+esc(m.comp||'')+' · '+new Date(m.ko).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</small></span><b>'+m.s[0]+'-'+m.s[1]+'</b></div>'};
-  const nx=m=>{const me=m.home===name?0:1,od=Array.isArray(m.o)?m.o[me===0?0:m.o.length-1]:null;return '<button class="tm-row tm-nx" data-tmgo="'+esc(m.id)+'"><i>📅</i><span>'+(me?'@ ':'')+esc(me?m.home:m.away)+'<small>'+esc(m.comp||'')+' · '+new Date(m.ko).toLocaleString('fr-FR',{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+'</small></span><b>'+(od?'× '+fo(+od):'')+'</b></button>'};
+  const nx=m=>{const me=m.home===name?0:1,od=Array.isArray(m.o)?m.o[me===0?0:m.o.length-1]:null;return '<button class="tm-row tm-nx" data-tmgo="'+esc(m.id)+'"><i>📅</i><span>'+(me?'@ ':'')+esc(me?m.home:m.away)+'<small>'+esc(m.comp||'')+' · '+new Date(m.ko).toLocaleString('fr-FR',{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+'</small></span><b>'+(od?'× '+foN(+od):'')+'</b></button>'};
   popup('<div class="tm-box"><div class="pop-ic big">'+(sp.ic||'🏟️')+'</div><h3>'+esc(name)+'</h3><p class="cc-sub">'+esc(sp.name||'')+(ref.comp?' · '+esc(ref.comp):'')+(rk?' · '+rk+(rk===1?'er':'e')+' du classement':'')+'</p>'+
     (form.length?'<div class="st-sec"><h4>Forme (5 derniers matchs)</h4><div class="tm-form">'+form.map(c=>'<i class="tm-'+c+'">'+c+'</i>').join('')+'</div><small class="st-leg">V = victoire · N = nul · D = défaite (le plus récent en premier)</small></div>':'')+
     (last.length?'<div class="st-sec"><h4>Derniers résultats sur PronoClub</h4>'+last.map(res).join('')+'</div>':'')+

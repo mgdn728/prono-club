@@ -117,7 +117,21 @@ const SHOP=[
 /* ---------- Outils ---------- */
 const $=s=>document.querySelector(s);
 const _NF=new Intl.NumberFormat((window.PC_LOC||'fr-FR'));const nf=n=>_NF.format(Math.round(n));
-const fo=o=>window.PC_LANG==='en'?o.toFixed(2):o.toFixed(2).replace('.',',');
+const _NF2=new Intl.NumberFormat((window.PC_LOC||'fr-FR'),{minimumFractionDigits:2,maximumFractionDigits:2});
+const fo=o=>o>=1000?_NF2.format(o):window.PC_LANG==='en'?o.toFixed(2):o.toFixed(2).replace('.',',');
+/* ---------- Bonus du Nouvel An : toutes les cotes ×356, le 1er janvier 2027 de 00h00 à 00h05 (heure de Paris) ----------
+   Le multiplicateur est compté UNE fois par pari (jamais une fois par match d'un combiné). Il est porté par la cote de la
+   première sélection (cote normale gardée dans « nb ») : le règlement de l'appli et celui du serveur (notifier) paient
+   donc le bonus sans règle à part. Le serveur vérifie l'heure du pari : supabase-nouvel-an.sql. Panneau : bonus.js. */
+const NX_X=356,NX_DEB=Date.UTC(2026,11,31,23,0,0),NX_FIN=NX_DEB+5*60e3,NX_MAXG=2e9;
+let NX_OFF=null; // écart avec l'heure du serveur (réglé par bonus.js)
+const nxNow=()=>Date.now()+(NX_OFF!=null?NX_OFF:typeof LIVE_OFF==='number'?LIVE_OFF:0);
+const nxMul=()=>{const t=nxNow();return t>=NX_DEB&&t<NX_FIN?NX_X:1};
+const foN=o=>{const v=Math.round(o*nxMul()*100)/100;return v>=1000?nf(Math.floor(v)):fo(v)}; // au-delà de 1 000 : sans décimales, pour tenir dans les boutons
+// cote d'un pari sans le bonus (badges, missions, statistiques) ; cote à afficher pour une sélection
+const oBase=b=>b&&b.nx>1?b.odds/b.nx:b?+b.odds:0;
+const oSel=(s,b)=>+(s.nb&&!(b&&b.sels&&b.sels.length===1)?s.nb:s.odds);
+function nxPose(b){const s=b.sels[0];s.nb=s.odds;s.odds=Math.round(s.odds*NX_X*100)/100;b.nx=NX_X;b.placedAt=Math.round(nxNow());return b}
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(k,n){const[y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n))}
 const today=()=>dkey(new Date());

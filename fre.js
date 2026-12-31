@@ -15,7 +15,7 @@
       try{if(!session&&state&&Array.isArray(state.bets)){
         const lim=Date.now()-48*3600e3;
         const B=state.bets.filter(b=>b&&b.status==='pending'&&b.placedAt>lim&&Array.isArray(b.sels)&&b.sels.length&&b.sels.length<=12&&
-          b.stake>0&&b.stake<=DAILY&&b.odds>1&&b.odds<=5000&&b.sels.every(s=>s&&s.odds>1&&s.odds<=60&&s.matchId));
+          b.stake>0&&b.stake<=DAILY&&b.odds>1&&oBase(b)<=5000&&b.sels.every(s=>s&&s.odds>1&&(s.nb||s.odds)<=60&&s.matchId));
         let tot=0;const keep=[];for(const b of B){if(tot+b.stake>DAILY)break;tot+=b.stake;keep.push(JSON.parse(JSON.stringify(b)))}
         if(keep.length)g={bets:keep,tot};
       }}catch(e){g=null}

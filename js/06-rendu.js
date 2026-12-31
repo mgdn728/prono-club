@@ -24,7 +24,7 @@ function oddBtn(m,mk,o,closed,res,short){
   const v=oddsOf(m,mk,o.id);
   if(v==null)return'';
   const on=inSlip(m.id,mk,o.id),won=res&&o.fn(res[0],res[1],res[2]);
-  return '<button class="odd'+(on?' on':'')+(won?' wonopt':'')+'" data-sel="'+m.id+'|'+mk+'|'+o.id+'" '+(closed?'disabled':'')+'><span>'+esc(short||o.label)+'</span><b>'+fo(v)+'</b></button>';
+  return '<button class="odd'+(on?' on':'')+(won?' wonopt':'')+'" data-sel="'+m.id+'|'+mk+'|'+o.id+'" '+(closed?'disabled':'')+'><span>'+esc(short||o.label)+'</span><b>'+foN(v)+'</b></button>';
 }
 function whenHtml(m){
   const st=status(m),late=st==='live'&&Date.now()>m.ko+(m.sp==='foot'?150:m.sp==='basket'?170:200)*60e3;
@@ -184,7 +184,7 @@ function mlCard(r){const b=r.b,i=Math.max(0,r.L.findIndex(l=>l.st==='live')),x=b
   const top=l.st==='live'?'<span class="ml-clk">● '+esc(l.clk||'En direct')+'</span>':esc(x.comp||'');
   return '<button class="ml-c '+c+'" data-tab="paris"><div class="ml-t">'+top+(multi?'<em>'+esc(b.type)+'</em>':'')+'</div>'+
     '<div class="ml-m"><span>'+esc(T[0]||'')+'</span>'+sc+'<span>'+esc(T[1]||'')+'</span></div>'+
-    '<div class="ml-p">'+esc(x.pick||'')+' <b>'+fo(x.odds)+'</b></div>'+
+    '<div class="ml-p">'+esc(x.pick||'')+' <b>'+fo(oSel(x,b))+'</b></div>'+
     '<div class="ml-f"><span class="ml-v '+c+'">'+v+'</span><span>Gain possible <b>'+nf(Math.round(b.stake*b.odds))+' '+bcur(b)+'</b></span></div></button>'}
 function myLiveRefresh(){const el=document.getElementById('myLive');if(!el)return;const h=myLive(),sx=(el.querySelector('.ml-r')||{}).scrollLeft||0;
   if(!h){el.remove();return}const t=document.createElement('div');t.innerHTML=h;const n=t.firstChild;if(n.outerHTML===el.outerHTML)return;el.replaceWith(n);const r=n.querySelector('.ml-r');if(r)r.scrollLeft=sx}

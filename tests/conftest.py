@@ -88,7 +88,7 @@ def ouvrir(site, navigateur, programme):
               "window.WebSocket=class{constructor(){this.readyState=3;setTimeout(()=>{try{this.onclose&&this.onclose({code:1000})}catch(e){}},0)}send(){}close(){}addEventListener(){}removeEventListener(){}}",
               "localStorage.setItem('pc_installed','1')", "localStorage.setItem('pc_fre','1')",
               "localStorage.setItem('pc_welcome','1')", "localStorage.setItem('pc_tuto','1')",
-              "sessionStorage.setItem('pc_land','1')", "localStorage.setItem('pc_snow','0')",
+              "sessionStorage.setItem('pc_land','1')", "sessionStorage.setItem('pc_nx_0','1')", "sessionStorage.setItem('pc_nx_1','1')", "localStorage.setItem('pc_snow','0')",
               f"localStorage.setItem('pc_lang','{langue}')"]
         if connecte:
             js += [f"localStorage.setItem('pronoclub_session',JSON.stringify({{token:'{JETON}',pseudo:'Karim'}}))",

@@ -940,9 +940,9 @@ function renderSlip(){
   let body='';
   if(c.sels.length>1||ui.mode==='combi')body+='<div class="seg" style="margin-bottom:10px"><button data-mode="simple" class="'+(ui.mode==='simple'?'on':'')+'" style="flex:1">Simple</button><button data-mode="combi" class="'+(ui.mode==='combi'?'on':'')+'" style="flex:1">Combiné</button></div>';
   body+=c.sels.map(s=>{const k=selKey(s),o=getOpt(s.m,s.mk,s.opt);
-    return '<div class="sel"><div class="top"><div><div class="pick">'+esc(o.label)+'</div><div class="sub">'+esc(mkTitle(marketOf(s.m,s.mk),s.m))+'</div><div class="sub">'+esc(s.m.home+' – '+s.m.away)+(s.open?'':' · <span style="color:var(--bad)">commencé</span>')+'</div></div><div style="display:flex;align-items:flex-start"><span class="o">'+fo(s.odds)+'</span><button class="rm" data-rm="'+k+'" aria-label="Retirer">×</button></div></div>'+
+    return '<div class="sel"><div class="top"><div><div class="pick">'+esc(o.label)+'</div><div class="sub">'+esc(mkTitle(marketOf(s.m,s.mk),s.m))+'</div><div class="sub">'+esc(s.m.home+' – '+s.m.away)+(s.open?'':' · <span style="color:var(--bad)">commencé</span>')+'</div></div><div style="display:flex;align-items:flex-start"><span class="o">'+foN(s.odds)+'</span><button class="rm" data-rm="'+k+'" aria-label="Retirer">×</button></div></div>'+
     (ui.mode==='simple'?'<div class="stake"><input type="number" min="1" step="1" inputmode="numeric" data-stake="'+k+'" value="'+(ui.stakes[k]??'')+'" aria-label="Mise"><span class="g" data-g="'+k+'">→ '+nf((Math.floor(+ui.stakes[k]||0))*s.odds*c.bm)+' '+payCur()+'</span></div>'+qs(k):'')+'</div>'}).join('');
-  if(ui.mode==='combi')body+=c.groups.filter(g=>g.mm).map(g=>'<div class="mm-row"><span>🧩 Combiné même match<small>'+esc(g.m.home+' – '+g.m.away)+' · '+g.list.length+' paris</small></span><b>'+(g.odds?fo(g.odds):'✗')+'</b></div>').join('');
+  if(ui.mode==='combi')body+=c.groups.filter(g=>g.mm).map(g=>'<div class="mm-row"><span>🧩 Combiné même match<small>'+esc(g.m.home+' – '+g.m.away)+' · '+g.list.length+' paris</small></span><b>'+(g.odds?foN(g.odds):'✗')+'</b></div>').join('');
   else if(c.sels.length>1&&new Set(c.sels.map(s=>s.matchId)).size<c.sels.length)body+='<div class="mm-hint">🧩 Astuce : passe en <b>Combiné</b> pour créer un <b>combiné même match</b> avec une seule grosse cote.</div>';
   if(ui.mode==='combi')body+='<div class="sel"><div class="row"><span>Cote totale</span><span class="v" style="color:var(--acc)">'+fo(c.combiOdds)+'</span></div><div class="stake"><input type="number" min="1" step="1" inputmode="numeric" data-stake="__combi" value="'+ui.combi+'" aria-label="Mise du combiné"></div>'+qs('__combi')+'</div>';
   $('#slipBody').innerHTML=body;
@@ -953,7 +953,11 @@ function slipFootHtml(c){
   let extras='';
   if(state.inv.boost>0||state.inv.shield>0||(state.inv.boost25||0)>0)extras='<div class="extras">'+('')+(state.inv.boost>0?ex('boost','🚀','Boost +10 %',ui.boost,state.inv.boost):'')+(state.inv.shield>0?ex('shield','🛡️','Assurance',ui.shield,state.inv.shield):'')+(!c.single?'<span style="font-size:12px;color:var(--muted)">Bonus utilisables sur un seul pari (1 simple ou 1 combiné).</span>':'')+'</div>';
   const pay='<div class="paych"><span>Si je gagne, je veux :</span><div class="seg"><button data-pay="d" class="'+(ui.pay!=='c'?'on':'')+'">💎 Des diamants</button><button data-pay="c" class="'+(ui.pay==='c'?'on':'')+'">🪙 Des pièces</button></div><small>'+(ui.pay==='c'?'Les pièces gagnées s\'ajoutent à tes pièces pour rejouer. Elles ne comptent pas pour le classement.':'Les diamants comptent pour le classement et servent dans la boutique.')+'</small></div>';
-  return extras+pay+'<div class="row"><span>Mise totale</span><span class="v" style="color:var(--coin)">'+nf(c.total)+' 🪙</span></div>'+
+  // bonus du Nouvel An : rappel avant minuit, plafond du solde pendant les 5 minutes
+  const cap=ui.pay==='c'?2e6:5e7,av=NX_DEB-nxNow();
+  const nx=c.nx>1?'<div class="nya-note on"><b>🎆 Cotes ×356 appliquées</b>'+(c.gain>cap?'<small>'+(ui.pay==='c'?'Attention : le solde de pièces est limité à 2 000 000.':'Attention : le solde de diamants est limité à 50 000 000.')+'</small>':'')+'</div>':
+    av>0&&av<12*3600e3&&c.sels.length?'<div class="nya-note"><b>🎆 Attends minuit pour valider</b><small>De 00h00 à 00h05, toutes les cotes sont ×356. Avant, la cote est normale.</small></div>':'';
+  return nx+extras+pay+'<div class="row"><span>Mise totale</span><span class="v" style="color:var(--coin)">'+nf(c.total)+' 🪙</span></div>'+
    '<div class="row big"><span>Gain possible</span><span class="v">'+nf(c.gain)+' '+payCur()+'</span></div>'+
    '<button class="btn" id="place" '+(c.err?'disabled':'')+'>Valider le pari</button><div class="err">'+(c.err||'')+'</div>';
 }

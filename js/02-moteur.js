@@ -333,10 +333,10 @@ function cashValue(b){
   let f=1,pend=0;
   for(const s of b.sels){const m=findMatch(s.matchId);if(!m)return null;
     if(m.x)continue;
-    if(m.s){const o=getOpt(m,s.mk,s.opt);if(!(o&&o.fn(m.s[0],m.s[1],m.s[2])))return null;f*=s.odds;continue}
-    const c=curOddsSel(m,s);if(!c)return null;f*=s.odds/c;pend++}
+    if(m.s){const o=getOpt(m,s.mk,s.opt);if(!(o&&o.fn(m.s[0],m.s[1],m.s[2])))return null;f*=s.nb||s.odds;continue}
+    const c=curOddsSel(m,s);if(!c)return null;f*=(s.nb||s.odds)/c;pend++}
   if(!pend)return null;
-  // le boost ne compte pas dans l'encaissement : il ne paie que si le pari est gagné jusqu'au bout
+  // le boost (et le ×356 du Nouvel An) ne compte pas dans l'encaissement : il ne paie que si le pari est gagné jusqu'au bout
   let v=b.stake*f*0.94;v=Math.min(v,b.stake*b.odds*0.97);
   return Math.max(1,Math.floor(v))}
 function cashBtn(b,v){return v!=null?'<button class="cashbtn" data-cash="'+b.id+'" data-v="'+v+'">💸 Encaisser <b>'+nf(v)+' '+bcur(b)+'</b><em></em></button>':'<div class="cashbtn off" data-cashph="'+b.id+'">💸 Encaissement indisponible pour le moment</div>'}

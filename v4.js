@@ -290,7 +290,7 @@ function pieces(de,vers,n){
 }
 // un ticket pour tout ce qui vient d'être validé (un combiné, ou plusieurs paris simples)
 const ticket=B=>{const b=B[0],un=B.length===1,L=un?b.sels||[]:B.map(x=>x.sels[0]),mise=B.reduce((a,x)=>a+x.stake,0),gain=B.reduce((a,x)=>a+x.stake*x.odds,0);
-  return '<div class="tk"><div class="tk-h"><b>PRONO<span>CLUB</span></b><small>'+esc(un?b.type:B.length+' paris simples')+'</small></div>'+L.slice(0,3).map(x=>'<div class="tk-l"><span><b>'+esc(x.pick)+'</b><small>'+esc(x.match)+'</small></span><em>'+fo(x.odds)+'</em></div>').join('')+(L.length>3?'<p>et '+(L.length-3)+' autre'+(L.length>4?'s':'')+'</p>':'')+
+  return '<div class="tk"><div class="tk-h"><b>PRONO<span>CLUB</span></b><small>'+esc(un?b.type:B.length+' paris simples')+'</small></div>'+L.slice(0,3).map(x=>'<div class="tk-l"><span><b>'+esc(x.pick)+'</b><small>'+esc(x.match)+'</small></span><em>'+fo(un?oSel(x,b):+x.odds)+'</em></div>').join('')+(L.length>3?'<p>et '+(L.length-3)+' autre'+(L.length>4?'s':'')+'</p>':'')+
   '<div class="tk-f"><span>Mise<b>'+nf(mise)+'</b></span>'+(un?'<span>Cote<b>'+fo(b.odds)+'</b></span>':'')+'<span>Gain possible<b>'+nf(gain)+'</b></span></div><i class="tk-t">Validé</i></div>'};
 const P0=window.placeBetsNow;
 if(typeof P0==='function')window.placeBetsNow=placeBetsNow=function(){

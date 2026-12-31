@@ -232,7 +232,7 @@ function compareHtml(){
   let prob='';const o=F.m.o;
   if(Array.isArray(o)&&o.length>=2&&o.every(x=>x>1)){const inv=o.map(x=>1/x),s=inv.reduce((a,b)=>a+b,0),p=inv.map(x=>Math.round(100*x/s));
     const lab=o.length===3?[F.m.home,'Nul',F.m.away]:[F.m.home,F.m.away];
-    prob='<h5 class="fm-sub">Chances selon les cotes</h5><div class="fm-prob">'+p.map((v,i)=>'<div><b>'+v+' %</b><span>'+E(lab[i])+'</span><small>cote '+fo(o[i])+'</small></div>').join('')+'</div><div class="fm-wdl-b">'+p.map(v=>'<i style="width:'+v+'%"></i>').join('')+'</div>';}
+    prob='<h5 class="fm-sub">Chances selon les cotes</h5><div class="fm-prob">'+p.map((v,i)=>'<div><b>'+v+' %</b><span>'+E(lab[i])+'</span><small>cote '+foN(o[i])+'</small></div>').join('')+'</div><div class="fm-wdl-b">'+p.map(v=>'<i style="width:'+v+'%"></i>').join('')+'</div>';}
   if(!rows.length&&!prob)return NA('Données de comparaison indisponibles pour ce match.');
   return (rows.length?'<div class="fm-leg"><span>'+E(F.m.home)+'</span><span>'+E(F.m.away)+'</span></div>'+rows.join(''):NA('Classement et bilan indisponibles pour cette compétition.'))+prob;
 }

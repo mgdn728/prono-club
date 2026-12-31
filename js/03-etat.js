@@ -229,6 +229,7 @@ function settle(){
       if(lateEv(m,s)){s.void=true;s.late=1;return}
       allVoid=false;const o=getOpt(m,s.mk,s.opt);
       if(!(o&&o.fn(m.s[0],m.s[1],m.s[2])))won=false;else odds*=s.odds});
+    if(b.nx>1&&b.sels.some(s=>s.nb&&s.void))odds*=b.nx; // combiné : le match qui portait le ×356 est annulé, le bonus reste dû
     if(b.boost)odds*=b.boost===true?1.1:Math.min(1.25,+b.boost||1);
     const PC=b.pay==='c';
     if(allVoid){b.status='void';b.payout=b.stake;if(PC)state.coins+=b.stake;else state.diamonds+=b.stake;toast(b.sels.some(s=>s.late)?'↩️ Pari annulé : un but a été marqué au moment du pari. Mise rendue ('+nf(b.stake)+' '+bcur(b)+')':'↩️ Match annulé : mise rendue ('+nf(b.stake)+' '+bcur(b)+')')}
@@ -283,7 +284,7 @@ function slipCalc(){
   ui.slip=ui.slip.filter(s=>{const m=findMatch(s.matchId);return !m||!!getOpt(m,s.mk,s.opt)});
   const sels=ui.slip.map(s=>{const m=findMatch(s.matchId);return{...s,m,odds:m?(s.bo||oddsOf(m,s.mk,s.opt)):1,open:m&&(m.L?liveOpen(m):status(m)==='avenir')}}).filter(s=>s.m&&s.odds);
   const single=(ui.mode==='simple'&&sels.length===1)||(ui.mode==='combi'&&sels.length>=2);
-  const b25On=ui.boost25&&single&&(state.inv.boost25||0)>0, boostOn=!b25On&&ui.boost&&single&&state.inv.boost>0, shieldOn=ui.shield&&single&&state.inv.shield>0, bm=b25On?1.1:boostOn?1.1:1;
+  const b25On=ui.boost25&&single&&(state.inv.boost25||0)>0, boostOn=!b25On&&ui.boost&&single&&state.inv.boost>0, shieldOn=ui.shield&&single&&state.inv.shield>0, nx=nxMul(), bm=(b25On?1.1:boostOn?1.1:1)*nx;
   let total=0,gain=0,err='',combiOdds=1;const groups=[];
   if(ui.mode==='simple'){
     for(const s of sels){const st=Math.max(0,Math.floor(+ui.stakes[selKey(s)]||0));total+=st;gain+=st*s.odds*bm}
@@ -304,26 +305,29 @@ function slipCalc(){
   if(!err&&total>0){const left=BET_DAY-stakedToday();if(total>left)err=left>0?'Limite du jour : '+nf(BET_DAY)+' pièces misées sur les matchs. Il te reste '+nf(left)+' pièces à miser aujourd\'hui.':'Tu as atteint la limite du jour ('+nf(BET_DAY)+' pièces misées sur les matchs). Reviens demain !'}
   if(!err&&sels.some(s=>s.bo)&&(ui.mode==='simple'?sels.some(s=>s.bo&&Math.floor(+ui.stakes[selKey(s)]||0)>10000):total>10000))err='Cote boostée : mise maximum 10 000 pièces.';
   if(!err&&sels.some(s=>s.bo)&&state.boostDay===today())err='Tu as déjà joué la cote boostée aujourd\'hui.';
+  if(!err&&nx>1&&gain>NX_MAXG)err='Gain maximum : '+nf(NX_MAXG)+' par coupon. Baisse un peu ta mise.';
   if(!err&&sels.length&&(ui.mode==='simple'?sels.some(s=>!(Math.floor(+ui.stakes[selKey(s)]||0)>0)):!(total>0)))err='Indiquez une mise pour chaque pari.';
-  return{sels,single,boostOn,b25On,bm,shieldOn,total,gain,err,combiOdds,groups};
+  return{sels,single,boostOn,b25On,bm,nx,shieldOn,total,gain,err,combiOdds,groups};
 }
 // paris en direct : validation après quelques secondes, on revérifie le score (comme les vrais bookmakers)
 let lvWait=false;
 function placeBets(){
   const c=slipCalc();if(c.err||!c.sels.length||lvWait)return;
   const lv=c.sels.filter(s=>s.m.L&&s.m.lv&&s.m.lv.st==='in');if(!lv.length)return placeBetsNow();
-  const sc0=lv.map(s=>JSON.stringify(s.m.lv.s)+'|'+s.m.lv.chg),ids=lv.map(s=>s.m.id);lvWait=true;let n=6;
+  const sc0=lv.map(s=>JSON.stringify(s.m.lv.s)+'|'+s.m.lv.chg),ids=lv.map(s=>s.m.id);nx0=nxMul();lvWait=true;let n=6;
   popup('<div class="pop-ic big">⏳</div><h3>Validation du pari en direct…</h3><p>On vérifie qu\'il ne s\'est rien passé dans le match.</p><div class="lvw-n" id="lvwN">'+n+'</div>');
   const tk=setInterval(()=>{n--;const e=document.getElementById('lvwN');if(e)e.textContent=Math.max(0,n)},1000);
   setTimeout(async()=>{liveLast=0;await liveLoad();clearInterval(tk);lvWait=false;
     const c2=slipCalc(),bad=c2.err||ids.some((id,i)=>{const m=LV[id];return !m||!m.lv||JSON.stringify(m.lv.s)+'|'+m.lv.chg!==sc0[i]||!liveOpen(m)});
     try{popQ.length=0}catch(e){}closePop();
     if(bad){toast('⚠️ Il s\'est passé quelque chose dans le match : pari refusé, aucune pièce retirée.');renderAll();return}
+    if(nxMul()<nx0){toast('⏱ Le bonus ×356 s\'est terminé pendant la vérification : pari non placé, aucune pièce retirée.');renderAll();return}
     placeBetsNow()},6000)}
 function placeBetsNow(){
   const c=slipCalc();if(c.err||!c.sels.length)return;
   const snap=s=>({matchId:s.matchId,mk:s.mk,opt:s.opt,odds:s.odds,sp:s.m.sp,bo:s.bo?1:undefined,match:s.m.home+' – '+s.m.away,market:mkTitle(marketOf(s.m,s.mk),s.m),pick:getOpt(s.m,s.mk,s.opt).label,comp:s.m.flag+' '+s.m.comp,ko:s.m.ko,live:s.m.L?(s.m.lv.s||[0,0]).join('-')+' · '+liveClock(s.m.lv):undefined,lt:s.m.L&&s.m.lv.st==='in'?lnow():undefined});
   const ex=evVal('dia'),PC=ui.pay==='c',base={placedAt:Date.now(),status:'pending',boost:c.b25On?1.1:c.boostOn,shield:c.shieldOn,evx:ex>1&&!PC?ex:undefined,pay:PC?'c':undefined};
+  const n0=state.bets.length;
   if(c.sels.some(s=>s.bo))state.boostDay=today();
   if(ui.mode==='simple'){
     for(const s of c.sels){const st=Math.floor(+ui.stakes[selKey(s)]);state.bets.push({...base,id:uid(),type:'Simple',sels:[snap(s)],stake:st,odds:Math.round(s.odds*c.bm*100)/100})}
@@ -332,6 +336,7 @@ function placeBetsNow(){
     const legs=c.groups.map(g=>g.mm?snapMM(g):snap(g.list[0]));
     state.bets.push({...base,id:uid(),type:legs.length===1?'Combiné même match':'Combiné ('+legs.length+')',sels:legs,stake:Math.floor(+ui.combi),odds:c.combiOdds});
   }
+  if(c.nx>1)state.bets.slice(n0).forEach(nxPose);
   state.coins-=c.total;
   if(c.boostOn)state.inv.boost--;
   if(c.b25On)state.inv.boost25--;
