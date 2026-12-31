@@ -1,212 +1,167 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr"><head><meta charset="utf-8"><title>La capsule 2027</title>
+<!-- Vidéo du 31/12/2026 midi : « La capsule 2027 » (débat / interaction). Coffre-fort doré gravé, 5 fiches qui entrent dans le coffre,
+     compte à rebours 5-4-3-2-1, scellé « OUVERTURE 31.12.2027 », vrais écrans (onglet Noël : Pronos spéciaux ; Leeds – Everton du 1er janvier).
+     Tout est compté en temps (B = 60/108 s), musique musique-capsule.m4a (faite par musique-capsule.py). -->
 <style>
 @font-face{font-family:A;src:url(anton.woff2)}
-@font-face{font-family:S;src:url(sora.woff2)}
-:root{--n:#080A0F;--o:#D9A441;--o2:#F3D28A}
+@font-face{font-family:So;src:url(sora.woff2)}
+@font-face{font-family:Cr;src:url(crimson-i.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:var(--n);color:#fff;font-family:S}
-#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#16130d 0%,#0b0c10 50%,#050608 100%)}
-#grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(217,164,65,.16) 1.6px,transparent 2.2px);background-size:16px 16px}
-#scan{position:absolute;left:0;right:0;height:260px;background:linear-gradient(180deg,transparent,rgba(243,210,138,.07),transparent)}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75) 100%)}
-.sc{position:absolute;inset:0;opacity:0}
-.led{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 64%);-webkit-mask-size:9px 9px;mask-image:radial-gradient(circle,#000 58%,transparent 64%);mask-size:9px 9px}
-.glow{filter:drop-shadow(0 0 18px rgba(217,164,65,.55))}
-.big{font-family:A;text-transform:uppercase;line-height:1.04;letter-spacing:1px}
-.or{color:var(--o)}
-#top{position:absolute;left:60px;right:60px;top:64px;display:flex;align-items:center;justify-content:space-between}
-#logo{display:flex;align-items:center;gap:16px;font:700 34px S}
-#logo img{width:64px;height:64px;border-radius:15px}
-#logo b{color:var(--o)}
-#prog{display:flex;gap:14px}
-.pq{width:70px;height:46px;border-radius:10px;border:2px solid rgba(217,164,65,.35);display:flex;align-items:center;justify-content:center;font:700 22px S;color:rgba(217,164,65,.5)}
-.pq.on{background:var(--o);color:#0b0b0e;border-color:var(--o);box-shadow:0 0 22px rgba(217,164,65,.6)}
-.pq.cur{border-color:var(--o2);color:var(--o2)}
-/* accroche */
-#y26{position:absolute;left:0;right:0;top:250px;text-align:center;font:400 470px/1 A;color:var(--o)}
-#h1{position:absolute;left:70px;right:70px;top:820px;text-align:center;font-size:112px}
-#h2{position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:600 54px/1.35 S;color:#e9e6df}
-#h3{position:absolute;left:70px;right:70px;top:1520px;text-align:center;font:700 56px/1.3 S;color:var(--o)}
-/* question */
-#mois{position:absolute;left:0;right:0;top:220px;text-align:center;font:400 120px/1 A;color:var(--o);letter-spacing:8px}
-#qn{position:absolute;left:0;right:0;top:370px;text-align:center;font:700 30px S;letter-spacing:10px;color:rgba(255,255,255,.6)}
-#qt{position:absolute;left:80px;right:80px;top:430px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 68px/1.18 S}
-.rep{position:absolute;left:90px;width:900px;height:132px;border-radius:24px;border:3px solid rgba(217,164,65,.45);background:rgba(20,18,14,.85);display:flex;align-items:center;padding:0 34px;gap:30px;font:700 54px S;overflow:hidden}
-.rep .l{width:74px;height:74px;border-radius:50%;border:3px solid var(--o);display:flex;align-items:center;justify-content:center;font:400 46px A;color:var(--o);flex:none}
-.rep .tx{flex:1}
-.rep .ck{font:400 70px A;color:#0b0b0e;opacity:0}
-.rep .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c48f2f,#F3D28A);z-index:-1}
-.rep.good{color:#0b0b0e}
-.rep.good .l{border-color:#0b0b0e;color:#0b0b0e}
-#cd{position:absolute;left:0;right:0;top:1290px;display:flex;justify-content:center;gap:26px}
-.dot{width:40px;height:40px;border-radius:50%;background:var(--o);box-shadow:0 0 20px rgba(217,164,65,.8)}
-#fact{position:absolute;left:90px;right:90px;top:1370px;text-align:center;font:600 52px/1.34 S;color:#f2efe8}
-#fact b{color:var(--o)}
-#src{position:absolute;left:0;right:0;top:1760px;text-align:center;font:500 26px S;color:rgba(255,255,255,.4)}
-#qqq{position:absolute;left:0;right:0;top:1300px;text-align:center;font:400 200px/1 A;color:var(--o)}
-#stamp{position:absolute;left:170px;right:170px;top:1530px;text-align:center;font:400 64px/1.15 A;color:var(--o);border:6px solid var(--o);border-radius:18px;padding:16px 10px;text-transform:uppercase;letter-spacing:2px}
-/* appli */
-#at{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px}
-.card{position:absolute;left:90px;width:900px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 3px rgba(217,164,65,.5)}
-.card img{display:block;width:900px}
-#cp{top:470px}
-#cc{top:870px}
-#fr{position:absolute;border:6px solid var(--o2);border-radius:22px;box-shadow:0 0 30px rgba(243,210,138,.8);opacity:0}
-#hier{position:absolute;left:70px;right:70px;top:1440px;text-align:center;font:600 46px/1.4 S;color:#e9e6df}
-#hier .ok{color:#7fd88f}#hier .ko{color:#ff6b6b}
-/* cta */
-#c1{position:absolute;left:0;right:0;top:330px;text-align:center;font:400 300px/1 A;color:var(--o)}
-#c2{position:absolute;left:70px;right:70px;top:760px;text-align:center;font-size:96px}
-#c3{position:absolute;left:70px;right:70px;top:1190px;text-align:center;font:600 56px/1.35 S;color:#e9e6df}
-/* fin */
-#fl{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:66px;box-shadow:0 0 80px rgba(217,164,65,.45)}
-#f1{position:absolute;left:0;right:0;top:860px;text-align:center;font:800 76px S}
-#f1 b{color:var(--o)}
-#f2{position:absolute;left:0;right:0;top:990px;text-align:center;font:400 120px A;color:var(--o);letter-spacing:2px}
-#f3{position:absolute;left:0;right:0;top:1160px;text-align:center;font:700 52px S}
-#f4{position:absolute;left:80px;right:80px;top:1340px;text-align:center;font:500 38px/1.5 S;color:rgba(255,255,255,.7)}
-</style></head><body>
-<div id="bg"></div><div id="grid"></div><div id="scan"></div>
-
-<div class="sc" id="sA">
-  <div id="y26" class="led glow">2026</div>
-  <div id="h1" class="big">T'as vraiment suivi<br>le foot <span class="or">cette&nbsp;année&nbsp;?</span></div>
-  <div id="h2">5 questions. 3 secondes chacune.</div>
-  <div id="h3">La 5<sup>e</sup> : personne n'a<br>encore la réponse.</div>
+html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 900px 900px at 540px 640px,#1c160b 0%,#0d0d0f 55%,#080A0F 100%)}
+.ab{position:absolute}
+.gold{padding-top:.14em;margin-top:-.14em;background:linear-gradient(180deg,#fff1c9 0%,#f0c76a 30%,#d9a441 55%,#8a5f1c 80%,#e9c26f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t{font-family:A;color:#fff;text-transform:uppercase;letter-spacing:2px;text-align:center;width:1080px;left:0;line-height:1.02}
+.s{font-family:So;color:#e9e4d8;text-align:center;width:1080px;left:0}
+/* coffre */
+#vault{left:540px;top:640px;width:0;height:0}
+#door{position:absolute;left:-420px;top:-420px;width:840px;height:840px;border-radius:50%;
+  background:radial-gradient(circle,#15120c 0 52%,transparent 52.3%),
+  repeating-conic-gradient(from 0deg,#d9a441 0 .6deg,transparent .6deg 6deg),
+  radial-gradient(circle,#0b0a08 0 58%,#3a2a10 58.5%,#d9a441 61%,#6d4a15 64%,#1a140b 66%,#0f0d0a 70%,#2a1f0d 93%,#c9973d 95.5%,#5a3e12 98%,#0f0d0a 100%);
+  box-shadow:0 0 90px rgba(217,164,65,.25),inset 0 0 60px #000}
+#ticks{position:absolute;left:-420px;top:-420px;width:840px;height:840px;border-radius:50%}
+.tk{position:absolute;left:414px;top:22px;width:12px;height:30px;border-radius:4px;background:#3b2c12;transform-origin:6px 398px}
+.bolt{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c4,#d9a441 40%,#5b3d10 90%);box-shadow:0 4px 10px #000}
+#wheel{position:absolute;left:-200px;top:-200px;width:400px;height:400px}
+.spk{position:absolute;left:186px;top:0;width:28px;height:400px;border-radius:14px;background:linear-gradient(90deg,#6b4a16,#f3d27e 45%,#a7761f 70%,#4d340d)}
+#hub{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3cc,#e2b04f 35%,#7d5517 80%,#3b280a);box-shadow:0 0 30px rgba(0,0,0,.8)}
+#slot{position:absolute;left:-150px;top:-14px;width:300px;height:28px;border-radius:14px;background:#000;box-shadow:0 0 0 4px #8a5f1c,0 0 40px rgba(255,210,120,.0)}
+#beam{position:absolute;left:-420px;top:-420px;width:840px;height:840px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.95) 0,rgba(240,190,90,.5) 18%,rgba(217,164,65,0) 55%);mix-blend-mode:screen;opacity:0}
+#num{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#0b0a08 60%,#1a140b);border:8px solid #d9a441;box-shadow:0 0 60px rgba(240,199,106,.6);font-family:A;font-size:240px;text-align:center;line-height:324px;color:#fff;opacity:0}
+/* fiche */
+#card{left:120px;top:1130px;width:840px;height:520px;border-radius:30px;background:linear-gradient(160deg,#17130b,#0d0c0a 60%,#141008);border:3px solid #d9a441;box-shadow:0 30px 80px #000,inset 0 0 0 10px rgba(217,164,65,.08);opacity:0;transform-origin:420px 260px}
+#card .lab{position:absolute;left:44px;top:34px;font-family:So;font-size:30px;font-weight:700;color:#d9a441;letter-spacing:6px}
+#card .no{position:absolute;right:44px;top:30px;font-family:A;font-size:40px;color:#d9a441}
+#card .q{position:absolute;left:40px;right:40px;top:110px;font-family:A;font-size:84px;line-height:1.05;color:#fff;text-transform:uppercase;text-align:left}
+#card .ans{position:absolute;left:44px;right:44px;bottom:50px;height:90px;border-bottom:3px dashed rgba(217,164,65,.7);font-family:Cr;font-size:70px;color:#f0c76a}
+#card .ans span.c{display:inline-block;width:5px;height:64px;background:#f0c76a;vertical-align:-6px;margin-left:6px}
+#dots{left:0;width:1080px;top:150px;text-align:center}
+#dots i{display:inline-block;width:26px;height:26px;border-radius:50%;margin:0 12px;border:3px solid #d9a441;background:transparent}
+#top{top:72px;font-family:So;font-weight:700;font-size:30px;letter-spacing:10px;color:#d9a441}
+/* écrans */
+.ph{position:absolute;left:90px;width:900px;border-radius:34px;overflow:hidden;border:3px solid #d9a441;box-shadow:0 40px 100px #000;opacity:0}
+.ph img{display:block;width:900px}
+.fr{position:absolute;border:7px solid #f0c76a;border-radius:30px;box-shadow:0 0 40px rgba(240,199,106,.8);opacity:0}
+#seal{left:140px;top:1210px;width:800px;height:300px;border:8px double #d9a441;border-radius:24px;transform:rotate(-6deg);opacity:0}
+#seal b{display:block;font-family:A;font-size:120px;text-align:center;line-height:150px;letter-spacing:12px}
+#seal small{display:block;font-family:So;font-weight:700;font-size:40px;text-align:center;color:#fff;letter-spacing:3px}
+.p{position:absolute;width:12px;height:12px;border-radius:50%;background:#f6d488;box-shadow:0 0 14px #f0c76a}
+#logo{left:390px;top:560px;width:300px;height:300px;border-radius:66px;box-shadow:0 0 80px rgba(217,164,65,.45);opacity:0}
+#flash{inset:0;background:#fff3d0;opacity:0;mix-blend-mode:screen}
+#grain{inset:0;opacity:.06;background:repeating-radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1px 3px)}
+</style></head><body><div id="st">
+<div id="parts" class="ab" style="inset:0"></div>
+<div id="vault" class="ab"><div id="door"></div><div id="ticks"></div><div id="bolts"></div><div id="beam"></div><div id="slot"></div><div id="wheel"><div class="spk"></div><div class="spk"></div><div class="spk"></div></div><div id="hub"></div><div id="num">5</div></div>
+<div id="top" class="ab s">31 · 12 · 2026</div>
+<div id="dots" class="ab"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="h1" class="ab t" style="top:1170px;font-size:118px"></div>
+<div id="h2" class="ab s" style="top:1560px;font-size:46px"></div>
+<div id="card" class="ab"><div class="lab">LA CAPSULE 2027</div><div class="no">1/5</div><div class="q"></div><div class="ans"></div></div>
+<div id="seal" class="ab"><b class="gold">SCELLÉ</b><small>OUVERTURE : 31.12.2027</small></div>
+<div id="ph1" class="ph" style="top:620px"><img src="noel-capsule.png"></div>
+<div id="ph2" class="ph" style="top:700px"><img src="leeds-everton.png"></div>
+<div id="fr" class="fr"></div>
+<img id="logo" class="ab" src="icon-512.png">
+<div id="flash" class="ab"></div><div id="grain" class="ab"></div>
 </div>
-
-<div class="sc" id="sQ">
-  <div id="mois" class="led glow"></div>
-  <div id="qn"></div>
-  <div id="qt"></div>
-  <div class="rep" id="r0" style="top:800px"><div class="fill"></div><div class="l">A</div><div class="tx"></div><div class="ck">✓</div></div>
-  <div class="rep" id="r1" style="top:960px"><div class="fill"></div><div class="l">B</div><div class="tx"></div><div class="ck">✓</div></div>
-  <div class="rep" id="r2" style="top:1120px"><div class="fill"></div><div class="l">C</div><div class="tx"></div><div class="ck">✓</div></div>
-  <div id="cd"></div>
-  <div id="fact"></div>
-  <div id="qqq" class="led glow">???</div>
-  <div id="stamp">Réponse ce soir<br>vers 23 h</div>
-</div>
-
-<div class="sc" id="sP">
-  <div id="at" class="big">Même notre prédiction<br><span class="or">hésite.</span></div>
-  <div class="card" id="cp"><img src="fiche-pred.png"></div>
-  <div class="card" id="cc"><img src="carte.png"><div id="fr"></div></div>
-  <div id="hier">Et oui, on se trompe aussi.<br>Hier : Benfica <span class="ok">✔</span> 3-1 · Man&nbsp;City&nbsp;<span class="ko">✘</span>&nbsp;0-0</div>
-</div>
-
-<div class="sc" id="sC">
-  <div id="c1" class="led glow">?/4</div>
-  <div id="c2" class="big">Ton score <span class="or">en commentaire</span></div>
-  <div id="c3">+ ta réponse à la question 5<br><br>Identifie le pote qui dit<br>qu'il a <span class="or">« tout suivi »</span></div>
-</div>
-
-<div class="sc" id="sE">
-  <img id="fl" src="icon-512.png">
-  <div id="f1">Prono<b>Club</b></div>
-  <div id="f2">prono-club.fr</div>
-  <div id="f3">Lien en bio</div>
-  <div id="f4">Jeu gratuit · aucun argent réel<br>Pronostics indicatifs</div>
-</div>
-
-<div id="top"><div id="logo"><img src="icon-512.png"><span>Prono<b>Club</b></span></div>
-  <div id="prog"><div class="pq">Q1</div><div class="pq">Q2</div><div class="pq">Q3</div><div class="pq">Q4</div><div class="pq">Q5</div></div></div>
-<div id="src"></div>
-<div id="vig"></div>
 <script>
-const B=60/115.4;           // une noire
-const D=80*B;               // 41,6 s
-const Q0=[8,18,28,38,48];   // début de chaque question (en temps)
-const QS=[
- {m:'MAI 2026',q:'Finale de la C1,<br>PSG – Arsenal :<br>comment ça finit&nbsp;?',r:['2-0 pour le PSG','1-1, tirs au but','Arsenal gagne 3-2'],g:1,
-  f:'Le PSG gagne <b>aux tirs au but</b> et garde son titre (Budapest,&nbsp;30&nbsp;mai).',s:'Source : UEFA, Euronews'},
- {m:'JUILLET 2026',q:'Qui est champion<br>du monde 2026 ?',r:['Argentine','France','Espagne'],g:2,
-  f:'<b>1-0 contre l\'Argentine</b>, après prolongation. Ferran&nbsp;Torres, 106<sup>e</sup>&nbsp;minute.',s:'Source : FIFA, Sortiraparis'},
- {m:'JUILLET 2026',q:'Combien de buts a marqué<br>Mbappé à ce Mondial&nbsp;?',r:['10 buts','6 buts','8 buts'],g:0,
-  f:'Et <b>22 buts en Coupe du monde</b> au total&nbsp;: record de l\'histoire, devant Messi&nbsp;(21).',s:'Source : Euronews, Paris Match'},
- {m:'OCTOBRE 2026',q:'Qui a gagné<br>le Ballon d\'Or 2026 ?',r:['Lamine Yamal','Harry Kane','Kylian Mbappé'],g:1,
-  f:'<b>Premier Anglais</b> à le gagner depuis Michael&nbsp;Owen, en&nbsp;2001.',s:'Source : theScore, Paris Match'},
- {m:'CE SOIR · 21H15',q:'Aston Villa – Liverpool.<br>Qui gagne ?',r:['Aston Villa · cote 2,50','Match nul · cote 3,90','Liverpool · cote 2,55'],g:-1,
-  f:'',s:'Cotes du site, proches des bookmakers (30/12)'}
-];
-const $=id=>document.getElementById(id);
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const ez=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
-const eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-// apparition « panneau LED » : ligne par ligne (crans de 16 px)
-function wipe(el,p){const h=1920;const r=Math.round(cl(p)*h/16)*16;el.style.clipPath=`inset(0 0 ${h-r}px 0)`;}
-function show(el,o,dy=0,s=1){el.style.opacity=o;el.style.transform=`translateY(${dy}px) scale(${s})`;}
-const dots=$('cd');for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';dots.appendChild(d);}
-let qk=-1;
-function setQ(k){if(qk===k)return;qk=k;const q=QS[k];$('mois').textContent=q.m;$('qn').textContent='QUESTION '+(k+1)+' / 5';$('qt').innerHTML=q.q;
- for(let i=0;i<3;i++){$('r'+i).querySelector('.tx').textContent=q.r[i];}$('fact').innerHTML=q.f;}
+const B=60/108,D=42.3,b=k=>k*B;
+const $=q=>document.querySelector(q);
+const cl=(x,a=0,c=1)=>Math.max(a,Math.min(c,x)),E=x=>1-Math.pow(1-cl(x),3),EI=x=>{x=cl(x);return x*x*x},EB=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lin=(t,a,d)=>cl((t-a)/d);
+// graduations et boulons
+(()=>{let h='';for(let i=0;i<60;i++)h+='<div class="tk" style="transform:rotate('+i*6+'deg)"></div>';$('#ticks').innerHTML=h;
+ let g='';for(let i=0;i<10;i++){const a=i/10*2*Math.PI;g+='<div class="bolt" style="left:'+Math.round(Math.cos(a)*345)+'px;top:'+Math.round(Math.sin(a)*345)+'px"></div>'}$('#bolts').innerHTML=g;
+ document.querySelectorAll('.spk').forEach((s,i)=>s.style.transform='rotate('+i*60+'deg)');
+ let p='';for(let i=0;i<70;i++)p+='<div class="p"></div>';$('#parts').innerHTML=p})();
+const TK=[...document.querySelectorAll('.tk')],PS=[...document.querySelectorAll('.p')],DT=[...document.querySelectorAll('#dots i')];
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const QS=[['Le champion de Ligue\u00a01\u00a0?'],['Le vainqueur de la Ligue des champions\u00a0?'],['Le Ballon d\'Or 2027\u00a0?'],['Le gros flop de l\'année\u00a0?'],['Le pote qui aura tout faux\u00a0?']];
+const C0=k=>b(16+6*k);
+function lines(el,arr,t,a,step,cls){ // lignes qui montent une à une
+  el.innerHTML=arr.map((s,i)=>{const p=E(lin(t,a+i*step,.35));return '<div style="opacity:'+p+';transform:translateY('+(40*(1-p))+'px)"'+(s[1]?' class="gold"':'')+'>'+s[0]+'</div>'}).join('')}
 function render(t){
- const x=t/B;
- $('scan').style.top=(((t*260)%2300)-300)+'px';
- // progression
- const pq=document.querySelectorAll('.pq');
- pq.forEach((e,i)=>{const s=Q0[i];e.className='pq'+(x>=s+5&&i<4?' on':'')+(x>=s&&x<s+10&&!(x>=s+5&&i<4)?' cur':'');});
- $('prog').style.opacity=x<8?cl((x-4)/2):x>=68?cl(1-(x-68)/1):1;
- $('top').style.opacity=x>=74?0:1;
- // accroche 0-8
- const A=$('sA');
- if(x<8.4){A.style.opacity=x<7.6?1:cl(1-(x-7.6)/0.6);wipe($('y26'),x/1.2);
-  show($('h1'),cl((x-1.2)/0.5),40*(1-ez((x-1.2)/0.6)));
-  show($('h2'),cl((x-3.4)/0.5),30*(1-ez((x-3.4)/0.6)));
-  show($('h3'),cl((x-4.6)/0.5),0,1+0.25*(1-eb((x-4.6)/0.7)));
-  $('y26').style.transform=`scale(${1+0.015*Math.sin(x*Math.PI)})`;
- }else A.style.opacity=0;
- // questions
- const Qe=$('sQ');let k=-1;for(let i=0;i<5;i++)if(x>=Q0[i]&&x<Q0[i]+10)k=i;
- if(k>=0){setQ(k);const r=x-Q0[k],q=QS[k];Qe.style.opacity=1;
-  wipe(Qe,r/0.6);if(r>9.5)Qe.style.opacity=cl(1-(r-9.5)/0.5);
-  show($('qt'),cl((r-0.2)/0.4),30*(1-ez((r-0.2)/0.5)));
-  for(let i=0;i<3;i++){const e=$('r'+i),a=r-(0.6+0.3*i);e.style.opacity=cl(a/0.3);e.style.transform=`translateX(${-140*(1-ez(a/0.5))}px)`;
-   const good=q.g===i,rv=r>=5;
-   e.className='rep'+(good&&rv?' good':'');
-   e.querySelector('.fill').style.width=(good&&rv?100*ez((r-5)/0.35):0)+'%';
-   e.querySelector('.ck').style.opacity=good&&rv?cl((r-5.2)/0.2):0;
-   if(rv&&!good&&q.g>=0)e.style.opacity=cl(1-(r-5)/0.3)*0.7+0.3;
-   if(good&&rv)e.style.transform=`scale(${1+0.06*Math.exp(-(r-5)*3)*Math.cos((r-5)*12)})`;
-   if(q.g<0&&r>=5){ // question 5 : les trois réponses clignotent
-    const fl=(Math.floor((r-5)*6+i)%2)?1:0.35;e.style.opacity=r<6.5?fl:0.45;}
+  const h1=$('#h1'),h2=$('#h2');h1.innerHTML='';h2.innerHTML='';h1.style.top='1170px';h1.style.fontSize='118px';h2.style.top='1560px';
+  // --- coffre : position / échelle ---
+  let vy=640,vs=.95,vo=1,wr=0,beam=0,slotG=0;
+  if(t<b(8)){vs=.95+.04*Math.sin(t*2);vo=.55+.45*E(lin(t,0,1.2))}
+  else if(t<b(16)){wr=-200*E(lin(t,b(8),1.4));beam=Math.max(0,1-lin(t,b(8),1.8))*1+.35;vs=.95}
+  else if(t<b(46)){vs=.62;vy=470;slotG=1;wr=-200}
+  else if(t<b(52)){vs=.62+.33*E(lin(t,b(46),.8));vy=470+170*E(lin(t,b(46),.8));const k=Math.floor((t-b(47))/B);wr=-200+(k>=0?(k+1)*72:0)-72*(1-E(((t-b(47))/B)%1))*(k>=0?1:0)}
+  else if(t<b(54)){vs=.95;vy=640;wr=160;beam=Math.max(0,1-lin(t,b(52),1.2))}
+  else if(t<b(70)){vs=.5;vy=330;vo=.25;wr=160}
+  else{vs=.5;vy=330;vo=.0}
+  if(t>=b(52)&&t<b(54)){}
+  if(t>=b(54)&&t<b(55)){const p=E(lin(t,b(54),.6));vs=.95-.45*p;vy=640-310*p;vo=1-.75*p}
+  $('#vault').style.transform='translateY('+(vy-640)+'px) scale('+vs+')';$('#vault').style.opacity=vo;
+  $('#wheel').style.transform='rotate('+(wr+t*4)+'deg)';
+  $('#beam').style.opacity=beam;$('#slot').style.boxShadow='0 0 0 4px #8a5f1c,0 0 '+(20+30*slotG)+'px rgba(255,210,120,'+(.25*slotG)+')';
+  // trotteuse : la graduation du temps en cours s'allume
+  const beat=Math.floor(t/B);TK.forEach((e,i)=>{const on=t<b(8)?(i%15===0||i<=beat*7.5):(i%15===0);e.style.background=on?'#f0c76a':'#3b2c12';e.style.boxShadow=on?'0 0 12px #f0c76a':'none'});
+  // --- haut ---
+  $('#top').style.opacity=t<b(70)?1:0;  const dOn=t>=b(16)&&t<b(52);$('#dots').style.opacity=dOn?1:0;
+  DT.forEach((d,i)=>{const done=t>=C0(i)+b(5);const cur=t>=C0(i)&&!done;d.style.background=done?'#d9a441':cur?'rgba(217,164,65,.35)':'transparent';d.style.transform='scale('+(cur?1.25:1)+')'});
+  // --- accroche 0-8 ---
+  if(t<b(8)){lines(h1,[['Dans 365 jours,'],['on saura qui'],['avait raison.',1]],t,.15,B*1.6);h1.style.opacity=1-lin(t,b(7.6),.3)}
+  // --- titre 8-16 ---
+  else if(t<b(16)){h1.style.fontSize='150px';h1.style.top='1130px';
+    const p=EB(lin(t,b(8),.5));h1.innerHTML='<div class="gold" style="transform:scale('+(.6+.4*p)+');opacity:'+cl(p)+'">La capsule 2027</div>';
+    const q=E(lin(t,b(10.5),.4)),r=E(lin(t,b(12.5),.4));
+    h2.style.top='1330px';h2.innerHTML='<div style="font-size:52px;font-weight:700;opacity:'+q+'">5 pronos pour 2027.<br>Tu réponds aujourd\'hui.</div><div style="margin:44px auto 0;display:inline-block;padding:16px 36px;border:4px solid #d9a441;border-radius:16px;font-family:A;font-size:64px;letter-spacing:4px;color:#f0c76a;opacity:'+r+';transform:scale('+(1.6-.6*EB(lin(t,b(12.5),.4)))+') rotate(-3deg)">INTERDIT DE MODIFIER</div>';
+    h1.style.opacity=h2.style.opacity=1-lin(t,b(15.6),.3)}
+  // --- fiches 16-46 ---
+  const cd=$('#card');cd.style.opacity=0;
+  if(t>=b(16)&&t<b(46)){const k=Math.min(4,Math.floor((t-b(16))/b(6))),a=C0(k),u=t-a;
+    cd.querySelector('.no').textContent=(k+1)+'/5';cd.querySelector('.q').textContent=QS[k][0];
+    const inn=EB(lin(u,0,.45)),out=EI(lin(u,b(4.3),b(.7)));
+    const y=(1-inn)*700-out*920,sc=1-out*.9,rot=(1-inn)*8+out*-4;
+    cd.style.opacity=cl(inn*4)*(1-lin(u,b(4.9),.08));
+    cd.style.transform='translateY('+(y)+'px) scale('+sc+') rotate('+rot+'deg)';
+    // ligne de réponse : curseur qui clignote puis « ? » écrit à la main
+    const w=lin(u,b(1.6),b(1.4));const txt='???'.slice(0,Math.ceil(w*3));
+    cd.querySelector('.ans').innerHTML='<span style="font-family:So;font-size:30px;color:#bda36a;font-style:normal;letter-spacing:3px;vertical-align:14px;margin-right:18px">TA RÉPONSE :</span>'+txt+'<span class="c" style="opacity:'+((u*2.2)%1<.55?1:0)+'"></span>';
+    if(k===4){cd.querySelector('.ans').innerHTML='<span style="font-family:So;font-size:30px;color:#bda36a;letter-spacing:3px;vertical-align:14px;margin-right:18px">TA RÉPONSE :</span><span style="opacity:'+E(lin(u,b(1.6),.3))+'">@ ton pote</span>'}
+    const fl=Math.max(0,1-lin(u,b(5),.35));if(u>=b(5)){$('#slot').style.boxShadow='0 0 0 4px #f0c76a,0 0 '+(90*fl)+'px rgba(255,220,140,'+fl+')'}
   }
-  // compte à rebours : 7 points qui s'éteignent tous les demi-temps de 1,5 à 4,5 ; vide à 5
-  const dd=dots.children;for(let i=0;i<7;i++){const off=r>=1.5+0.5*i+0.5;dd[6-i].style.opacity=r<1.2?cl(r-0.6):(off?0.12:1);}
-  dots.style.opacity=r>=5?cl(1-(r-5)/0.3):1;
-  show($('fact'),cl((r-5.4)/0.4),24*(1-ez((r-5.4)/0.5)));
-  $('src').textContent=r>=5.4?q.s:'';$('src').style.opacity=r>=5.4?cl((r-5.4)/0.4):0;
-  const z=q.g<0&&r>=5;$('qqq').style.opacity=z?cl((r-5)/0.2):0;wipe($('qqq'),z?(r-5)/0.5:0);
-  
-  $('stamp').style.opacity=z?cl((r-6.2)/0.15):0;$('stamp').style.transform=`rotate(-4deg) scale(${z?1+1.4*(1-ez((r-6.2)/0.25)):1})`;
- }else{Qe.style.opacity=0;$('src').style.opacity=0;}
- // appli 58-68
- const P=$('sP');
- if(x>=58&&x<68){const r=x-58;P.style.opacity=r>9.5?cl(1-(r-9.5)/0.5):1;wipe(P,r/0.6);
-  show($('at'),cl(r/0.4),0,1+0.2*(1-eb(r/0.7)));
-  const c1=$('cp'),c2=$('cc');
-  c1.style.opacity=cl((r-0.8)/0.4);c1.style.transform=`perspective(1400px) rotateX(${28*(1-ez((r-0.8)/0.8))}deg) translateY(${60*(1-ez((r-0.8)/0.8))}px)`;
-  c2.style.opacity=cl((r-1.8)/0.4);c2.style.transform=`perspective(1400px) rotateX(${-28*(1-ez((r-1.8)/0.8))}deg) translateY(${60*(1-ez((r-1.8)/0.8))}px)`;
-  // cadre doré qui hésite entre 1, N et 2
-  const fr=$('fr');const s=900/840;const X=[38,297,557],W=245;
-  if(r>=3){const j=Math.floor((r-3)/1)%3;fr.style.opacity=r<8.5?1:cl(1-(r-8.5)/0.4);
-   fr.style.left=(X[j]*s-6)+'px';fr.style.top=(246*s-6)+'px';fr.style.width=(W*s+12)+'px';fr.style.height=(112*s+12)+'px';}else fr.style.opacity=0;
-  show($('hier'),cl((r-4)/0.4),24*(1-ez((r-4)/0.5)));
- }else P.style.opacity=0;
- // appel 68-74
- const C=$('sC');
- if(x>=68&&x<74.2){const r=x-68;C.style.opacity=r>5.7?cl(1-(r-5.7)/0.5):1;wipe($('c1'),r/0.6);
-  show($('c2'),cl((r-0.6)/0.3),0,1+0.3*(1-eb((r-0.6)/0.6)));
-  show($('c3'),cl((r-1.4)/0.4),24*(1-ez((r-1.4)/0.5)));
- }else C.style.opacity=0;
- // fin 74-80
- const E=$('sE');
- if(x>=74){const r=x-74;E.style.opacity=cl(r/0.4);
-  $('fl').style.transform=`scale(${0.6+0.4*eb(r/0.7)}) rotate(${-10*(1-ez(r/0.7))}deg)`;
-  show($('f1'),cl((r-0.3)/0.3));show($('f2'),cl((r-0.6)/0.3),0,1+0.2*(1-eb((r-0.6)/0.5)));
-  show($('f3'),cl((r-1.0)/0.3));show($('f4'),cl((r-1.4)/0.3));
- }else E.style.opacity=0;
+  // --- fermeture 46-52 ---
+  const nm=$('#num');nm.style.opacity=0;
+  if(t>=b(46)&&t<b(52)){h1.style.top='1440px';h1.style.fontSize='96px';const p=E(lin(t,b(46),.4));
+    h1.innerHTML='<div style="opacity:'+p+'">Fermeture du coffre</div>';
+    if(t>=b(47)){const k=Math.floor((t-b(47))/B),u=((t-b(47))/B)%1;nm.textContent=5-k;nm.style.opacity=1-u*.7;nm.style.transform='scale('+(1.5-.5*EB(u*3))+')'}}
+  // --- scellé 52-55 ---
+  const se=$('#seal');se.style.opacity=0;$('#flash').style.opacity=0;
+  if(t>=b(52)&&t<b(55)){const p=EB(lin(t,b(52),.35));se.style.opacity=cl(p)*(1-lin(t,b(54.4),.25));se.style.transform='rotate(-6deg) scale('+(2.2-1.2*p)+')';
+    $('#flash').style.opacity=.85*Math.max(0,1-lin(t,b(52),.35))}
+  // particules : poussière d'or, feu d'artifice au scellé
+  PS.forEach((e,i)=>{let x,y,o,s=1;
+    if(t>=b(52)&&t<b(56)){const u=t-b(52),a=rnd(i)*6.283,v=300+rnd(i+9)*700;x=540+Math.cos(a)*v*E(u/1.4);y=640+Math.sin(a)*v*E(u/1.4)+u*u*120;o=Math.max(0,1-u/2.2);s=1.4}
+    else{x=rnd(i)*1080;y=(rnd(i+3)*1920-t*(20+rnd(i+5)*40))%1920;if(y<0)y+=1920;o=.15+.35*rnd(i+7);s=.5+rnd(i+1)*.7}
+    e.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';e.style.opacity=o});
+  // --- appli 55-62 ---
+  const p1=$('#ph1'),p2=$('#ph2'),fr=$('#fr');p1.style.opacity=p2.style.opacity=fr.style.opacity=0;
+  if(t>=b(55)&&t<b(62)){h1.style.top='300px';h1.style.fontSize='70px';
+    if(t<b(58.5)){const p=E(lin(t,b(55),.45));p1.style.opacity=p*(1-lin(t,b(58.2),.25));p1.style.transform='translateY('+(80*(1-p))+'px) perspective(1600px) rotateX('+(10*(1-p))+'deg)';
+      h1.innerHTML='<div style="opacity:'+p+'">Sur PronoClub, ton prono</div><div class="gold" style="opacity:'+p+'">a aussi une date de vérité</div>';
+      const f=E(lin(t,b(56.5),.3));fr.style.opacity=f*(1-lin(t,b(58.2),.25));fr.style.left='108px';fr.style.top=(620+478)+'px';fr.style.width='864px';fr.style.height='256px';fr.style.transform='scale('+(1.1-.1*f)+')';
+      h2.style.top='1470px';h2.innerHTML='<div style="opacity:'+E(lin(t,b(56.5),.4))+';font-size:44px;line-height:1.35"><b style="color:#f0c76a">Pronos spéciaux</b> : ton champion,<br>écrit maintenant, vérifié en fin de saison.</div>'}
+    else{const p=E(lin(t,b(58.5),.45));p2.style.opacity=p;p2.style.transform='translateY('+(80*(1-p))+'px)';
+      h1.innerHTML='<div style="opacity:'+p+'">Ton 1<sup style="font-size:.5em">er</sup> prono de 2027 :</div><div class="gold" style="opacity:'+p+'">Leeds – Everton, demain 21h</div>';
+      const f=E(lin(t,b(60),.3));fr.style.opacity=f;fr.style.left='108px';fr.style.top=(700+338)+'px';fr.style.width='864px';fr.style.height='130px';fr.style.transform='scale('+(1.1-.1*f)+')';
+      h2.style.top='1330px';h2.innerHTML='<div style="opacity:'+p+';font-size:34px;color:#bda36a">Cotes du 31/12 à midi, indicatives. Avec des pièces gratuites.</div>'}
+    h1.style.opacity=1-lin(t,b(61.6),.3)}
+  // --- appel 62-70 ---
+  if(t>=b(62)&&t<b(70)){h1.style.top='760px';h1.style.fontSize='128px';
+    lines(h1,[['Tes 5 réponses'],['en commentaire',1]],t,b(62),B*.8);
+    const q=E(lin(t,b(64),.4)),r=E(lin(t,b(66),.4));h2.style.top='1120px';
+    h2.innerHTML='<div style="opacity:'+q+';font-size:54px;font-weight:700;line-height:1.3">On ressort ce post<br>le <span style="color:#f0c76a">31.12.2027</span>.</div><div style="opacity:'+r+';font-size:44px;margin-top:60px;line-height:1.35;color:#cfc6b2">Et identifie le pote<br>qui aura tout faux.</div>';
+    h1.style.opacity=h2.style.opacity=1-lin(t,b(69.6),.3)}
+  // --- fin 70+ ---
+  const lg=$('#logo');lg.style.opacity=0;
+  if(t>=b(70)){const p=EB(lin(t,b(70),.5));lg.style.opacity=cl(p);lg.style.transform='scale('+(.7+.3*p)+')';
+    h1.style.top='930px';h1.style.fontSize='120px';h1.innerHTML='<div class="gold" style="opacity:'+cl(p)+'">PronoClub</div>';
+    const q=E(lin(t,b(71),.4));h2.style.top='1110px';h2.innerHTML='<div style="opacity:'+q+'"><div style="font-family:A;font-size:84px;color:#fff;letter-spacing:2px">PRONO-CLUB.FR</div><div style="font-size:42px;margin-top:14px;color:#f0c76a">lien en bio</div><div style="font-size:34px;margin-top:70px;color:#bda36a">Jeu gratuit · aucun argent réel · cotes indicatives</div><div style="font-size:40px;margin-top:40px;font-weight:700">Bonne année 2027</div></div>'}
 }
 render(0);
 </script></body></html>

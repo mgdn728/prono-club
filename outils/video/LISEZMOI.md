@@ -1,19 +1,19 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (mercredi 30 décembre 2026, vidéo de midi : « Le quiz 2026 », quiz), 41,6 s, big beat 115,4 bpm.
-  Tout est compté en noires (`B`=60/115,4) : écran géant de stade, fond noir à grille de points dorés (`#grid`), balayage (`#scan`),
-  textes en points lumineux (classe `.led`, masque à points) qui apparaissent ligne par ligne (`wipe`) ; barre Q1–Q5 en haut (`#prog`).
-  Accroche « 2026 » + « T'AS VRAIMENT SUIVI LE FOOT CETTE ANNÉE ? » (0-8) ; 5 questions (tableau `QS` : mois, question, 3 réponses,
-  `g` = bonne réponse ou -1, fait, source ; débuts `Q0` = 8/18/28/38/48, 10 noires chacune) avec 7 points de compte à rebours (`#cd`),
-  bonne réponse dorée à +5 et fait en dessous ; Q5 = match du soir sans réponse (« ??? » + tampon « RÉPONSE CE SOIR ») ;
-  appli 58-68 : vrais écrans `fiche-pred.png` (Prédiction PronoClub de la fiche du match) et `carte.png` (carte de la liste des matchs,
-  cadre `#fr` qui passe de 1 à N à 2) + ligne « Hier : … » ; appel « ?/4 TON SCORE EN COMMENTAIRE » 68-74 ; fin logo 74-80.
-  Captures de la fiche du match : comme `captures.py`, puis cliquer « Fiche du match » dans la carte qui contient la cote du match.
-  Logo `icon-512.png`, polices `anton.woff2`, `sora.woff2`. Musique : `musique-quiz2026.m4a` (faite par `musique-quiz2026.py`),
-  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~12,6 Mo, ~1 min 35.
+- `modele.html` : dernière vidéo (jeudi 31 décembre 2026, vidéo de midi : « La capsule 2027 », débats et interactions), 42,3 s, moombahton 108 bpm.
+  Tout est compté en temps (`B`=60/108, `b(k)`) : coffre-fort doré gravé (`#vault` : porte à graduations `.tk`, boulons, roue `#wheel`, fente `#slot`,
+  lumière `#beam`), poussière d'or (`.p`) qui devient feu d'artifice au scellé. Accroche « DANS 365 JOURS, ON SAURA QUI AVAIT RAISON » (0-8) ;
+  titre « LA CAPSULE 2027 » + tampon « INTERDIT DE MODIFIER » (8-16) ; 5 fiches (tableau `QS`, débuts `C0(k)` = 16 + 6k temps) qui montent,
+  « TA RÉPONSE : ??? » qui s'écrit, puis la fiche file dans la fente (pastilles `#dots`) ; fermeture avec compte à rebours 5-4-3-2-1 (`#num`, 46-52) ;
+  tampon `#seal` « SCELLÉ · OUVERTURE 31.12.2027 » (52-55) ; appli 55-62 : vrais écrans `noel-capsule.png` (onglet Noël, cadre sur Pronos spéciaux)
+  et `leeds-everton.png` (liste des matchs de demain, cadre sur les cotes) ; appel « TES 5 RÉPONSES EN COMMENTAIRE » (62-70) ; fin logo (70+).
+  Les textes dorés (`.gold`) ont un petit `padding-top` sinon les accents des majuscules sont coupés. Captures : comme `captures.py`, puis
+  bouton 🎄 (`data-hub="noel"`) pour l'onglet Noël. Logo `icon-512.png` (copie de `icons/icon-512.png`), polices `anton.woff2`, `sora.woff2`,
+  `crimson-i.ttf`. Musique : `musique-capsule.m4a` (faite par `musique-capsule.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`.
+  Garder `render(t)`. Rendu ~21 Mo, ~2 min.
   Le serveur Supabase n'est pas joignable depuis l'environnement cloud ; `captures.py` sert la liste des matchs à partir des pages prono/.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
-- LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon vert sur fond bleu nuit), jamais une ancienne copie
+- LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon doré sur fond noir au 31/12/2026), jamais une ancienne copie
   (remarque de l'utilisateur du 18 décembre 2026 : l'ancien logo vert et blanc était apparu dans la vidéo).
 - `presentation/` : vidéo de présentation de PronoClub du 22 décembre 2026 (23 s, phonk 130 bpm, style montage foot) : accroche
   « Tout le monde a un avis sur le foot. Ici, tu le prouves. », logo, 6 fonctions sur vrais écrans en cartes 3D (pièces, matchs, fiche,
