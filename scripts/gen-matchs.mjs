@@ -137,7 +137,8 @@ function matchPage(m) {
 /* ---------- page « Pronos du jour » ---------- */
 function hubPage(byDay) {
   const url = `${SITE}/pronostics-du-jour.html`;
-  const title = `Pronostics du jour gratuits – ${fJourAn(today + 'T12:00:00+01:00')} — PronoClub`;
+  // titre sans date : Google ne repasse pas tous les jours, une date dans son résultat paraîtrait périmée (la date reste dans la page)
+  const title = `Pronostics du jour gratuits : matchs d'aujourd'hui et de demain — PronoClub`;
   const desc = `Les pronostics gratuits des grands matchs d'aujourd'hui et de demain : Ligue 1, Ligue des champions, Premier League, NBA… Cotes, analyse et prono, sans argent réel.`;
   let h = head(title, desc, url);
   h += `<h1>Pronostics du jour</h1>\n<p class="maj">Mis à jour automatiquement plusieurs fois par jour · ${esc(fJourAn(today + 'T12:00:00+01:00'))}</p>\n`;
