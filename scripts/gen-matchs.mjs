@@ -203,6 +203,8 @@ const ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/
 const NOIDX = '<meta name="robots" content="noindex, follow">';
 const noidx = h => h.includes(NOIDX) ? h : h.replace(ADS, NOIDX);
 
+// emplacement de pub en bas des bilans (pub.js : jamais pour les abonnés Premium)
+const PUB = `<div id="pubBas" class="pub-bas"></div>\n<script src="/pub.js?v=1" defer></script>\n`;
 /* ---------- bilans de la semaine : une page par semaine terminée (lundi → dimanche), depuis data/bilan.json ---------- */
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const lundiDe = d => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10) };
@@ -239,7 +241,7 @@ function bilansSemaine(L) {
     h += `<h2>Tous les matchs de la semaine</h2>\n<ul>${W.map(x => li(x).replace('</li>', ` ${x.ok ? '✅' : '❌'}</li>`)).join('')}</ul>\n`;
     const av = i ? `<a href="/bilan/${semFichier(sem[i - 1])}">← Semaine ${esc(periode(sem[i - 1]))}</a>` : '', ap = i < sem.length - 1 ? `<a href="/bilan/${semFichier(sem[i + 1])}">Semaine ${esc(periode(sem[i + 1]))} →</a>` : '';
     h += `<p>${[av, ap].filter(Boolean).join(' · ')}</p>\n<p>Un bon taux de réussite ne veut pas dire qu'on gagnerait de l'argent : les favoris rapportent peu. C'est pour cela que PronoClub se joue <b>uniquement avec des pièces gratuites</b>, sans argent réel. Le détail de la méthode est expliqué dans <a href="/bilan-pronostics.html">le bilan général de nos pronostics</a>.</p>\n<p><a class="btn" href="/pronostics-du-jour.html">⚽ Voir les pronostics du jour</a></p>\n`;
-    writeIf(path.join(dir, semFichier(l)), h + foot);
+    writeIf(path.join(dir, semFichier(l)), h + PUB + foot);
   });
   return sem.slice().reverse().map(l => ({ l, N: S[l].length, p: taux(S[l]) }));
 }
@@ -272,7 +274,7 @@ function bilan(all) {
   if (SEM.length) h += `<h2>Le bilan de chaque semaine</h2>\n<ul>${SEM.map(x => `<li><a href="/bilan/${semFichier(x.l)}">Semaine ${esc(periode(x.l))}</a> : ${x.p} % de réussite sur ${x.N} matchs</li>`).join('')}</ul>\n`;
   h += `<h2>Comment ces pronostics sont-ils calculés ?</h2>\n<p>La méthode est volontairement simple et transparente. Les cotes du marché sont transformées en probabilités (1 ÷ cote), puis corrigées pour retirer la marge du bookmaker. Si une équipe a au moins 55 % de chances, le pronostic est sa victoire. Sinon, le match est jugé serré et le pronostic devient « favori ou match nul » (double chance). La forme récente, le classement et les face-à-face sont affichés sur chaque page de match pour aider à se faire sa propre opinion.</p>\n`;
   h += `<p>Un taux de réussite élevé ne veut pas dire qu'on gagnerait de l'argent : les favoris rapportent peu. C'est justement pour cela que PronoClub se joue <b>uniquement avec des pièces gratuites</b>, sans argent réel. Pour comprendre pourquoi, lisez notre guide <a href="/guide-jeu-responsable.html">paris sportifs : les vrais risques</a>.</p>\n<p><a class="btn" href="/">⚽ Faire mes propres pronos gratuitement</a></p>\n`;
-  return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + foot);
+  return writeIf(path.join(ROOT, 'bilan-pronostics.html'), h + PUB + foot);
 }
 
 
