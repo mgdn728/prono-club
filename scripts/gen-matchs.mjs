@@ -143,10 +143,17 @@ function hubPage(byDay) {
   let h = head(title, desc, url);
   h += `<h1>Pronostics du jour</h1>\n<p class="maj">Mis à jour automatiquement plusieurs fois par jour · ${esc(fJourAn(today + 'T12:00:00+01:00'))}</p>\n`;
   h += `<p>Retrouvez ici les grands matchs du moment avec leurs cotes, une analyse rapide et notre pronostic. Sur PronoClub, tous les paris sont <b>gratuits</b> : vous jouez avec des pièces offertes chaque jour, jamais avec de l'argent réel.</p>\n<p><a class="btn" href="/">⚽ Parier gratuitement</a></p>\n`;
-  const sec = (d, label) => { const L = byDay[d] || []; if (!L.length) return '';
-    return `<h2>${esc(label)}</h2>\n<table><tr><th>Heure</th><th>Match</th><th>Cotes</th></tr>${L.map(m => `<tr><td>${fHeure(m.t)}</td><td><a href="/prono/${m.file}">${esc(m.H)} – ${esc(m.A)}</a><br><span class="maj">${esc(m.f || '')} ${esc(m.C)}</span></td><td>${Array.isArray(m.s) ? `<b>${m.s[0]}-${m.s[1]}</b>` : m.o.map(nf).join(' · ')}</td></tr>`).join('')}</table>\n` };
+  // tableaux « à venir » : seulement les matchs pas encore terminés, avec leurs cotes (les scores vont dans « Déjà terminés »)
+  const fini = m => Array.isArray(m.s);
+  const sec = (d, label) => { const L = (byDay[d] || []).filter(m => !fini(m)); if (!L.length) return '';
+    return `<h2>${esc(label)}</h2>\n<table><tr><th>Heure</th><th>Match</th><th>Cotes</th></tr>${L.map(m => `<tr><td>${fHeure(m.t)}</td><td><a href="/prono/${m.file}">${esc(m.H)} – ${esc(m.A)}</a><br><span class="maj">${esc(m.f || '')} ${esc(m.C)}</span></td><td>${(m.o || []).map(nf).join(' · ')}</td></tr>`).join('')}</table>\n`;
+  };
+  const termines = d => (byDay[d] || []).filter(fini).map(m => { let r = ''; try { const a = analyse(m); r = ` · notre prono (${esc(a.prono.t)}) ${a.ok ? '✅' : '❌'}` } catch (e) { /* prono indisponible */ }
+    return `<li><a href="/prono/${m.file}">${esc(m.H)} – ${esc(m.A)}</a> : <b>${m.s[0]}-${m.s[1]}</b>${r}</li>` }).join('');
   const a = sec(today, `Les matchs d'aujourd'hui (${fJour(today + 'T12:00:00+01:00')})`), b = sec(shift(1), `Les matchs de demain (${fJour(shift(1) + 'T12:00:00+01:00')})`), c = sec(shift(2), `Plus tard (${fJour(shift(2) + 'T12:00:00+01:00')})`);
   h += (a || b || c) ? a + b + c : `<p>Le programme des prochains matchs arrive bientôt. En attendant, tous les matchs sont dans <a href="/">l'appli PronoClub</a>.</p>\n`;
+  const tAuj = termines(today);
+  if (tAuj) h += `<h2>Déjà terminés aujourd'hui</h2>\n<ul>${tAuj}</ul>\n`;
   const y = byDay[shift(-1)] || [];
   if (y.length) h += `<h2>Les résultats d'hier</h2>\n<ul>${y.map(m => `<li><a href="/prono/${m.file}">${esc(m.H)} – ${esc(m.A)}</a> : ${Array.isArray(m.s) ? `<b>${m.s[0]}-${m.s[1]}</b>` : 'en attente'}</li>`).join('')}</ul>\n`;
   h += `<div class="box"><b>Par compétition :</b> ${COMP.map(c => `<a href="/${c[1]}">${esc(c[2])}</a>`).join(' · ')}</div>\n`;
