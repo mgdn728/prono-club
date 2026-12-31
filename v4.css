@@ -591,8 +591,9 @@ html body .ai-pan.nx{background:radial-gradient(70% 34% at 50% 0,rgba(233,192,98
 #fmView .fm-tl li>span{grid-row:1;font-size:13.5px;line-height:1.35;color:var(--text);padding:0;min-width:0;overflow-wrap:anywhere}
 #fmView .fm-tl li>span small{display:block;color:var(--muted);font-size:11.5px}
 #fmView .fm-tl li>em{grid-row:1;font:800 15px var(--ff-d);font-style:normal;color:var(--m2)}
-#fmView .fm-tl li:is(.s0,.s-1)>span{grid-column:1;text-align:right}#fmView .fm-tl li:is(.s0,.s-1)>em{grid-column:3;text-align:left}
+#fmView .fm-tl li.s0>span{grid-column:1;text-align:right}#fmView .fm-tl li.s0>em{grid-column:3;text-align:left}
 #fmView .fm-tl li.s1>span{grid-column:3;text-align:left}#fmView .fm-tl li.s1>em{grid-column:1;text-align:right}
+#fmView .fm-tl li.s-1>span{grid-column:3;text-align:left;color:var(--muted);font-weight:700}#fmView .fm-tl li.s-1>em{grid-column:1;text-align:right}
 #fmView .fm-prob b{font:850 22px var(--ff-d)!important;letter-spacing:-.04em}
 #fmView .fm-bar{height:9px!important}#fmView .fm-bar i{background:linear-gradient(90deg,var(--m4),var(--m2))!important}
 

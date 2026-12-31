@@ -238,8 +238,12 @@ function compareHtml(){
 }
 
 /* ---------- 7. chronologie ---------- */
-function evIcon(t){t=String(t||'').toLowerCase();
-  if(/own goal|own-goal/.test(t))return ['⚽','But contre son camp'];
+// Types d'événements ESPN → icône et libellé. Les repères de période (coup d'envoi, mi-temps, fin) ne concernent
+// aucune équipe ; « Start Delay / End Delay » (pause fraîcheur, arrêt pour blessure ou vidéo) ne sont pas des coups d'envoi.
+function evIcon(t){t=String(t||'').toLowerCase().replace(/[-_]/g,' ');
+  if(/delay/.test(t))return ['',''];
+  if(/disallow|annul|overturn|cancel/.test(t))return ['🚫','But refusé'];
+  if(/own goal/.test(t))return ['⚽','But contre son camp'];
   if(/penalty.*(miss|saved)/.test(t))return ['❌','Penalty manqué'];
   if(/penalty/.test(t)&&/goal|scored/.test(t))return ['⚽','But sur penalty'];
   if(/goal/.test(t))return ['⚽','But'];
@@ -248,20 +252,34 @@ function evIcon(t){t=String(t||'').toLowerCase();
   if(/red/.test(t))return ['🟥','Carton rouge'];
   if(/substitution/.test(t))return ['🔁','Remplacement'];
   if(/var/.test(t))return ['📺','Vidéo (VAR)'];
-  if(/kickoff|start/.test(t))return ['▶️','Coup d\'envoi'];
-  if(/halftime|half time/.test(t))return ['⏸️','Mi-temps'];
-  if(/end|full time/.test(t))return ['🏁','Fin'];
-  return ['•',''];
+  if(/kickoff|kick off/.test(t))return ['▶️','Coup d\'envoi','p'];
+  if(/start.*(2nd|second)|second half/.test(t))return ['▶️','Reprise (2e mi-temps)','p'];
+  if(/start.*(extra|overtime)/.test(t))return ['▶️','Début des prolongations','p'];
+  if(/halftime|half time/.test(t))return ['⏸️','Mi-temps','p'];
+  if(/shootout|penalties/.test(t))return ['🎯','Tirs au but','p'];
+  if(/end.*(regular|match|game)|full time|^end$/.test(t))return ['🏁','Fin du match','p'];
+  return ['',''];
 }
 function timelineHtml(){
   const st=statusInfo();
   const S=sides(),hid=S?tid(S[0]):'';
   let K=F.j&&Array.isArray(F.j.keyEvents)?F.j.keyEvents:[];
+  const vus=new Set();
   let rows=K.map(k=>{const ic=evIcon(k.type&&(k.type.type||k.type.text));if(!ic[1])return null;
-    const who=(k.participants||[]).map(p=>p.athlete&&p.athlete.displayName).filter(Boolean);
-    const side=k.team?(tid(k.team)===hid?0:1):-1;
+    const repere=ic[2]==='p';
+    const who=repere?[]:(k.participants||[]).map(p=>p.athlete&&p.athlete.displayName).filter(Boolean);
+    const side=repere||!k.team?-1:(tid(k.team)===hid?0:1);
     let txt=ic[1];if(who.length)txt+=' · '+(ic[1]==='Remplacement'&&who.length>1?who[0]+' ↔ '+who[1]:who.join(', '));
-    return {clk:k.clock&&k.clock.displayValue||'',ic:ic[0],txt,side,team:k.team&&k.team.displayName?frn(k.team.displayName):''}}).filter(Boolean);
+    const clk=k.clock&&k.clock.displayValue||'';
+    // ESPN répète parfois un même repère (un par équipe, ou envoyé plusieurs fois) : on n'en garde qu'un
+    const cle=repere?ic[1]:clk+'|'+txt+'|'+side;if(vus.has(cle))return null;vus.add(cle);
+    return {clk:repere&&ic[1]==='Coup d\'envoi'?'':clk,ic:ic[0],txt,side,team:!repere&&k.team&&k.team.displayName?frn(k.team.displayName):'',but:ic[1].startsWith('But')&&ic[1]!=='But refusé',csc:ic[1]==='But contre son camp'}}).filter(Boolean);
+  // Buts que le score ne compte pas : annulés après coup (souvent par la vidéo). On les affiche comme « But refusé ».
+  const sc=scoreOf();
+  if(sc&&rows.some(r=>r.but))for(const sd of [0,1]){
+    const B=rows.filter(r=>r.but&&r.side===sd);let trop=B.length-(+sc[sd]||0);
+    if(trop>0&&!rows.some(r=>r.csc))for(let n=B.length-1;n>=0&&trop>0;n--,trop--){const r=B[n];r.ic='🚫';r.txt=r.txt.replace(/^But( sur penalty)?/,'But refusé');r.but=false}
+  }
   if(!rows.length&&F.j&&Array.isArray(F.j.scoringPlays))rows=F.j.scoringPlays.map(p=>({clk:(p.period&&p.period.number?'P'+p.period.number+' ':'')+(p.clock&&p.clock.displayValue||''),ic:'🎯',txt:'Point marqué'+(p.scoreValue?' (+'+p.scoreValue+')':'')+(p.awayScore!=null&&p.homeScore!=null?' · '+p.homeScore+'–'+p.awayScore:''),side:p.team?(tid(p.team)===hid?0:1):-1,team:p.team&&p.team.displayName?frn(p.team.displayName):''}));
   if(!rows.length&&Array.isArray((liveRow(F.m)||{}).buts)&&liveRow(F.m).buts.length)rows=liveRow(F.m).buts.map(b=>({clk:'',ic:'⚽',txt:(b[2]?'But contre son camp':'But')+(b[0]?' · '+b[0]:''),side:b[1]===1?0:1,team:''}));
   if(!rows.length)return NA(st.k==='pre'?'La chronologie démarrera au coup d\'envoi.':'Chronologie des événements indisponible pour ce match.');
