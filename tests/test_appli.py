@@ -222,3 +222,14 @@ def test_page_api(site, navigateur):
     assert 0 < vis < total
     assert err == []
     c.close()
+
+
+def test_limite_du_jour_tient_compte_du_cashout(ouvrir):
+    """Un pari encaissé ne compte que pour ce qu'il a coûté dans la limite de mises du jour."""
+    page = ouvrir()
+    n = page.evaluate("""() => { const t = Date.now();
+        state.bets = [{id: 'c1', status: 'cash', stake: 20000, payout: 18000, placedAt: t, sels: []},
+                      {id: 'c2', status: 'cash', stake: 20000, payout: 25000, placedAt: t, sels: []},
+                      {id: 'p1', status: 'pending', stake: 20000, placedAt: t, sels: []}];
+        return stakedToday() }""")
+    assert n == 2000 + 0 + 20000

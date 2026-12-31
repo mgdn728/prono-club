@@ -277,7 +277,8 @@ function toggleSel(id,mk,opt){
   }
   renderSlip();renderView();
 }
-function stakedToday(){const t=today();let n=0;for(const b of state.bets||[])if(b&&b.status!=='void'&&b.placedAt&&dkey(new Date(b.placedAt))===t)n+=+b.stake||0;return n}
+// Mises du jour : un pari encaissé (cash-out) ne compte que pour ce qu'il a réellement coûté (mise − montant encaissé)
+function stakedToday(){const t=today();let n=0;for(const b of state.bets||[])if(b&&b.status!=='void'&&b.placedAt&&dkey(new Date(b.placedAt))===t)n+=b.status==='cash'?Math.max(0,(+b.stake||0)-(+b.payout||0)):(+b.stake||0);return n}
 function slipCalc(){
   ui.slip=ui.slip.filter(s=>{const m=findMatch(s.matchId);return !m||!!getOpt(m,s.mk,s.opt)});
   const sels=ui.slip.map(s=>{const m=findMatch(s.matchId);return{...s,m,odds:m?(s.bo||oddsOf(m,s.mk,s.opt)):1,open:m&&(m.L?liveOpen(m):status(m)==='avenir')}}).filter(s=>s.m&&s.odds);

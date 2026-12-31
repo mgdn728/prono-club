@@ -155,3 +155,10 @@ begin
   return null;
 end $function$;
 grant execute on function public.sauver(uuid, jsonb) to anon, authenticated, service_role;
+
+-- 31/12/2026 — migration limite_mise_jour_cashout : dans sauver, la limite de mises du jour compte un pari encaissé
+-- (status = 'cash') pour max(0, mise − montant encaissé) au lieu de la mise entière :
+--   coalesce(sum(case when b->>'status' = 'cash' then greatest((b->>'stake')::numeric - coalesce((b->>'payout')::numeric, 0), 0)
+--                     else (b->>'stake')::numeric end), 0)
+-- Même règle dans l'appli (stakedToday, js/03-etat.js). Essai sur un compte de test annulé : 112 000 avec cash-out accepté,
+-- 220 000 sans cash-out toujours refusé.
