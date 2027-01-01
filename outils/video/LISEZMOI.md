@@ -1,16 +1,15 @@
 # Vidéo Instagram du jour (PronoClub)
 
-- `modele.html` : dernière vidéo (jeudi 31 décembre 2026, vidéo de midi : « La capsule 2027 », débats et interactions), 42,3 s, moombahton 108 bpm.
-  Tout est compté en temps (`B`=60/108, `b(k)`) : coffre-fort doré gravé (`#vault` : porte à graduations `.tk`, boulons, roue `#wheel`, fente `#slot`,
-  lumière `#beam`), poussière d'or (`.p`) qui devient feu d'artifice au scellé. Accroche « DANS 365 JOURS, ON SAURA QUI AVAIT RAISON » (0-8) ;
-  titre « LA CAPSULE 2027 » + tampon « INTERDIT DE MODIFIER » (8-16) ; 5 fiches (tableau `QS`, débuts `C0(k)` = 16 + 6k temps) qui montent,
-  « TA RÉPONSE : ??? » qui s'écrit, puis la fiche file dans la fente (pastilles `#dots`) ; fermeture avec compte à rebours 5-4-3-2-1 (`#num`, 46-52) ;
-  tampon `#seal` « SCELLÉ · OUVERTURE 31.12.2027 » (52-55) ; appli 55-62 : vrais écrans `noel-capsule.png` (onglet Noël, cadre sur Pronos spéciaux)
-  et `leeds-everton.png` (liste des matchs de demain, cadre sur les cotes) ; appel « TES 5 RÉPONSES EN COMMENTAIRE » (62-70) ; fin logo (70+).
-  Les textes dorés (`.gold`) ont un petit `padding-top` sinon les accents des majuscules sont coupés. Captures : comme `captures.py`, puis
-  bouton 🎄 (`data-hub="noel"`) pour l'onglet Noël. Logo `icon-512.png` (copie de `icons/icon-512.png`), polices `anton.woff2`, `sora.woff2`,
-  `crimson-i.ttf`. Musique : `musique-capsule.m4a` (faite par `musique-capsule.py`), à renommer `musique.m4a` à côté de la page et de `rendu.py`.
-  Garder `render(t)`. Rendu ~21 Mo, ~2 min.
+- `modele.html` : dernière vidéo (vendredi 1er janvier 2027, vidéo de midi : « Ligne de départ », promotion intelligente : la Saison de janvier), 46,5 s, hymne de stade 124 bpm.
+  Tout est compté en mesures (`B`=60/124, `BAR`=4 temps, `T(mesure, double-croche)`, 24 mesures). Accroche « LE N°1 ET TOI » + 2 pièces dorées « 0 » (`.coin`),
+  « MÊME SCORE. », « 1ER JANVIER = NOUVELLE SAISON » (mesures 0-4) ; piste d'athlétisme en 3D (`#track`, `rotateX(24deg)`) à 4 couloirs (`.lane`, couloir `.me` = TOI)
+  qui apparaissent un par un avec pion `.tok` et compteur `.cnt` à 0 (4-8), « TOUT LE MONDE À ZÉRO » (8-10) ; « À VOS MARQUES… » (10), « PRÊTS… » (11),
+  « PARTEZ ! » + flash, pions et traits de vitesse `.spd` (12) ; vrais écrans `saison-janvier.png` (Classement > Saison de janvier, cadre sur les lots) (13-16)
+  et `liste-leeds-everton.png` (liste des matchs, cadre sur les cotes) (16-19) ; appel « IDENTIFIE LE POTE QUE TU VAS DÉPASSER EN JANVIER » + pion TOI qui double
+  TON POTE (19-22) ; fin logo (22+). Petit logo `#wm` en haut à gauche de 4 à 22. Captures : comme `captures.py`, puis dans la page
+  `ui.tab='chat';ui.social='board';ui.boardMode='season';renderView()` pour l'écran Saison, et `scrollIntoView` sur la carte du match pour la liste.
+  Logo `icon-512.png` (copie de `icons/icon-512.png`), polices `anton.woff2`, `sora.woff2`. Musique : `musique-depart.m4a` (faite par `musique-depart.py`),
+  à renommer `musique.m4a` à côté de la page et de `rendu.py`. Garder `render(t)`. Rendu ~5 Mo, ~3 min.
   Le serveur Supabase n'est pas joignable depuis l'environnement cloud ; `captures.py` sert la liste des matchs à partir des pages prono/.
 - DEUX VIDÉOS PAR JOUR depuis le 20 décembre 2026 : une vers midi (tâche de 11h55) et une vers 17 h (tâche de 16h55).
 - LOGO : toujours prendre le logo actuel du site (`icons/icon-512.png`, ballon doré sur fond noir au 31/12/2026), jamais une ancienne copie
