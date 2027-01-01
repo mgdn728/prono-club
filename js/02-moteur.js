@@ -339,7 +339,10 @@ function cashValue(b){
   // le boost (et le ×356 du Nouvel An) ne compte pas dans l'encaissement : il ne paie que si le pari est gagné jusqu'au bout
   let v=b.stake*f*0.94;v=Math.min(v,b.stake*b.odds*0.97);
   return Math.max(1,Math.floor(v))}
-function cashBtn(b,v){return v!=null?'<button class="cashbtn" data-cash="'+b.id+'" data-v="'+v+'">💸 Encaisser <b>'+nf(v)+' '+bcur(b)+'</b><em></em></button>':'<div class="cashbtn off" data-cashph="'+b.id+'">💸 Encaissement indisponible pour le moment</div>'}
+// Le cash-out est toujours payé en pièces, même si le pari devait payer en diamants : sinon il servait à changer
+// des pièces en diamants à bon prix (20 000 pièces misées → environ 16 000 💎, alors que la boutique demande 2 pièces pour 1 💎)
+const CASH_CUR='pièces';
+function cashBtn(b,v){return v!=null?'<button class="cashbtn" data-cash="'+b.id+'" data-v="'+v+'">💸 Encaisser <b>'+nf(v)+' '+CASH_CUR+'</b><em></em></button>':'<div class="cashbtn off" data-cashph="'+b.id+'">💸 Encaissement indisponible pour le moment</div>'}
 // le montant du cash out bouge en direct, sans recharger la page
 function cashTick(){
   if(ui.tab!=='paris'||document.visibilityState!=='visible')return;
@@ -349,20 +352,18 @@ function cashTick(){
     if(v==null){if(el.dataset.cash){el.outerHTML=cashBtn(b,null)}continue}
     if(el.dataset.cashph){el.outerHTML=cashBtn(b,v);continue}
     const old=+el.dataset.v;if(old===v)continue;
-    el.dataset.v=v;el.querySelector('b').textContent=nf(v)+' '+bcur(b);
+    el.dataset.v=v;el.querySelector('b').textContent=nf(v)+' '+CASH_CUR;
     const up=v>old;el.querySelector('em').textContent=up?' ▲':' ▼';el.classList.remove('up','dn');void el.offsetWidth;el.classList.add(up?'up':'dn');
     clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('up','dn');const e=el.querySelector('em');if(e)e.textContent=''},2500)}
   const pv=document.getElementById('cashPopV');
-  if(pv){const b=state.bets.find(x=>x.id===pv.dataset.id),v=cashValue(b);pv.textContent=v==null?'⏸ suspendu':nf(v)+' '+bcur(b);const g=document.querySelector('[data-cashgo]');if(g)g.disabled=v==null}}
+  if(pv){const b=state.bets.find(x=>x.id===pv.dataset.id),v=cashValue(b);pv.textContent=v==null?'⏸ suspendu':nf(v)+' '+CASH_CUR;const g=document.querySelector('[data-cashgo]');if(g)g.disabled=v==null}}
 setInterval(cashTick,2000);
 function openCash(id){const b=state.bets.find(x=>x.id===id),v=cashValue(b);if(v==null){toast('Encaissement indisponible pour le moment (match en pause ou cotes suspendues).');renderView();return}
-  popup('<div class="pop-ic big">💸</div><h3>Encaisser ce pari ?</h3><p>Tu reçois <b id="cashPopV" data-id="'+b.id+'">'+nf(v)+' '+bcur(b)+'</b> tout de suite et le pari s\'arrête là.<br><small>Gain possible si tu attends la fin : '+nf(Math.round(b.stake*b.odds))+' '+bcur(b)+'</small></p><div class="pop-btns"><button class="pbtn" data-cashgo="'+b.id+'">💸 Encaisser maintenant</button><button class="pbtn ghost2" data-popclose="1">Je garde mon pari</button></div><p style="font-size:12px;opacity:.65;margin-top:8px">Le montant change avec le score et les cotes : il est recalculé au moment où tu valides.</p>')}
+  popup('<div class="pop-ic big">💸</div><h3>Encaisser ce pari ?</h3><p>Tu reçois <b id="cashPopV" data-id="'+b.id+'">'+nf(v)+' '+CASH_CUR+'</b> tout de suite et le pari s\'arrête là.'+(b.pay==='c'?'':'<br><small>Un encaissement est toujours payé en pièces.</small>')+'<br><small>Gain possible si tu attends la fin : '+nf(Math.round(b.stake*b.odds))+' '+bcur(b)+'</small></p><div class="pop-btns"><button class="pbtn" data-cashgo="'+b.id+'">💸 Encaisser maintenant</button><button class="pbtn ghost2" data-popclose="1">Je garde mon pari</button></div><p style="font-size:12px;opacity:.65;margin-top:8px">Le montant change avec le score et les cotes : il est recalculé au moment où tu valides.</p>')}
 function doCash(id){const b=state.bets.find(x=>x.id===id),v=cashValue(b);closePop();
   if(v==null){toast('Trop tard : les cotes viennent de changer ou le match est en pause. Réessaie.');renderView();return}
-  b.status='cash';b.payout=v;b.cashAt=Date.now();
-  if(b.pay==='c')state.coins+=v;else{state.diamonds+=v;state.stats.earned=(state.stats.earned||0)+v;
-    if(!state.month||state.month.id!==monthId())state.month={id:monthId(),earned:0};state.month.earned+=v;if(state.week)state.week.earned+=v}
-  save();renderAll();celebrate('💸','Pari encaissé !','<b>+'+nf(v)+' '+bcur(b)+'</b> ajoutés. Bien joué !')}
+  b.status='cash';b.payout=v;b.cashAt=Date.now();b.cashCur='c';state.coins+=v;
+  save();renderAll();celebrate('💸','Pari encaissé !','<b>+'+nf(v)+' '+CASH_CUR+'</b> ajoutés. Bien joué !')}
 /* ---------- Équipes favorites ---------- */
 const isFav=n=>Array.isArray(state.favs)&&state.favs.includes(n);
 function toggleFav(n){state.favs=Array.isArray(state.favs)?state.favs:[];const i=state.favs.indexOf(n);

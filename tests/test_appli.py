@@ -233,3 +233,16 @@ def test_limite_du_jour_tient_compte_du_cashout(ouvrir):
                       {id: 'p1', status: 'pending', stake: 20000, placedAt: t, sels: []}];
         return stakedToday() }""")
     assert n == 2000 + 0 + 20000
+
+
+def test_cashout_toujours_en_pieces(ouvrir):
+    """Un pari payé en diamants, encaissé avant la fin, rapporte des pièces (pas des diamants)."""
+    page = ouvrir()
+    r = page.evaluate("""() => { try { closePop() } catch (e) {}
+        state.bets.push({id: 'cx1', status: 'pending', stake: 20000, odds: 2, pay: 'd', sels: [], placedAt: Date.now()});
+        const c0 = state.coins, d0 = state.diamonds;
+        cashValue = () => 16000;   // valeur d'encaissement fixe pour l'essai
+        doCash('cx1');
+        const b = state.bets.find(x => x.id === 'cx1');
+        return {coins: state.coins - c0, dia: state.diamonds - d0, st: b.status, cur: b.cashCur} }""")
+    assert r == {"coins": 16000, "dia": 0, "st": "cash", "cur": "c"}, r

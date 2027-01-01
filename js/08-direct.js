@@ -104,7 +104,7 @@ function renderBets(){
   const s=state.stats,tot=s.won+s.lost;
   const list=state.bets.filter(b=>ui.betFilter==='pending'?b.status==='pending':b.status!=='pending').slice().reverse();
   const card=b=>{
-    const tag=b.status==='pending'?'<span class="tag pending">En cours</span>':b.status==='cash'?'<span class="tag won">💸 Encaissé +'+nf(b.payout)+' '+bcur(b)+'</span>':b.status==='won'?'<span class="tag won">Gagné +'+nf(b.payout)+' '+bcur(b)+'</span>':b.status==='void'?'<span class="tag pending">Annulé · mise rendue</span>':'<span class="tag lost">Perdu'+(b.refund?' · remboursé '+nf(b.refund)+' '+bcur(b):'')+'</span>';
+    const tag=b.status==='pending'?'<span class="tag pending">En cours</span>':b.status==='cash'?'<span class="tag won">💸 Encaissé +'+nf(b.payout)+' '+(b.cashCur==='c'?'pièces':bcur(b))+'</span>':b.status==='won'?'<span class="tag won">Gagné +'+nf(b.payout)+' '+bcur(b)+'</span>':b.status==='void'?'<span class="tag pending">Annulé · mise rendue</span>':'<span class="tag lost">Perdu'+(b.refund?' · remboursé '+nf(b.refund)+' '+bcur(b):'')+'</span>';
     const lines=b.sels.map(x=>{const m=findMatch(x.matchId);let mark='',score='';
       if(m&&status(m)==='fini'){const o=getOpt(m,x.mk,x.opt),ok=o&&o.fn(m.s[0],m.s[1],m.s[2]);mark='<span class="mark '+(ok?'ok':'ko')+'">'+(ok?'✓':'✗')+'</span>';score=' · '+scoreTxt(m)}
       else if(m&&status(m)==='annule')score=' · '+m.x;

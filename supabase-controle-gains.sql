@@ -162,3 +162,8 @@ grant execute on function public.sauver(uuid, jsonb) to anon, authenticated, ser
 --                     else (b->>'stake')::numeric end), 0)
 -- Même règle dans l'appli (stakedToday, js/03-etat.js). Essai sur un compte de test annulé : 112 000 avec cash-out accepté,
 -- 220 000 sans cash-out toujours refusé.
+
+-- 01/01/2027 — migration cashout_paye_en_pieces : un cash-out est toujours payé en pièces (appli : doCash, js/02-moteur.js).
+-- Dans gains_justifies, seuls les paris « won » payés en diamants justifient une hausse des diamants gagnés :
+--   where coalesce(x->>'pay', '') <> 'c' and x->>'status' = 'won'      (avant : status in ('won', 'cash'))
+-- Raison : encaisser avant le match 20 000 pièces misées rapportait environ 16 000 💎, alors que la boutique vend 1 💎 pour 2 pièces.
